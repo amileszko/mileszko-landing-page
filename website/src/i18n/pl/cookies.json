@@ -1,5 +1,6 @@
 {
-  "title": "am >",
+  "title": "Ustawienia prywatności i plików cookies",
+  "description": "Zarządzaj zgodą na pliki cookies w serwisie mileszko.pl, prowadzonym przez Amadeusza Mileszko.",
   "accordion": {
     "show": "Pokaż",
     "hide": "Ukryj"
@@ -7,63 +8,68 @@
   "necessaryOnly": "Tylko niezbędne",
   "customize": "Dostosuj",
   "acceptAll": "Zaakceptuj wszystkie",
-  "acceptSelected": "Zaakceptuj wybrane",
+  "acceptSelected": "Zapisz wybrane",
   "duration": "Czas trwania",
   "type": "Typ",
   "agreement": {
     "title": "Zgoda",
-    "description": "<strong>Ta strona korzysta z plików cookies, żeby Twoje doświadczenia były jeszcze lepsze.</strong><br/><br/> Dzięki nim dopasowuję treści do Twoich zainteresowań, pokazuję trafne reklamy i umożliwiam łatwe korzystanie z funkcji społecznościowych. Analizuję też ruch na stronie, aby wszystko działało jak najlepiej.<br/><br/> Nie martw się – Twoja prywatność jest dla mnie priorytetem. Współpracuję tylko z zaufanymi partnerami, którzy szanują Twoje dane. Możesz dowiedzieć się więcej lub zmienić ustawienia cookies w dowolnym momencie."
+    "description": "<strong>Szanuję Twoją prywatność — to Ty decydujesz o analityce.</strong><br/><br/>Administratorem serwisu jest <strong>Amadeusz Mileszko</strong>. Używam niezbędnego pliku cookie, aby zapamiętać Twój wybór dotyczący prywatności. Wyłącznie za Twoją zgodą uruchamiam <strong>Google Tag Manager i Google Analytics 4</strong>, aby na podstawie spseudonimizowanych danych statystycznych sprawdzać, które treści i podstrony są przydatne dla odwiedzających. Nie wyświetlam reklam ani nie prowadzę profilowania marketingowego.<br/><br/>Możesz zaakceptować wszystkie pliki cookies, wybrać tylko niezbędne lub dostosować ustawienia. Zgodę wycofasz w każdej chwili za pomocą przycisku cookies w rogu ekranu lub w stopce strony. Szczegóły znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink> oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
   },
   "details": {
     "title": "Szczegóły"
   },
   "about": {
-    "title": "Ciasteczka",
-    "description": "<strong>Kontroluj ciasteczka – Ty decydujesz</strong><br/><br/> Chcę, aby korzystanie z mojej strony było dla Ciebie jak najwygodniejsze i przyjemne.<br/><br/> Pliki cookie pomagają mi dostosować treści, które widzisz, do Twoich potrzeb oraz sprawiają, że wszystko działa sprawnie. Nie martw się o swoją prywatność – używam tylko tych ciasteczek, które są naprawdę potrzebne. Na inne zapytam Cię o zgodę.<br/><br/>  W każdej chwili możesz zmienić swoje ustawienia, korzystając z tego banera lub z ustawień przeglądarki. Chcesz wiedzieć więcej? Zajrzyj do mojej <cookiesPolicyLink>Polityki Cookies</cookiesPolicyLink> – tam znajdziesz wszystkie szczegóły."
+    "title": "O plikach cookies",
+    "description": "<strong>Jak działają pliki cookies na tej stronie?</strong><br/><br/>Pliki cookies to niewielkie informacje tekstowe zapisywane w Twojej przeglądarce. Niezbędne pliki cookies są stosowane na podstawie art. 399 ust. 3 Prawa komunikacji elektronicznej (PKE) — służą wyłącznie do zapamiętania Twojej decyzji w tym banerze.<br/><br/>Statystyczne pliki cookies (Google Analytics 4) są całkowicie opcjonalne i są uruchamiane dopiero po wyrażeniu zgody (art. 399 ust. 1–2 PKE oraz art. 6 ust. 1 lit. a RODO). Pełny wykaz plików i dostawców znajdziesz w zakładce „Szczegóły” oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
   },
   "categories": {
     "necessary": {
       "name": "Niezbędne",
-      "description": "Te pliki cookie dbają o Twoje bezpieczeństwo i komfort. Dzięki nim możesz bez przeszkód korzystać ze strony i mieć pewność, że wszystko działa tak, jak powinno."
-    },
-    "preferences": {
-      "name": "Preferencje",
-      "description": "Preferencje to Twój osobisty asystent na stronie. Zapamiętują Twoje wybory, takie jak język czy region, by strona była dokładnie taka, jak lubisz."
+      "description": "Wymagane do prawidłowego działania serwisu — przechowują wyłącznie Twój wybór dotyczący zgody na pliki cookies, aby baner nie pojawiał się przy każdym przejściu między podstronami."
     },
     "statistics": {
-      "name": "Statystyka",
-      "description": "Wspólnie możemy być coraz lepsi. Te pliki cookie pokazują nam, co warto ulepszyć, analizując anonimowe dane o Twoim zachowaniu na stronie."
-    },
-    "marketing": {
-      "name": "Marketing",
-      "description": "Dzięki marketingowym plikom cookie Twoje reklamy przestają być przypadkowe. Pokazuję Ci tylko te oferty, które mają dla Ciebie wartość."
+      "name": "Statystyczne",
+      "description": "Pozwalają mierzyć ruch i sposób korzystania ze strony w narzędziu Google Analytics 4 na podstawie spseudonimizowanych identyfikatorów przeglądarki i sesji (bez personalizacji reklam)."
     }
   },
   "providers": {
     "mileszko": {
-      "name": "Amadeusz Mileszko",
+      "name": "Amadeusz Mileszko (mileszko.pl)",
       "url": "https://mileszko.pl",
       "cookies": {
         "cookieConsent": {
           "name": "cookieConsent",
-          "description": "Przechowuje informacje o zgodzie użytkownika na użycie plików cookie.",
-          "duration": "1 rok",
-          "type": "HTTP Cookie"
+          "description": "Przechowuje wersję, datę oraz wybrany przez użytkownika zakres zgody na pliki cookies.",
+          "duration": "1 rok (365 dni)",
+          "type": "HTTP Cookie (własny)"
         }
       }
     },
     "googleAnalytics": {
-      "name": "Google Analytics",
-      "url": "https://analytics.google.com",
+      "name": "Google Ireland Limited (Google Analytics 4 / Google Tag Manager)",
+      "url": "https://policies.google.com/privacy",
       "cookies": {
         "ga": {
           "name": "_ga",
-          "description": "Służy do przesyłania danych do Google Analytics na temat urządzenia i zachowania odwiedzającego. Śledzi użytkownika na różnych urządzeniach i kanałach marketingowych.",
-          "duration": "2 lata",
+          "description": "Przypisuje losowy, spseudonimizowany identyfikator klienta (client_id) służący do rozróżniania unikalnych odwiedzających w statystykach ruchu.",
+          "duration": "do 2 lat (maks. 400 dni w przeglądarkach z limitem ważności, np. Chrome)",
           "type": "HTTP Cookie"
+        },
+        "gaContainer": {
+          "name": "_ga_4WRF2V4BF2",
+          "description": "Przechowuje spseudonimizowany identyfikator i stan sesji (session_id, licznik wizyt) dla usługi Google Analytics 4.",
+          "duration": "do 2 lat (maks. 400 dni w przeglądarkach z limitem ważności, np. Chrome)",
+          "type": "HTTP Cookie"
+        },
+        "gtm": {
+          "name": "window.dataLayer (gtm.js)",
+          "description": "Kontener Google Tag Manager (GTM-P7Z4GMRJ) przekazujący stan zgody (Consent Mode v2) i uruchamiający tagi GA4; nie zapisuje trwałych plików na urządzeniu.",
+          "duration": "Do zamknięcia lub odświeżenia karty przeglądarki",
+          "type": "Pamięć ulotna JavaScript"
         }
       }
     }
   },
-  "buttonLabel": "Kontroluj ciasteczka"
+  "buttonLabel": "Ustawienia plików cookies",
+  "footerLink": "ustawienia cookies"
 }

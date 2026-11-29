@@ -6,6 +6,32 @@ const emailRoutes = [
 ];
 
 test(
+  "email templates do not load remote assets and declare Polish",
+  async ({ request }) => {
+    for (const route of emailRoutes) {
+      const response = await request.get(route);
+
+      expect(response.status())
+        .toBe(200);
+
+      const html = await response.text();
+
+      expect(html)
+        .not.toContain("fonts.gstatic.com");
+      expect(html)
+        .toContain("lang=\"pl\"");
+      expect(html)
+        .toContain("21/lok. 2");
+
+      if (route.endsWith("notification")) {
+        expect(html)
+          .toContain("mailto:{{ email }}");
+      }
+    }
+  },
+);
+
+test(
   "email templates match the visual baseline",
   async ({ page }) => {
     for (const route of emailRoutes) {

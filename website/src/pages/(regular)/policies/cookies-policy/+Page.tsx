@@ -29,7 +29,7 @@ const Page = (): JSX.Element => {
         <LargeBlock>
           <Badge>{t("cookiesPolicy:sections.policy.badge")}</Badge>
 
-          <MediumBlock>
+          <MediumBlock className="break-words">
             <H1>{t("cookiesPolicy:sections.policy.title")}</H1>
             <Trans
               components={
@@ -44,6 +44,7 @@ const Page = (): JSX.Element => {
                   contactLink: <TextLink href={t("paths:contact")} />,
                   cookiesLink: <TextLink onClick={openCookiesDialog} />,
                   cookiesPolicyLink: <TextLink href={t("paths:cookiesPolicy")} />,
+                  em: <em />,
                   emailLink: <TextLink href={`mailto:${t("paths:email")}`} />,
                   googleAnalyticsLink: (
                     <TextLink
@@ -112,6 +113,13 @@ const Page = (): JSX.Element => {
                           md:pl-6
                         `
                       }
+                    />
+                  ),
+                  websiteLink: (
+                    <TextLink
+                      href="https://mileszko.pl"
+                      rel="noopener noreferrer"
+                      target="_blank"
                     />
                   ),
                 }

@@ -11,7 +11,7 @@ const ContactMessageDeliveredEmail = () => (
       (
         <>
           <Text className="m-0 text-sm text-neutral-50">
-            💡 W razie pytań czy wątpliwości — odpisz na ten mail lub złap
+            💡 W razie pytań lub wątpliwości odpisz na tę wiadomość albo złap
             mnie na
             {" "}
             <Link
@@ -25,7 +25,7 @@ const ContactMessageDeliveredEmail = () => (
           </Text>
           <Spacer className="h-6" />
           <Text className="m-0 text-neutral-50">
-            Pozdrawiam,
+            Pozdrawiam
             <br />
             Amadeusz Mileszko
           </Text>
@@ -37,7 +37,7 @@ const ContactMessageDeliveredEmail = () => (
           <Spacer className="h-6" />
           <Text className="m-0 text-xs text-neutral-400">
             Administratorem danych osobowych jest Amadeusz Mileszko z siedzibą
-            przy ul. Augustyna Szamarzewskiego 21, 60-514 Poznań, NIP
+            przy ul. Augustyna Szamarzewskiego 21/lok. 2, 60-514 Poznań, NIP
             2810095737. Więcej informacji na temat przetwarzania danych
             osobowych znajdziesz w mojej
             {" "}
@@ -53,8 +53,8 @@ const ContactMessageDeliveredEmail = () => (
         </>
       )
     }
-    preview="Twoja wiadomość już do mnie dotarła. Sprawdzam, co mogę dla Ciebie zrobić – i wrócę z odpowiedzią tak szybko, jak to możliwe."
-    title="🚦 Szybka analiza i jasny plan w 24h — dziękuję za kontakt"
+    preview="Twoja wiadomość już do mnie dotarła. Sprawdzam, co mogę dla Ciebie zrobić, i wrócę z odpowiedzią tak szybko, jak to możliwe."
+    title="🚦 Szybka analiza i jasny plan w 24 h — dziękuję za kontakt"
   >
     <Heading
       as="h1"
@@ -64,8 +64,8 @@ const ContactMessageDeliveredEmail = () => (
     </Heading>
     <Spacer className="h-6" />
     <Text className="m-0 text-base text-neutral-800">
-      Twój temat już do mnie dotarł. W ciągu 24 godzin odezwę się z roadmapą,
-      propozycją działania lub moją diagnozą, jeśli coś byłoby poza zakresem.
+      Twój temat jest już u mnie. W ciągu 24 godzin odezwę się z roadmapą,
+      propozycją działania lub diagnozą, jeśli coś okaże się poza zakresem.
       Nie tracisz czasu — zawsze dostajesz czarno na białym, co i jak.
     </Text>
     <Spacer className="h-6" />
@@ -89,8 +89,8 @@ const ContactMessageDeliveredEmail = () => (
           </td>
           <td className="align-top">
             <Text className="m-0">
-              Potrzebujesz NDA? Po prostu odeślij dane lub szablon — podpiszę
-              przed wejściem w szczegóły.
+              Potrzebujesz NDA? Po prostu prześlij dane lub szablon — podpiszę
+              je, zanim wejdziemy w szczegóły.
             </Text>
             <Spacer className="h-2" />
           </td>
@@ -123,37 +123,13 @@ const ContactMessageDeliveredEmail = () => (
           </td>
           <td className="align-top">
             <Text className="m-0">
-              Masz dodatkowe materiały? Doślij — każda informacja pomaga
-              ustalić precyzyjny plan.
+              Masz dodatkowe materiały? Doślij je — każda informacja pomaga
+              przygotować precyzyjny plan.
             </Text>
           </td>
         </tr>
       </tbody>
     </table>
-    <Spacer className="h-6" />
-    <Heading
-      as="h3"
-      className="m-0 font-heading text-h3 font-medium text-neutral-800"
-    >
-      ✍️ Sprawdź moje ostatnie notatki
-    </Heading>
-    <Spacer className="h-2" />
-    <Text className="m-0 text-base text-neutral-800">
-      Na blogu wrzucam praktyczne case’y: m.in. jak działać szybciej z MVP, jak
-      realnie redukować koszty chmury, czy jakie lekcje wynoszę ze współpracy
-      z founderami i CTO.
-      {" "}
-      <Link
-        className={`${linkClassName} text-base`}
-        href="https://mileszko.pl/blog"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        Zobacz wpisy
-      </Link>
-      {" "}
-      — znajdziesz tam konkretne porady i rozwiązania, które wdrażam u klientów.
-    </Text>
   </EmailLayout>
 );
 

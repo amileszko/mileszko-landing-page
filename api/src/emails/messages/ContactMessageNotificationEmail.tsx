@@ -24,7 +24,7 @@ const ContactMessageNotificationEmail = () => (
           <Spacer className="h-6" />
           <Text className="m-0 text-xs text-neutral-400">
             Administratorem danych osobowych jest Amadeusz Mileszko z siedzibą
-            przy ul. Augustyna Szamarzewskiego 21, 60-514 Poznań, NIP
+            przy ul. Augustyna Szamarzewskiego 21/lok. 2, 60-514 Poznań, NIP
             2810095737. Więcej informacji na temat przetwarzania danych
             osobowych znajdziesz w mojej
             {" "}
@@ -66,7 +66,12 @@ const ContactMessageNotificationEmail = () => (
     </Heading>
     <Spacer className="h-2" />
     <Text className="m-0 text-base text-neutral-800">
-      <i>{"{{ email }}"}</i>
+      <Link
+        className={linkClassName}
+        href="mailto:{{ email }}"
+      >
+        {"{{ email }}"}
+      </Link>
     </Text>
     <Spacer className="h-4" />
     <Heading

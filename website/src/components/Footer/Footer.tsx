@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
 import { MediumBlock } from "../Block";
+import { Button } from "../Button/Button";
 import { Content } from "../Content";
+import { useCookiesPreferences } from "../Cookies";
 import { Link } from "../Link";
 import { Point } from "../Point";
 import { Section } from "../Section";
@@ -19,6 +21,7 @@ const Footer = (): JSX.Element => {
     undefined,
     { lng: locale },
   );
+  const { openCookiesDialog } = useCookiesPreferences();
 
   const footerLinkGroups = [
     {
@@ -145,7 +148,7 @@ const Footer = (): JSX.Element => {
             <MediumBlock
               className={
                 `
-                  flex-row
+                  flex-row flex-wrap gap-x-4 gap-y-2
                   md:justify-end
                 `
               }
@@ -162,6 +165,13 @@ const Footer = (): JSX.Element => {
               >
                 {t("footer:cookiesPolicy")}
               </Link>
+              <Button
+                className="shrink-0 justify-start px-0 whitespace-nowrap"
+                onClick={openCookiesDialog}
+                variant="footer-link-secondary"
+              >
+                {t("cookies:footerLink")}
+              </Button>
               <div
                 className="flex items-center gap-2 text-success-400"
               >

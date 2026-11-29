@@ -28,7 +28,11 @@ const CookiesProviders = ({ cookiesCategoryProviders }:
               <SmallBlock>
                 <SmallBlock className="flex-row items-center">
                   <H4>{provider.provider.name}</H4>
-                  <Badge className="flex size-6 items-center justify-center p-0">
+                  <Badge className="
+                    flex size-6 min-w-6 shrink-0 items-center
+                    justify-center p-0
+                  "
+                  >
                     {provider.cookies.length}
                   </Badge>
                   <CookiesAccordionTrigger />

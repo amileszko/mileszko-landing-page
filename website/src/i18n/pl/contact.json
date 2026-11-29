@@ -17,7 +17,6 @@
         ]
       }
     },
-
     "brief": {
       "id": "brief",
       "title": "📬 Brief/projekt/problem — formularz",
@@ -65,7 +64,7 @@
         "attachments": {
           "label": "Załączniki (opcjonalnie)",
           "placeholder": "Dodaj pliki: specyfikacja, diagram, kod, dokumenty.",
-          "description": "Maksymalnie {{maxFiles}} pliki, każdy do {{maxSizeMb}}MB (PDF, DOC, DOCX, TXT, obrazy)."
+          "description": "Maksymalnie {{maxFiles}} pliki, każdy do {{maxSizeMb}} MB (PDF, DOC, DOCX, TXT, MD, obrazy). Nie załączaj plików zawierających rzeczywiste bazy danych osobowych klientów lub dane szczególnych kategorii (np. medyczne) — użyj danych testowych lub zanonimizowanych."
         },
         "nda": {
           "label": "Dane do NDA (opcjonalnie)",
@@ -82,12 +81,14 @@
       "submit": {
         "title": "✉️ Wyślij",
         "description": "Otrzymasz odpowiedź w 24h."
-      }
+      },
+      "privacyNotice": "Administratorem Twoich danych osobowych jest <strong>Amadeusz Mileszko</strong> (Poznań, NIP: 2810095737). Dane z formularza i załączników przetwarzam w celu analizy zgłoszenia, udzielenia odpowiedzi, przygotowania wyceny lub zawarcia umowy NDA lub umowy współpracy (art. 6 ust. 1 lit. b lub lit. f RODO). Kopia techniczna zgłoszenia w chmurze AWS jest usuwana po 365 dniach. Szczegóły dotyczące odbiorców danych, przekazywania danych poza EOG oraz przysługujących Ci praw znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>."
     },
     "calendar": {
       "id": "kalendarz",
       "title": "📅 Umów rozmowę 1:1",
       "description": "30 minut online (Google Meet / Teams). Szybko przechodzimy przez problem, estymuję czas i koszt, proponuję możliwe kolejne kroki. Termin wybierasz sam:",
+      "privacyNotice": "Kliknięcie przycisku otworzy zewnętrzny kalendarz rezerwacji obsługiwany przez <strong>Cal.com, Inc.</strong> Zasady przetwarzania danych przy rezerwacji rozmowy opisuje <privacyPolicyLink>Polityka prywatności</privacyPolicyLink>.",
       "link": {
         "title": "📅 Wybierz termin rozmowy",
         "description": "Zarezerwujesz slot w kalendarzu."

@@ -1,3 +1,4 @@
+import { type ConsentCategoryId } from "../../constants/consent";
 import { Accordion } from "../Accordion/Accordion";
 import { AccordionContent } from "../Accordion/AccordionContent";
 import { AccordionItem } from "../Accordion/AccordionItem";
@@ -17,13 +18,17 @@ interface CookieDetails {
 }
 
 interface CookiesCategoriesProps {
+  acceptedCategoryIds: ConsentCategoryId[]
   cookiesCategories: CookiesCategory[]
-  cookiesCategoriesNamesToAccept: string[]
-  onCategoryAcceptChange: (categoryName: string, accepted: boolean) => void
+  onCategoryAcceptChange: (
+    categoryId: ConsentCategoryId,
+    accepted: boolean,
+  ) => void
 }
 
 interface CookiesCategory {
   description: string
+  id: ConsentCategoryId
   name: string
   providers: CookiesCategoryProvider[]
   required: boolean
@@ -40,15 +45,15 @@ interface CookiesProvider {
 }
 
 const CookiesCategories = ({
+  acceptedCategoryIds,
   cookiesCategories,
-  cookiesCategoriesNamesToAccept,
   onCategoryAcceptChange,
 }: CookiesCategoriesProps) => {
   return (
     <Accordion>
       {
         cookiesCategories.map(category => (
-          <AccordionItem key={category.name} value={category.name}>
+          <AccordionItem key={category.id} value={category.id}>
             <SmallBlock>
               <div
                 className={
@@ -73,9 +78,8 @@ const CookiesCategories = ({
                   />
                 </SmallBlock>
                 <Switch
-                  defaultChecked={
-                    cookiesCategoriesNamesToAccept.includes(category.name)
-                  }
+                  aria-label={category.name}
+                  checked={acceptedCategoryIds.includes(category.id)}
                   disabled={
                     category.required ||
                     category.providers.length === 0
@@ -83,7 +87,7 @@ const CookiesCategories = ({
                   onCheckedChange={
                     (checked) => {
                       onCategoryAcceptChange(
-                        category.name,
+                        category.id,
                         checked,
                       );
                     }

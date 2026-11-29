@@ -4,8 +4,8 @@
     "closeButtonTitle": "zamknij"
   },
   "switch": {
-    "acceptButtonTitle": "zaakceptuj",
-    "rejectButtonTitle": "odrzuć"
+    "checked": "Tak",
+    "unchecked": "Nie"
   },
   "alert": {
     "closeButtonTitle": "zamknij",
