@@ -1,29 +1,25 @@
 import { cn } from "@utils/classNameUtils";
 
-import { Button } from "./Button/Button";
-
 const TextLink = ({
   children,
   className,
-  href,
   ...props
-}: React.ComponentProps<"a">) => {
-  return (
-    <Button
-      asChild
-      className={
-        cn(
-          className,
-          "inline-block text-base",
-        )
-      }
-      variant="cta-link"
-    >
-      <a href={href} {...props}>
-        {children}
-      </a>
-    </Button>
-  );
-};
+}: React.ComponentProps<"a">) => (
+  <a
+    className={
+      cn(
+        `
+          inline cursor-pointer break-words text-brand-600 underline
+          decoration-brand-600/40 decoration-1 underline-offset-2 transition-colors duration-200
+          hover:text-brand-700 hover:decoration-brand-700
+        `,
+        className,
+      )
+    }
+    {...props}
+  >
+    {children}
+  </a>
+);
 
 export { TextLink };

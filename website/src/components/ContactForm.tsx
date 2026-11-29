@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useMemo, useState } from "react";
 import { type SubmitHandler } from "react-hook-form";
 import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 import { z } from "zod";
 
@@ -36,6 +36,7 @@ import { SelectItem } from "./Select/SelectItem";
 import { SelectTrigger } from "./Select/SelectTrigger";
 import { SelectValue } from "./Select/SelectValue";
 import { TextArea } from "./TextArea";
+import { TextLink } from "./TextLink";
 
 enum CooperationType {
   AUDIT = "AUDIT",
@@ -392,6 +393,20 @@ const ContactForm = () => {
         />
         <ButtonLoadingIndicator />
       </Button>
+
+      <p className="text-xs leading-relaxed text-neutral-600">
+        <Trans
+          components={
+            {
+              privacyPolicyLink: (
+                <TextLink href={t("paths:privacyPolicy")} />
+              ),
+            }
+          }
+          i18nKey="contact:sections.brief.privacyNotice"
+          t={t}
+        />
+      </p>
     </Form>
   );
 };

@@ -1,31 +1,61 @@
 {
   "title": "Polityka cookies — jak korzystam z plików cookies | Amadeusz Mileszko",
-  "description": "Dowiedz się, jak i po co używam plików cookies na stronie — rodzaje, cele, zarządzanie zgodą, bezpieczeństwo danych i Twoje opcje. Pełna przejrzystość zgodnie z RODO.",
+  "description": "Dowiedz się, jak i dlaczego korzystam z plików cookies na stronie — kategorie, cele, zgoda i jej wycofanie, bezpieczeństwo danych oraz pełna tabela plików.",
   "sections": {
     "policy": {
-      "id": "polityka-cookies",
       "badge": "Polityka cookies",
-      "title": "🍪 Polityka cookies",
-      "description": "<primaryOrderedList><listItem>Co to są pliki cookies?<secondaryOrderedList><listItem><strong>Pliki cookies</strong> to małe pliki tekstowe zapisywane na Twoim urządzeniu, które pozwalają mojej stronie <strong>działać prawidłowo</strong> oraz <strong>dostosowywać treści</strong> do Twoich potrzeb. Mogą to być pliki sesyjne (usuwane po zamknięciu przeglądarki) lub trwałe (pozostające na urządzeniu przez określony czas lub do momentu ich usunięcia). </listItem><listItem>Dane z cookies są <strong>chronione</strong> za pomocą szyfrowania i innych środków technicznych, aby zapobiec nieuprawnionemu dostępowi. </listItem></secondaryOrderedList></listItem><listItem>W jaki sposób korzystam z plików cookies?<secondaryOrderedList><listItem>Wykorzystuję pliki cookies, aby: <unorderedList><listItem>Zapewnić prawidłowe działanie strony.</listItem><listItem>Zapamiętać Twoje preferencje, takie jak wybór języka.</listItem><listItem>Analizować ruch na stronie w celu jej ulepszania.</listItem><listItem>Wyświetlać reklamy dostosowane do Twoich zainteresowań.</listItem><listItem>Chronić Twoje dane i zapewniać bezpieczeństwo.</listItem></unorderedList></listItem><listItem>Przetwarzanie danych za pomocą plików cookies odbywa się na podstawie: <unorderedList><listItem>Zgody użytkownika <strong>(art. 6 ust. 1 lit. a RODO)</strong> dla plików cookies preferencji, statystyki i marketingowych. </listItem><listItem>Prawnie uzasadnionego interesu <strong>(art. 6 ust. 1 lit. f RODO)</strong> w zakresie stosowania niezbędnych plików cookies. </listItem></unorderedList></listItem></secondaryOrderedList></listItem><listItem>Kategorie plików cookies<secondaryOrderedList><listItem><strong>Niezbędne</strong> – Te pliki są konieczne, aby strona działała poprawnie. Bez nich niektóre funkcje mogą być niedostępne. </listItem><listItem><strong>Preferencje</strong> – Zapamiętują ustawienia i preferencje, takie jak język czy region. </listItem><listItem><strong>Statystyka</strong> – Służą do analizy sposobu korzystania z mojej strony. Dane są anonimowe. </listItem><listItem><strong>Marketing</strong> – Umożliwiają dostarczanie spersonalizowanych treści reklamowych oraz mierzenie skuteczności kampanii. </listItem></secondaryOrderedList></listItem><listItem>Pliki cookies stron trzecich<secondaryOrderedList><listItem>Współpracuję z <strong>zaufanymi partnerami</strong>, którzy mogą ustawiać swoje pliki cookies na mojej stronie. Mogą one <strong>zbierać dane</strong> o Twoim korzystaniu z mojej strony internetowej, takie jak odwiedzane strony, kliknięcia oraz urządzenie, z którego korzystasz. </listItem><listItem>Moi partnerzy: <unorderedList><listItem><googleAnalyticsLink>Google Analytics</googleAnalyticsLink> – Służy do analizy ruchu na stronie. Dane mogą być przekazywane poza UE/EOG na podstawie Standardowych Klauzul Umownych. </listItem></unorderedList></listItem></secondaryOrderedList></listItem><listItem>Zarządzanie plikami cookies i mechanizm zgody<secondaryOrderedList><listItem>Przy pierwszej wizycie na mojej stronie wyświetlam <cookiesLink>interaktywny baner</cookiesLink>, który umożliwia: <unorderedList><listItem>Zaakceptowanie wszystkich plików cookies.</listItem><listItem>Wybranie tylko niezbędnych plików cookies.</listItem><listItem>Dostosowanie ustawień cookies (np. akceptację wybranych kategorii, takich jak preferencje czy statystyka).</listItem></unorderedList></listItem><listItem>Możesz zmienić swoje <strong>ustawienia cookies</strong> w dowolnym momencie za pomocą mojego <cookiesLink>banera cookies</cookiesLink>. </listItem><listItem>Alternatywnie, możesz zarządzać plikami cookies bezpośrednio w <strong>ustawieniach swojej przeglądarki internetowej</strong>, gdzie możesz je blokować lub usuwać. Szczegółowe instrukcje znajdziesz na <strong>stronach pomocy</strong> najpopularniejszych przeglądarek, takich jak: <unorderedList><listItem><googleChromeLink>Google Chrome</googleChromeLink></listItem><listItem><mozillaFirefoxLink>Mozilla Firefox</mozillaFirefoxLink></listItem><listItem><microsoftEdgeLink>Microsoft Edge</microsoftEdgeLink></listItem><listItem><appleSafariLink>Apple Safari</appleSafariLink></listItem></unorderedList></listItem><listItem>Wyłączenie plików cookies może <strong>ograniczyć funkcjonalność strony</strong>, np. uniemożliwić zapamiętania preferencji lub wyświetlenia spersonalizowanych treści. </listItem></secondaryOrderedList></listItem><listItem>Tabela plików cookies<table/></listItem><listItem>Retencja danych<secondaryOrderedList><listItem>Dane zebrane przez pliki cookies przechowuję zgodnie z czasem trwania wskazanym w tabeli powyżej. Po upływie tego czasu pliki cookies są <strong>automatycznie usuwane lub anonimizowane</strong>. Przetwarzane dane są przechowywane wyłącznie w celach wskazanych w tej polityce. </listItem></secondaryOrderedList></listItem><listItem>Polityka Prywatności<secondaryOrderedList><listItem>Więcej informacji o tym, <strong>jak chronię Twoje dane</strong>, znajdziesz w mojej <privacyPolicyLink>Polityce Prywatności</privacyPolicyLink>. </listItem></secondaryOrderedList></listItem><listItem>Kontakt<secondaryOrderedList><listItem>W razie pytań dotyczących <strong>plików cookies lub ochrony danych osobowych</strong> możesz skontaktować się ze mną za pomocą <contactLink>formularza kontaktowego</contactLink> dostępnego na stronie lub pod adresem e-mail: <emailLink>$t(paths:email)</emailLink>. </listItem></secondaryOrderedList></listItem><listItem>Zmiany w Polityce Cookies<secondaryOrderedList><listItem>Zastrzegam sobie prawo do <strong>aktualizacji Polityki Cookies</strong>. Zmiany będą publikowane na stronie internetowej, a użytkownicy zostaną o nich powiadomieni drogą e-mailową. Poprzednie wersje polityki będą dostępne na żądanie. </listItem></secondaryOrderedList><br/>Polityka Cookies obowiązuje od dnia: <strong>1.7.2025</strong></listItem></primaryOrderedList>",
+      "description": "<primaryOrderedList>\n<listItem><strong>Czym są pliki cookies i podobne technologie?</strong>\n<secondaryOrderedList>\n<listItem>Pliki cookies (tzw. ciasteczka) to niewielkie pliki tekstowe zapisywane w urządzeniu końcowym użytkownika (komputerze, smartfonie, tablecie) podczas korzystania ze strony <websiteLink>https://mileszko.pl</websiteLink>. Mogą mieć charakter trwały (są wówczas przechowywane przez określony czas albo do momentu ich usunięcia lub wycofania zgody) lub sesyjny.</listItem>\n<listItem>Zasady stosowania plików cookies oraz skryptów uzyskujących dostęp do urządzenia końcowego regulują <strong>art. 399 i art. 400 ustawy z dnia 12 lipca 2024 r. – Prawo komunikacji elektronicznej (PKE)</strong> oraz <strong>RODO</strong>.</listItem>\n</secondaryOrderedList>\n</listItem>\n<listItem><strong>W jakich celach i na jakiej podstawie prawnej stosowane są pliki cookies?</strong>\n<secondaryOrderedList>\n<listItem>Na stronie stosowane są wyłącznie dwie kategorie plików cookies:\n<unorderedList>\n<listItem><strong>Niezbędne</strong> – konieczne do zapamiętania wyboru użytkownika dokonanego w banerze cookies (<em>cookieConsent</em>). Są zwolnione z obowiązku uzyskania zgody na podstawie <strong>art. 399 ust. 3 pkt 2 PKE</strong>, a w świetle RODO podstawą przetwarzania są prawnie uzasadniony interes Administratora oraz obowiązek rozliczalności zgody (<strong>art. 6 ust. 1 lit. f oraz lit. c w związku z art. 7 ust. 1 RODO</strong>).</listItem>\n<listItem><strong>Statystyka</strong> – opcjonalne pliki cookies narzędzia <strong>Google Analytics 4</strong>, uruchamiane za pośrednictwem usługi <strong>Google Tag Manager</strong>, służące do analizy ruchu i sposobu korzystania ze strony na podstawie spseudonimizowanych danych. Są zapisywane i odczytywane <strong>wyłącznie po wyrażeniu uprzedniej dobrowolnej zgody</strong> użytkownika (<strong>art. 399 ust. 1–2 w związku z art. 400 PKE</strong> oraz <strong>art. 6 ust. 1 lit. a RODO</strong>).</listItem>\n</unorderedList>\n</listItem>\n<listItem>Serwis <strong>nie wykorzystuje</strong> marketingowych lub reklamowych plików cookies, pikseli śledzących mediów społecznościowych ani plików cookies z kategorii „Preferencje”.</listItem>\n</secondaryOrderedList>\n</listItem>\n<listItem><strong>Narzędzia podmiotów zewnętrznych (Google Tag Manager i Google Analytics 4)</strong>\n<secondaryOrderedList>\n<listItem>Przed wyrażeniem zgody na kategorię „Statystyka” przeglądarka użytkownika nie pobiera skryptów Google Tag Manager (<em>gtm.js</em>) ani Google Analytics 4 (<em>gtag.js</em>), a żadne analityczne pliki cookies nie są zapisywane.</listItem>\n<listItem>Po wyrażeniu zgody uruchamiany jest kontener <strong>Google Tag Manager (GTM-P7Z4GMRJ)</strong>, który działa w pamięci ulotnej karty przeglądarki (<em>window.dataLayer</em> – nie zapisuje własnych trwałych plików cookies na urządzeniu użytkownika) i wczytuje usługę <strong>Google Analytics 4 (G-4WRF2V4BF2)</strong> dostarczaną przez <strong>Google Ireland Limited</strong> (Irlandia) z udziałem <strong>Google LLC</strong> (USA). Transfer danych do USA odbywa się w ramach programu <strong>EU-U.S. Data Privacy Framework (DPF)</strong> oraz na podstawie standardowych klauzul umownych (SCC).</listItem>\n</secondaryOrderedList>\n</listItem>\n<listItem><strong>Zarządzanie zgodą i wycofanie zgody</strong>\n<secondaryOrderedList>\n<listItem>Podczas pierwszej wizyty na stronie (oraz w przypadku istotnej zmiany wersji ustawień cookies) wyświetlany jest baner umożliwiający równorzędny wybór: <strong>„Zaakceptuj wszystkie”</strong>, <strong>„Tylko niezbędne”</strong> albo <strong>„Dostosuj”</strong>.</listItem>\n<listItem>Możesz zmienić swoją decyzję lub <strong>wycofać zgodę w dowolnym momencie</strong> – równie łatwo, jak została ona wyrażona – klikając okrągły przycisk ustawień plików cookies (<strong>🍪</strong>) w lewym dolnym rogu ekranu, link <strong>„ustawienia cookies”</strong> w stopce strony lub odnośnik w niniejszej polityce: <cookiesLink>zmień ustawienia cookies</cookiesLink>.</listItem>\n<listItem>Wycofanie zgody powoduje natychmiastowe usunięcie analitycznych plików cookies (<em>_ga</em>, <em>_ga_4WRF2V4BF2</em>), aktualizację sygnału zgody na <em>denied</em> oraz zaprzestanie dalszego zbierania danych analitycznych.</listItem>\n<listItem>Niezależnie od ustawień w banerze na stronie możesz blokować lub usuwać pliki cookies w ustawieniach swojej przeglądarki: <googleChromeLink>Google Chrome</googleChromeLink>, <mozillaFirefoxLink>Mozilla Firefox</mozillaFirefoxLink>, <microsoftEdgeLink>Microsoft Edge</microsoftEdgeLink>, <appleSafariLink>Apple Safari</appleSafariLink>. Zablokowanie pliku <em>cookieConsent</em> w przeglądarce spowoduje jedynie ponowne wyświetlanie banera podczas kolejnych wizyt.</listItem>\n</secondaryOrderedList>\n</listItem>\n<listItem><strong>Kompletna tabela plików cookies i technologii pokrewnych</strong><table/></listItem>\n<listItem><strong>Polityka prywatności i kontakt</strong>\n<secondaryOrderedList>\n<listItem>Szczegółowe informacje o Administratorze, prawach użytkowników oraz przetwarzaniu danych osobowych znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>. W sprawach dotyczących plików cookies możesz skontaktować się z Administratorem pod adresem e-mail <emailLink>kontakt@mileszko.pl</emailLink> lub przez <contactLink>formularz kontaktowy</contactLink>.</listItem>\n</secondaryOrderedList>\n</listItem>\n<listItem><strong>Zmiany Polityki cookies</strong>\n<secondaryOrderedList>\n<listItem>Aktualna wersja Polityki cookies jest publikowana na stronie <cookiesPolicyLink>https://mileszko.pl/polityki/polityka-cookies</cookiesPolicyLink>. W przypadku wprowadzenia nowych kategorii plików cookies lub nowych dostawców analitycznych lub marketingowych numer wersji zgody zostanie zwiększony, a serwis poprosi użytkowników o ponowne podjęcie decyzji w banerze.</listItem>\n</secondaryOrderedList>\n</listItem>\n</primaryOrderedList><br/><strong>Polityka cookies obowiązuje od dnia 29.11.2026 r.</strong> <em>(wersja 2.0)</em>",
+      "id": "polityka-cookies",
       "table": {
-        "headers": ["Nazwa Cookie", "Cel", "Typ", "Czas Trwania", "Dostawca"],
+        "headers": [
+          "Nazwa pliku / zasobu",
+          "Kategoria",
+          "Niezbędny?",
+          "Cel przetwarzania",
+          "Typ",
+          "Czas przechowywania",
+          "Dostawca"
+        ],
         "rows": [
           [
             "cookieConsent",
-            "Informacja o zgodzie użytkownika",
-            "HTTP Cookie",
-            "1 rok",
-            "Moja strona"
+            "Niezbędne",
+            "Tak (art. 399 ust. 3 pkt 2 PKE)",
+            "Zapamiętanie wybranego zakresu zgody użytkownika, daty i numeru wersji ustawień prywatności.",
+            "HTTP Cookie (własny, Secure, SameSite=Lax)",
+            "1 rok (365 dni)",
+            "Amadeusz Mileszko (mileszko.pl)"
           ],
           [
             "_ga",
-            "Analiza ruchu na stronie",
-            "HTTP Cookie",
-            "2 lata",
-            "Google Analytics"
+            "Statystyka",
+            "Nie (wymaga zgody)",
+            "Rozróżnianie unikalnych odwiedzających w statystykach ruchu za pomocą losowego, spseudonimizowanego identyfikatora (client_id).",
+            "HTTP Cookie (domena .mileszko.pl, ustawiany przez GA4)",
+            "Do 2 lat (maks. 400 dni w przeglądarkach takich jak Chrome; do wycofania zgody)",
+            "Google Ireland Limited (Google Analytics 4)"
+          ],
+          [
+            "_ga_4WRF2V4BF2",
+            "Statystyka",
+            "Nie (wymaga zgody)",
+            "Utrzymanie stanu sesji i zliczanie wizyt (session_id) w ramach usługi Google Analytics 4 (G-4WRF2V4BF2).",
+            "HTTP Cookie (domena .mileszko.pl, ustawiany przez GA4)",
+            "Do 2 lat (maks. 400 dni w przeglądarkach takich jak Chrome; do wycofania zgody)",
+            "Google Ireland Limited (Google Analytics 4)"
+          ],
+          [
+            "window.dataLayer (gtm.js)",
+            "Statystyka",
+            "Nie (ładowany po wyrażeniu zgody)",
+            "Kontener Google Tag Manager (GTM-P7Z4GMRJ) przekazujący stan zgody (Consent Mode v2) i uruchamiający tagi GA4; nie zapisuje trwałych plików na dysku.",
+            "Pamięć ulotna JavaScript (na czas otwarcia karty)",
+            "Do zamknięcia lub odświeżenia karty przeglądarki",
+            "Google Ireland Limited (Google Tag Manager)"
           ]
         ]
-      }
+      },
+      "title": "🍪 Polityka cookies"
     }
   }
 }

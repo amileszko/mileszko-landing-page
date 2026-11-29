@@ -2,29 +2,32 @@ import { useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { type ConsentCategoryId } from "../../../constants/consent";
 import { Button } from "../../Button/Button";
 import { Dialog } from "../../Dialog/Dialog";
 import { DialogContent } from "../../Dialog/DialogContent";
 import { DialogDescription } from "../../Dialog/DialogDescription";
 import { DialogTitle } from "../../Dialog/DialogTitle";
-import { Link } from "../../Link";
 import { PrimaryParagraph } from "../../Paragraph";
 import { Separator } from "../../Separator";
 import { Tabs } from "../../Tabs/Tabs";
 import { TabsList } from "../../Tabs/TabsList";
 import { TabsTrigger } from "../../Tabs/TabsTrigger";
+import { TextLink } from "../../TextLink";
 import { CookiesCategories, type CookiesCategory } from "../CookiesCategories";
 import { CookiesDialogTabsContent } from "./CookiesDialogTabs";
 
 interface CookiesDialogProps {
-  acceptedCookiesCategoriesNames: string[]
+  acceptedCategoryIds: ConsentCategoryId[]
   cookiesCategories: CookiesCategory[]
-  onSaveConsent: (acceptedCookiesCategoriesNames: string[]) => void
+  onPolicyLinkClick: () => void
+  onSaveConsent: (acceptedCategoryIds: ConsentCategoryId[]) => void
 }
 
 const CookiesDialog = ({
-  acceptedCookiesCategoriesNames,
+  acceptedCategoryIds,
   cookiesCategories,
+  onPolicyLinkClick,
   onSaveConsent,
 }: CookiesDialogProps) => {
   const { locale } = usePageContext();
@@ -39,65 +42,72 @@ const CookiesDialog = ({
     setTabValue,
   ] = useState<"about" | "agreement" | "details">(defaultTabValue);
 
-  const allCategoriesNames = useMemo(
+  const allCategoryIds = useMemo(
     () =>
       cookiesCategories
         .filter(category => category.providers.length > 0)
-        .map(category => category.name),
+        .map(category => category.id),
     [cookiesCategories],
   );
 
-  const requiredCategoriesNames = useMemo(
+  const requiredCategoryIds = useMemo(
     () =>
       cookiesCategories
         .filter(category => category.required && category.providers.length > 0)
-        .map(category => category.name),
+        .map(category => category.id),
     [cookiesCategories],
   );
 
   const [
-    cookiesCategoriesNamesToAccept,
-    setCookiesCategoriesNamesToAccept,
+    categoryIdsToAccept,
+    setCategoryIdsToAccept,
   ] =
-    useState([
-      ...requiredCategoriesNames,
-      ...acceptedCookiesCategoriesNames,
-    ]);
+    useState<ConsentCategoryId[]>(
+      () => [
+        ...new Set([
+          ...requiredCategoryIds,
+          ...acceptedCategoryIds,
+        ]),
+      ],
+    );
 
   const handleAcceptAll = () => {
-    setCookiesCategoriesNamesToAccept(allCategoriesNames);
-    onSaveConsent(allCategoriesNames);
+    setCategoryIdsToAccept(allCategoryIds);
+    onSaveConsent(allCategoryIds);
   };
 
   const handleAcceptRequired = () => {
-    setCookiesCategoriesNamesToAccept(requiredCategoriesNames);
-    onSaveConsent(requiredCategoriesNames);
+    setCategoryIdsToAccept(requiredCategoryIds);
+    onSaveConsent(requiredCategoryIds);
   };
 
   const handleAcceptSelected = () => {
-    setCookiesCategoriesNamesToAccept(cookiesCategoriesNamesToAccept);
-    onSaveConsent(cookiesCategoriesNamesToAccept);
+    setCategoryIdsToAccept(categoryIdsToAccept);
+    onSaveConsent(categoryIdsToAccept);
   };
 
   const handleCategoryAcceptChange = (
-    categoryName: string,
+    categoryId: ConsentCategoryId,
     accepted: boolean,
   ) => {
     if (accepted) {
-      setCookiesCategoriesNamesToAccept(prev => [
-        ...prev,
-        categoryName,
+      setCategoryIdsToAccept(prev => [
+        ...new Set([
+          ...prev,
+          categoryId,
+        ]),
       ]);
     }
     else {
-      setCookiesCategoriesNamesToAccept(prev =>
-        prev.filter(name => name !== categoryName));
+      setCategoryIdsToAccept(prev =>
+        prev.filter(id => id !== categoryId));
     }
   };
 
   return (
     <Dialog open>
       <DialogContent
+        className="max-h-[90dvh] overflow-hidden"
         onEscapeKeyDown={
           (e) => {
             e.preventDefault();
@@ -114,14 +124,14 @@ const CookiesDialog = ({
           }
         }
       >
-        <DialogTitle>{t("cookies:title")}</DialogTitle>
+        <DialogTitle className="shrink-0">{t("cookies:title")}</DialogTitle>
 
         <DialogDescription className="sr-only">
           {t("cookies:description")}
         </DialogDescription>
 
         <Tabs
-          className="flex flex-col gap-6"
+          className="flex min-h-0 flex-1 flex-col gap-6"
           defaultValue={defaultTabValue}
           onValueChange={
             (value) => {
@@ -130,7 +140,7 @@ const CookiesDialog = ({
           }
           value={tabValue}
         >
-          <div className="flex flex-col gap-4">
+          <div className="flex shrink-0 flex-col gap-4">
             <TabsList className="flex gap-4">
               <TabsTrigger value="agreement">
                 {t("cookies:agreement.title")}
@@ -148,14 +158,33 @@ const CookiesDialog = ({
 
           <CookiesDialogTabsContent value="agreement">
             <DialogDescription>
-              <Trans i18nKey="cookies:agreement.description" t={t} />
+              <Trans
+                components={
+                  {
+                    cookiesPolicyLink: (
+                      <TextLink
+                        href={t("paths:cookiesPolicy")}
+                        onClick={onPolicyLinkClick}
+                      />
+                    ),
+                    privacyPolicyLink: (
+                      <TextLink
+                        href={t("paths:privacyPolicy")}
+                        onClick={onPolicyLinkClick}
+                      />
+                    ),
+                  }
+                }
+                i18nKey="cookies:agreement.description"
+                t={t}
+              />
             </DialogDescription>
           </CookiesDialogTabsContent>
 
           <CookiesDialogTabsContent value="details">
             <CookiesCategories
+              acceptedCategoryIds={categoryIdsToAccept}
               cookiesCategories={cookiesCategories}
-              cookiesCategoriesNamesToAccept={cookiesCategoriesNamesToAccept}
               onCategoryAcceptChange={handleCategoryAcceptChange}
             />
           </CookiesDialogTabsContent>
@@ -166,15 +195,9 @@ const CookiesDialog = ({
                 components={
                   {
                     cookiesPolicyLink: (
-                      <Link
-                        className={
-                          `
-                            inline-block
-                            md:text-base
-                          `
-                        }
+                      <TextLink
                         href={t("paths:cookiesPolicy")}
-                        variant="cta-link"
+                        onClick={onPolicyLinkClick}
                       />
                     ),
                   }
@@ -186,18 +209,21 @@ const CookiesDialog = ({
           </CookiesDialogTabsContent>
         </Tabs>
 
-        <Separator />
+        <Separator className="shrink-0" />
 
         <div
           className={
             `
-              grid grid-cols-1 gap-2
+              grid shrink-0 grid-cols-1 gap-2
               md:grid-cols-3
             `
           }
         >
           <Button onClick={handleAcceptAll} variant="cta-primary">
             {t("cookies:acceptAll")}
+          </Button>
+          <Button onClick={handleAcceptRequired} variant="cta-primary">
+            {t("cookies:necessaryOnly")}
           </Button>
           {
             tabValue === "details" ?
@@ -219,9 +245,6 @@ const CookiesDialog = ({
                 </Button>
               )
           }
-          <Button onClick={handleAcceptRequired} variant="cta-secondary">
-            {t("cookies:necessaryOnly")}
-          </Button>
         </div>
       </DialogContent>
     </Dialog>

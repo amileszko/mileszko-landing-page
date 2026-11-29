@@ -17,6 +17,22 @@ const advertisingCookiePrefixes = [
   "_gcl",
 ];
 
+const deleteCookie = (browserWindow: Window, name: string): void => {
+  const secure = browserWindow.location.protocol === "https:" ? "; Secure" : "";
+  const domains = [
+    undefined,
+    browserWindow.location.hostname,
+    `.${browserWindow.location.hostname}`,
+  ];
+
+  for (const domain of domains) {
+    const domainPart = domain ? `; domain=${domain}` : "";
+
+    browserWindow.document.cookie =
+      `${name}=; Max-Age=0; path=/${domainPart}; SameSite=Lax${secure}`;
+  }
+};
+
 const clearTrackingCookies = ({
   clearAdvertising,
   clearAnalytics,
@@ -42,12 +58,37 @@ const clearTrackingCookies = ({
       continue;
     }
 
-    browserWindow.document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
-    browserWindow.document.cookie = `${name}=; Max-Age=0; path=/; domain=${browserWindow.location.hostname}; SameSite=Lax`;
+    deleteCookie(
+      browserWindow,
+      name,
+    );
   }
 };
 
-const loadGoogleTagManager = (): void => {
+const updateGtagConsent = (statistics: boolean): void => {
+  const browserWindow = getWindow();
+
+  if (!browserWindow?.gtag) {
+    return;
+  }
+
+  browserWindow.gtag(
+    "consent",
+    "update",
+    {
+      ad_personalization: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      analytics_storage: statistics ? "granted" : "denied",
+    },
+  );
+};
+
+const loadGoogleTagManager = ({
+  statistics,
+}: {
+  statistics: boolean
+}): void => {
   const browserWindow = getWindow();
 
   if (!googleTagManagerId || loaded || !browserWindow) {
@@ -83,6 +124,7 @@ const loadGoogleTagManager = (): void => {
       analytics_storage: "denied",
     },
   );
+  updateGtagConsent(statistics);
 
   dataLayer.push({
     "event": "gtm.js",
@@ -95,7 +137,11 @@ const loadGoogleTagManager = (): void => {
   document.head.append(script);
 };
 
+const isGtmLoaded = (): boolean => loaded;
+
 export {
   clearTrackingCookies,
+  isGtmLoaded,
   loadGoogleTagManager,
+  updateGtagConsent,
 };

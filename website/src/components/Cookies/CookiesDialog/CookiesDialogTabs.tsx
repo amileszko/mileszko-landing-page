@@ -9,7 +9,7 @@ const CookiesDialogTabsContent = ({
   <TabsContent
     className={
       cn(
-        "min-h-0 overflow-y-auto",
+        "min-h-0 flex-1 overflow-y-auto",
         className,
       )
     }

@@ -30,7 +30,7 @@ const Page = (): JSX.Element => {
             {t("privacyPolicy:sections.policy.badge")}
           </Badge>
 
-          <MediumBlock>
+          <MediumBlock className="break-words">
             <H1>{t("privacyPolicy:sections.policy.title")}</H1>
             <Trans
               components={
@@ -45,6 +45,7 @@ const Page = (): JSX.Element => {
                   contactLink: <TextLink href={t("paths:contact")} />,
                   cookiesLink: <TextLink onClick={openCookiesDialog} />,
                   cookiesPolicyLink: <TextLink href={t("paths:cookiesPolicy")} />,
+                  em: <em />,
                   emailLink: <TextLink href={`mailto:${t("paths:email")}`} />,
                   googleAnalyticsLink: (
                     <TextLink
@@ -71,6 +72,7 @@ const Page = (): JSX.Element => {
                   primaryOrderedList: (
                     <OrderedList className="gap-6 text-base text-neutral-800" />
                   ),
+                  privacyPolicyLink: <TextLink href={t("paths:privacyPolicy")} />,
                   secondaryOrderedList: (
                     <OrderedList
                       className={
@@ -89,6 +91,20 @@ const Page = (): JSX.Element => {
                           md:pl-6
                         `
                       }
+                    />
+                  ),
+                  uodoLink: (
+                    <TextLink
+                      href="https://uodo.gov.pl"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    />
+                  ),
+                  websiteLink: (
+                    <TextLink
+                      href="https://mileszko.pl"
+                      rel="noopener noreferrer"
+                      target="_blank"
                     />
                   ),
                 }

@@ -23,7 +23,13 @@ const TabsTrigger = ({
     asChild
   >
     <Button variant="navigation-link">
-      <H4 className="group-data-[state=active]:font-bold">{children}</H4>
+      <H4 className="
+        whitespace-nowrap
+        group-data-[state=active]:font-bold
+      "
+      >
+        {children}
+      </H4>
     </Button>
   </Trigger>
 );

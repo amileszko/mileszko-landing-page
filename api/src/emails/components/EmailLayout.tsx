@@ -1,7 +1,6 @@
 import {
   Body,
   Container,
-  Font,
   Head,
   Html,
   pixelBasedPreset,
@@ -137,24 +136,9 @@ const EmailLayout = ({
   title,
 }: EmailLayoutProps) => (
   <Tailwind config={tailwindConfig}>
-    <Html lang="en">
+    <Html lang="pl">
       <Head>
         <title>{title}</title>
-        <Font
-          fallbackFontFamily={
-            [
-              "Arial",
-              "sans-serif",
-            ]
-          }
-          fontFamily="Inter"
-          webFont={
-            {
-              format: "woff2",
-              url: "https://fonts.gstatic.com/s/inter/v19/UcCo3FwrK3iLTcviYwYZ8UA3.woff2",
-            }
-          }
-        />
         <style>
           {
             `

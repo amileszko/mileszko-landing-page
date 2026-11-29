@@ -1,5 +1,10 @@
 import { animationVariants } from "@utils/animationUtils";
-import { clearTrackingCookies, loadGoogleTagManager } from "@utils/gtmUtils";
+import {
+  clearTrackingCookies,
+  isGtmLoaded,
+  loadGoogleTagManager,
+  updateGtagConsent,
+} from "@utils/gtmUtils";
 import { getWindow } from "@utils/windowUtils";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -13,6 +18,14 @@ import { useCookies } from "react-cookie";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import {
+  CONSENT_COOKIE_MAX_AGE,
+  CONSENT_COOKIE_NAME,
+  type ConsentCategoryId,
+  createCookieConsent,
+  hasStatisticsConsent,
+  parseCookieConsent,
+} from "../../constants/consent";
 import { Button } from "../Button/Button";
 import { useDialog } from "../Dialog/DialogProvider";
 import { type CookiesCategory } from "./CookiesCategories";
@@ -37,16 +50,52 @@ const useCookiesPreferences = () => {
   return context;
 };
 
-interface CookieConsentData {
-  acceptedCookiesCategoriesNames: string[]
-}
+const hasUnsavedContactForm = (): boolean => {
+  const browserWindow = getWindow();
+
+  if (!browserWindow) {
+    return false;
+  }
+
+  const form = browserWindow.document.querySelector("form");
+
+  if (!form) {
+    return false;
+  }
+
+  for (const element of form.querySelectorAll("input, textarea, select")) {
+    if (element instanceof HTMLInputElement && element.type === "file") {
+      if (element.files?.length) {
+        return true;
+      }
+
+      continue;
+    }
+
+    if (
+      "value" in element &&
+      String(element.value)
+        .trim()
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+};
 
 const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
   const [
     cookies,
     setCookie,
-  ] = useCookies<"cookieConsent", { cookieConsent?: CookieConsentData }>(["cookieConsent"]);
-  const { locale } = usePageContext();
+  ] = useCookies<
+    "cookieConsent",
+    { cookieConsent?: unknown }
+  >([CONSENT_COOKIE_NAME]);
+  const {
+    locale,
+    urlPathname,
+  } = usePageContext();
   const { t } = useTranslation(
     undefined,
     { lng: locale },
@@ -57,33 +106,28 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
     show,
   } = useDialog();
 
-  const updateGtagConsent = useCallback(
-    (acceptedCookiesCategoriesNames: string[]) => {
-      const window = getWindow();
+  const consent = useMemo(
+    () => parseCookieConsent(cookies.cookieConsent),
+    [cookies.cookieConsent],
+  );
 
-      if (window?.gtag) {
-        const hasMarketingConsent = acceptedCookiesCategoriesNames.includes(t("cookies:categories.marketing.name"));
-        const hasStatisticsConsent = acceptedCookiesCategoriesNames.includes(t("cookies:categories.statistics.name"));
+  const isPolicyPath = useCallback(
+    (pathname: string) => {
+      const normalizedPathname = pathname.replace(
+        /\/$/,
+        "",
+      );
 
-        window.gtag(
-          "consent",
-          "update",
-          {
-            ad_personalization: hasMarketingConsent ? "granted" : "denied",
-            ad_storage: hasMarketingConsent ? "granted" : "denied",
-            ad_user_data: hasMarketingConsent ? "granted" : "denied",
-            analytics_storage: hasStatisticsConsent ? "granted" : "denied",
-          },
-        );
-      }
+      return normalizedPathname === t("paths:privacyPolicy") ||
+        normalizedPathname === t("paths:cookiesPolicy");
     },
     [t],
   );
-
   const cookiesCategories: CookiesCategory[] = useMemo(
     () => [
       {
         description: t("cookies:categories.necessary.description"),
+        id: "necessary",
         name: t("cookies:categories.necessary.name"),
         providers: [
           {
@@ -104,13 +148,8 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
         required: true,
       },
       {
-        description: t("cookies:categories.preferences.description"),
-        name: t("cookies:categories.preferences.name"),
-        providers: [],
-        required: false,
-      },
-      {
         description: t("cookies:categories.statistics.description"),
+        id: "statistics",
         name: t("cookies:categories.statistics.name"),
         providers: [
           {
@@ -121,6 +160,18 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
                 name: t("cookies:providers.googleAnalytics.cookies.ga.name"),
                 type: t("cookies:providers.googleAnalytics.cookies.ga.type"),
               },
+              {
+                description: t("cookies:providers.googleAnalytics.cookies.gaContainer.description"),
+                duration: t("cookies:providers.googleAnalytics.cookies.gaContainer.duration"),
+                name: t("cookies:providers.googleAnalytics.cookies.gaContainer.name"),
+                type: t("cookies:providers.googleAnalytics.cookies.gaContainer.type"),
+              },
+              {
+                description: t("cookies:providers.googleAnalytics.cookies.gtm.description"),
+                duration: t("cookies:providers.googleAnalytics.cookies.gtm.duration"),
+                name: t("cookies:providers.googleAnalytics.cookies.gtm.name"),
+                type: t("cookies:providers.googleAnalytics.cookies.gtm.type"),
+              },
             ],
             provider: {
               name: t("cookies:providers.googleAnalytics.name"),
@@ -128,12 +179,6 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
             },
           },
         ],
-        required: false,
-      },
-      {
-        description: t("cookies:categories.marketing.description"),
-        name: t("cookies:categories.marketing.name"),
-        providers: [],
         required: false,
       },
     ],
@@ -148,64 +193,88 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
   );
 
   const saveConsent = useCallback(
-    (acceptedCookiesCategoriesNames: string[]) => {
-      const consentData = {
-        acceptedCookiesCategoriesNames,
-        consentDate: new Date()
-          .toISOString(),
-      };
+    (acceptedCategoryIds: ConsentCategoryId[]) => {
+      const statistics = acceptedCategoryIds.includes("statistics");
+      const previousStatistics = hasStatisticsConsent(consent);
+      const wasGtmLoaded = isGtmLoaded();
 
       setCookie(
-        "cookieConsent",
-        consentData,
+        CONSENT_COOKIE_NAME,
+        createCookieConsent(statistics),
         {
-          maxAge: 365 * 24 * 60 * 60,
+          maxAge: CONSENT_COOKIE_MAX_AGE,
           path: "/",
           sameSite: "lax",
           secure: true,
         },
       );
 
-      const hasStatisticsConsent = acceptedCookiesCategoriesNames.includes(
-        t("cookies:categories.statistics.name"),
-      );
-      const hasMarketingConsent = acceptedCookiesCategoriesNames.includes(
-        t("cookies:categories.marketing.name"),
-      );
-
-      if (hasStatisticsConsent || hasMarketingConsent) {
-        loadGoogleTagManager();
+      if (statistics) {
+        if (wasGtmLoaded) {
+          updateGtagConsent(true);
+        }
+        else {
+          loadGoogleTagManager({ statistics: true });
+        }
+      }
+      else {
+        updateGtagConsent(false);
       }
 
       clearTrackingCookies({
-        clearAdvertising: !hasMarketingConsent,
-        clearAnalytics: !hasStatisticsConsent,
+        clearAdvertising: true,
+        clearAnalytics: !statistics,
       });
 
       hideCookiesDialog();
+
+      const isContactPage = urlPathname.replace(
+        /\/$/,
+        "",
+      ) === t("paths:contact");
+
+      if (
+        previousStatistics &&
+        !statistics &&
+        wasGtmLoaded &&
+        !(isContactPage && hasUnsavedContactForm())
+      ) {
+        getWindow()?.location.reload();
+      }
     },
     [
+      consent,
+      hideCookiesDialog,
       setCookie,
       t,
-      hideCookiesDialog,
+      urlPathname,
     ],
   );
 
   const openCookiesDialog = useCallback(
     () => {
+      const acceptedCategoryIds: ConsentCategoryId[] =
+        consent?.categories.statistics ?
+          [
+            "necessary",
+            "statistics",
+          ] :
+          ["necessary"];
+
       show(
         CookiesDialog,
         {
-          acceptedCookiesCategoriesNames:
-            cookies.cookieConsent?.acceptedCookiesCategoriesNames ?? [],
+          acceptedCategoryIds,
           cookiesCategories,
+          onPolicyLinkClick: hideCookiesDialog,
           onSaveConsent: saveConsent,
         },
       );
     },
     [
-      cookies.cookieConsent,
+      consent,
       cookiesCategories,
+      hideCookiesDialog,
       saveConsent,
       show,
     ],
@@ -213,36 +282,45 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(
     () => {
-      if (cookies.cookieConsent) {
-        const acceptedNames =
-          cookies.cookieConsent.acceptedCookiesCategoriesNames;
-        const hasStatisticsConsent = acceptedNames.includes(
-          t("cookies:categories.statistics.name"),
-        );
-        const hasMarketingConsent = acceptedNames.includes(
-          t("cookies:categories.marketing.name"),
-        );
+      if (consent) {
+        const statistics = consent.categories.statistics;
 
-        if (hasStatisticsConsent || hasMarketingConsent) {
-          loadGoogleTagManager();
+        if (statistics) {
+          if (isGtmLoaded()) {
+            updateGtagConsent(true);
+          }
+          else {
+            loadGoogleTagManager({ statistics: true });
+          }
+        }
+        else {
+          updateGtagConsent(false);
         }
 
         clearTrackingCookies({
-          clearAdvertising: !hasMarketingConsent,
-          clearAnalytics: !hasStatisticsConsent,
+          clearAdvertising: true,
+          clearAnalytics: !statistics,
         });
 
-        updateGtagConsent(acceptedNames);
+        return;
       }
-      else {
+
+      clearTrackingCookies({
+        clearAdvertising: true,
+        clearAnalytics: true,
+      });
+
+      const currentPathname = getWindow()?.location.pathname ?? urlPathname;
+
+      if (!isPolicyPath(currentPathname)) {
         openCookiesDialog();
       }
     },
     [
-      cookies.cookieConsent,
+      consent,
+      isPolicyPath,
       openCookiesDialog,
-      t,
-      updateGtagConsent,
+      urlPathname,
     ],
   );
 

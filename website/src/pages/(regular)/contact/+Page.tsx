@@ -17,10 +17,11 @@ import {
   Separator,
   SmallBlock,
   TextBox,
+  TextLink,
 } from "@components";
 import { UnorderedList } from "@components/List";
 import { type JSX } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
 const Page = (): JSX.Element => {
@@ -99,6 +100,20 @@ const Page = (): JSX.Element => {
               ]
             }
           />
+
+          <p className="text-xs leading-relaxed text-neutral-600">
+            <Trans
+              components={
+                {
+                  privacyPolicyLink: (
+                    <TextLink href={t("paths:privacyPolicy")} />
+                  ),
+                }
+              }
+              i18nKey="contact:sections.calendar.privacyNotice"
+              t={t}
+            />
+          </p>
         </MediumBlock>
 
         <Separator />
