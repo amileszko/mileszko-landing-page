@@ -1,5 +1,5 @@
 import { Stack, type StackProps } from "aws-cdk-lib";
-import { BuildSpec } from "aws-cdk-lib/aws-codebuild";
+import { BuildSpec, ComputeType } from "aws-cdk-lib/aws-codebuild";
 import { PipelineType } from "aws-cdk-lib/aws-codepipeline";
 import {
   CodeBuildStep,
@@ -38,6 +38,9 @@ class LandingPagePipelineStack extends Stack {
     const synth = new CodeBuildStep(
       "Synth",
       {
+        buildEnvironment: {
+          computeType: ComputeType.MEDIUM,
+        },
         commands: [
           `npm install -g pnpm@${PNPM_VERSION}`,
           "pnpm --version",
