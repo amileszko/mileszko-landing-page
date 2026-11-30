@@ -1,10 +1,11 @@
-import { Duration, RemovalPolicy } from "aws-cdk-lib";
+import { Duration, RemovalPolicy, Stack } from "aws-cdk-lib";
 import {
   AttributeType,
   BillingMode,
   ProjectionType,
   Table,
 } from "aws-cdk-lib/aws-dynamodb";
+import { PolicyStatement, ServicePrincipal } from "aws-cdk-lib/aws-iam";
 import { Key } from "aws-cdk-lib/aws-kms";
 import {
   BlockPublicAccess,
@@ -34,6 +35,22 @@ const createInboundEmailStorage = (scope: Construct) => {
       enableKeyRotation: true,
       removalPolicy: RemovalPolicy.RETAIN,
     },
+  );
+
+  encryptionKey.addToResourcePolicy(
+    new PolicyStatement({
+      actions: [
+        "kms:Encrypt",
+        "kms:GenerateDataKey",
+      ],
+      conditions: {
+        StringEquals: {
+          "aws:SourceAccount": Stack.of(scope).account,
+        },
+      },
+      principals: [new ServicePrincipal("ses.amazonaws.com")],
+      resources: ["*"],
+    }),
   );
 
   const inboundEmailBucket = new Bucket(
