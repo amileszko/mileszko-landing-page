@@ -101,7 +101,8 @@ const createContactApi = (
 #end
 {
   "body": "$input.body",
-  "contentType": "$util.escapeJavaScript($contentType)"
+  "contentType": "$util.escapeJavaScript($contentType)",
+  "requestId": "$context.requestId"
 }`,
       },
       responses: {
@@ -112,16 +113,7 @@ const createContactApi = (
         [`${VALIDATION_ERROR_PREFIX}.*`]: {
           responseParameters: apiResponseParameters,
           responseTemplates: {
-            "application/json": `#set($message = $input.path('$.errorMessage'))
-#set($payload = $util.parseJson($message.substring(${VALIDATION_ERROR_PREFIX_LENGTH})))
-{
-                "code": "$payload.code",
-                "message": "$util.escapeJavaScript($payload.message)",
-                "requestId": "$context.requestId"
-                #if($payload.details)
-                ,"details": $util.toJson($payload.details)
-                #end
-              }`,
+            "application/json": `#set($message = $input.path('$.errorMessage'))$message.substring(${VALIDATION_ERROR_PREFIX_LENGTH})`,
           },
           statusCode: "400",
         },

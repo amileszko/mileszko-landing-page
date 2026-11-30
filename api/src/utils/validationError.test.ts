@@ -61,6 +61,18 @@ describe(
     );
 
     it(
+      "attaches the request id to the serialized payload",
+      () => {
+        const error = captureError(() => {
+          parseEmail({ email: "invalid" });
+        });
+
+        expect(error.withRequestId("request-1").message)
+          .toContain('"requestId":"request-1"');
+      },
+    );
+
+    it(
       "uses the generic fallback code when metadata has no error code",
       () => {
         const error = captureError(() => {

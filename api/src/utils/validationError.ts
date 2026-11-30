@@ -14,14 +14,25 @@ interface ValidationMeta {
 class ValidationError extends Error {
   constructor(
     public readonly code: string,
-    message: string,
+    public readonly detailMessage: string,
     public readonly details?: Record<string, unknown>,
+    requestId?: string,
   ) {
     super(`${VALIDATION_ERROR_PREFIX}${JSON.stringify({
       code,
-      message,
+      message: detailMessage,
       ...(details && { details }),
+      ...(requestId && { requestId }),
     })}`);
+  }
+
+  withRequestId(requestId?: string): ValidationError {
+    return new ValidationError(
+      this.code,
+      this.detailMessage,
+      this.details,
+      requestId,
+    );
   }
 }
 
