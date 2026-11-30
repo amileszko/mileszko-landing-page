@@ -139,9 +139,29 @@ const loadGoogleTagManager = ({
 
 const isGtmLoaded = (): boolean => loaded;
 
+const trackEvent = (
+  event: string,
+  parameters: Record<string, unknown> = {},
+): void => {
+  const browserWindow = getWindow();
+
+  if (!loaded || !browserWindow) {
+    return;
+  }
+
+  const dataLayer = browserWindow.dataLayer ?? [];
+
+  browserWindow.dataLayer = dataLayer;
+  dataLayer.push({
+    event,
+    ...parameters,
+  });
+};
+
 export {
   clearTrackingCookies,
   isGtmLoaded,
   loadGoogleTagManager,
+  trackEvent,
   updateGtagConsent,
 };

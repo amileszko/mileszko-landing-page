@@ -61,5 +61,16 @@ test(
 
     await expect(page.getByText("Dzięki! Otrzymasz odpowiedź w 24 godziny"))
       .toBeVisible();
+
+    const hasLeadEvent = await page.evaluate(() => {
+      const dataLayer = (globalThis as typeof globalThis & {
+        dataLayer?: { event?: string }[]
+      }).dataLayer;
+
+      return dataLayer?.some(entry => entry.event === "generate_lead") ?? false;
+    });
+
+    expect(hasLeadEvent)
+      .toBe(true);
   },
 );

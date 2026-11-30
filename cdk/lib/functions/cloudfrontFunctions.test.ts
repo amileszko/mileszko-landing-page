@@ -20,10 +20,18 @@ const loadFunction = (fileName: string) => {
   return context;
 };
 
-const urlEvent = (uri: string, host = "mileszko.pl") => ({
+const urlEvent = ({
+  host = "mileszko.pl",
+  querystring = {},
+  uri,
+}: {
+  host?: string
+  querystring?: Record<string, unknown>
+  uri: string
+}) => ({
   request: {
     headers: { host: { value: host } },
-    querystring: {},
+    querystring,
     uri,
   },
 });
@@ -120,10 +128,10 @@ describe(
     it(
       "normalizes directory-style paths and strips www",
       () => {
-        const response = handler(urlEvent(
-          "/Kontakt/",
-          "www.mileszko.pl",
-        ));
+        const response = handler(urlEvent({
+          host: "www.mileszko.pl",
+          uri: "/Kontakt/",
+        }));
 
         expect(response.statusCode)
           .toBe(301);
@@ -133,9 +141,39 @@ describe(
     );
 
     it(
+      "preserves the original query string on normalization redirects",
+      () => {
+        const response = handler(urlEvent({
+          host: "mileszko.pl",
+          querystring: Object.fromEntries([
+            ["b", { value: "2" }],
+            ["a", { value: "1" }],
+          ]),
+          uri: "/Kontakt/",
+        }));
+
+        expect(response.statusCode)
+          .toBe(301);
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/kontakt?b=2&a=1");
+      },
+    );
+
+    it(
+      "does not redirect only because query parameters are present",
+      () => {
+        expect(handler(urlEvent({
+          querystring: { utm_source: { value: "test" } },
+          uri: "/kontakt",
+        })).statusCode)
+          .toBeUndefined();
+      },
+    );
+
+    it(
       "rewrites extensionless routes to index.html",
       () => {
-        expect(handler(urlEvent("/kontakt")).uri)
+        expect(handler(urlEvent({ uri: "/kontakt" })).uri)
           .toBe("/kontakt/index.html");
       },
     );
@@ -143,9 +181,9 @@ describe(
     it(
       "leaves the root and static files unchanged",
       () => {
-        expect(handler(urlEvent("/")).uri)
+        expect(handler(urlEvent({ uri: "/" })).uri)
           .toBe("/");
-        expect(handler(urlEvent("/intro.mp4")).uri)
+        expect(handler(urlEvent({ uri: "/intro.mp4" })).uri)
           .toBe("/intro.mp4");
       },
     );

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-copy="browserTitle"></title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong data-copy="header"></strong>
+      <button class="link-button" id="logout" type="button" data-copy="logout" hidden></button>
+    </header>
+
+    <main class="layout">
+      <section class="panel list-panel" aria-labelledby="messages-heading">
+        <div class="panel-heading">
+          <h1 id="messages-heading" data-copy="messagesHeading"></h1>
+          <button class="small-button" id="refresh" type="button" data-copy="refresh"></button>
+        </div>
+        <p class="status" id="list-status" data-copy="loading"></p>
+        <ul class="message-list" id="message-list"></ul>
+      </section>
+
+      <section class="panel detail-panel" aria-labelledby="detail-heading">
+        <h2 id="detail-heading" data-copy="detailsHeading"></h2>
+        <p class="status" id="detail-status" data-copy="selectMessage"></p>
+        <article id="message-detail" hidden>
+          <dl class="metadata" id="message-metadata"></dl>
+          <pre class="message-body" id="message-body"></pre>
+          <div class="attachments" id="message-attachments"></div>
+          <form class="reply-form" id="reply-form">
+            <label for="reply-text" data-copy="replyLabel"></label>
+            <textarea id="reply-text" required rows="6"></textarea>
+            <div class="actions">
+              <button class="primary-button" type="submit" id="send-reply" data-copy="sendReply"></button>
+              <button class="danger-button" type="button" id="delete-message" data-copy="deleteMessage"></button>
+            </div>
+          </form>
+          <p class="status" id="action-status"></p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

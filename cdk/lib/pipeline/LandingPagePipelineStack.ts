@@ -10,6 +10,7 @@ import {
 import { type Construct } from "constructs";
 
 import { type Environment, type Repository } from "../../config/config";
+import { NODE_RUNTIME_VERSION, PNPM_VERSION } from "../constants/build";
 import { LandingPageStage } from "../stages/LandingPageStage";
 
 interface LandingPagePipelineStackProps extends StackProps {
@@ -38,7 +39,7 @@ class LandingPagePipelineStack extends Stack {
       "Synth",
       {
         commands: [
-          "npm install -g pnpm@12.24.0",
+          `npm install -g pnpm@${PNPM_VERSION}`,
           "pnpm --version",
           "pnpm install --frozen-lockfile",
           "NODE_OPTIONS=--max-old-space-size=2560 pnpm lint",
@@ -60,7 +61,7 @@ class LandingPagePipelineStack extends Stack {
           phases: {
             install: {
               "runtime-versions": {
-                nodejs: "26",
+                nodejs: NODE_RUNTIME_VERSION,
               },
             },
           },
@@ -87,9 +88,25 @@ class LandingPagePipelineStack extends Stack {
         this,
         "prod",
         {
+          adminApiDomainName: props.environments.prod.adminApiDomainName,
+          adminInboxReplyEmail:
+            props.environments.prod.adminInboxReplyEmail,
+          adminReceiptRuleSetName:
+            props.environments.prod.adminReceiptRuleSetName,
+          adminUserPoolDomainPrefix:
+            props.environments.prod.adminUserPoolDomainPrefix,
+          adminUserPoolName: props.environments.prod.adminUserPoolName,
+          adminWebsiteDomainName:
+            props.environments.prod.adminWebsiteDomainName,
           apiDomainName: props.environments.prod.apiDomainName,
+          apiStageName: props.environments.prod.apiStageName,
+          businessMailboxes: props.environments.prod.businessMailboxes,
+          businessMailDomainName:
+            props.environments.prod.businessMailDomainName,
           contactEmail: props.environments.prod.contactEmail,
           contactName: props.environments.prod.contactName,
+          customMailFromSubdomain:
+            props.environments.prod.customMailFromSubdomain,
           env: {
             account: Stack.of(this).account,
             region: Stack.of(this).region,

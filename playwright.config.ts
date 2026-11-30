@@ -35,11 +35,19 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:4173",
     trace: "retain-on-failure",
   },
-  webServer: {
-    command: "node tests/visual/server.mjs",
-    reuseExistingServer: !process.env.CI,
-    timeout: 30_000,
-    url: "http://127.0.0.1:4173",
-  },
+  webServer: [
+    {
+      command: "node tests/visual/server.mjs",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+      url: "http://127.0.0.1:4173",
+    },
+    {
+      command: "node tests/visual/admin-server.mjs",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+      url: "http://127.0.0.1:4174",
+    },
+  ],
   workers: 1,
 });

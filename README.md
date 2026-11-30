@@ -163,6 +163,7 @@ pnpm test:visual
 
 ### API Endpoints
 - `POST /contact/messages` - Submit contact form
+- Error responses use field-level validation codes (e.g. `INVALID_EMAIL`, `TOO_MANY_ATTACHMENTS`) and `INTERNAL_ERROR` (500), plus an English default `message` and `requestId`
 - OpenAPI 3.0 specification auto-generated from Zod schemas
 
 ## ☁️ Infrastructure & Deployment
@@ -187,7 +188,11 @@ pnpm cdk:deploy
 
 ### Production Domains
 - **Website**: `mileszko.pl`
+- **Admin panel**: `admin.mileszko.pl`
 - **API**: `api.mileszko.pl`
+- **Admin API**: `api.admin.mileszko.pl`
+- **Business email**: `b2b.mileszko.pl` (`kontakt@`, `amadeusz@`, `dmarc@`; `powiadomienia@` is send-only)
+- **Private email**: root `mileszko.pl` MX stays on Apple iCloud
 
 ## 📊 Monitoring & Analytics
 
@@ -204,7 +209,7 @@ pnpm cdk:deploy
 - **Input Validation**: Zod schemas for API inputs
 - **CORS**: Restricted to the production website origin
 - **Private Storage**: S3 public access blocked; DynamoDB/S3 encrypted at rest
-- **Application controls**: CSP/HSTS/security headers, contact-endpoint rate limiting, PII retention, email escaping, and file validation are implemented in source
+- **Application controls**: CSP/HSTS/security headers, contact-endpoint rate limiting, PII retention, static email templates, and file validation are implemented in source
 - **Edge controls**: OAC, response headers, cache headers, AAAA/CAA records, and a us-east-1 certificate stack are defined in CDK
 - **Deployment**: live production is updated through the deployment runbook, not by this source tree alone.
 
@@ -265,7 +270,7 @@ This is a personal, proprietary project. The public repository is provided for p
 ## 📞 Contact
 
 - **Website**: [mileszko.pl](https://mileszko.pl)
-- **Email**: kontakt@mileszko.pl
+- **Email**: kontakt@b2b.mileszko.pl
 - **LinkedIn**: Connect via the website
 
 ---

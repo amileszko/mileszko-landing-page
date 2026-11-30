@@ -14,6 +14,12 @@ import { type Topic } from "aws-cdk-lib/aws-sns";
 import { LambdaSubscription } from "aws-cdk-lib/aws-sns-subscriptions";
 import { type Construct } from "constructs";
 
+import {
+  NODE_DOCKER_IMAGE,
+  PNPM_VERSION,
+  RUNTIME_DOCKER_IMAGE,
+} from "../constants/build";
+import { CONTACT_HANDLER_TIMEOUT_SECONDS } from "../constants/lambda";
 import { CONTACT_API_RESERVED_CONCURRENCY } from "../constants/security";
 
 const createContactFunctions = (
@@ -25,10 +31,11 @@ const createContactFunctions = (
     contactMessagesTable: Table
     contactMessagesTopic: Topic
     contactName: string
+    inboundEmailsTable: Table
+    mailDomainName: string
     notificationRecipientEmail: string
     notificationSenderEmail: string
     notificationSenderName: string
-    websiteDomainName: string
   },
 ) => {
   const contactMessageLogGroup = new LogGroup(
@@ -49,7 +56,14 @@ const createContactFunctions = (
 
   const dockerImage = DockerImage.fromBuild(
     "../",
-    { file: "api/Dockerfile" },
+    {
+      buildArgs: {
+        NODE_IMAGE: NODE_DOCKER_IMAGE,
+        PNPM_VERSION,
+        RUNTIME_IMAGE: RUNTIME_DOCKER_IMAGE,
+      },
+      file: "api/Dockerfile",
+    },
   );
 
   const contactMessageHandler = new Function(
@@ -59,7 +73,9 @@ const createContactFunctions = (
       architecture: Architecture.ARM_64,
       code: new AssetCode(dockerImage.cp("/output/contactMessageHandler/.")),
       environment: {
+        CONTACT_EMAIL: props.contactEmail,
         DYNAMODB_TABLE_NAME: props.contactMessagesTable.tableName,
+        INBOUND_EMAIL_TABLE_NAME: props.inboundEmailsTable.tableName,
         S3_BUCKET_NAME: props.contactMessagesAttachmentsBucket.bucketName,
         SNS_TOPIC_ARN: props.contactMessagesTopic.topicArn,
       },
@@ -67,7 +83,7 @@ const createContactFunctions = (
       logGroup: contactMessageLogGroup,
       reservedConcurrentExecutions: CONTACT_API_RESERVED_CONCURRENCY,
       runtime: Runtime.NODEJS_26_X,
-      timeout: Duration.seconds(30),
+      timeout: Duration.seconds(CONTACT_HANDLER_TIMEOUT_SECONDS),
     },
   );
 
@@ -85,7 +101,7 @@ const createContactFunctions = (
       handler: "index.handler",
       logGroup: contactMessageDeliveredEmailLogGroup,
       runtime: Runtime.NODEJS_26_X,
-      timeout: Duration.seconds(30),
+      timeout: Duration.seconds(CONTACT_HANDLER_TIMEOUT_SECONDS),
     },
   );
 
@@ -96,27 +112,26 @@ const createContactFunctions = (
       architecture: Architecture.ARM_64,
       code: new AssetCode(dockerImage.cp("/output/contactMessageNotificationEmailHandler/.")),
       environment: {
-        S3_BUCKET_NAME: props.contactMessagesAttachmentsBucket.bucketName,
         SES_CONFIGURATION_SET_NAME:
           props.contactEmailConfigurationSet.configurationSetName,
         SES_RECIPIENT_EMAIL: props.notificationRecipientEmail,
+        SES_REPLY_TO_EMAIL: props.contactEmail,
         SES_SENDER_EMAIL: `"${props.notificationSenderName}" <${props.notificationSenderEmail}>`,
       },
       handler: "index.handler",
       logGroup: contactMessageNotificationEmailLogGroup,
       runtime: Runtime.NODEJS_26_X,
-      timeout: Duration.seconds(30),
+      timeout: Duration.seconds(CONTACT_HANDLER_TIMEOUT_SECONDS),
     },
   );
 
   props.contactMessagesAttachmentsBucket.grantReadWrite(contactMessageHandler);
-  props.contactMessagesAttachmentsBucket
-    .grantRead(contactMessageNotificationEmailHandler);
   props.contactMessagesTable.grantReadWriteData(contactMessageHandler);
+  props.inboundEmailsTable.grantReadWriteData(contactMessageHandler);
   props.contactMessagesTopic.grantPublish(contactMessageHandler);
 
   const stack = Stack.of(scope);
-  const sesIdentityArn = `arn:aws:ses:${stack.region}:${stack.account}:identity/${props.websiteDomainName}`;
+  const sesIdentityArn = `arn:aws:ses:${stack.region}:${stack.account}:identity/${props.mailDomainName}`;
   const sesConfigurationSetArn = stack.formatArn({
     resource: "configuration-set",
     resourceName: props.contactEmailConfigurationSet.configurationSetName,

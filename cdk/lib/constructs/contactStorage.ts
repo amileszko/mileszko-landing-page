@@ -3,6 +3,10 @@ import { AttributeType, BillingMode, Table } from "aws-cdk-lib/aws-dynamodb";
 import { Bucket, BucketAccessControl } from "aws-cdk-lib/aws-s3";
 import { type Construct } from "constructs";
 
+import {
+  CONTACT_MESSAGES_PARTITION_KEY,
+  TTL_ATTRIBUTE,
+} from "../constants/schema";
 import { CONTACT_DATA_RETENTION_DAYS } from "../constants/security";
 
 const createContactStorage = (scope: Construct) => {
@@ -28,11 +32,11 @@ const createContactStorage = (scope: Construct) => {
       billingMode: BillingMode.PAY_PER_REQUEST,
       deletionProtection: true,
       partitionKey: {
-        name: "Id",
+        name: CONTACT_MESSAGES_PARTITION_KEY,
         type: AttributeType.STRING,
       },
       removalPolicy: RemovalPolicy.RETAIN,
-      timeToLiveAttribute: "ExpiresAt",
+      timeToLiveAttribute: TTL_ATTRIBUTE,
     },
   );
 

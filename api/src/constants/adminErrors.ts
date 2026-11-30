@@ -1,0 +1,35 @@
+import { MAX_REPLY_LENGTH } from "./admin";
+
+const ADMIN_ERRORS = {
+  messageIdRequired: {
+    code: "MESSAGE_ID_REQUIRED",
+    message: "Message id is required.",
+  },
+  messageNotFound: {
+    code: "MESSAGE_NOT_FOUND",
+    message: "Message not found.",
+  },
+  methodNotAllowed: {
+    code: "METHOD_NOT_ALLOWED",
+    message: "Method not allowed.",
+  },
+  noReplyAddress: {
+    code: "NO_REPLY_ADDRESS",
+    message: "The original message has no reply address.",
+  },
+  notFound: {
+    code: "NOT_FOUND",
+    message: "Not found.",
+  },
+  onlyInbound: {
+    code: "ONLY_INBOUND_REPLY",
+    message: "Only inbound messages can be replied to.",
+  },
+  replyInvalid: {
+    code: "REPLY_INVALID",
+    details: { maxLength: MAX_REPLY_LENGTH },
+    message: `Reply text is required and must be at most ${MAX_REPLY_LENGTH.toLocaleString("en-US")} characters.`,
+  },
+} as const;
+
+export { ADMIN_ERRORS };

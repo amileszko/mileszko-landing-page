@@ -7,6 +7,7 @@ import { type IHostedZone } from "aws-cdk-lib/aws-route53";
 import { type Construct } from "constructs";
 
 interface WebsiteEdgeStackProps extends StackProps {
+  adminWebsiteDomainName: string
   hostedZone: IHostedZone
   websiteDomainName: string
 }
@@ -31,7 +32,10 @@ class WebsiteEdgeStack extends Stack {
       "Certificate",
       {
         domainName: props.websiteDomainName,
-        subjectAlternativeNames: [wwwWebsiteDomainName],
+        subjectAlternativeNames: [
+          wwwWebsiteDomainName,
+          props.adminWebsiteDomainName,
+        ],
         validation: CertificateValidation.fromDns(props.hostedZone),
       },
     );

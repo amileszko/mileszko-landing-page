@@ -2,15 +2,26 @@ import { Stack, type StageProps } from "aws-cdk-lib";
 import { Stage } from "aws-cdk-lib";
 import { type Construct } from "constructs";
 
+import { AdminWebsiteStack } from "../stacks/AdminWebsiteStack";
 import { ApiStack } from "../stacks/ApiStack";
 import { PublicInfrastructureStack } from "../stacks/PublicInfrastructureStack";
 import { WebsiteEdgeStack } from "../stacks/WebsiteEdgeStack";
 import { WebsiteStack } from "../stacks/WebsiteStack";
 
 interface LandingPageStageProps extends StageProps {
+  adminApiDomainName: string
+  adminInboxReplyEmail: string
+  adminReceiptRuleSetName: string
+  adminUserPoolDomainPrefix: string
+  adminUserPoolName: string
+  adminWebsiteDomainName: string
   apiDomainName: string
+  apiStageName: string
+  businessMailboxes: string[]
+  businessMailDomainName: string
   contactEmail: string
   contactName: string
+  customMailFromSubdomain: string
   googleTagManagerId: string
   notificationRecipientEmail: string
   notificationSenderEmail: string
@@ -34,14 +45,27 @@ class LandingPageStage extends Stage {
     const publicInfrastructureStack = new PublicInfrastructureStack(
       this,
       "PublicInfrastructureStack",
-      { rootDomainName: props.rootDomainName },
+      {
+        businessMailDomainName: props.businessMailDomainName,
+        customMailFromSubdomain: props.customMailFromSubdomain,
+        rootDomainName: props.rootDomainName,
+      },
     );
 
     new ApiStack(
       this,
       "ApiStack",
       {
+        adminApiDomainName: props.adminApiDomainName,
+        adminInboxReplyEmail: props.adminInboxReplyEmail,
+        adminReceiptRuleSetName: props.adminReceiptRuleSetName,
+        adminUserPoolDomainPrefix: props.adminUserPoolDomainPrefix,
+        adminUserPoolName: props.adminUserPoolName,
+        adminWebsiteDomainName: props.adminWebsiteDomainName,
         apiDomainName: props.apiDomainName,
+        apiStageName: props.apiStageName,
+        businessMailboxes: props.businessMailboxes,
+        businessMailDomainName: props.businessMailDomainName,
         contactEmail: props.contactEmail,
         contactName: props.contactName,
         hostedZone: publicInfrastructureStack.hostedZone,
@@ -61,6 +85,7 @@ class LandingPageStage extends Stage {
       this,
       "WebsiteEdgeStack",
       {
+        adminWebsiteDomainName: props.adminWebsiteDomainName,
         crossRegionReferences: true,
         env: {
           account: environment.account,
@@ -68,6 +93,19 @@ class LandingPageStage extends Stage {
         },
         hostedZone: publicInfrastructureStack.hostedZone,
         websiteDomainName: props.websiteDomainName,
+      },
+    );
+
+    new AdminWebsiteStack(
+      this,
+      "AdminWebsiteStack",
+      {
+        adminApiDomainName: props.adminApiDomainName,
+        adminWebsiteDomainName: props.adminWebsiteDomainName,
+        certificate: websiteEdgeStack.certificate,
+        crossRegionReferences: true,
+        env: environment,
+        hostedZone: publicInfrastructureStack.hostedZone,
       },
     );
 

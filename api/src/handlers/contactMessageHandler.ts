@@ -11,20 +11,24 @@ import {
 import { randomUUID } from "node:crypto";
 
 import {
+  CONTACT_ATTACHMENTS_PREFIX,
   CONTACT_RETENTION_SECONDS,
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENT_SIZE_MB,
   MAX_ATTACHMENTS,
 } from "../constants/contact";
+import { CONTACT_FORM_SOURCE, INBOX_MAILBOX } from "../constants/inbox";
+import {
+  CONTACT_MESSAGES_PARTITION_KEY,
+  TTL_ATTRIBUTE,
+} from "../constants/schema";
 import {
   type ContactMessagePayload,
   ContactMessageRequestSchema,
   type ContactMessageResponse,
 } from "../definitions/contactMessage";
-import {
-  AttachmentValidationError,
-  validateAttachment,
-} from "../utils/fileValidation";
+import { sanitizeFilename, validateAttachment } from "../utils/fileValidation";
+import { parseOrThrow, ValidationError } from "../utils/validationError";
 
 const region =
   process.env.AWS_REGION ??
@@ -46,6 +50,16 @@ const s3BucketName =
   (() => {
     throw new Error("S3_BUCKET_NAME is not set");
   })();
+const inboundEmailTableName =
+  process.env.INBOUND_EMAIL_TABLE_NAME ??
+  (() => {
+    throw new Error("INBOUND_EMAIL_TABLE_NAME is not set");
+  })();
+const contactEmail =
+  process.env.CONTACT_EMAIL ??
+  (() => {
+    throw new Error("CONTACT_EMAIL is not set");
+  })();
 
 const ddbClient = new DynamoDBClient({ region });
 const ddbDocClient = DynamoDBDocument.from(ddbClient);
@@ -62,7 +76,8 @@ const uploadAttachmentToS3 = async (
     contentType,
     filename,
   } = await validateAttachment(file);
-  const key = `attachments/${messageId}/${attachmentId}-${filename}`;
+  const key =
+    `${CONTACT_ATTACHMENTS_PREFIX}${messageId}/${attachmentId}-${filename}`;
 
   const putObjectParams = {
     Body: buffer,
@@ -92,19 +107,16 @@ class InternalError extends Error {
   }
 }
 
-class ValidationError extends Error {
-  constructor(message = "Invalid input data") {
-    super(message);
-  }
-}
-
 const handler = async (event: ContactMessageMultipartRequest):
   Promise<ContactMessageResponse> => {
   try {
     const boundary = getMultipartBoundary(event.contentType);
 
     if (!boundary) {
-      throw new ValidationError("Invalid input data: Missing boundary.");
+      throw new ValidationError(
+        "INVALID_MULTIPART",
+        "Multipart boundary is missing.",
+      );
     }
 
     const fields: Record<string, string> = {};
@@ -124,7 +136,9 @@ const handler = async (event: ContactMessageMultipartRequest):
         if (part.isFile && part.filename) {
           if (files.length >= MAX_ATTACHMENTS) {
             throw new ValidationError(
-              `Invalid input data: Maximum ${MAX_ATTACHMENTS} files allowed.`,
+              "TOO_MANY_ATTACHMENTS",
+              `Maximum ${MAX_ATTACHMENTS} files are allowed.`,
+              { maxAttachments: MAX_ATTACHMENTS },
             );
           }
 
@@ -141,32 +155,20 @@ const handler = async (event: ContactMessageMultipartRequest):
     catch (error) {
       if (error instanceof MaxFileSizeExceededError) {
         throw new ValidationError(
-          `Invalid input data: Attachment exceeds ${MAX_ATTACHMENT_SIZE_MB} MB.`,
+          "ATTACHMENT_TOO_LARGE",
+          `Attachment exceeds ${MAX_ATTACHMENT_SIZE_MB} MB.`,
+          { maxSizeMb: MAX_ATTACHMENT_SIZE_MB },
         );
       }
 
       if (error instanceof MultipartParseError) {
-        throw new ValidationError("Invalid input data: Malformed multipart request.");
+        throw new ValidationError(
+          "INVALID_MULTIPART",
+          "Malformed multipart request.",
+        );
       }
 
       throw error;
-    }
-
-    const request = {
-      attachments: files,
-      cooperation: fields.cooperation,
-      description: fields.description,
-      email: fields.email,
-      nda: fields.nda,
-      topic: fields.topic,
-    };
-
-    const parseResult = ContactMessageRequestSchema.safeParse(request);
-
-    if (!parseResult.success) {
-      throw new ValidationError(
-        `Invalid input data: ${JSON.stringify(parseResult.error.issues)}`,
-      );
     }
 
     const {
@@ -176,42 +178,42 @@ const handler = async (event: ContactMessageMultipartRequest):
       email,
       nda,
       topic,
-    } = parseResult.data;
+    } = parseOrThrow(
+      ContactMessageRequestSchema,
+      {
+        attachments: files,
+        cooperation: fields.cooperation,
+        description: fields.description,
+        email: fields.email,
+        nda: fields.nda,
+        topic: fields.topic,
+      },
+    );
 
     const now = new Date()
       .toISOString();
     const messageId = randomUUID();
 
-    let attachmentsKeys: string[] = [];
-
-    if (attachments.length > 0) {
-      try {
-        attachmentsKeys = await Promise.all(
-          attachments.map(file => uploadAttachmentToS3(
-            file,
-            messageId,
-          )),
-        );
-      }
-      catch (error) {
-        if (error instanceof AttachmentValidationError) {
-          throw new ValidationError(`Invalid input data: ${error.message}`);
-        }
-
-        throw error;
-      }
-    }
+    const attachmentsKeys = attachments.length > 0 ?
+      await Promise.all(
+        attachments.map(file => uploadAttachmentToS3(
+          file,
+          messageId,
+        )),
+      ) :
+      [];
 
     const messageItem = {
       AttachmentsKeys: attachmentsKeys,
+      [CONTACT_MESSAGES_PARTITION_KEY]: messageId,
       Cooperation: cooperation,
       CreatedAt: now,
       Description: description,
       Email: email,
-      ExpiresAt: Math.floor(Date.now() / 1000) + CONTACT_RETENTION_SECONDS,
-      Id: messageId,
       Nda: nda,
       Topic: topic,
+      [TTL_ATTRIBUTE]: Math.floor(Date.now() / 1000) +
+        CONTACT_RETENTION_SECONDS,
       UpdatedAt: now,
     };
 
@@ -221,6 +223,36 @@ const handler = async (event: ContactMessageMultipartRequest):
     };
 
     await ddbDocClient.send(new PutCommand(putCommandParams));
+
+    await ddbDocClient.send(new PutCommand({
+      Item: {
+        Attachments: attachmentsKeys.map((s3Key, index) => ({
+          contentType: attachments[index].type || "application/octet-stream",
+          filename: sanitizeFilename(attachments[index].name),
+          id: String(index),
+          s3Key,
+          size: attachments[index].size,
+        })),
+        Bucket: s3BucketName,
+        ContactMessageId: messageId,
+        Direction: "inbound",
+        ExpiresAt: messageItem[TTL_ATTRIBUTE],
+        From: email,
+        Mailbox: INBOX_MAILBOX,
+        MessageId: messageId,
+        Metadata: {
+          cooperation,
+          nda,
+        },
+        ReceivedAt: now,
+        ReplyTo: email,
+        Source: CONTACT_FORM_SOURCE,
+        Subject: topic,
+        Text: description,
+        To: contactEmail,
+      },
+      TableName: inboundEmailTableName,
+    }));
 
     const snsMessage: ContactMessagePayload = {
       attachmentsKeys,

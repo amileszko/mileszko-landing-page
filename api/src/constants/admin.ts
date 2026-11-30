@@ -1,0 +1,3 @@
+const MAX_REPLY_LENGTH = 20_000;
+
+export { MAX_REPLY_LENGTH };

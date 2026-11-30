@@ -25,7 +25,9 @@ test(
 
       if (route.endsWith("notification")) {
         expect(html)
-          .toContain("mailto:{{ email }}");
+          .toContain("https://admin.mileszko.pl/");
+        expect(html)
+          .not.toContain("{{ email }}");
       }
     }
   },

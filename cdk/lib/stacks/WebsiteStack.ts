@@ -25,6 +25,15 @@ import { BucketDeployment, Source } from "aws-cdk-lib/aws-s3-deployment";
 import { type Construct } from "constructs";
 import path from "node:path";
 
+import {
+  NODE_DOCKER_IMAGE,
+  PNPM_VERSION,
+  RUNTIME_DOCKER_IMAGE,
+} from "../constants/build";
+import {
+  buildWebsiteContentSecurityPolicy,
+  PERMISSIONS_POLICY,
+} from "../constants/headers";
 import { HSTS_MAX_AGE_SECONDS } from "../constants/security";
 
 interface WebsiteStackProps extends StackProps {
@@ -87,21 +96,6 @@ class WebsiteStack extends Stack {
       },
     );
 
-    const cspReportOnly = [
-      "default-src 'self'",
-      "base-uri 'none'",
-      "object-src 'none'",
-      "frame-ancestors 'none'",
-      "form-action 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com",
-      "font-src 'self'",
-      `connect-src 'self' https://${props.apiDomainName} https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com`,
-      "frame-src https://www.googletagmanager.com",
-      "upgrade-insecure-requests",
-    ].join("; ");
-
     const responseHeadersPolicy = new ResponseHeadersPolicy(
       this,
       "ResponseHeadersPolicy",
@@ -111,12 +105,12 @@ class WebsiteStack extends Stack {
             {
               header: "Content-Security-Policy-Report-Only",
               override: true,
-              value: cspReportOnly,
+              value: buildWebsiteContentSecurityPolicy(props.apiDomainName),
             },
             {
               header: "Permissions-Policy",
               override: true,
-              value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+              value: PERMISSIONS_POLICY,
             },
           ],
         },
@@ -246,6 +240,9 @@ class WebsiteStack extends Stack {
                       API_URL: `https://${props.apiDomainName}`,
                       GOOGLE_TAG_MANAGER_ID: props.googleTagManagerId,
                       HOST_NAME: `https://${props.websiteDomainName}`,
+                      NODE_IMAGE: NODE_DOCKER_IMAGE,
+                      PNPM_VERSION,
+                      RUNTIME_IMAGE: RUNTIME_DOCKER_IMAGE,
                     },
                     file: "website/Dockerfile",
                   },
