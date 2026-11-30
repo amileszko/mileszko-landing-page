@@ -441,6 +441,7 @@ const start = async () => {
 
   logoutButton.hidden = false;
   await loadMessages();
+  document.body.dataset.auth = "ready";
 };
 
 replyForm.addEventListener(
@@ -468,5 +469,6 @@ try {
   await start();
 }
 catch (error) {
+  document.body.dataset.auth = "ready";
   setStatus(listStatus, error.message);
 }

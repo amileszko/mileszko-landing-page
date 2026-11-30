@@ -13,6 +13,23 @@ body {
   margin: 0;
 }
 
+.auth-status {
+  color: #525252;
+  margin: 2rem auto;
+  max-width: 32rem;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+body:not([data-auth="pending"]) .auth-status {
+  display: none;
+}
+
+body[data-auth="pending"] .topbar,
+body[data-auth="pending"] .layout {
+  display: none;
+}
+
 .topbar {
   align-items: center;
   background: #171717;
