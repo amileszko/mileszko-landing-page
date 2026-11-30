@@ -109,11 +109,6 @@ class WebsiteStack extends Stack {
         customHeadersBehavior: {
           customHeaders: [
             {
-              header: "Content-Security-Policy",
-              override: true,
-              value: buildWebsiteContentSecurityPolicy(props.apiDomainName),
-            },
-            {
               header: "Permissions-Policy",
               override: true,
               value: PERMISSIONS_POLICY,
@@ -121,6 +116,12 @@ class WebsiteStack extends Stack {
           ],
         },
         securityHeadersBehavior: {
+          contentSecurityPolicy: {
+            contentSecurityPolicy: buildWebsiteContentSecurityPolicy(
+              props.apiDomainName,
+            ),
+            override: true,
+          },
           contentTypeOptions: { override: true },
           frameOptions: {
             frameOption: HeadersFrameOption.DENY,
