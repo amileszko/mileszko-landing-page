@@ -162,7 +162,7 @@ const createContactApi = (
       deploy: true,
       deployOptions: {
         dataTraceEnabled: false,
-        loggingLevel: MethodLoggingLevel.ERROR,
+        loggingLevel: MethodLoggingLevel.OFF,
         metricsEnabled: true,
         stageName: props.stageName,
         throttlingBurstLimit: CONTACT_API_THROTTLE_BURST_LIMIT,

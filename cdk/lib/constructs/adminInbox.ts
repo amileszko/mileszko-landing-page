@@ -2,6 +2,7 @@ import { Duration, Stack } from "aws-cdk-lib";
 import { type DockerImage } from "aws-cdk-lib";
 import {
   ApiMapping,
+  type CfnStage,
   CorsHttpMethod,
   HttpApi,
   DomainName as HttpApiDomainName,
@@ -51,6 +52,8 @@ import {
   ADMIN_MESSAGES_PATH,
 } from "../constants/routes";
 import {
+  ADMIN_API_THROTTLE_BURST_LIMIT,
+  ADMIN_API_THROTTLE_RATE_LIMIT,
   ADMIN_CORS_MAX_AGE_HOURS,
   ADMIN_PASSWORD_MIN_LENGTH,
 } from "../constants/security";
@@ -212,6 +215,14 @@ const createAdminInbox = (
       },
     },
   );
+
+  if (api.defaultStage) {
+    const defaultStage = api.defaultStage.node.defaultChild as CfnStage;
+    defaultStage.defaultRouteSettings = {
+      throttlingBurstLimit: ADMIN_API_THROTTLE_BURST_LIMIT,
+      throttlingRateLimit: ADMIN_API_THROTTLE_RATE_LIMIT,
+    };
+  }
 
   api.addRoutes({
     integration,

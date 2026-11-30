@@ -85,11 +85,38 @@ const getRawEmail = async (key: string): Promise<Buffer> => {
   );
 };
 
+const isFailedVerdict = (value: unknown): boolean => {
+  if (typeof value === "string") {
+    return value.toUpperCase() === "FAIL";
+  }
+
+  if (Array.isArray(value)) {
+    return value.some(item => typeof item === "string" &&
+      item.toUpperCase() === "FAIL");
+  }
+
+  return false;
+};
+
+const hasFailedVerdict = (parsed: ParsedMail): boolean => {
+  const verdicts = [
+    parsed.headers.get("x-ses-spam-verdict"),
+    parsed.headers.get("x-ses-virus-verdict"),
+  ];
+
+  return verdicts.some(verdict => isFailedVerdict(verdict));
+};
+
 const storeInboundEmail = async (
   rawEmail: Buffer,
   key: string,
 ): Promise<void> => {
   const parsed: ParsedMail = await simpleParser(rawEmail);
+
+  if (hasFailedVerdict(parsed)) {
+    return;
+  }
+
   const recipients = getRecipientAddresses(parsed);
   const parsedMessageId = parsed.messageId
     ?.replaceAll(
