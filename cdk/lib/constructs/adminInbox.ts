@@ -138,7 +138,7 @@ const createAdminInbox = (
         ADMIN_CORS_ORIGIN: `https://${props.adminWebsiteDomainName}`,
         ADMIN_REDIRECT_URI: adminRedirectUri,
         COGNITO_CLIENT_ID: userPoolClient.userPoolClientId,
-        COGNITO_DOMAIN: `https://${userPoolDomain.domainName}`,
+        COGNITO_DOMAIN: userPoolDomain.baseUrl(),
         CONTACT_MESSAGES_TABLE_NAME: props.contactMessagesTable.tableName,
         INBOUND_EMAIL_BUCKET_NAME: props.storage.inboundEmailBucket.bucketName,
         INBOUND_EMAIL_TABLE_NAME: props.storage.inboundEmailsTable.tableName,
