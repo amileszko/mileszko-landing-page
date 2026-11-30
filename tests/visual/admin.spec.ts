@@ -162,3 +162,38 @@ test(
       .toHaveText("Opis projektu.");
   },
 );
+
+test(
+  "admin hides the authenticated shell until messages resolve",
+  async ({ page }) => {
+    await mockAdminApi(page);
+    await page.route(
+      "https://api.admin.mileszko.pl/admin/messages",
+      async (route) => {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        await route.fulfill({
+          body: JSON.stringify({ messages: [] }),
+          contentType: "application/json",
+          headers: corsHeaders,
+          status: 200,
+        });
+      },
+    );
+
+    await page.goto("http://127.0.0.1:4174/");
+
+    await expect(page.locator("#auth-status"))
+      .toBeVisible();
+    await expect(page.locator(".topbar"))
+      .toBeHidden();
+    await expect(page.locator(".layout"))
+      .toBeHidden();
+
+    await expect(page.getByText("Brak wiadomości."))
+      .toBeVisible();
+    await expect(page.locator(".topbar"))
+      .toBeVisible();
+    await expect(page.locator("#auth-status"))
+      .toBeHidden();
+  },
+);
