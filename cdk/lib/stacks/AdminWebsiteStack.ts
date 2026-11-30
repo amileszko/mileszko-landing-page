@@ -74,13 +74,6 @@ class AdminWebsiteStack extends Stack {
               value: CACHE_CONTROL_NO_STORE,
             },
             {
-              header: "Content-Security-Policy",
-              override: true,
-              value: buildAdminContentSecurityPolicy(
-                props.adminApiDomainName,
-              ),
-            },
-            {
               header: "Permissions-Policy",
               override: true,
               value: PERMISSIONS_POLICY,
@@ -93,6 +86,12 @@ class AdminWebsiteStack extends Stack {
           ],
         },
         securityHeadersBehavior: {
+          contentSecurityPolicy: {
+            contentSecurityPolicy: buildAdminContentSecurityPolicy(
+              props.adminApiDomainName,
+            ),
+            override: true,
+          },
           contentTypeOptions: { override: true },
           frameOptions: {
             frameOption: HeadersFrameOption.DENY,
