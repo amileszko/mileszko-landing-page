@@ -59,6 +59,7 @@ export class ApiStack extends Stack {
         contactEmailConfigurationSet: messaging.contactEmailConfigurationSet,
         contactMessagesAttachmentsBucket:
           storage.contactMessagesAttachmentsBucket,
+        contactMessagesKey: messaging.contactMessagesKey,
         contactMessagesTable: storage.contactMessagesTable,
         contactMessagesTopic: messaging.contactMessagesTopic,
         contactName: props.contactName,

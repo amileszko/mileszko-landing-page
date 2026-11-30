@@ -20,7 +20,11 @@ import {
   RecordTarget,
 } from "aws-cdk-lib/aws-route53";
 import { CloudFrontTarget } from "aws-cdk-lib/aws-route53-targets";
-import { Bucket, BucketAccessControl } from "aws-cdk-lib/aws-s3";
+import {
+  BlockPublicAccess,
+  Bucket,
+  BucketAccessControl,
+} from "aws-cdk-lib/aws-s3";
 import { BucketDeployment, Source } from "aws-cdk-lib/aws-s3-deployment";
 import { type Construct } from "constructs";
 import path from "node:path";
@@ -62,6 +66,8 @@ class WebsiteStack extends Stack {
       "DeployBucket",
       {
         accessControl: BucketAccessControl.PRIVATE,
+        blockPublicAccess: BlockPublicAccess.BLOCK_ALL,
+        enforceSSL: true,
         removalPolicy: RemovalPolicy.RETAIN,
       },
     );

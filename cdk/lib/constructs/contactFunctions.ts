@@ -1,6 +1,7 @@
 import { DockerImage, Duration, Stack } from "aws-cdk-lib";
 import { type Table } from "aws-cdk-lib/aws-dynamodb";
 import { Effect, PolicyStatement } from "aws-cdk-lib/aws-iam";
+import { type Key } from "aws-cdk-lib/aws-kms";
 import {
   Architecture,
   AssetCode,
@@ -28,6 +29,7 @@ const createContactFunctions = (
     contactEmail: string
     contactEmailConfigurationSet: ConfigurationSet
     contactMessagesAttachmentsBucket: Bucket
+    contactMessagesKey: Key
     contactMessagesTable: Table
     contactMessagesTopic: Topic
     contactName: string
@@ -129,6 +131,11 @@ const createContactFunctions = (
   props.contactMessagesTable.grantReadWriteData(contactMessageHandler);
   props.inboundEmailsTable.grantReadWriteData(contactMessageHandler);
   props.contactMessagesTopic.grantPublish(contactMessageHandler);
+  props.contactMessagesKey.grantEncryptDecrypt(contactMessageHandler);
+  props.contactMessagesKey.grantDecrypt(contactMessageDeliveredEmailHandler);
+  props.contactMessagesKey.grantDecrypt(
+    contactMessageNotificationEmailHandler,
+  );
 
   const stack = Stack.of(scope);
   const sesIdentityArn = `arn:aws:ses:${stack.region}:${stack.account}:identity/${props.mailDomainName}`;

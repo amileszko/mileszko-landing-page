@@ -1,3 +1,6 @@
+import { RemovalPolicy, Stack } from "aws-cdk-lib";
+import { PolicyStatement, ServicePrincipal } from "aws-cdk-lib/aws-iam";
+import { Key } from "aws-cdk-lib/aws-kms";
 import {
   ConfigurationSet,
   ConfigurationSetTlsPolicy,
@@ -12,9 +15,35 @@ const createContactMessaging = (
     notificationRecipientEmail: string
   },
 ) => {
+  const contactMessagesKey = new Key(
+    scope,
+    "ContactMessagesKey",
+    {
+      enableKeyRotation: true,
+      removalPolicy: RemovalPolicy.RETAIN,
+    },
+  );
+
   const contactMessagesTopic = new Topic(
     scope,
     "ContactMessagesTopic",
+    { masterKey: contactMessagesKey },
+  );
+
+  contactMessagesKey.addToResourcePolicy(
+    new PolicyStatement({
+      actions: [
+        "kms:Decrypt",
+        "kms:GenerateDataKey*",
+      ],
+      conditions: {
+        StringEquals: {
+          "kms:ViaService": `sns.${Stack.of(scope).region}.amazonaws.com`,
+        },
+      },
+      principals: [new ServicePrincipal("sns.amazonaws.com")],
+      resources: ["*"],
+    }),
   );
 
   const contactEmailConfigurationSet = new ConfigurationSet(
@@ -40,6 +69,7 @@ const createContactMessaging = (
   return {
     alarmTopic,
     contactEmailConfigurationSet,
+    contactMessagesKey,
     contactMessagesTopic,
   };
 };
