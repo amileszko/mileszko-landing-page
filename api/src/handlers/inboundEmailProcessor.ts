@@ -1,4 +1,5 @@
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { DecryptCommand, KMSClient } from "@aws-sdk/client-kms";
 import {
   GetObjectCommand,
   PutObjectCommand,
@@ -14,6 +15,7 @@ import {
   INBOUND_ATTACHMENTS_PREFIX,
   INBOUND_EMAIL_PREFIX,
   INBOUND_EMAIL_RETENTION_SECONDS,
+  INBOUND_EMAIL_SETUP_NOTIFICATION_KEY,
   MAX_INBOUND_TEXT_LENGTH,
   MAX_MESSAGE_ID_LENGTH,
 } from "../constants/inboundEmail";
@@ -28,6 +30,7 @@ import {
   sanitizeAttachmentFilename,
   toPlainText,
 } from "../utils/inboundEmail";
+import { decryptSesEmail } from "../utils/sesEmailEncryption";
 
 const region =
   process.env.AWS_REGION ??
@@ -46,6 +49,7 @@ const tableName =
   })();
 
 const s3Client = new S3Client({ region });
+const kmsClient = new KMSClient({ region });
 const dynamoDbClient = new DynamoDBClient({ region });
 const dynamoDb = DynamoDBDocument.from(dynamoDbClient);
 
@@ -59,7 +63,26 @@ const getRawEmail = async (key: string): Promise<Buffer> => {
     throw new Error(`Inbound email object ${key} has no body.`);
   }
 
-  return Buffer.from(await response.Body.transformToByteArray());
+  const body = Buffer.from(await response.Body.transformToByteArray());
+
+  return decryptSesEmail(
+    body,
+    response.Metadata ?? {},
+    {
+      decryptDataKey: async (ciphertext, encryptionContext) => {
+        const result = await kmsClient.send(new DecryptCommand({
+          CiphertextBlob: ciphertext,
+          EncryptionContext: encryptionContext,
+        }));
+
+        if (!result.Plaintext) {
+          throw new Error("SES email data key decryption returned no key.");
+        }
+
+        return Buffer.from(result.Plaintext);
+      },
+    },
+  );
 };
 
 const storeInboundEmail = async (
@@ -143,7 +166,10 @@ export const handler = async (event: S3Event): Promise<void> => {
       " ",
     ));
 
-    if (!key.startsWith(INBOUND_EMAIL_PREFIX)) {
+    if (
+      key === INBOUND_EMAIL_SETUP_NOTIFICATION_KEY ||
+      !key.startsWith(INBOUND_EMAIL_PREFIX)
+    ) {
       continue;
     }
 
