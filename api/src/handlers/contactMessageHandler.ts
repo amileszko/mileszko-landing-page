@@ -99,6 +99,7 @@ const uploadAttachmentToS3 = async (
 interface ContactMessageMultipartRequest {
   body: string
   contentType: string
+  requestId?: string
 }
 
 class InternalError extends Error {
@@ -275,7 +276,7 @@ const handler = async (event: ContactMessageMultipartRequest):
   }
   catch (error) {
     if (error instanceof ValidationError) {
-      throw error;
+      throw error.withRequestId(event.requestId);
     }
 
     console.error(
