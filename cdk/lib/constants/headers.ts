@@ -37,7 +37,6 @@ const buildWebsiteContentSecurityPolicy = (
   "font-src 'self'",
   `connect-src 'self' https://${apiDomainName} https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com`,
   "frame-src https://www.googletagmanager.com",
-  "upgrade-insecure-requests",
 ].join("; ");
 
 export {
