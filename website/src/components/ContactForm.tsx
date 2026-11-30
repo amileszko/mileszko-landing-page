@@ -15,6 +15,7 @@ import {
   MAX_TOPIC_LENGTH,
 } from "../constants/contact";
 import { useSendContactMessageMutation } from "../features/contact/api";
+import { trackEvent } from "../utils/gtmUtils";
 import { AlertDescription } from "./Alert/AlertDescription";
 import { AnimatedAlert } from "./Alert/AnimatedAlert";
 import {
@@ -211,6 +212,7 @@ const ContactForm = () => {
           {
             onSuccess: (data) => {
               if (data.messageDelivered) {
+                trackEvent("generate_lead");
                 setSuccess(t("contact:sections.brief.status.success"));
               }
               else {

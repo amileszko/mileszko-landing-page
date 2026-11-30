@@ -1,0 +1,56 @@
+{
+  "browserTitle": "Skrzynka kontaktowa | admin.mileszko.pl",
+  "cooperationLabel": "Model współpracy",
+  "cooperationValues": {
+    "AUDIT": "Audyt architektury / kosztów (FinOps)",
+    "MENTORING": "Mentoring Tech/CTO/AI",
+    "MVP": "MVP Sprint",
+    "OTHER": "Inny / jeszcze nie wiem",
+    "REFACTORING": "Refaktoryzacja"
+  },
+  "deleteConfirm": "Usunąć tę wiadomość i jej załączniki?",
+  "deleted": "Wiadomość została usunięta.",
+  "deleteMessage": "Usuń wiadomość",
+  "deleting": "Usuwanie…",
+  "detailsHeading": "Szczegóły wiadomości",
+  "direction": {
+    "inbound": "Odebrana",
+    "outbound": "Wysłana"
+  },
+  "errors": {
+    "MESSAGE_ID_REQUIRED": "Identyfikator wiadomości jest wymagany.",
+    "MESSAGE_NOT_FOUND": "Nie znaleziono wiadomości.",
+    "METHOD_NOT_ALLOWED": "Metoda niedozwolona.",
+    "NO_REPLY_ADDRESS": "Pierwotna wiadomość nie zawiera adresu do odpowiedzi.",
+    "NOT_FOUND": "Nie znaleziono.",
+    "ONLY_INBOUND_REPLY": "Można odpowiadać tylko na odebrane wiadomości.",
+    "REPLY_INVALID": "Treść odpowiedzi jest wymagana i może mieć maksymalnie {{maxLength}} znaków."
+  },
+  "header": "Skrzynka kontaktowa",
+  "loading": "Ładowanie…",
+  "loginConfigError": "Nie udało się pobrać konfiguracji logowania.",
+  "loginFailed": "Logowanie nie powiodło się.",
+  "loginVerifierMissing": "Brak danych do weryfikacji logowania. Spróbuj zalogować się ponownie.",
+  "logout": "Wyloguj się",
+  "messagesHeading": "Wiadomości",
+  "metadata": {
+    "date": "Data",
+    "direction": "Kierunek",
+    "from": "Od",
+    "subject": "Temat",
+    "to": "Do"
+  },
+  "ndaLabel": "Dane do NDA",
+  "noMessages": "Brak wiadomości.",
+  "noSubject": "(bez tematu)",
+  "noText": "(brak treści tekstowej)",
+  "operationFailed": "Operacja nie powiodła się.",
+  "refresh": "Odśwież",
+  "replyEmpty": "Wpisz treść odpowiedzi.",
+  "replyLabel": "Odpowiedź",
+  "replySending": "Wysyłanie…",
+  "replySent": "Odpowiedź została wysłana.",
+  "selectMessage": "Wybierz wiadomość z listy.",
+  "sendReply": "Wyślij odpowiedź",
+  "sessionExpired": "Sesja wygasła. Zaloguj się ponownie."
+}

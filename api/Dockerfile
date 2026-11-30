@@ -1,10 +1,16 @@
-FROM public.ecr.aws/docker/library/node:26-alpine AS builder
+ARG NODE_IMAGE=public.ecr.aws/docker/library/node:26-alpine
+ARG PNPM_VERSION=12.24.0
+ARG RUNTIME_IMAGE=public.ecr.aws/docker/library/alpine:3.22
+
+FROM ${NODE_IMAGE} AS builder
+
+ARG PNPM_VERSION
 
 ENV NODE_ENV=production
 
 WORKDIR /app
 
-RUN npm install -g pnpm@12.24.0
+RUN npm install -g pnpm@${PNPM_VERSION}
 
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json turbo.json ./
 COPY api/package.json ./api/
@@ -15,7 +21,7 @@ COPY api ./api
 
 RUN pnpm --filter @mileszko-landing-page/api build
 
-FROM public.ecr.aws/docker/library/alpine:3.22
+FROM ${RUNTIME_IMAGE}
 
 RUN addgroup -g 1000 -S app && \
     adduser -S -u 1000 -G app app

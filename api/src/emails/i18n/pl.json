@@ -1,0 +1,43 @@
+{
+  "delivered": {
+    "attachmentsText": "Masz dodatkowe materiały? Doślij je — każda informacja pomaga przygotować precyzyjny plan.",
+    "footerHelpLink": "LinkedIn.",
+    "footerHelpPrefix": "💡 W razie pytań lub wątpliwości odpisz na tę wiadomość albo napisz do mnie na",
+    "heading": "📬 Twoja wiadomość dotarła — czas na konkrety",
+    "intro": "Twój temat jest już u mnie. W ciągu 24 godzin odezwę się z roadmapą, propozycją działania lub diagnozą, jeśli sprawa wykracza poza mój zakres. Nie tracisz czasu — zawsze dostajesz jasną informację, na czym stoisz.",
+    "ndaText": "Potrzebujesz NDA? Prześlij dane lub szablon — podpiszę umowę, zanim przejdziemy do szczegółów.",
+    "nextStepsHeading": "🚀 Co możesz zrobić teraz?",
+    "plainTextTitle": "🚦 Szybka analiza i jasny plan w 24 h — dziękuję za kontakt",
+    "preview": "Twoja wiadomość już do mnie dotarła. Sprawdzam, jak mogę Ci pomóc, i odpowiem tak szybko, jak to możliwe.",
+    "scheduleLink": "Umów krótką rozmowę",
+    "schedulePrefix": "Chcesz przyspieszyć?",
+    "scheduleSuffix": "— wspólnie sprawdzimy, w którym kierunku najlepiej pójść.",
+    "signature": "Amadeusz Mileszko",
+    "signOff": "Pozdrawiam",
+    "subject": "🚦 Szybka analiza i jasny plan w 24 h — dziękuję za kontakt"
+  },
+  "legal": {
+    "company": "Administratorem danych osobowych jest Amadeusz Mileszko z siedzibą przy ul. Augustyna Szamarzewskiego 21/lok. 2, 60-514 Poznań, NIP 2810095737.",
+    "privacyPolicyLinkLabel": "polityce prywatności.",
+    "privacyPolicyPrefix": "Więcej informacji na temat przetwarzania danych osobowych znajdziesz w mojej"
+  },
+  "notification": {
+    "body": "W panelu administracyjnym czeka nowe zgłoszenie. Ze względu na ochronę prywatności ta wiadomość nie zawiera jego treści ani danych kontaktowych.",
+    "footerMessage": "To wiadomość systemowa. Pełna treść zgłoszenia i załączniki są dostępne wyłącznie w chronionym panelu administracyjnym.",
+    "heading": "📋 Nowe zgłoszenie w skrzynce kontaktowej",
+    "kicker": "Powiadomienie systemowe",
+    "link": "Otwórz skrzynkę kontaktową",
+    "plainTextTitle": "🚨 Nowe zgłoszenie w skrzynce kontaktowej — sprawdź szczegóły",
+    "preview": "Nowe zgłoszenie w skrzynce kontaktowej. Otwórz panel, aby zobaczyć szczegóły.",
+    "subject": "🚨 Nowe zgłoszenie w skrzynce kontaktowej"
+  },
+  "paths": {
+    "adminInbox": "https://admin.mileszko.pl/",
+    "calendar": "https://cal.com/amadeusz-mileszko",
+    "linkedin": "https://www.linkedin.com/in/amadeusz-mileszko",
+    "privacyPolicy": "https://mileszko.pl/polityki/polityka-prywatnosci"
+  },
+  "reply": {
+    "subjectFallback": "Wiadomość"
+  }
+}

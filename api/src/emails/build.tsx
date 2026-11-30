@@ -1,8 +1,10 @@
 import { render } from "@react-email/render";
+import { type HtmlToTextOptions } from "html-to-text";
 import fs from "node:fs";
 import path from "node:path";
 import { type ReactElement } from "react";
 
+import { emailI18n } from "./i18n/config";
 import {
   ContactMessageDeliveredEmail,
 } from "./messages/ContactMessageDeliveredEmail";
@@ -22,13 +24,13 @@ const emails: EmailBuild[] = [
     component: <ContactMessageDeliveredEmail />,
     directory: "dist/contactMessageDeliveredEmailHandler/templates",
     name: "contact-message-delivered",
-    title: "🚦 Szybka analiza i jasny plan w 24h — dziękuję za kontakt",
+    title: emailI18n.t("delivered.plainTextTitle"),
   },
   {
     component: <ContactMessageNotificationEmail />,
     directory: "dist/contactMessageNotificationEmailHandler/templates",
     name: "contact-message-notification",
-    title: "🚨 Nowa wiadomość z formularza — sprawdź szczegóły",
+    title: emailI18n.t("notification.plainTextTitle"),
   },
 ];
 
@@ -48,7 +50,7 @@ const plainTextOptions = {
       selector: "a",
     },
   ],
-};
+} satisfies HtmlToTextOptions;
 
 const buildEmail = async ({
   component,

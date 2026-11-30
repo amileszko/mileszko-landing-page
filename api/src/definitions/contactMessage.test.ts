@@ -6,6 +6,7 @@ import {
   MAX_EMAIL_LENGTH,
   MAX_TOPIC_LENGTH,
 } from "../constants/contact";
+import { PUBLIC_VALIDATION_ERROR_CODES } from "../constants/contactErrorCodes";
 import { ContactMessageRequestSchema } from "./contactMessage";
 
 const validRequest = {
@@ -166,6 +167,24 @@ describe(
 
         expect(result.success)
           .toBe(false);
+      },
+    );
+    it(
+      "defines a known public error code for every field",
+      () => {
+        const fields = [
+          ContactMessageRequestSchema.shape.attachments,
+          ContactMessageRequestSchema.shape.cooperation,
+          ContactMessageRequestSchema.shape.description,
+          ContactMessageRequestSchema.shape.email,
+          ContactMessageRequestSchema.shape.nda,
+          ContactMessageRequestSchema.shape.topic,
+        ];
+
+        for (const field of fields) {
+          expect(PUBLIC_VALIDATION_ERROR_CODES)
+            .toContain(field.meta()?.errorCode);
+        }
       },
     );
   },

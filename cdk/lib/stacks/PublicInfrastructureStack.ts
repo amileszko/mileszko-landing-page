@@ -2,18 +2,29 @@ import { Stack, type StackProps } from "aws-cdk-lib";
 import {
   CaaRecord,
   CaaTag,
+  CnameRecord,
   type IHostedZone,
+  MxRecord,
   PublicHostedZone,
   TxtRecord,
 } from "aws-cdk-lib/aws-route53";
 import { EmailIdentity, Identity } from "aws-cdk-lib/aws-ses";
 import { type Construct } from "constructs";
 
+import {
+  buildBusinessDmarcRecord,
+  buildRootDmarcRecord,
+  ICLOUD_SPF_RECORD,
+  SES_SPF_RECORD,
+} from "../constants/emailPolicy";
+
 interface PublicInfrastructureStackProps extends StackProps {
+  businessMailDomainName: string
+  customMailFromSubdomain: string
   rootDomainName: string
 }
 
-export class PublicInfrastructureStack extends Stack {
+class PublicInfrastructureStack extends Stack {
   public readonly hostedZone: IHostedZone;
 
   constructor(
@@ -36,12 +47,86 @@ export class PublicInfrastructureStack extends Stack {
       { zoneName: props.rootDomainName },
     );
 
-    new EmailIdentity(
+    const businessMailIdentity = new EmailIdentity(
       this,
-      "EmailIdentity",
+      "BusinessEmailIdentity",
       {
-        identity: Identity.publicHostedZone(this.hostedZone),
-        mailFromDomain: `mail.${props.rootDomainName}`,
+        identity: Identity.domain(props.businessMailDomainName),
+        mailFromDomain: `${props.customMailFromSubdomain}.${props.businessMailDomainName}`,
+      },
+    );
+
+    for (const [index, record] of businessMailIdentity.dkimRecords.entries()) {
+      new CnameRecord(
+        this,
+        `BusinessDkimRecord${index}`,
+        {
+          domainName: record.value,
+          recordName: `${record.name}.`,
+          zone: this.hostedZone,
+        },
+      );
+    }
+
+    new MxRecord(
+      this,
+      "BusinessInboundMxRecord",
+      {
+        recordName: props.businessMailDomainName,
+        values: [
+          {
+            hostName: `inbound-smtp.${this.region}.amazonaws.com.`,
+            priority: 10,
+          },
+        ],
+        zone: this.hostedZone,
+      },
+    );
+
+    new TxtRecord(
+      this,
+      "BusinessSpfRecord",
+      {
+        recordName: props.businessMailDomainName,
+        values: [SES_SPF_RECORD],
+        zone: this.hostedZone,
+      },
+    );
+
+    new MxRecord(
+      this,
+      "BusinessMailFromMxRecord",
+      {
+        recordName: `${props.customMailFromSubdomain}.${props.businessMailDomainName}`,
+        values: [
+          {
+            hostName: `feedback-smtp.${this.region}.amazonses.com.`,
+            priority: 10,
+          },
+        ],
+        zone: this.hostedZone,
+      },
+    );
+
+    new TxtRecord(
+      this,
+      "BusinessMailFromSpfRecord",
+      {
+        recordName: `${props.customMailFromSubdomain}.${props.businessMailDomainName}`,
+        values: [SES_SPF_RECORD],
+        zone: this.hostedZone,
+      },
+    );
+
+    new TxtRecord(
+      this,
+      "BusinessDmarcRecord",
+      {
+        recordName: `_dmarc.${props.businessMailDomainName}`,
+        values: [
+          buildBusinessDmarcRecord(props.businessMailDomainName),
+        ],
+        zone: this.hostedZone,
       },
     );
 
@@ -49,18 +134,10 @@ export class PublicInfrastructureStack extends Stack {
       this,
       "DmarcRecord",
       {
-        recordName: "_dmarc." + props.rootDomainName,
-        values: [`v=DMARC1; p=none; rua=mailto:dmarc-reports@${props.rootDomainName}; ruf=mailto:dmarc-failures@${props.rootDomainName}; fo=1; adkim=r; aspf=r; pct=100; rf=afrf; ri=86400`],
-        zone: this.hostedZone,
-      },
-    );
-
-    new TxtRecord(
-      this,
-      "MailFromSpfRecord",
-      {
-        recordName: "mail",
-        values: ["v=spf1 include:amazonses.com ~all"],
+        recordName: `_dmarc.${props.rootDomainName}`,
+        values: [
+          buildRootDmarcRecord(props.businessMailDomainName),
+        ],
         zone: this.hostedZone,
       },
     );
@@ -69,7 +146,7 @@ export class PublicInfrastructureStack extends Stack {
       this,
       "SpfRecord",
       {
-        values: ["v=spf1 include:amazonses.com include:icloud.com ~all"],
+        values: [ICLOUD_SPF_RECORD],
         zone: this.hostedZone,
       },
     );
@@ -90,3 +167,5 @@ export class PublicInfrastructureStack extends Stack {
     );
   }
 }
+
+export { PublicInfrastructureStack };

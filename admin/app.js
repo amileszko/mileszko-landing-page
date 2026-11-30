@@ -1,0 +1,472 @@
+const RUNTIME_CONFIG = globalThis.ADMIN_CONFIG;
+
+if (!RUNTIME_CONFIG) {
+  throw new Error("ADMIN_CONFIG is not configured.");
+}
+
+const API_BASE = RUNTIME_CONFIG.apiBase;
+const ROUTES = RUNTIME_CONFIG.routes;
+
+if (
+  !ROUTES ||
+  typeof API_BASE !== "string" ||
+  API_BASE.length === 0
+) {
+  throw new Error("ADMIN_CONFIG is invalid.");
+}
+
+const messagePath = messageId =>
+  ROUTES.message.replace(
+    "{messageId}",
+    () => encodeURIComponent(messageId),
+  );
+const replyPath = messageId =>
+  ROUTES.reply.replace(
+    "{messageId}",
+    () => encodeURIComponent(messageId),
+  );
+
+const COPY_URL = "/copy.pl.json";
+const TOKEN_KEY = "mileszko_admin_access_token";
+const VERIFIER_KEY = "mileszko_admin_code_verifier";
+
+const listStatus = document.querySelector("#list-status");
+const detailStatus = document.querySelector("#detail-status");
+const actionStatus = document.querySelector("#action-status");
+const messageList = document.querySelector("#message-list");
+const messageDetail = document.querySelector("#message-detail");
+const messageMetadata = document.querySelector("#message-metadata");
+const messageBody = document.querySelector("#message-body");
+const messageAttachments = document.querySelector("#message-attachments");
+const replyForm = document.querySelector("#reply-form");
+const replyText = document.querySelector("#reply-text");
+const logoutButton = document.querySelector("#logout");
+
+let adminCopy;
+let config;
+let selectedMessageId;
+let accessToken = sessionStorage.getItem(TOKEN_KEY);
+
+const setStatus = (element, message) => {
+  element.textContent = message;
+};
+
+const loadCopy = async () => {
+  const response = await fetch(COPY_URL);
+
+  if (!response.ok) {
+    throw new Error(`Copy request failed with status ${response.status}.`);
+  }
+
+  const copy = await response.json();
+
+  if (!copy || typeof copy !== "object") {
+    throw new Error("Invalid copy file format.");
+  }
+
+  return copy;
+};
+
+const applyCopy = () => {
+  for (const element of document.querySelectorAll("[data-copy]")) {
+    const copyKey = element.dataset.copy;
+    const value = adminCopy[copyKey];
+
+    if (value) {
+      element.textContent = value;
+    }
+  }
+};
+
+const base64Url = bytes => btoa(String.fromCodePoint(...bytes))
+  .replaceAll("+", "-")
+  .replaceAll("/", "_")
+  .replaceAll("=", "");
+
+const createVerifier = () => {
+  const bytes = new Uint8Array(64);
+  crypto.getRandomValues(bytes);
+
+  return base64Url(bytes);
+};
+
+const createChallenge = async (verifier) => {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder()
+      .encode(verifier),
+  );
+
+  return base64Url(new Uint8Array(digest));
+};
+
+const loadConfig = async () => {
+  const response = await fetch(`${API_BASE}${ROUTES.config}`);
+
+  if (!response.ok) {
+    throw new Error(adminCopy.loginConfigError);
+  }
+
+  return response.json();
+};
+
+const redirectToLogin = async () => {
+  const verifier = createVerifier();
+  const challenge = await createChallenge(verifier);
+  const redirectUri = `${location.origin}/`;
+
+  sessionStorage.setItem(VERIFIER_KEY, verifier);
+
+  const params = new URLSearchParams({
+    client_id: config.clientId,
+    code_challenge: challenge,
+    code_challenge_method: "S256",
+    redirect_uri: redirectUri,
+    response_type: "code",
+    scope: "openid email",
+  });
+
+  location.assign(`${config.cognitoDomain}/oauth2/authorize?${params.toString()}`);
+};
+
+const exchangeCode = async (code) => {
+  const verifier = sessionStorage.getItem(VERIFIER_KEY);
+
+  if (!verifier) {
+    throw new Error(adminCopy.loginVerifierMissing);
+  }
+
+  const body = new URLSearchParams({
+    client_id: config.clientId,
+    code,
+    code_verifier: verifier,
+    grant_type: "authorization_code",
+    redirect_uri: `${location.origin}/`,
+  });
+  const response = await fetch(`${config.cognitoDomain}/oauth2/token`, {
+    body,
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    method: "POST",
+  });
+
+  if (!response.ok) {
+    throw new Error(adminCopy.loginFailed);
+  }
+
+  const tokens = await response.json();
+
+  sessionStorage.removeItem(VERIFIER_KEY);
+  sessionStorage.setItem(TOKEN_KEY, tokens.id_token);
+  accessToken = tokens.id_token;
+  history.replaceState({}, "", "/");
+};
+
+const formatCopyValue = value =>
+  typeof value === "number" ?
+    value.toLocaleString("pl-PL") :
+    String(value);
+
+const interpolateCopy = (template, values = {}) =>
+  template.replaceAll(
+    /\{\{(\w+)\}\}/g,
+    (match, key) =>
+      Object.hasOwn(
+        values,
+        key,
+      ) ?
+        formatCopyValue(values[key]) :
+        match,
+  );
+
+const readErrorMessage = async (response) => {
+  try {
+    const error = await response.json();
+    const code = typeof error.code === "string" ? error.code : "";
+    const message = adminCopy.errors?.[code] ?? adminCopy.operationFailed;
+
+    return interpolateCopy(
+      message,
+      error.details ?? {},
+    );
+  }
+  catch {
+    return adminCopy.operationFailed;
+  }
+};
+
+const apiFetch = async (path, options = {}) => {
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers: {
+      ...options.headers,
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+
+  if (response.status === 401) {
+    sessionStorage.removeItem(TOKEN_KEY);
+    await redirectToLogin();
+
+    throw new Error(adminCopy.sessionExpired);
+  }
+
+  if (!response.ok) {
+    throw new Error(await readErrorMessage(response));
+  }
+
+  return response.json();
+};
+
+const formatDate = (value) => {
+  const date = new Date(value);
+
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString("pl-PL");
+};
+
+const clearChildren = (element) => {
+  element.replaceChildren();
+};
+
+const renderMetadata = (message) => {
+  clearChildren(messageMetadata);
+
+  const fields = [
+    [
+      adminCopy.metadata.direction,
+      message.Direction === "outbound" ?
+        adminCopy.direction.outbound :
+        adminCopy.direction.inbound,
+    ],
+    [adminCopy.metadata.from, message.From],
+    [adminCopy.metadata.to, message.To],
+    [adminCopy.metadata.subject, message.Subject || adminCopy.noSubject],
+  ];
+
+  const metadata = message.Metadata ?? {
+    cooperation: message.Cooperation,
+    nda: message.Nda,
+  };
+
+  if (metadata.cooperation) {
+    fields.push([
+      adminCopy.cooperationLabel,
+      adminCopy.cooperationValues[metadata.cooperation] ?? metadata.cooperation,
+    ]);
+  }
+
+  if (metadata.nda) {
+    fields.push([adminCopy.ndaLabel, metadata.nda]);
+  }
+
+  fields.push([adminCopy.metadata.date, formatDate(message.ReceivedAt)]);
+
+  for (const [label, value] of fields) {
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+
+    term.textContent = label;
+    description.textContent = value;
+    messageMetadata.append(term, description);
+  }
+};
+
+const renderAttachments = (attachments) => {
+  clearChildren(messageAttachments);
+
+  for (const attachment of attachments) {
+    const link = document.createElement("a");
+
+    link.href = attachment.url;
+    link.rel = "noopener noreferrer";
+    link.target = "_blank";
+    link.textContent = attachment.filename;
+    messageAttachments.append(link);
+  }
+};
+
+const openMessage = async (messageId) => {
+  selectedMessageId = messageId;
+  setStatus(detailStatus, adminCopy.loading);
+  messageDetail.hidden = true;
+
+  try {
+    const result = await apiFetch(messagePath(messageId));
+
+    renderMetadata(result.message);
+    messageBody.textContent = result.message.Text || adminCopy.noText;
+    renderAttachments(result.attachments);
+    replyForm.hidden = result.message.Direction === "outbound";
+    messageDetail.hidden = false;
+    setStatus(detailStatus, "");
+    setStatus(actionStatus, "");
+  }
+  catch (error) {
+    setStatus(detailStatus, error.message);
+  }
+};
+
+const renderMessages = (messages) => {
+  clearChildren(messageList);
+
+  if (messages.length === 0) {
+    setStatus(listStatus, adminCopy.noMessages);
+    return;
+  }
+
+  setStatus(listStatus, "");
+
+  for (const message of messages) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    const subject = document.createElement("strong");
+    const meta = document.createElement("small");
+
+    button.type = "button";
+    button.dataset.messageId = message.MessageId;
+    button.setAttribute(
+      "aria-current",
+      message.MessageId === selectedMessageId ? "true" : "false",
+    );
+    subject.textContent = message.Subject || adminCopy.noSubject;
+    meta.textContent = `${formatDate(message.ReceivedAt)} · ${message.From}`;
+    button.append(subject, meta);
+    button.addEventListener(
+      "click",
+      () => {
+        openMessage(message.MessageId);
+      },
+    );
+    item.append(button);
+    messageList.append(item);
+  }
+};
+
+const loadMessages = async () => {
+  setStatus(listStatus, adminCopy.loading);
+
+  try {
+    const result = await apiFetch(ROUTES.messages);
+
+    renderMessages(result.messages);
+  }
+  catch (error) {
+    setStatus(listStatus, error.message);
+  }
+};
+
+const sendReply = async (event) => {
+  event.preventDefault();
+
+  if (!selectedMessageId) {
+    return;
+  }
+
+  const text = replyText.value.trim();
+
+  if (!text) {
+    setStatus(actionStatus, adminCopy.replyEmpty);
+    return;
+  }
+
+  setStatus(actionStatus, adminCopy.replySending);
+
+  try {
+    await apiFetch(replyPath(selectedMessageId), {
+      body: JSON.stringify({ text }),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    });
+    replyText.value = "";
+    setStatus(actionStatus, adminCopy.replySent);
+    await loadMessages();
+  }
+  catch (error) {
+    setStatus(actionStatus, error.message);
+  }
+};
+
+const deleteSelectedMessage = async () => {
+  if (!selectedMessageId || !confirm(adminCopy.deleteConfirm)) {
+    return;
+  }
+
+  setStatus(actionStatus, adminCopy.deleting);
+
+  try {
+    await apiFetch(messagePath(selectedMessageId), { method: "DELETE" });
+    selectedMessageId = undefined;
+    messageDetail.hidden = true;
+    setStatus(detailStatus, adminCopy.deleted);
+    setStatus(actionStatus, "");
+    await loadMessages();
+  }
+  catch (error) {
+    setStatus(actionStatus, error.message);
+  }
+};
+
+const logout = () => {
+  sessionStorage.removeItem(TOKEN_KEY);
+
+  if (!config) {
+    location.reload();
+    return;
+  }
+
+  const params = new URLSearchParams({
+    client_id: config.clientId,
+    logout_uri: `${location.origin}/`,
+  });
+
+  location.assign(`${config.cognitoDomain}/logout?${params.toString()}`);
+};
+
+const start = async () => {
+  config = await loadConfig();
+
+  if (Number.isSafeInteger(config.maxReplyLength)) {
+    replyText.maxLength = config.maxReplyLength;
+  }
+
+  const url = new URL(location.href);
+  const code = url.searchParams.get("code");
+
+  if (code) {
+    await exchangeCode(code);
+  }
+  else if (!accessToken) {
+    await redirectToLogin();
+    return;
+  }
+
+  logoutButton.hidden = false;
+  await loadMessages();
+};
+
+replyForm.addEventListener(
+  "submit",
+  sendReply,
+);
+document.querySelector("#refresh")
+  .addEventListener(
+    "click",
+    loadMessages,
+  );
+document.querySelector("#delete-message")
+  .addEventListener(
+    "click",
+    deleteSelectedMessage,
+  );
+logoutButton.addEventListener(
+  "click",
+  logout,
+);
+
+try {
+  adminCopy = await loadCopy();
+  applyCopy();
+  await start();
+}
+catch (error) {
+  setStatus(listStatus, error.message);
+}

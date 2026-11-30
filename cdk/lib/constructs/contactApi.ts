@@ -26,6 +26,18 @@ import path from "node:path";
 import { type OpenAPIObject } from "openapi3-ts/oas30";
 
 import {
+  VALIDATION_ERROR_PREFIX,
+  VALIDATION_ERROR_PREFIX_LENGTH,
+} from "../constants/contactApi";
+import {
+  CACHE_CONTROL_NO_STORE,
+  CONTACT_API_PERMISSIONS_POLICY,
+  REFERRER_POLICY,
+  X_CONTENT_TYPE_OPTIONS,
+  X_FRAME_OPTIONS,
+} from "../constants/headers";
+import { CONTACT_MESSAGES_PATH } from "../constants/routes";
+import {
   CONTACT_API_THROTTLE_BURST_LIMIT,
   CONTACT_API_THROTTLE_RATE_LIMIT,
   HSTS_MAX_AGE_SECONDS,
@@ -38,6 +50,7 @@ const createContactApi = (
     contactMessageHandler: Function
     dockerImage: DockerImage
     hostedZone: IHostedZone
+    stageName: string
     websiteDomainName: string
   },
 ) => {
@@ -59,23 +72,23 @@ const createContactApi = (
     "method.response.header.Access-Control-Allow-Headers": `'${Cors.DEFAULT_HEADERS.join(",")}'`,
     "method.response.header.Access-Control-Allow-Methods": "'POST,OPTIONS'",
     "method.response.header.Access-Control-Allow-Origin": `'https://${props.websiteDomainName}'`,
-    "method.response.header.Cache-Control": "'no-store'",
-    "method.response.header.Permissions-Policy": "'camera=(), microphone=(), geolocation=()'",
-    "method.response.header.Referrer-Policy": "'strict-origin-when-cross-origin'",
+    "method.response.header.Cache-Control": `'${CACHE_CONTROL_NO_STORE}'`,
+    "method.response.header.Permissions-Policy": `'${CONTACT_API_PERMISSIONS_POLICY}'`,
+    "method.response.header.Referrer-Policy": `'${REFERRER_POLICY}'`,
     "method.response.header.Strict-Transport-Security":
       `'max-age=${HSTS_MAX_AGE_SECONDS}'`,
     "method.response.header.Vary": "'Origin'",
-    "method.response.header.X-Content-Type-Options": "'nosniff'",
-    "method.response.header.X-Frame-Options": "'DENY'",
+    "method.response.header.X-Content-Type-Options": `'${X_CONTENT_TYPE_OPTIONS}'`,
+    "method.response.header.X-Frame-Options": `'${X_FRAME_OPTIONS}'`,
   };
 
-  const contactMessagesPath = apiDefinition.paths["/contact/messages"];
+  const contactMessagesPath = apiDefinition.paths[CONTACT_MESSAGES_PATH];
 
   if (contactMessagesPath.post) {
     contactMessagesPath.post["x-amazon-apigateway-integration"] = {
       contentHandling: "CONVERT_TO_TEXT",
       httpMethod: "POST",
-      passthroughBehavior: "when_no_templates",
+      passthroughBehavior: "never",
       requestTemplates: {
         "multipart/form-data": `#set($allParams = $input.params())
 #set($headers = $allParams.get("header"))
@@ -96,25 +109,32 @@ const createContactApi = (
           responseParameters: apiResponseParameters,
           statusCode: "200",
         },
+        [`${VALIDATION_ERROR_PREFIX}.*`]: {
+          responseParameters: apiResponseParameters,
+          responseTemplates: {
+            "application/json": `#set($message = $input.path('$.errorMessage'))
+#set($payload = $util.parseJson($message.substring(${VALIDATION_ERROR_PREFIX_LENGTH})))
+{
+                "code": "$payload.code",
+                "message": "$util.escapeJavaScript($payload.message)",
+                "requestId": "$context.requestId"
+                #if($payload.details)
+                ,"details": $util.toJson($payload.details)
+                #end
+              }`,
+          },
+          statusCode: "400",
+        },
         "Internal error.*": {
           responseParameters: apiResponseParameters,
           responseTemplates: {
             "application/json": `{
-                "errorMessage": "Internal error",
+                "code": "INTERNAL_ERROR",
+                "message": "Internal error.",
                 "requestId": "$context.requestId"
               }`,
           },
           statusCode: "500",
-        },
-        "Invalid input data.*": {
-          responseParameters: apiResponseParameters,
-          responseTemplates: {
-            "application/json": `{
-                "errorMessage": "Invalid input data",
-                "requestId": "$context.requestId"
-              }`,
-          },
-          statusCode: "400",
         },
       },
       type: "aws",
@@ -152,7 +172,7 @@ const createContactApi = (
         dataTraceEnabled: false,
         loggingLevel: MethodLoggingLevel.ERROR,
         metricsEnabled: true,
-        stageName: "prod",
+        stageName: props.stageName,
         throttlingBurstLimit: CONTACT_API_THROTTLE_BURST_LIMIT,
         throttlingRateLimit: CONTACT_API_THROTTLE_RATE_LIMIT,
       },
@@ -167,7 +187,7 @@ const createContactApi = (
       scope: api,
       sourceArn: api.arnForExecuteApi(
         "POST",
-        "/contact/messages",
+        CONTACT_MESSAGES_PATH,
       ),
     },
   );

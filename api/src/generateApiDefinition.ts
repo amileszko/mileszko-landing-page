@@ -12,6 +12,11 @@ import openapiTS, {
 } from "openapi-typescript";
 import { factory, type TypeNode } from "typescript";
 
+import { CONTACT_MESSAGES_PATH } from "./constants/routes";
+import {
+  InternalErrorSchema,
+  InvalidInputErrorSchema,
+} from "./definitions/apiError";
 import {
   ContactMessageRequestSchema,
   ContactMessageResponseSchema,
@@ -37,7 +42,7 @@ const commonResponseHeaders = {
 registry.registerPath(
   {
     method: "post",
-    path: "/contact/messages",
+    path: CONTACT_MESSAGES_PATH,
     request: {
       body:
         {
@@ -59,12 +64,12 @@ registry.registerPath(
         headers: commonResponseHeaders,
       },
       400: {
-        content: { "application/json": { schema: { type: "string" } } },
+        content: { "application/json": { schema: InvalidInputErrorSchema } },
         description: "Bad request.",
         headers: commonResponseHeaders,
       },
       500: {
-        content: { "application/json": { schema: { type: "string" } } },
+        content: { "application/json": { schema: InternalErrorSchema } },
         description: "Internal server error.",
         headers: commonResponseHeaders,
       },
@@ -75,7 +80,7 @@ registry.registerPath(
 registry.registerPath(
   {
     method: "options",
-    path: "/contact/messages",
+    path: CONTACT_MESSAGES_PATH,
     responses: {
       204: {
         description: "CORS preflight response.",

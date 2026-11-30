@@ -6,15 +6,13 @@ function handler(event) {
   var originalUri = request.uri;
   var normalizedUri = normalizeUri(request.uri);
   var originalQueryString = serializeQueryString(request.querystring);
-  var normalizedQueryString = normalizeQueryString(request.querystring);
   var originalHost = headers.host.value;
   var nonWwwHost = originalHost.startsWith("www.") ? originalHost.slice(4) : originalHost;
 
   if (normalizedUri !== originalUri ||
-    nonWwwHost !== originalHost ||
-    normalizedQueryString !== originalQueryString) {
+    nonWwwHost !== originalHost) {
     return {
-      headers: { location: { value: "https://" + nonWwwHost + normalizedUri + normalizedQueryString } },
+      headers: { location: { value: "https://" + nonWwwHost + normalizedUri + originalQueryString } },
       statusCode: 301,
       statusDescription: "Moved Permanently",
     };
@@ -27,35 +25,6 @@ function handler(event) {
   request.uri = normalizedUri + "/index.html";
 
   return request;
-}
-
-function normalizeQueryString(querystring) {
-  if (!querystring || Object.keys(querystring).length === 0) {
-    return "";
-  }
-
-  var qs = [];
-  var keys = Object.keys(querystring)
-    .sort();
-
-  for (var i = 0; i < keys.length; i++) {
-    var key = keys[i];
-
-    if (querystring[key].multiValue) {
-      var values = querystring[key].multiValue.map(
-        mv => mv.value,
-      )
-        .sort();
-
-      for (var j = 0; j < values.length; j++) {
-        qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(values[j]));
-      }
-    }
-    else {
-      qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(querystring[key].value));
-    }
-  }
-  return "?" + qs.join("&");
 }
 
 function normalizeUri(uri) {

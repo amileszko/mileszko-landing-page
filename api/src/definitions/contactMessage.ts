@@ -25,38 +25,62 @@ const ContactMessageRequestSchema = z.object({
     .max(
       MAX_ATTACHMENTS,
       `Maximum ${MAX_ATTACHMENTS} files allowed.`,
-    ),
+    )
+    .meta({
+      details: { maxAttachments: MAX_ATTACHMENTS },
+      errorCode: "INVALID_ATTACHMENTS",
+    }),
   cooperation: z.enum(
     CooperationType,
     "Cooperation type is required.",
-  ),
+  )
+    .meta({
+      details: { allowedValues: Object.values(CooperationType) },
+      errorCode: "INVALID_COOPERATION",
+    }),
   description: z
     .string()
     .nonempty("Description is required.")
     .max(
       MAX_DESCRIPTION_LENGTH,
       "Description is too long.",
-    ),
+    )
+    .meta({
+      details: { maxLength: MAX_DESCRIPTION_LENGTH },
+      errorCode: "INVALID_DESCRIPTION",
+    }),
   email: z
     .email("Invalid email format.")
     .nonempty("Email is required.")
     .max(
       MAX_EMAIL_LENGTH,
       "Email is too long.",
-    ),
+    )
+    .meta({
+      details: { maxLength: MAX_EMAIL_LENGTH },
+      errorCode: "INVALID_EMAIL",
+    }),
   nda: z.string()
     .max(
       MAX_NDA_LENGTH,
       "NDA is too long.",
     )
-    .optional(),
+    .optional()
+    .meta({
+      details: { maxLength: MAX_NDA_LENGTH },
+      errorCode: "INVALID_NDA",
+    }),
   topic: z
     .string()
     .nonempty("Topic is required.")
     .max(
       MAX_TOPIC_LENGTH,
       "Topic is too long.",
-    ),
+    )
+    .meta({
+      details: { maxLength: MAX_TOPIC_LENGTH },
+      errorCode: "INVALID_TOPIC",
+    }),
 });
 
 type ContactMessageRequest = z.infer<typeof ContactMessageRequestSchema>;
