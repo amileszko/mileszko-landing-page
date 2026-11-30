@@ -80,6 +80,7 @@ const createAdminInbox = (
     "AdminUserPool",
     {
       autoVerify: { email: true },
+      deletionProtection: true,
       passwordPolicy: {
         minLength: ADMIN_PASSWORD_MIN_LENGTH,
         requireDigits: true,
