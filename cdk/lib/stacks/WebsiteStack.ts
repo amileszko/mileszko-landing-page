@@ -109,7 +109,7 @@ class WebsiteStack extends Stack {
         customHeadersBehavior: {
           customHeaders: [
             {
-              header: "Content-Security-Policy-Report-Only",
+              header: "Content-Security-Policy",
               override: true,
               value: buildWebsiteContentSecurityPolicy(props.apiDomainName),
             },
