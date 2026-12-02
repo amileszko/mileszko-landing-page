@@ -6,34 +6,148 @@ import { ArticleHeader } from "./ArticleHeader";
 import { Badge } from "./Badge/Badge";
 import { MediumBlock, SmallBlock } from "./Block";
 import { CtaGroup, type CtaLink } from "./CtaGroup";
-import { H4 } from "./Header";
+import { H4, MonoLabel } from "./Header";
 import { Link } from "./Link";
 import { UnorderedList } from "./List";
 import { PrimaryParagraph, SecondaryParagraph } from "./Paragraph";
 import { Slot } from "./Slot";
 import { Strong } from "./Strong";
 
-interface CardProps extends React.ComponentProps<"div"> {
+interface LedgerCardProps extends React.ComponentProps<"div"> {
   asChild?: boolean
+  footer?: React.ReactNode
+  highlight?: boolean
+  meta?: string
 }
 
-const Card = ({
+const LedgerCard = ({
   asChild,
   children,
   className,
+  footer,
+  highlight = false,
+  meta,
   ...props
-}: CardProps) => {
-  const Component = asChild ? Slot : "div";
+}: LedgerCardProps) => {
+  if (asChild) {
+    return (
+      <Slot
+        className={
+          cn(
+            `
+              flex w-full flex-col overflow-hidden rounded-sm
+              border bg-surface p-5 text-ink transition-colors
+              duration-200 ease-in-out
+              md:p-6
+            `,
+            highlight ?
+              "border-brand shadow-md" :
+              `
+                border-border
+                hover:border-border-strong
+              `,
+            className,
+          )
+        }
+        {...props}
+      >
+        {children}
+      </Slot>
+    );
+  }
+
+  const hasChrome = meta !== undefined || footer !== undefined;
 
   return (
-    <Component
+    <div
       className={
         cn(
           `
-            w-full rounded-md border border-neutral-200 p-4
-            transition-all duration-200 ease-in-out
-            hover:border-neutral-300
+            flex w-full flex-col overflow-hidden rounded-sm
+            border bg-surface text-ink transition-colors duration-200
+            ease-in-out
+          `,
+          highlight ?
+            "border-brand shadow-md" :
+            `
+              border-border
+              hover:border-border-strong
+            `,
+          hasChrome ?
+            "p-0" :
+            `
+              p-5
+              md:p-6
+            `,
+          className,
+        )
+      }
+      {...props}
+    >
+      {
+        meta && (
+          <div className={
+            cn(
+              `
+                border-b px-5 py-2.5 font-mono text-xs
+                tracking-wider uppercase
+                md:px-5
+              `,
+              highlight ?
+                "border-border bg-brand-soft font-semibold text-brand" :
+                "border-border bg-surface-muted text-ink-muted",
+            )
+          }
+          >
+            {meta}
+          </div>
+        )
+      }
+      <div className={
+        cn(
+          "flex flex-1 flex-col",
+          hasChrome && `
+            p-4
             md:p-6
+          `,
+        )
+      }
+      >
+        {children}
+      </div>
+      {
+        footer && (
+          <div className={
+            `
+              border-t-[1.5px] border-dashed border-border-strong px-5 py-3.5
+              font-mono text-sm font-semibold text-ink
+              md:px-5
+            `
+          }
+          >
+            {footer}
+          </div>
+        )
+      }
+    </div>
+  );
+};
+
+const Card = LedgerCard;
+
+const DossierTab = ({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"div">) => {
+  return (
+    <div
+      className={
+        cn(
+          `
+            inline-flex items-center gap-2 rounded-t-sm bg-brand
+            px-3 py-1.5 font-mono text-xs font-semibold
+            tracking-[0.04em] text-surface uppercase
           `,
           className,
         )
@@ -41,7 +155,111 @@ const Card = ({
       {...props}
     >
       {children}
-    </Component>
+    </div>
+  );
+};
+
+interface CockpitPanelProps extends React.ComponentProps<"div"> {
+  asChild?: boolean
+  tab?: string
+}
+
+const CockpitPanel = ({
+  asChild,
+  children,
+  className,
+  tab,
+  ...props
+}: CockpitPanelProps) => {
+  if (asChild) {
+    return (
+      <Slot
+        className={
+          cn(
+            `
+              relative flex w-full flex-col overflow-hidden
+              rounded-sm border border-cockpit-border bg-cockpit dot-matrix
+              text-cockpit-ink
+            `,
+            className,
+          )
+        }
+        {...props}
+      >
+        {children}
+      </Slot>
+    );
+  }
+
+  return (
+    <div
+      className={
+        cn(
+          "flex w-full flex-col",
+          className,
+        )
+      }
+      {...props}
+    >
+      {
+        tab && (
+          <div className={
+            `
+              w-fit rounded-t-sm bg-brand px-3 py-1.5
+              font-mono text-xs font-semibold tracking-[0.04em] text-surface
+              uppercase
+            `
+          }
+          >
+            {tab}
+          </div>
+        )
+      }
+      <div
+        className={
+          cn(
+            `
+              relative flex w-full flex-1 flex-col
+              overflow-hidden border border-cockpit-border bg-cockpit dot-matrix
+              text-cockpit-ink
+            `,
+            tab ?
+              "rounded-tr-sm rounded-b-sm" :
+              "rounded-sm",
+          )
+        }
+      >
+        <div className="flex w-full flex-1 flex-col p-6">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface MetricCardProps extends React.ComponentProps<"div"> {
+  label: string
+  value: string
+}
+
+const MetricCard = ({
+  className,
+  label,
+  value,
+  ...props
+}: MetricCardProps) => {
+  return (
+    <LedgerCard
+      className={className}
+      {...props}
+    >
+      <div className="flex flex-col gap-2">
+        <span className="font-mono text-h3 font-semibold tracking-tight text-brand">
+          {value}
+        </span>
+        <MonoLabel>{label}</MonoLabel>
+      </div>
+    </LedgerCard>
   );
 };
 
@@ -60,21 +278,15 @@ const NumbersCard = ({
 }: NumbersCardProps) => {
   return (
     <Card
-      className={
-        cn(
-          `
-            border-success-200 bg-success-50
-            hover:border-success-300
-          `,
-          className,
-        )
-      }
+      className={className}
       {...props}
     >
       <MediumBlock>
-        <H4 className="text-success-700">{number}</H4>
+        <span className="font-mono text-h3 font-semibold text-brand">
+          {number}
+        </span>
         <SmallBlock>
-          <H4 className="text-success-800">{title}</H4>
+          <H4>{title}</H4>
           <SecondaryParagraph>{subtitle}</SecondaryParagraph>
         </SmallBlock>
       </MediumBlock>
@@ -101,31 +313,21 @@ const ProjectCard = ({
 }: ProjectCardProps) => {
   return (
     <Card
-      className={
-        cn(
-          `
-            group relative flex flex-col items-end
-            justify-between gap-6 border-brand-200 bg-brand-50
-            hover:border-brand-300
-          `,
-          className,
-        )
-      }
+      className={className}
       {...props}
     >
-
-      <SmallBlock className="text-brand-800">
-        <H4>
-          <Strong>{title}</Strong>
-          {" – "}
-          {category}
-        </H4>
-        <SecondaryParagraph>{subtitle}</SecondaryParagraph>
-
-      </SmallBlock>
-      <Link href={link} variant="cta-link">
-        {linkLabel}
-      </Link>
+      <MediumBlock className="h-full justify-between gap-6">
+        <SmallBlock>
+          <MonoLabel>{category}</MonoLabel>
+          <H4>
+            <Strong>{title}</Strong>
+          </H4>
+          <SecondaryParagraph>{subtitle}</SecondaryParagraph>
+        </SmallBlock>
+        <Link href={link} variant="cta-link">
+          {linkLabel}
+        </Link>
+      </MediumBlock>
     </Card>
   );
 };
@@ -151,33 +353,20 @@ const PackageCard = ({
 }: PackageCardProps) => {
   return (
     <Card
-      className={
-        cn(
-          `
-            group relative flex flex-col items-end
-            justify-between gap-6 border-brand-200 bg-brand-50
-            hover:border-brand-300
-          `,
-          className,
-        )
-      }
+      className={className}
+      footer={price}
+      meta={tag}
       {...props}
     >
-      <Badge className="absolute top-4 right-4 text-xs">
-        {tag}
-      </Badge>
-
-      <MediumBlock className="mt-12">
-        <H4 className="flex flex-col">
-          <span className="font-semibold text-brand-800">{title}</span>
-          <span className="text-brand-700 italic">{price}</span>
-        </H4>
-        <SecondaryParagraph>{description}</SecondaryParagraph>
+      <MediumBlock className="h-full justify-between gap-6">
+        <SmallBlock>
+          <H4>{title}</H4>
+          <SecondaryParagraph>{description}</SecondaryParagraph>
+        </SmallBlock>
+        <Link href={link} variant="cta-link">
+          {linkLabel}
+        </Link>
       </MediumBlock>
-
-      <Link href={link} variant="cta-link">
-        {linkLabel}
-      </Link>
     </Card>
   );
 };
@@ -186,7 +375,7 @@ interface ExtendedPackageCardProps extends React.ComponentProps<typeof Card> {
   description: string
   duration: string
   forWhom: string
-  icon: string
+  icon: React.ReactNode
   includes: {
     items: string[]
     title: string
@@ -215,60 +404,59 @@ const ExtendedPackageCard = ({
 }: ExtendedPackageCardProps) => {
   return (
     <Card
-      className={
-        cn(
-          `
-            group relative flex flex-col items-end
-            justify-between gap-6 border-brand-200 bg-brand-50
-            hover:border-brand-300
-          `,
-          className,
-        )
-      }
+      className={className}
+      footer={price}
+      meta={label}
       {...props}
     >
-      <MediumBlock>
-        <SmallBlock className="flex-row items-center gap-4">
-          <div>{icon}</div>
-          <H4 className="flex flex-col">
-            <span className="font-semibold text-brand-800">{title}</span>
-            <span className="text-brand-700 italic">{price}</span>
-            <span className="text-sm text-neutral-600">{duration}</span>
-          </H4>
-        </SmallBlock>
+      <MediumBlock className="h-full gap-6">
+        <MediumBlock>
+          <SmallBlock className="flex-row items-center gap-3">
+            <div className={
+              `
+                flex size-10 shrink-0 items-center justify-center
+                rounded-sm border border-border bg-surface-muted
+              `
+            }
+            >
+              {icon}
+            </div>
+            <H4 className="flex flex-col">
+              <span className="font-semibold text-ink">{title}</span>
+              <span className="text-sm font-normal text-ink-secondary">{duration}</span>
+            </H4>
+          </SmallBlock>
 
-        <div className="flex flex-wrap gap-2">
-          <Badge className="text-xs">{label}</Badge>
-          <Badge className="text-xs">{forWhom}</Badge>
-        </div>
+          <div className="flex flex-wrap gap-2">
+            <Badge className="text-xs">{forWhom}</Badge>
+          </div>
 
-        <SecondaryParagraph className="text-sm">
-          {description}
-        </SecondaryParagraph>
-      </MediumBlock>
+          <SecondaryParagraph>{description}</SecondaryParagraph>
+        </MediumBlock>
 
-      <MediumBlock>
-        <SmallBlock>
-          <PrimaryParagraph className="text-sm font-semibold">
-            {includes.title}
-          </PrimaryParagraph>
-          <UnorderedList
-            items={includes.items}
-            list="checkmark"
-            variant="secondary"
-          />
-        </SmallBlock>
+        <MediumBlock>
+          <SmallBlock>
+            <PrimaryParagraph className="text-sm font-semibold">
+              {includes.title}
+            </PrimaryParagraph>
+            <UnorderedList
+              items={includes.items}
+              list="checkmark"
+              variant="secondary"
+            />
+          </SmallBlock>
 
-        <SmallBlock>
-          <PrimaryParagraph className="text-sm font-semibold">
-            {outcomes.title}
-          </PrimaryParagraph>
-          <UnorderedList
-            items={outcomes.items}
-            list="arrow"
-            variant="secondary"
-          />
-        </SmallBlock>
+          <SmallBlock>
+            <PrimaryParagraph className="text-sm font-semibold">
+              {outcomes.title}
+            </PrimaryParagraph>
+            <UnorderedList
+              items={outcomes.items}
+              list="arrow"
+              variant="secondary"
+            />
+          </SmallBlock>
+        </MediumBlock>
       </MediumBlock>
     </Card>
   );
@@ -276,7 +464,7 @@ const ExtendedPackageCard = ({
 
 interface FeatureCardProps extends React.ComponentProps<typeof Card> {
   description: string
-  icon: string
+  icon: React.ReactNode
   number: string
   title: string
 }
@@ -291,23 +479,14 @@ const FeatureCard = ({
 }: FeatureCardProps) => {
   return (
     <Card
-      className={
-        cn(
-          `
-            relative border-success-200 bg-success-50
-            hover:border-success-300
-          `,
-          className,
-        )
-      }
+      className={cn("relative", className)}
       {...props}
     >
       <Badge
         className={
           `
-            absolute top-4 right-4 flex h-6
-            w-6 items-center justify-center bg-success-200 p-0
-            text-xs font-bold text-success-700
+            absolute top-4 right-4 size-6 justify-center
+            p-0 font-mono text-xs font-semibold
           `
         }
       >
@@ -315,13 +494,17 @@ const FeatureCard = ({
       </Badge>
 
       <SmallBlock>
-        <div className="flex items-center gap-4 pr-6">
-          <div>{icon}</div>
-          <H4
-            className="leading-tight break-words hyphens-auto text-success-800"
+        <div className="flex items-center gap-3 pr-10">
+          <div className={
+            `
+              flex size-10 shrink-0 items-center justify-center
+              rounded-sm border border-border bg-surface-muted text-brand
+            `
+          }
           >
-            {title}
-          </H4>
+            {icon}
+          </div>
+          <H4 className="leading-tight break-words hyphens-auto">{title}</H4>
         </div>
         <SecondaryParagraph>{description}</SecondaryParagraph>
       </SmallBlock>
@@ -352,9 +535,7 @@ const BlogCard = ({
 }: BlogCardProps) => {
   return (
     <Card
-      className={
-        cn(className)
-      }
+      className={cn("group", className)}
       {...props}
       asChild
     >
@@ -366,9 +547,7 @@ const BlogCard = ({
             readingTime={readingTime}
           />
           <SmallBlock>
-            <H4>
-              {title}
-            </H4>
+            <H4>{title}</H4>
             <SecondaryParagraph>{description}</SecondaryParagraph>
           </SmallBlock>
           <Link href={link} variant="cta-link">
@@ -382,7 +561,7 @@ const BlogCard = ({
 
 interface StatusCardProps extends React.ComponentProps<typeof Card> {
   description: string
-  icon: string
+  icon: React.ReactNode
   title: string
 }
 
@@ -395,48 +574,44 @@ const StatusCard = ({
 }: StatusCardProps) => {
   return (
     <Card
-      className={
-        cn(
-          `
-            relative flex items-start gap-4 border-success-200
-            bg-success-50
-            hover:border-success-300
-          `,
-          className,
-        )
-      }
+      className={className}
       {...props}
     >
-      <div
-        className={
+      <div className="flex items-start gap-3">
+        <div className={
           `
-            flex h-12 w-12 shrink-0 items-center
-            justify-center rounded-md bg-success-200
+            flex size-10 shrink-0 items-center justify-center
+            rounded-sm border border-border bg-surface-muted text-brand
           `
         }
-      >
-        <span>{icon}</span>
+        >
+          {icon}
+        </div>
+        <SmallBlock>
+          <H4>{title}</H4>
+          {
+            description && (
+              <SecondaryParagraph>{description}</SecondaryParagraph>
+            )
+          }
+        </SmallBlock>
       </div>
-      <SmallBlock>
-        <H4 className="text-success-800">{title}</H4>
-        {description && <SecondaryParagraph>{description}</SecondaryParagraph>}
-      </SmallBlock>
     </Card>
   );
 };
 
 const ctaCardVariants = cva(
-  "flex items-start gap-4",
+  undefined,
   {
     variants: {
       variant: {
         primary: `
-          border-success-200 bg-success-50
-          hover:border-success-300
+          border-brand-border bg-brand-soft
+          hover:border-brand
         `,
         secondary: `
-          border-neutral-200 bg-neutral-50
-          hover:border-neutral-300
+          border-border bg-surface-muted
+          hover:border-border-strong
         `,
       },
     },
@@ -448,8 +623,8 @@ const ctaCardTitleVariants = cva(
   {
     variants: {
       variant: {
-        primary: "text-success-800",
-        secondary: "text-neutral-800",
+        primary: "text-brand",
+        secondary: "text-ink",
       },
     },
   },
@@ -457,14 +632,14 @@ const ctaCardTitleVariants = cva(
 
 const ctaCardIconVariants = cva(
   `
-    flex h-12 w-12 shrink-0 items-center
-    justify-center rounded-md
+    flex size-10 shrink-0 items-center justify-center
+    rounded-sm border
   `,
   {
     variants: {
       variant: {
-        primary: "bg-success-200",
-        secondary: "bg-neutral-100",
+        primary: "border-brand-border bg-surface text-brand",
+        secondary: "border-border bg-surface text-ink-muted",
       },
     },
   },
@@ -474,7 +649,7 @@ interface CtaCardProps
   extends React.ComponentProps<typeof Card>,
   VariantProps<typeof ctaCardVariants> {
   description: string
-  icon?: string
+  icon?: React.ReactNode
   links: CtaLink[]
   title: string
 }
@@ -498,30 +673,32 @@ const CtaCard = ({
       }
       {...props}
     >
-      {
-        icon && (
-          <div className={
-            cn(ctaCardIconVariants({ variant }))
-          }
-          >
-            <span>{icon}</span>
-          </div>
-        )
-      }
-      <MediumBlock className="h-full justify-between">
-        <SmallBlock>
-          <H4 className={
-            cn(ctaCardTitleVariants({ variant }))
-          }
-          >
-            {title}
-          </H4>
-          <SecondaryParagraph>{description}</SecondaryParagraph>
-        </SmallBlock>
-        <SmallBlock>
-          <CtaGroup links={links} />
-        </SmallBlock>
-      </MediumBlock>
+      <div className="flex items-start gap-3">
+        {
+          icon && (
+            <div className={
+              cn(ctaCardIconVariants({ variant }))
+            }
+            >
+              {icon}
+            </div>
+          )
+        }
+        <MediumBlock className="h-full justify-between gap-4">
+          <SmallBlock>
+            <H4 className={
+              cn(ctaCardTitleVariants({ variant }))
+            }
+            >
+              {title}
+            </H4>
+            <SecondaryParagraph>{description}</SecondaryParagraph>
+          </SmallBlock>
+          <SmallBlock>
+            <CtaGroup links={links} />
+          </SmallBlock>
+        </MediumBlock>
+      </div>
     </Card>
   );
 };
@@ -529,9 +706,13 @@ const CtaCard = ({
 export {
   BlogCard,
   Card,
+  CockpitPanel,
   CtaCard,
+  DossierTab,
   ExtendedPackageCard,
   FeatureCard,
+  LedgerCard,
+  MetricCard,
   NumbersCard,
   PackageCard,
   ProjectCard,

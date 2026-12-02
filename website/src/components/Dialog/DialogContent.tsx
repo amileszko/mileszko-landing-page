@@ -57,8 +57,8 @@ const DialogContent = ({
             cn(
               `
                 relative flex w-full max-w-3xl flex-col
-                gap-6 overflow-y-auto rounded-md bg-neutral-50 p-4
-                outline-none
+                gap-6 overflow-y-auto rounded-sm border border-border
+                bg-surface p-4 text-ink shadow-xl outline-none
                 md:p-6
               `,
               className,

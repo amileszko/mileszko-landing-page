@@ -1,6 +1,5 @@
 import { cn } from "@utils/classNameUtils";
-import { useTranslation } from "react-i18next";
-import { usePageContext } from "vike-react/usePageContext";
+import { CircleAlert, CircleCheck, Info } from "lucide-react";
 
 import { useFormField } from "./hooks/useFormField";
 
@@ -9,11 +8,6 @@ const FormMessage = ({
   className,
   ...props
 }: React.ComponentProps<"p">) => {
-  const { locale } = usePageContext();
-  const { t } = useTranslation(
-    undefined,
-    { lng: locale },
-  );
   const {
     error,
     formMessageId,
@@ -30,23 +24,35 @@ const FormMessage = ({
     <div className="flex flex-row items-center gap-1">
       {
         error && (
-          <span className="text-[1rem]">{t("common:form.message.error")}</span>
+          <CircleAlert
+            aria-hidden="true"
+            className="size-3 shrink-0 text-error"
+            strokeWidth={2}
+          />
         )
       }
       {
         !error && successState && isDirty && (
-          <span className="text-[1rem]">{t("common:form.message.success")}</span>
+          <CircleCheck
+            aria-hidden="true"
+            className="size-3 shrink-0 text-success"
+            strokeWidth={2}
+          />
         )
       }
       {
         !error && (!successState || !isDirty) && (
-          <span className="text-[1rem]">{t("common:form.message.info")}</span>
+          <Info
+            aria-hidden="true"
+            className="size-3 shrink-0 text-ink-muted"
+            strokeWidth={2}
+          />
         )
       }
       <p
         className={
           cn(
-            "text-[0.75rem]/[0.75rem] text-neutral-600",
+            "text-[0.75rem]/[0.75rem] text-ink-secondary",
             className,
           )
         }

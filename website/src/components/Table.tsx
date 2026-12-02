@@ -2,7 +2,7 @@ import { cn } from "@utils/classNameUtils";
 
 import { SmallBlock } from "./Block";
 import { Card } from "./Card";
-import { H4 } from "./Header";
+import { H4, MonoLabel } from "./Header";
 import { PrimaryParagraph } from "./Paragraph";
 
 interface TableProps extends React.ComponentProps<"div"> {
@@ -41,7 +41,7 @@ const Table = ({
         <Card className="overflow-hidden p-0">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-neutral-200 bg-neutral-50">
+              <tr className="border-b border-border bg-surface-muted">
                 {
                   headers.map((header, index) => (
                     <th
@@ -49,8 +49,8 @@ const Table = ({
                         cn(
                           "p-4 text-left font-heading font-medium",
                           highlightLastColumn && index === lastColumnIndex ?
-                            "text-success-800" :
-                            "text-neutral-800",
+                            "font-mono text-brand" :
+                            "text-ink",
                           index === 0 ? "w-1/4" : "w-1/4",
                         )
                       }
@@ -68,7 +68,7 @@ const Table = ({
                   <tr
                     className={
                       `
-                        border-b border-neutral-100 transition-colors duration-200
+                        border-b border-border transition-colors duration-200
                         last:border-b-0
                       `
                     }
@@ -81,11 +81,11 @@ const Table = ({
                             cn(
                               "p-4 align-top text-sm",
                               cellIndex === 0 ?
-                                "font-medium text-neutral-800" :
+                                "font-medium text-ink" :
                                 (highlightLastColumn && cellIndex ===
                                 lastColumnIndex ?
-                                  "font-medium text-success-700" :
-                                  "text-neutral-700"),
+                                  "font-mono font-medium text-brand" :
+                                  "text-ink-secondary"),
                             )
                           }
                           key={cell}
@@ -114,7 +114,7 @@ const Table = ({
           rows.map(row => (
             <Card key={row.join("-")}>
               <SmallBlock>
-                <H4 className="font-medium text-neutral-800">{row[0]}</H4>
+                <H4>{row[0]}</H4>
                 <SmallBlock>
                   {
                     headers.slice(1)
@@ -126,25 +126,16 @@ const Table = ({
 
                         return (
                           <div key={header}>
-                            <div
-                              className={
-                                cn(
-                                  "text-xs font-medium",
-                                  isHighlighted ?
-                                    "text-success-700" :
-                                    "text-neutral-600",
-                                )
-                              }
-                            >
+                            <MonoLabel>
                               {header}
-                            </div>
+                            </MonoLabel>
                             <PrimaryParagraph
                               className={
                                 cn(
                                   "text-sm",
                                   isHighlighted ?
-                                    "font-medium text-success-700" :
-                                    "text-neutral-700",
+                                    "font-mono font-medium text-brand" :
+                                    "text-ink-secondary",
                                 )
                               }
                             >

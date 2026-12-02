@@ -18,13 +18,13 @@ const Layout = ({ children }: { children: React.ReactNode }): JSX.Element => {
       <DialogProvider>
         <CookiesPreferences>
           <DialogRenderer />
-          <div className="flex min-h-dvh flex-col bg-neutral-50">
+          <div className="flex min-h-dvh flex-col bg-canvas">
             <a
               className={
                 `
                   sr-only
                   focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50
-                  focus:rounded-md focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-neutral-50
+                  focus:rounded-sm focus:bg-cockpit focus:px-4 focus:py-2 focus:text-cockpit-ink
                 `
               }
               href="#main-content"
@@ -35,7 +35,7 @@ const Layout = ({ children }: { children: React.ReactNode }): JSX.Element => {
               <Navigation />
             </header>
             <main
-              className="mt-12"
+              className="mt-16"
               id="main-content"
               tabIndex={-1}
             >

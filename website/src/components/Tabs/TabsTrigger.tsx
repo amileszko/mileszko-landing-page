@@ -24,8 +24,8 @@ const TabsTrigger = ({
   >
     <Button variant="navigation-link">
       <H4 className="
-        whitespace-nowrap
-        group-data-[state=active]:font-bold
+        whitespace-nowrap text-ink-muted
+        group-data-[state=active]:font-bold group-data-[state=active]:text-brand
       "
       >
         {children}

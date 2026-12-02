@@ -1,6 +1,7 @@
 import { cn } from "@utils/classNameUtils";
 import { type VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
+import { Check, X } from "lucide-react";
 
 const unorderedListVariants = cva(
   `
@@ -39,8 +40,8 @@ const unorderedListItemVariants = cva(
   {
     variants: {
       variant: {
-        primary: "text-neutral-800",
-        secondary: "text-neutral-600",
+        primary: "text-ink",
+        secondary: "text-ink-secondary",
       },
     },
   },
@@ -63,8 +64,20 @@ const UnorderedList = ({
   const icon = {
     arrow: "→",
     bullet: "•",
-    checkmark: "✓",
-    cross: "✗",
+    checkmark: (
+      <Check
+        aria-hidden="true"
+        className="size-4"
+        strokeWidth={2}
+      />
+    ),
+    cross: (
+      <X
+        aria-hidden="true"
+        className="size-4"
+        strokeWidth={2}
+      />
+    ),
   }[list ?? "bullet"];
 
   return (

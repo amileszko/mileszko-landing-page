@@ -11,7 +11,6 @@ import {
   TextBox,
 } from "@components";
 import { LargeBlock, MediumBlock, SmallBlock } from "@components/Block";
-import { ContactButton } from "@components/Button";
 import { Card, CtaCard, FeatureCard, StatusCard } from "@components/Card";
 import { H1, H2, H3, H4 } from "@components/Header";
 import { UnorderedList } from "@components/List";
@@ -373,7 +372,6 @@ const Page = (): JSX.Element => {
         />
       </Section>
 
-      <ContactButton />
     </Content>
   );
 };

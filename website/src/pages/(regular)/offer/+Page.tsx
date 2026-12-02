@@ -13,7 +13,6 @@ import {
   TextBox,
 } from "@components";
 import { LargeBlock, MediumBlock, SmallBlock } from "@components/Block";
-import { ContactButton } from "@components/Button";
 import {
   Card,
   CtaCard,
@@ -424,7 +423,6 @@ const Page = (): JSX.Element => {
         />
       </Section>
 
-      <ContactButton />
     </Content>
   );
 };

@@ -11,9 +11,12 @@ const gridVariants = cva(
     variants: {
       columns: {
         1: "grid-cols-1",
-        2: "md:grid-cols-2",
+        2: "sm:grid-cols-2",
         3: "md:grid-cols-3",
-        4: "lg:grid-cols-4",
+        4: `
+          sm:grid-cols-2
+          lg:grid-cols-4
+        `,
       },
       gap: {
         loose: "gap-6",

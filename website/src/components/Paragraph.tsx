@@ -9,7 +9,7 @@ const PrimaryParagraph = ({
     <p
       className={
         cn(
-          "text-base text-neutral-800",
+          "text-base text-ink",
           className,
         )
       }
@@ -29,7 +29,7 @@ const SecondaryParagraph = ({
     <p
       className={
         cn(
-          "text-sm text-neutral-600 italic",
+          "text-sm text-ink-secondary",
           className,
         )
       }

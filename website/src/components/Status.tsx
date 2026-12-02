@@ -1,7 +1,7 @@
 import { cn } from "@utils/classNameUtils";
+import { CircleCheck } from "lucide-react";
 
 import { Badge } from "./Badge/Badge";
-import { Point } from "./Point";
 
 const Status = ({
   children,
@@ -12,13 +12,17 @@ const Status = ({
     <Badge
       className={
         cn(
-          "bg-success-200 text-success-700",
+          "border-success-200 bg-success-50 text-success-700",
           className,
         )
       }
       {...props}
     >
-      <Point />
+      <CircleCheck
+        aria-hidden="true"
+        className="size-3.5 shrink-0"
+        strokeWidth={2}
+      />
       {children}
     </Badge>
   );

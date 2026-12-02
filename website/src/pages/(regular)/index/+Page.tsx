@@ -14,7 +14,6 @@ import {
   VideoTeaser,
 } from "@components";
 import { LargeBlock, MediumBlock, SmallBlock } from "@components/Block";
-import { ContactButton } from "@components/Button";
 import {
   BlogCard,
   CtaCard,
@@ -571,7 +570,6 @@ const Page = (): JSX.Element => {
         </Grid>
       </Section>
 
-      <ContactButton />
     </Content>
   );
 };

@@ -1,29 +1,29 @@
 import { ScrollDownButton } from "@radix-ui/react-select";
 import { cn } from "@utils/classNameUtils";
-import { useTranslation } from "react-i18next";
-import { usePageContext } from "vike-react/usePageContext";
+import { ChevronDown } from "lucide-react";
 
 const SelectScrollDownButton = ({
   className,
   ...props
 }: React.ComponentProps<typeof ScrollDownButton>) => {
-  const { locale } = usePageContext();
-  const { t } = useTranslation(
-    undefined,
-    { lng: locale },
-  );
-
   return (
     <ScrollDownButton
       className={
         cn(
-          "flex cursor-default items-center justify-center py-1",
+          `
+            flex cursor-default items-center justify-center py-1
+            text-ink-muted
+          `,
           className,
         )
       }
       {...props}
     >
-      <span className="text-xs">{t("common:select.chevronDown")}</span>
+      <ChevronDown
+        aria-hidden="true"
+        className="size-4"
+        strokeWidth={2}
+      />
     </ScrollDownButton>
   );
 };

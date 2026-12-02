@@ -11,7 +11,7 @@ const SectionHint = ({
     <PrimaryParagraph
       className={
         cn(
-          "w-full border-l-2 border-l-neutral-300 pl-4",
+          "w-full border-l-2 border-l-brand pl-4 text-ink-secondary",
           className,
         )
       }

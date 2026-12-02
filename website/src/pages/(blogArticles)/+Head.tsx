@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { type Graph } from "schema-dts";
 import { usePageContext } from "vike-react/usePageContext";
 
-import { buildGuideSchema, DEFAULT_IMAGE_PATH } from "../../seo/schema";
+import { buildGuideSchema, DEFAULT_OG_IMAGE_PATH } from "../../seo/schema";
 
 const Head = () => {
   const {
@@ -33,7 +33,7 @@ const Head = () => {
     datePublished: publishedAt,
     description: t(`articles:articles.${articleId}.article.description`),
     headline: t(`articles:articles.${articleId}.article.title`),
-    image: `${hostName}${DEFAULT_IMAGE_PATH}`,
+    image: `${hostName}${DEFAULT_OG_IMAGE_PATH}`,
     inLanguage: locale,
     publisherId: business["@id"],
     type: "BlogPosting",

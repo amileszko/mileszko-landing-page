@@ -9,7 +9,6 @@ import {
   Table,
   TextLink,
 } from "@components";
-import { ContactButton } from "@components/Button";
 import { useCookiesPreferences } from "@components/Cookies";
 import { type JSX } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -25,7 +24,7 @@ const Page = (): JSX.Element => {
 
   return (
     <Content>
-      <Section>
+      <Section size="prose">
         <LargeBlock>
           <Badge>{t("cookiesPolicy:sections.policy.badge")}</Badge>
 
@@ -131,7 +130,6 @@ const Page = (): JSX.Element => {
         </LargeBlock>
       </Section>
 
-      <ContactButton />
     </Content>
   );
 };

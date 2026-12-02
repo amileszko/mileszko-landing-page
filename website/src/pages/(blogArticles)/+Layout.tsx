@@ -1,5 +1,4 @@
 import { CtaCard, Grid, MediumBlock, TextBox } from "@components";
-import { ContactButton } from "@components/Button";
 import { Content } from "@components/Content";
 import { H2 } from "@components/Header";
 import { Section } from "@components/Section";
@@ -71,7 +70,6 @@ const Layout = ({ children }: { children: React.ReactNode }): JSX.Element => {
           variant="primary"
         />
       </Section>
-      <ContactButton />
     </Content>
   );
 };

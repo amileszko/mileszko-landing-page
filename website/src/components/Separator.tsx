@@ -3,7 +3,7 @@ import { cn } from "@utils/classNameUtils";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const separatorVariants = cva(
-  "shrink-0 bg-neutral-200",
+  "shrink-0 bg-border",
   {
     defaultVariants: { orientation: "horizontal" },
     variants: {

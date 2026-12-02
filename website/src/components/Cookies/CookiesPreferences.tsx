@@ -1,4 +1,3 @@
-import { animationVariants } from "@utils/animationUtils";
 import {
   clearTrackingCookies,
   isGtmLoaded,
@@ -6,7 +5,6 @@ import {
   updateGtagConsent,
 } from "@utils/gtmUtils";
 import { getWindow } from "@utils/windowUtils";
-import { AnimatePresence, motion } from "motion/react";
 import {
   createContext,
   use,
@@ -26,7 +24,6 @@ import {
   hasStatisticsConsent,
   parseCookieConsent,
 } from "../../constants/consent";
-import { Button } from "../Button/Button";
 import { useDialog } from "../Dialog/DialogProvider";
 import { type CookiesCategory } from "./CookiesCategories";
 import { CookiesDialog } from "./CookiesDialog/CookiesDialog";
@@ -340,34 +337,6 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
   return (
     <CookiesPreferencesContext value={contextValue}>
       {children}
-      <AnimatePresence initial={false}>
-        {
-          !isOpen && (
-            <motion.div
-              animate="end"
-              className="fixed bottom-6 left-6"
-              exit="start"
-              initial="start"
-              transition={
-                {
-                  duration: 0.2,
-                  ease: "easeInOut",
-                }
-              }
-              variants={animationVariants.showUp}
-            >
-              <Button
-                aria-label={t("cookies:buttonLabel")}
-                className="size-14 rounded-full p-0"
-                onClick={openCookiesDialog}
-                variant="cta-secondary"
-              >
-                🍪
-              </Button>
-            </motion.div>
-          )
-        }
-      </AnimatePresence>
     </CookiesPreferencesContext>
   );
 };

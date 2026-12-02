@@ -13,7 +13,7 @@
   "type": "Typ",
   "agreement": {
     "title": "Zgoda",
-    "description": "<strong>Szanuję Twoją prywatność — to Ty decydujesz o analityce.</strong><br/><br/>Administratorem serwisu jest <strong>Amadeusz Mileszko</strong>. Używam niezbędnego pliku cookie, aby zapamiętać Twój wybór dotyczący prywatności. Wyłącznie za Twoją zgodą uruchamiam <strong>Google Tag Manager i Google Analytics 4</strong>, aby na podstawie spseudonimizowanych danych statystycznych sprawdzać, które treści i podstrony są przydatne dla odwiedzających. Nie wyświetlam reklam ani nie prowadzę profilowania marketingowego.<br/><br/>Możesz zaakceptować wszystkie pliki cookies, wybrać tylko niezbędne lub dostosować ustawienia. Zgodę wycofasz w każdej chwili za pomocą przycisku cookies w rogu ekranu lub w stopce strony. Szczegóły znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink> oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
+    "description": "<strong>Szanuję Twoją prywatność — to Ty decydujesz o analityce.</strong><br/><br/>Administratorem serwisu jest <strong>Amadeusz Mileszko</strong>. Używam niezbędnego pliku cookie, aby zapamiętać Twój wybór dotyczący prywatności. Wyłącznie za Twoją zgodą uruchamiam <strong>Google Tag Manager i Google Analytics 4</strong>, aby na podstawie spseudonimizowanych danych statystycznych sprawdzać, które treści i podstrony są przydatne dla odwiedzających. Nie wyświetlam reklam ani nie prowadzę profilowania marketingowego.<br/><br/>Możesz zaakceptować wszystkie pliki cookies, wybrać tylko niezbędne lub dostosować ustawienia. Zgodę wycofasz w każdej chwili za pomocą przycisku ustawień plików cookie w stopce strony. Szczegóły znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink> oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
   },
   "details": {
     "title": "Szczegóły"
@@ -71,5 +71,5 @@
     }
   },
   "buttonLabel": "Ustawienia plików cookies",
-  "footerLink": "ustawienia cookies"
+  "footerLink": "Ustawienia plików cookies"
 }

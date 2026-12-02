@@ -12,7 +12,7 @@ const MobileNavigationMenuContent = ({
       cn(
         `
           flex h-full w-full flex-col items-start
-          gap-4 p-4
+          gap-4 bg-canvas p-4 text-ink
         `,
         className,
       )

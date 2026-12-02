@@ -14,9 +14,16 @@
   },
   "shortcuts": {
     "title": "skróty",
-    "cv": "📄 CV",
-    "github": "🐙 GitHub",
-    "linkedin": "💼 LinkedIn"
+    "cv": "CV",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "trust": "Poznań • Cała Polska (zdalnie)",
+  "groups": {
+    "services": "Usługi",
+    "company": "Firma",
+    "contact": "Kontakt",
+    "shortcuts": "Skróty"
   },
   "copyright": "© {{year}} Amadeusz Mileszko",
   "privacyPolicy": "polityka prywatności",

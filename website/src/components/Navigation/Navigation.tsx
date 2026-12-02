@@ -15,18 +15,33 @@ const Navigation = (): JSX.Element => {
     { lng: locale },
   );
 
-  const navigationMenuLinks: NavigationMenuLinkProps[] = [
-    {
-      name: t("navigation:projects"),
-      path: t("paths:projects"),
-    },
+  const servicesLinks: NavigationMenuLinkProps[] = [
     {
       name: t("navigation:offer"),
       path: t("paths:offer"),
     },
     {
-      name: t("navigation:process"),
-      path: t("paths:process"),
+      name: t("navigation:mvpSprint"),
+      path: t("paths:mvpSprint"),
+    },
+    {
+      name: t("navigation:audit"),
+      path: t("paths:audit"),
+    },
+    {
+      name: t("navigation:mentoring"),
+      path: t("paths:mentoring"),
+    },
+  ];
+
+  const navigationMenuLinks: NavigationMenuLinkProps[] = [
+    {
+      name: t("navigation:work"),
+      path: t("paths:projects"),
+    },
+    {
+      name: t("navigation:guides"),
+      path: t("paths:blog"),
     },
     {
       name: t("navigation:aboutMe"),
@@ -35,10 +50,6 @@ const Navigation = (): JSX.Element => {
     {
       name: t("navigation:contact"),
       path: t("paths:contact"),
-    },
-    {
-      name: t("navigation:blog"),
-      path: t("paths:blog"),
     },
   ];
 
@@ -51,7 +62,15 @@ const Navigation = (): JSX.Element => {
             md:hidden
           `
         }
-        links={navigationMenuLinks}
+        links={
+          [
+            {
+              name: t("navigation:services"),
+              path: t("paths:offer"),
+            },
+            ...navigationMenuLinks,
+          ]
+        }
       />
       <DesktopNavigationMenu
         className={
@@ -61,6 +80,7 @@ const Navigation = (): JSX.Element => {
           `
         }
         links={navigationMenuLinks}
+        services={servicesLinks}
       />
     </>
   );

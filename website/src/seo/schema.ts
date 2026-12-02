@@ -11,9 +11,10 @@ import {
   type WebSite,
 } from "schema-dts";
 
+
 const BUSINESS_NAME =
   "Amadeusz Mileszko — Tworzenie Aplikacji, Wdrożenia AI i Doradztwo Technologiczne";
-const DEFAULT_IMAGE_PATH = "/image.webp";
+const DEFAULT_OG_IMAGE_PATH = "/og-default.png";
 const KNOWS_ABOUT = [
   "SaaS",
   "Web Applications",
@@ -102,7 +103,7 @@ const buildOwnerSchema = (
   "@id": `${input.baseUrl}/#owner`,
   "@type": "Person",
   "email": input.email,
-  "image": `${input.baseUrl}${DEFAULT_IMAGE_PATH}`,
+  "image": `${input.baseUrl}/avatar.webp`,
   "jobTitle": input.jobTitle,
   "knowsAbout": KNOWS_ABOUT,
   "name": input.name,
@@ -247,7 +248,7 @@ export {
   buildServiceSchema,
   buildWebPageSchema,
   buildWebsiteSchema,
-  DEFAULT_IMAGE_PATH,
+  DEFAULT_OG_IMAGE_PATH,
   type FaqItem,
   type GuideInput,
   SITE_NAME,

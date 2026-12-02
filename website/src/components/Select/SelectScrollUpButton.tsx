@@ -1,29 +1,29 @@
 import { ScrollUpButton } from "@radix-ui/react-select";
 import { cn } from "@utils/classNameUtils";
-import { useTranslation } from "react-i18next";
-import { usePageContext } from "vike-react/usePageContext";
+import { ChevronUp } from "lucide-react";
 
 const SelectScrollUpButton = ({
   className,
   ...props
 }: React.ComponentProps<typeof ScrollUpButton>) => {
-  const { locale } = usePageContext();
-  const { t } = useTranslation(
-    undefined,
-    { lng: locale },
-  );
-
   return (
     <ScrollUpButton
       className={
         cn(
-          "flex cursor-default items-center justify-center py-1",
+          `
+            flex cursor-default items-center justify-center py-1
+            text-ink-muted
+          `,
           className,
         )
       }
       {...props}
     >
-      <span className="text-xs">{t("common:select.chevronUp")}</span>
+      <ChevronUp
+        aria-hidden="true"
+        className="size-4"
+        strokeWidth={2}
+      />
     </ScrollUpButton>
   );
 };

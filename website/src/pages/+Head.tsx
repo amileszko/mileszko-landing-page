@@ -2,8 +2,8 @@ import "../styles.css";
 import { usePageContext } from "vike-react/usePageContext";
 
 import { getRouteByLogicalPath } from "../routes";
+import { DEFAULT_OG_IMAGE_PATH, SITE_NAME } from "../seo/schema";
 import noindexPaths from "../seo/noindex.json";
-import { DEFAULT_IMAGE_PATH, SITE_NAME } from "../seo/schema";
 
 const Head = () => {
   const {
@@ -13,7 +13,7 @@ const Head = () => {
 
   const hostName = import.meta.env.VITE_HOST_NAME;
   const canonicalUrl = `${hostName}${urlOriginal}`;
-  const imageUrl = `${hostName}${DEFAULT_IMAGE_PATH}`;
+  const imageUrl = `${hostName}${DEFAULT_OG_IMAGE_PATH}`;
   const isArticle = urlOriginal.startsWith("/blog/");
   const isErrorPage = !getRouteByLogicalPath(urlLogical ?? urlOriginal);
   const isNoindex = isErrorPage || noindexPaths.includes(urlOriginal);
@@ -47,7 +47,7 @@ const Head = () => {
         sizes="180x180"
       />
       <meta content="Mileszko" name="apple-mobile-web-app-title" />
-      <meta content="#FAFAFA" name="theme-color" />
+      <meta content="#F5F5F1" name="theme-color" />
       <link href="/site.webmanifest" rel="manifest" />
       <link
         as="font"
@@ -60,6 +60,20 @@ const Head = () => {
         as="font"
         crossOrigin="anonymous"
         href="/fonts/inter-normal-latin.woff2"
+        rel="preload"
+        type="font/woff2"
+      />
+      <link
+        as="font"
+        crossOrigin="anonymous"
+        href="/fonts/jetbrains-mono-latin-ext.woff2"
+        rel="preload"
+        type="font/woff2"
+      />
+      <link
+        as="font"
+        crossOrigin="anonymous"
+        href="/fonts/jetbrains-mono-latin.woff2"
         rel="preload"
         type="font/woff2"
       />

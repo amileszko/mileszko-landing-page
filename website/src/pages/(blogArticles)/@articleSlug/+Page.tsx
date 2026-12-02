@@ -19,7 +19,7 @@ const Page = (): JSX.Element => {
 
   return (
     <>
-      <Section>
+      <Section size="prose">
         <ArticleHeader
           category={t(`articles:articles.${articleId}.article.category`)}
           date={t(`articles:articles.${articleId}.article.date`)}

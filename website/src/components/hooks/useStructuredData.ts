@@ -10,7 +10,7 @@ import {
   buildOwnerSchema,
   buildWebPageSchema,
   buildWebsiteSchema,
-  DEFAULT_IMAGE_PATH,
+  DEFAULT_OG_IMAGE_PATH,
 } from "../../seo/schema";
 import { isIndexablePath } from "../../seo/sitemap";
 import { useArticleId } from "./useArticleId";
@@ -115,7 +115,7 @@ const useStructuredData = () => {
     authorId: owner["@id"],
     breadcrumbId: breadcrumb?.["@id"],
     description,
-    image: `${baseUrl}${DEFAULT_IMAGE_PATH}`,
+    image: `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`,
     inLanguage: locale,
     name: title,
     url: pageUrl,

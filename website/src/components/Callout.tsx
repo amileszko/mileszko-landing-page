@@ -10,8 +10,9 @@ const Callout = ({
       className={
         cn(
           `
-            w-full rounded-md border-brand-200 bg-brand-50 px-4
-            py-3 font-medium
+            w-full rounded-sm border border-l-[3px] border-brand-border
+            border-l-brand bg-brand-soft px-4 py-3 font-medium
+            text-ink
             md:px-6 md:py-4
           `,
           className,

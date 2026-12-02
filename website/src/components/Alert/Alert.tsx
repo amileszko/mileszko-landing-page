@@ -1,6 +1,7 @@
 import { cn } from "@utils/classNameUtils";
 import { type VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
+import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
@@ -8,20 +9,27 @@ import { Button } from "../Button/Button";
 
 const alertVariants = cva(
   `
-    flex w-full items-start gap-4 p-4
-    text-sm
+    flex w-full items-start gap-3 rounded-sm
+    border p-4 text-sm
   `,
   {
     variants: {
       variant: {
-        error: "bg-error-50 text-error-400",
-        info: "bg-brand-50 text-brand-700",
-        success: "bg-success-50 text-success-700",
-        warning: "bg-warning-50 text-warning-700",
+        error: "border-error-200 bg-error-50 text-error-700",
+        info: "border-brand-border bg-brand-soft text-brand",
+        success: "border-success-200 bg-success-50 text-success-700",
+        warning: "border-warning-200 bg-warning-50 text-warning-700",
       },
     },
   },
 );
+
+const alertIcons = {
+  error: CircleAlert,
+  info: Info,
+  success: CircleCheck,
+  warning: TriangleAlert,
+};
 
 interface AlertProps
   extends React.ComponentProps<"div">,
@@ -43,6 +51,7 @@ const Alert = ({
     undefined,
     { lng: locale },
   );
+  const AlertIcon = variant ? alertIcons[variant] : undefined;
 
   return (
     <div
@@ -55,14 +64,19 @@ const Alert = ({
       role="alert"
       {...props}
     >
-      {variant === "error" && <span>{t("common:alert.error")}</span>}
-      {variant === "info" && <span>{t("common:alert.info")}</span>}
-      {variant === "success" && <span>{t("common:alert.success")}</span>}
-      {variant === "warning" && <span>{t("common:alert.warning")}</span>}
+      {
+        AlertIcon && (
+          <AlertIcon
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0"
+            strokeWidth={2}
+          />
+        )
+      }
       <div className="w-full">{children}</div>
       {
         closeable && (
-          <Button className="text-xs" onClick={onClose} variant="cta-link">
+          <Button className="shrink-0 text-xs" onClick={onClose} variant="cta-link">
             {t("common:alert.closeButtonTitle")}
           </Button>
         )

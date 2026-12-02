@@ -10,7 +10,7 @@ const H1 = ({
       className={
         cn(
           `
-            font-heading text-h2 font-semibold
+            font-heading text-h2 font-bold tracking-[-0.032em] text-ink
             md:text-h1
           `,
           className,
@@ -33,7 +33,7 @@ const H2 = ({
       className={
         cn(
           `
-            font-heading text-h3 font-semibold
+            font-heading text-h3 font-bold tracking-[-0.025em] text-ink
             md:text-h2
           `,
           className,
@@ -55,7 +55,7 @@ const H3 = ({
     <h3
       className={
         cn(
-          "font-heading text-h3 font-medium",
+          "font-heading text-h3 font-semibold tracking-[-0.015em] text-ink",
           className,
         )
       }
@@ -75,7 +75,7 @@ const H4 = ({
     <h4
       className={
         cn(
-          "font-heading text-h4 font-medium",
+          "font-heading text-h4 font-semibold tracking-[-0.01em] text-ink",
           className,
         )
       }
@@ -86,4 +86,27 @@ const H4 = ({
   );
 };
 
-export { H1, H2, H3, H4 };
+const MonoLabel = ({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"span">) => {
+  return (
+    <span
+      className={
+        cn(
+          `
+            font-mono text-xs font-medium tracking-wider text-ink-muted
+            uppercase
+          `,
+          className,
+        )
+      }
+      {...props}
+    >
+      {children}
+    </span>
+  );
+};
+
+export { H1, H2, H3, H4, MonoLabel };

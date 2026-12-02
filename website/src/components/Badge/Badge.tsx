@@ -8,9 +8,10 @@ const Badge = ({
     className={
       cn(
         `
-          inline-flex w-fit items-center justify-center gap-3
-          rounded-full bg-brand-200 px-4 py-2 text-sm
-          font-medium break-words hyphens-auto text-brand-700
+          inline-flex w-fit items-center justify-center gap-2
+          rounded-sm border border-brand-border bg-brand-soft px-3
+          py-1.5 text-sm font-medium break-words hyphens-auto
+          text-brand
         `,
         className,
       )

@@ -19,17 +19,17 @@ const Switch = ({
         cn(
           `
             group peer inline-flex h-6 w-fit
-            shrink-0 cursor-pointer items-center justify-center rounded-md
-            border-1 px-2 text-xs font-medium transition-all
+            shrink-0 cursor-pointer items-center justify-center rounded-sm
+            border px-2 text-xs font-medium transition-all
             duration-200 ease-in-out
-            focus-visible:outline-none
+            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             disabled:cursor-not-allowed disabled:opacity-50
-            data-[state=checked]:border-success-500 data-[state=checked]:bg-success-500 data-[state=checked]:text-neutral-50
-            data-[state=checked]:hover:bg-success-600
-            data-[state=checked]:disabled:hover:bg-success-500
-            data-[state=unchecked]:border-error-200 data-[state=unchecked]:bg-error-50 data-[state=unchecked]:text-error-600
-            data-[state=unchecked]:hover:bg-error-100
-            data-[state=unchecked]:disabled:hover:bg-error-50
+            data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-surface
+            data-[state=checked]:hover:bg-brand-hover
+            data-[state=checked]:disabled:hover:bg-brand
+            data-[state=unchecked]:border-border-input data-[state=unchecked]:bg-surface-muted data-[state=unchecked]:text-ink-muted
+            data-[state=unchecked]:hover:bg-canvas-alt
+            data-[state=unchecked]:disabled:hover:bg-surface-muted
           `,
           className,
         )

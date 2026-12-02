@@ -1,33 +1,27 @@
 import { Icon as SelectIcon, Trigger } from "@radix-ui/react-select";
 import { cn } from "@utils/classNameUtils";
-import { useTranslation } from "react-i18next";
-import { usePageContext } from "vike-react/usePageContext";
+import { ChevronDown } from "lucide-react";
 
 const SelectTrigger = ({
   children,
   className,
   ...props
 }: React.ComponentProps<typeof Trigger>) => {
-  const { locale } = usePageContext();
-  const { t } = useTranslation(
-    undefined,
-    { lng: locale },
-  );
-
   return (
     <Trigger
       className={
         cn(
           `
-            flex items-center justify-between gap-4 rounded-md
-            border border-neutral-400 p-4 text-left text-sm
-            transition-all duration-200 ease-in-out outline-none
-            hover:border-neutral-500
-            focus:border-neutral-500
-            disabled:cursor-not-allowed disabled:border-neutral-300 disabled:text-neutral-400
-            aria-[invalid=true]:border-error-600
-            data-[placeholder]:text-neutral-500
-            data-[state=open]:border-neutral-500
+            flex items-center justify-between gap-4 rounded-sm
+            border border-border-input bg-surface p-4 text-left
+            text-sm text-ink transition-all duration-200 ease-in-out
+            outline-none
+            hover:border-brand
+            focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand
+            disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-ink-muted
+            aria-[invalid=true]:border-error
+            data-[placeholder]:text-ink-muted
+            data-[state=open]:border-brand
             md:p-6
           `,
           className,
@@ -37,7 +31,11 @@ const SelectTrigger = ({
     >
       {children}
       <SelectIcon asChild>
-        <span className="text-xs">{t("common:select.chevronDown")}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className="size-4 shrink-0 text-ink-muted"
+          strokeWidth={2}
+        />
       </SelectIcon>
     </Trigger>
   );

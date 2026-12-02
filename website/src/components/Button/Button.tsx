@@ -21,64 +21,65 @@ const ButtonContext = createContext<ButtonContextType | undefined>(undefined);
 const buttonVariants = cva(
   `
     relative flex cursor-pointer items-center justify-center
-    gap-4 text-sm transition-all duration-200 ease-in-out
-    outline-none
+    gap-2 rounded-sm text-sm transition-all duration-200
+    ease-in-out outline-none
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
     disabled:cursor-not-allowed disabled:opacity-50
   `,
   {
     variants: {
       variant: {
         "cta-link": `
-          text-brand-600
+          text-brand
           after:absolute after:bottom-0 after:left-0 after:h-px after:w-full
           after:bg-transparent after:transition-colors after:duration-200 after:ease-in-out
-          hover:text-brand-700
-          hover:after:bg-brand-700
-          disabled:hover:text-brand-600
+          hover:text-brand-hover
+          hover:after:bg-brand-hover
+          disabled:hover:text-brand
           disabled:hover:after:bg-transparent
         `,
         "cta-primary": `
-          rounded-md border-1 border-brand-600 bg-brand-600 px-6
-          py-3 font-semibold text-neutral-50
-          hover:border-brand-700 hover:bg-brand-700
-          disabled:hover:border-brand-600 disabled:hover:bg-brand-600
+          rounded-sm border border-brand bg-brand px-5
+          py-3 font-semibold text-surface shadow-[0_4px_14px_rgba(15,118,110,0.22)]
+          hover:border-brand-hover hover:bg-brand-hover
+          disabled:hover:border-brand disabled:hover:bg-brand
           md:max-w-[356px]
         `,
         "cta-primary-with-description": `
-          flex-row justify-start gap-1 rounded-md border-1
-          border-brand-600 bg-brand-600 px-4 py-2 text-left
-          font-semibold text-neutral-50
-          hover:border-brand-700 hover:bg-brand-700
-          disabled:hover:border-brand-600 disabled:hover:bg-brand-600
+          flex-row justify-start gap-1 rounded-sm border
+          border-brand bg-brand px-4 py-2 text-left
+          font-semibold text-surface
+          hover:border-brand-hover hover:bg-brand-hover
+          disabled:hover:border-brand disabled:hover:bg-brand
           md:max-w-[356px]
         `,
         "cta-secondary": `
-          rounded-md border-1 border-brand-600 bg-neutral-50 px-6
-          py-3 font-semibold text-brand-600
-          hover:border-brand-700 hover:text-brand-700
-          disabled:hover:border-brand-600 disabled:hover:text-brand-600
+          rounded-sm border border-border-input bg-surface px-5
+          py-3 font-semibold text-ink
+          hover:border-ink
+          disabled:hover:border-border-input
           md:max-w-[356px]
         `,
         "cta-secondary-with-description": `
-          flex-row justify-start gap-1 rounded-md border-1
-          border-brand-600 bg-neutral-50 px-4 py-2 text-left
-          font-semibold text-brand-600
-          hover:border-brand-700 hover:text-brand-700
-          disabled:hover:border-brand-600 disabled:hover:text-brand-600
+          flex-row justify-start gap-1 rounded-sm border
+          border-border-input bg-surface px-4 py-2 text-left
+          font-semibold text-ink
+          hover:border-ink
+          disabled:hover:border-border-input
           md:max-w-[356px]
         `,
         "footer-link": `
-          py-2 text-neutral-50
+          py-2 text-cockpit-ink
           after:absolute after:bottom-2 after:left-0 after:h-px after:w-full
           after:bg-transparent after:transition-colors after:duration-200 after:ease-in-out
-          hover:after:bg-neutral-50
+          hover:after:bg-cockpit-ink
           disabled:hover:after:bg-transparent
         `,
         "footer-link-secondary": `
-          text-xs text-neutral-400
+          text-xs text-cockpit-muted
           after:absolute after:bottom-0 after:left-0 after:h-px after:w-full
           after:bg-transparent after:transition-colors after:duration-200 after:ease-in-out
-          hover:after:bg-neutral-400
+          hover:after:bg-cockpit-muted
           disabled:hover:after:bg-transparent
         `,
         "navigation-link": `

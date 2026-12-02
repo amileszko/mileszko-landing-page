@@ -21,11 +21,11 @@ const ArticleHeader = ({
   const { locale } = usePageContext();
 
   return (
-    <SmallBlock className="flex-row items-center text-center text-xs">
-      <Badge className="text-xs">{category}</Badge>
-      <span className="text-neutral-500">{readingTime}</span>
-      <span className="text-neutral-300">•</span>
-      <span className="text-neutral-500">
+    <SmallBlock className="flex-row items-center font-mono text-xs text-ink-muted">
+      <Badge className="font-body text-xs">{category}</Badge>
+      <span>{readingTime}</span>
+      <span className="text-border-strong">•</span>
+      <span>
         {
           format(
             date,

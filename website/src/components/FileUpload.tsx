@@ -1,4 +1,5 @@
 import { cn } from "@utils/classNameUtils";
+import { FileText, Image as ImageIcon, Paperclip, Upload } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -210,24 +211,41 @@ const FileUpload = ({
   );
 
   const getFileIcon = useCallback(
-    (file: File): string => {
+    (file: File): React.JSX.Element => {
+      const iconClassName = "size-4 shrink-0 text-ink-muted";
+
       if (file.type.startsWith("image/")) {
-        return "🖼️";
+        return (
+          <ImageIcon
+            aria-hidden="true"
+            className={iconClassName}
+            strokeWidth={2}
+          />
+        );
       }
 
-      if (file.type === "application/pdf") {
-        return "📄";
+      if (
+        file.type.startsWith("text/") ||
+        file.type === "application/pdf" ||
+        file.type.includes("word") ||
+        file.type.includes("document")
+      ) {
+        return (
+          <FileText
+            aria-hidden="true"
+            className={iconClassName}
+            strokeWidth={2}
+          />
+        );
       }
 
-      if (file.type.includes("word") || file.type.includes("document")) {
-        return "📝";
-      }
-
-      if (file.type.startsWith("text/")) {
-        return "📄";
-      }
-
-      return "📎";
+      return (
+        <Paperclip
+          aria-hidden="true"
+          className={iconClassName}
+          strokeWidth={2}
+        />
+      );
     },
     [],
   );
@@ -239,13 +257,14 @@ const FileUpload = ({
           cn(
             `
               relative flex min-h-36 w-full items-center
-              justify-center rounded-md border border-dashed border-neutral-400
-              p-4 text-neutral-500 transition-all duration-200 ease-in-out
+              justify-center rounded-sm border border-dashed border-border-input
+              bg-surface p-4 text-ink-muted transition-all duration-200
+              ease-in-out
               md:p-6
             `,
-            isDragActive && "border-neutral-500",
+            isDragActive && "border-brand bg-brand-soft text-brand",
             isUploadDisabled &&
-            "cursor-not-allowed border-neutral-300 text-neutral-400",
+            "cursor-not-allowed border-border bg-surface-muted text-ink-muted",
           )
         }
         onDragLeave={handleDragLeave}
@@ -275,6 +294,11 @@ const FileUpload = ({
                 type="button"
                 variant="cta-secondary"
               >
+                <Upload
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                  strokeWidth={2}
+                />
                 {t("common:fileUpload.selectFiles")}
               </Button>
             )
@@ -294,19 +318,19 @@ const FileUpload = ({
                   className={
                     `
                       flex w-full items-center justify-between gap-4
-                      rounded-md border border-neutral-400 p-4 transition-all
-                      duration-200 ease-in-out
-                      hover:border-neutral-500
+                      rounded-sm border border-border bg-surface p-4
+                      transition-all duration-200 ease-in-out
+                      hover:border-border-strong
                       md:p-6
                     `
                   }
                   key={file.name}
                 >
-                  <div className="flex flex-1 items-center gap-4">
-                    <span>{getFileIcon(file)}</span>
+                  <div className="flex flex-1 items-center gap-3">
+                    {getFileIcon(file)}
                     <div className="flex flex-col gap-0.5">
                       <p className="text-sm font-medium">{file.name}</p>
-                      <p className="text-xs text-neutral-600">{formatFileSize(file.size)}</p>
+                      <p className="font-mono text-xs text-ink-muted">{formatFileSize(file.size)}</p>
                     </div>
                   </div>
                   <Button

@@ -8,27 +8,10 @@
     "unchecked": "Nie"
   },
   "alert": {
-    "closeButtonTitle": "zamknij",
-    "error": "❌",
-    "info": "💡",
-    "success": "✅",
-    "warning": "⚠️"
-  },
-  "form": {
-    "message": {
-      "error": "❌",
-      "info": "💡",
-      "success": "✅",
-      "warning": "⚠️"
-    }
-  },
-  "select": {
-    "check": "✅",
-    "chevronDown": "▼",
-    "chevronUp": "▲"
+    "closeButtonTitle": "zamknij"
   },
   "fileUpload": {
-    "selectFiles": "📂 Wybierz pliki",
+    "selectFiles": "Wybierz pliki",
     "selectedFiles": "Wybrane pliki",
     "removeFile": "usuń",
     "dropFiles": "Upuść pliki tutaj..."
