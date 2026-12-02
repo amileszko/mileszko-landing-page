@@ -42,7 +42,6 @@ const MobileNavigationMenuTrigger = ({
       asChild
     >
       <Button
-        aria-label={t("navigation:mobileNavigationMenu.buttonLabel")}
         className="
           text-inherit uppercase
           hover:no-underline

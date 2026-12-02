@@ -288,9 +288,9 @@ const FileUpload = ({
           {
             !isDragActive && (
               <Button
-                className="px-4 py-2 text-xs"
                 disabled={isUploadDisabled}
                 onClick={handleClick}
+                size="sm"
                 type="button"
                 variant="cta-secondary"
               >
@@ -318,10 +318,9 @@ const FileUpload = ({
                   className={
                     `
                       flex w-full items-center justify-between gap-4
-                      rounded-sm border border-border bg-surface p-4
-                      transition-all duration-200 ease-in-out
+                      rounded-sm border border-border bg-surface px-3.5
+                      py-2.5 transition-colors duration-200 ease-in-out
                       hover:border-border-strong
-                      md:p-6
                     `
                   }
                   key={file.name}

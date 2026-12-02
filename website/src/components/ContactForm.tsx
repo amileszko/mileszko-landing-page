@@ -291,13 +291,16 @@ const ContactForm = () => {
           ({ field }) => (
             <FormItem>
               <FormLabel>{t("contact:sections.brief.fields.cooperation.label")}</FormLabel>
-              <Select defaultValue={field.value} onValueChange={field.onChange}>
+              <Select
+                defaultValue={field.value}
+                onValueChange={field.onChange}
+              >
                 <FormControl>
                   <SelectTrigger aria-label={t("contact:sections.brief.fields.cooperation.placeholder")}>
                     <SelectValue placeholder={t("contact:sections.brief.fields.cooperation.placeholder")} />
                   </SelectTrigger>
                 </FormControl>
-                <SelectContent>
+                <SelectContent aria-label={t("contact:sections.brief.fields.cooperation.label")}>
                   {
                     cooperationOptions.map(option => (
                       <SelectItem key={option.value} value={option.value}>

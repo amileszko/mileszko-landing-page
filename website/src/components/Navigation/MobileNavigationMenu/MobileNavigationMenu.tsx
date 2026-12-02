@@ -112,7 +112,10 @@ const MobileNavigationMenu = ({
               <ul className="flex w-full flex-1 flex-col overflow-y-auto">
                 <li className="border-b border-border py-3">
                   <Link
-                    className="block text-base font-semibold text-ink"
+                    className="
+                      block w-full justify-start text-left text-base
+                      font-semibold text-ink
+                    "
                     href={t("paths:offer")}
                     onClick={
                       () => {
@@ -128,7 +131,10 @@ const MobileNavigationMenu = ({
                       services.map(service => (
                         <li key={service.name}>
                           <Link
-                            className="flex items-start gap-2 py-1.5 text-sm"
+                            className="
+                              flex w-full items-start justify-start gap-2
+                              py-1.5 text-left text-sm
+                            "
                             href={service.path}
                             onClick={
                               () => {
@@ -160,7 +166,10 @@ const MobileNavigationMenu = ({
                   links.map(link => (
                     <li className="border-b border-border" key={link.name}>
                       <Link
-                        className="block py-3 text-base font-medium"
+                        className="
+                          block w-full py-3 text-left text-base
+                          font-medium
+                        "
                         href={link.path}
                         onClick={
                           () => {

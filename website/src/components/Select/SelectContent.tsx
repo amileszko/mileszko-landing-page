@@ -51,7 +51,7 @@ const SelectContent = ({
         >
           <SelectScrollUpButton />
           <Viewport
-            className="h-[var(--radix-select-trigger-height)] w-[calc(var(--radix-select-trigger-width)-2px)]"
+            className="w-[var(--radix-select-trigger-width)] p-1"
           >
             {children}
           </Viewport>

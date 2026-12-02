@@ -70,12 +70,20 @@ const Table = ({
                     <th
                       className={
                         cn(
-                          "px-4 py-3.5 text-left",
-                          isFirstColumn && `
-                            sticky left-0 z-10 max-w-52 min-w-40
-                            border-r border-border bg-surface-muted
+                          `
+                            px-3 py-3 text-left
+                            md:px-4 md:py-3.5
                           `,
-                          isHighlighted && "min-w-56 border-t-2 border-t-brand bg-brand-soft text-brand",
+                          isFirstColumn && `
+                            sticky left-0 z-10 w-32 max-w-32
+                            min-w-32 border-r border-border bg-surface-muted
+                            md:w-auto md:max-w-56 md:min-w-44
+                          `,
+                          isHighlighted && `
+                            max-w-52 min-w-52 border-t-2 border-t-brand bg-brand-soft
+                            text-brand
+                            md:max-w-none md:min-w-56
+                          `,
                         )
                       }
                       key={header}
@@ -108,15 +116,26 @@ const Table = ({
                         <td
                           className={
                             cn(
-                              "px-4 py-3.5 align-top text-sm",
+                              `
+                                px-3 py-3 align-top text-xs
+                                md:px-4 md:py-3.5 md:text-sm
+                              `,
                               isFirstColumn ?
                                 `
-                                  sticky left-0 z-10 max-w-52 min-w-40
-                                  border-r border-border bg-surface font-semibold text-ink
+                                  sticky left-0 z-10 w-32 max-w-32
+                                  min-w-32 border-r border-border bg-surface font-semibold
+                                  text-ink
+                                  md:w-auto md:max-w-56 md:min-w-44
                                 ` :
                                 (isHighlighted ?
-                                  "min-w-56 bg-brand-soft/45 font-medium text-ink" :
-                                  "min-w-52 text-ink-secondary"),
+                                  `
+                                    max-w-52 min-w-52 bg-brand-soft/45 font-medium text-ink
+                                    md:max-w-none md:min-w-56
+                                  ` :
+                                  `
+                                    max-w-52 min-w-52 text-ink-secondary
+                                    md:max-w-none md:min-w-56
+                                  `),
                             )
                           }
                           key={headers[cellIndex] ?? cell}

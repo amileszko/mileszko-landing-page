@@ -35,6 +35,7 @@ const ServicesDropdown = ({
   );
   const [isOpen, setIsOpen] = useState(false);
   const closeTimeoutRef = useRef<CloseTimeout | undefined>(undefined);
+  const openedByHoverRef = useRef(false);
   const rootRef = useRef<HTMLLIElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const isServicesActive = urlOriginal.split(/[?#]/)[0] === t("paths:offer");
@@ -46,8 +47,9 @@ const ServicesDropdown = ({
     }
   };
 
-  const openMenu = () => {
+  const openMenu = (openedByHover = false) => {
     cancelClose();
+    openedByHoverRef.current = openedByHover;
     setIsOpen(true);
   };
 
@@ -107,7 +109,7 @@ const ServicesDropdown = ({
       onPointerEnter={
         (event) => {
           if (event.pointerType === "mouse") {
-            openMenu();
+            openMenu(true);
           }
         }
       }
@@ -140,11 +142,19 @@ const ServicesDropdown = ({
         onClick={
           (event) => {
             if (event.detail === 0) {
+              openedByHoverRef.current = false;
               setIsOpen(value => !value);
+              return;
             }
-            else {
-              openMenu();
+
+            if (openedByHoverRef.current) {
+              openedByHoverRef.current = false;
+              cancelClose();
+              setIsOpen(true);
+              return;
             }
+
+            setIsOpen(value => !value);
           }
         }
         ref={triggerRef}

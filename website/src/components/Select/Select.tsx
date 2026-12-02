@@ -1,7 +1,7 @@
 import { Root, type SelectProps } from "@radix-ui/react-select";
 import { animate } from "motion/react";
 import { type JSX } from "react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const Select = ({
   children,
@@ -12,9 +12,29 @@ const Select = ({
     setIsOpen,
   ] = useState(false);
 
+  useEffect(
+    () => {
+      const appRoot = document.querySelector("#root");
+
+      if (!appRoot) {
+        return;
+      }
+
+      appRoot.toggleAttribute("inert", isOpen);
+
+      return () => {
+        appRoot.toggleAttribute("inert", false);
+      };
+    },
+    [isOpen],
+  );
+
   const handleOpenChange = useCallback(
     async (open: boolean) => {
       if (!open) {
+        document.querySelector("#root")
+          ?.toggleAttribute("inert", false);
+
         const selectContentElement = document.querySelector("#select-content");
 
         if (selectContentElement) {
