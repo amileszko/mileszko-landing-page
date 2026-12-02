@@ -23,6 +23,14 @@ describe(
     );
 
     it(
+      "ships a valid public IndexNow verification key",
+      () => {
+        expect(prod.indexNowKey)
+          .toMatch(/^[\dA-Za-z-]{8,128}$/);
+      },
+    );
+
+    it(
       "keeps business addresses on the business mail domain",
       () => {
         for (const email of [

@@ -21,6 +21,7 @@ interface Environment {
   contactName: string
   customMailFromSubdomain: string
   googleTagManagerId: string
+  indexNowKey: string
   notificationRecipientEmail: string
   notificationSenderEmail: string
   notificationSenderName: string
@@ -58,6 +59,7 @@ const config: Config = {
       contactName: "Amadeusz Mileszko",
       customMailFromSubdomain: "bounce",
       googleTagManagerId: "GTM-P7Z4GMRJ",
+      indexNowKey: "67e2b6910d5e4531bf04c2aa4303bc38",
       notificationRecipientEmail: "amadeusz@mileszko.pl",
       notificationSenderEmail: "powiadomienia@b2b.mileszko.pl",
       notificationSenderName: "Powiadomienia - Amadeusz Mileszko",

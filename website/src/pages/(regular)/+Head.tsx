@@ -2,19 +2,11 @@ import { useStructuredData } from "@components/hooks";
 import { type Graph } from "schema-dts";
 
 const Head = () => {
-  const {
-    owner,
-    webPage,
-    website,
-  } = useStructuredData();
+  const { entities } = useStructuredData();
 
   const graph: Graph = {
     "@context": "https://schema.org",
-    "@graph": [
-      owner,
-      website,
-      webPage,
-    ],
+    "@graph": entities,
   };
 
   return (

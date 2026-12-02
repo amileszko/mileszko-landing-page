@@ -8,6 +8,7 @@ ARG PNPM_VERSION
 ARG HOST_NAME
 ARG API_URL
 ARG GOOGLE_TAG_MANAGER_ID
+ARG INDEXNOW_KEY
 
 ENV NODE_ENV=production
 
@@ -28,7 +29,8 @@ COPY api ./api
 
 RUN echo "HOST_NAME=${HOST_NAME}" > ./website/.env && \
     echo "API_URL=${API_URL}" >> ./website/.env && \
-    echo "GOOGLE_TAG_MANAGER_ID=${GOOGLE_TAG_MANAGER_ID}" >> ./website/.env
+    echo "GOOGLE_TAG_MANAGER_ID=${GOOGLE_TAG_MANAGER_ID}" >> ./website/.env && \
+    echo "INDEXNOW_KEY=${INDEXNOW_KEY}" >> ./website/.env
 
 RUN pnpm --filter @mileszko-landing-page/api build && \
     pnpm --filter @mileszko-landing-page/website build

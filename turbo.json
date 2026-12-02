@@ -3,7 +3,8 @@
   "globalEnv": [
     "API_URL",
     "GOOGLE_TAG_MANAGER_ID",
-    "HOST_NAME"
+    "HOST_NAME",
+    "INDEXNOW_KEY"
   ],
   "tasks": {
     "build": {

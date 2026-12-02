@@ -23,6 +23,7 @@ interface LandingPageStageProps extends StageProps {
   contactName: string
   customMailFromSubdomain: string
   googleTagManagerId: string
+  indexNowKey: string
   notificationRecipientEmail: string
   notificationSenderEmail: string
   notificationSenderName: string
@@ -119,6 +120,7 @@ class LandingPageStage extends Stage {
         env: environment,
         googleTagManagerId: props.googleTagManagerId,
         hostedZone: publicInfrastructureStack.hostedZone,
+        indexNowKey: props.indexNowKey,
         websiteDomainName: props.websiteDomainName,
       },
     );

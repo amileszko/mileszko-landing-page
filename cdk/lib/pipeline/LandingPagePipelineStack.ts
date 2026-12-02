@@ -115,6 +115,7 @@ class LandingPagePipelineStack extends Stack {
             region: Stack.of(this).region,
           },
           googleTagManagerId: props.environments.prod.googleTagManagerId,
+          indexNowKey: props.environments.prod.indexNowKey,
           notificationRecipientEmail:
             props.environments.prod.notificationRecipientEmail,
           notificationSenderEmail:

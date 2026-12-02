@@ -97,6 +97,50 @@ describe(
     );
 
     it(
+      "serves text artifacts as UTF-8 plain text",
+      () => {
+        for (const uri of [
+          "/robots.txt",
+          "/llms.txt",
+          "/llms-full.txt",
+        ]) {
+          const response = handler({
+            request: { uri },
+            response: { headers: {} },
+          });
+
+          expect(response.headers["content-type"].value)
+            .toBe("text/plain; charset=utf-8");
+        }
+      },
+    );
+
+    it(
+      "marks hidden and error documents noindex",
+      () => {
+        for (const uri of [
+          "/profil",
+          "/profil/index.html",
+          "/404.html",
+        ]) {
+          const response = handler({
+            request: { uri },
+            response: { headers: {} },
+          });
+
+          expect(response.headers["x-robots-tag"].value)
+            .toBe("noindex, nofollow");
+        }
+
+        expect(handler({
+          request: { uri: "/kontakt" },
+          response: { headers: {} },
+        }).headers["x-robots-tag"])
+          .toBeUndefined();
+      },
+    );
+
+    it(
       "uses a short cache for sitemap and robots",
       () => {
         expect(cacheControlFor("/sitemap.xml"))
@@ -185,6 +229,83 @@ describe(
           .toBe("/");
         expect(handler(urlEvent({ uri: "/intro.mp4" })).uri)
           .toBe("/intro.mp4");
+      },
+    );
+
+    const loadRedirectMapFunction = () =>
+      loadFunction("./url-normalization-function.js") as {
+        handler: (event: {
+          request: {
+            headers: { host: { value: string } }
+            querystring: Record<string, unknown>
+            uri: string
+          }
+        }) => {
+          headers?: { location?: { value: string } }
+          statusCode?: number
+          uri?: string
+        }
+        REDIRECT_MAP: Record<string, string>
+      };
+
+    it(
+      "resolves a mapped legacy path in a single hop with query parameters",
+      () => {
+        const {
+          handler: mappedHandler,
+          REDIRECT_MAP,
+        } = loadRedirectMapFunction();
+
+        REDIRECT_MAP["/dla-cto"] = "/uslugi/audyt-aplikacji-i-kosztow";
+
+        const response = mappedHandler(urlEvent({
+          host: "www.mileszko.pl",
+          querystring: { utm_source: { value: "linkedin" } },
+          uri: "/Dla-CTO/",
+        }));
+
+        expect(response.statusCode)
+          .toBe(301);
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/uslugi/audyt-aplikacji-i-kosztow?utm_source=linkedin");
+      },
+    );
+
+    it(
+      "leaves a request already on the mapped destination alone",
+      () => {
+        const {
+          handler: mappedHandler,
+          REDIRECT_MAP,
+        } = loadRedirectMapFunction();
+
+        REDIRECT_MAP["/proces"] = "/oferta";
+
+        const response = mappedHandler(urlEvent({ uri: "/oferta" }));
+
+        expect(response.statusCode)
+          .toBeUndefined();
+        expect(response.uri)
+          .toBe("/oferta/index.html");
+      },
+    );
+  },
+);
+
+describe(
+  "CloudFront function size limits",
+  () => {
+    it.each([
+      "cache-headers-function.js",
+      "url-normalization-function.js",
+    ])(
+      "keeps %s below the 10 KB limit",
+      (fileName) => {
+        expect(fs.statSync(new URL(
+          fileName,
+          import.meta.url,
+        )).size)
+          .toBeLessThan(10_240);
       },
     );
   },

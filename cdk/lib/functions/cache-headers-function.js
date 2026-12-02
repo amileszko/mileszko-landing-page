@@ -30,11 +30,26 @@ function handler(event) {
 
   response.headers["cache-control"] = { value: cacheControl };
 
-  if (extension === "webp") {
-    response.headers["content-type"] = { value: "image/webp" };
+  switch (extension) {
+    case "txt": {
+      response.headers["content-type"] = { value: "text/plain; charset=utf-8" };
+      break;
+    }
+    case "webp": {
+      response.headers["content-type"] = { value: "image/webp" };
+      break;
+    }
+    case "woff2": {
+      response.headers["content-type"] = { value: "font/woff2" };
+      break;
+    }
+    default: {
+      break;
+    }
   }
-  else if (extension === "woff2") {
-    response.headers["content-type"] = { value: "font/woff2" };
+
+  if (isRobotsBlockedUri(uri)) {
+    response.headers["x-robots-tag"] = { value: "noindex, nofollow" };
   }
 
   return response;
@@ -50,4 +65,12 @@ function isImageExtension(extension) {
     "svg",
     "webp",
   ].includes(extension);
+}
+
+function isRobotsBlockedUri(uri) {
+  return [
+    "/404.html",
+    "/profil",
+    "/profil/index.html",
+  ].includes(uri);
 }

@@ -45,6 +45,7 @@ interface WebsiteStackProps extends StackProps {
   certificate: ICertificate
   googleTagManagerId: string
   hostedZone: IHostedZone
+  indexNowKey: string
   websiteDomainName: string
 }
 
@@ -247,6 +248,7 @@ class WebsiteStack extends Stack {
                       API_URL: `https://${props.apiDomainName}`,
                       GOOGLE_TAG_MANAGER_ID: props.googleTagManagerId,
                       HOST_NAME: `https://${props.websiteDomainName}`,
+                      INDEXNOW_KEY: props.indexNowKey,
                       NODE_IMAGE: NODE_DOCKER_IMAGE,
                       PNPM_VERSION,
                       RUNTIME_IMAGE: RUNTIME_DOCKER_IMAGE,

@@ -1,60 +1,148 @@
 import { useTranslation } from "react-i18next";
-import { type Person, type WebPage, type WebSite } from "schema-dts";
+import { type Graph, type Thing } from "schema-dts";
 import { usePageContext } from "vike-react/usePageContext";
+
+import { getPageNamespaces, getRouteByLogicalPath } from "../../routes";
+import {
+  type BreadcrumbItem,
+  buildBreadcrumbSchema,
+  buildBusinessSchema,
+  buildOwnerSchema,
+  buildWebPageSchema,
+  buildWebsiteSchema,
+  DEFAULT_IMAGE_PATH,
+} from "../../seo/schema";
+import { isIndexablePath } from "../../seo/sitemap";
+import { useArticleId } from "./useArticleId";
+
+const TITLE_SEPARATOR = / [—–|] /u;
+
+const capitalize = (value: string): string => {
+  const firstCharacter = value.charAt(0)
+    .toUpperCase();
+
+  return `${firstCharacter}${value.slice(1)}`;
+};
+
+const cutTitle = (title: string): string =>
+  title.split(TITLE_SEPARATOR)[0] ?? title;
 
 const useStructuredData = () => {
   const pageContext = usePageContext();
   const {
     config,
     locale,
+    urlLogical,
     urlOriginal,
   } = pageContext;
   const { t } = useTranslation(
     undefined,
     { lng: locale },
   );
+  const articleId = useArticleId();
 
-  const owner: Person & { "@id": string } = {
-    "@id": `${import.meta.env.VITE_HOST_NAME}${t("paths:aboutMe")}/#owner`,
-    "@type": "Person",
-    "email": t("paths:email"),
-    "jobTitle": t("common:structuredData.owner.jobTitle"),
-    "name": t("common:structuredData.owner.name"),
-    "sameAs": [
+  const baseUrl = import.meta.env.VITE_HOST_NAME;
+  const pageUrl = `${baseUrl}${urlOriginal}`;
+  const title = typeof config.title === "string" ?
+    config.title :
+    config.title?.(pageContext) ?? "";
+  const description = typeof config.description === "string" ?
+    config.description :
+    config.description?.(pageContext) ?? "";
+
+  const owner = buildOwnerSchema({
+    baseUrl,
+    email: t("paths:email"),
+    jobTitle: t("common:structuredData.owner.jobTitle"),
+    name: t("common:structuredData.owner.name"),
+    profiles: [
       t("paths:github"),
       t("paths:linkedin"),
     ],
-    "url": `${import.meta.env.VITE_HOST_NAME}${t("paths:aboutMe")}`,
-  };
+  });
 
-  const website: WebSite & { "@id": string } = {
-    "@id": `${import.meta.env.VITE_HOST_NAME}/#website`,
-    "@type": "WebSite",
-    "description": t("home:description"),
-    "inLanguage": locale,
-    "name": t("home:title"),
-    "publisher": { "@id": owner["@id"] },
-    "url": import.meta.env.VITE_HOST_NAME,
-  };
+  const business = buildBusinessSchema({
+    baseUrl,
+    ownerId: owner["@id"],
+  });
 
-  const webPage: WebPage & { "@id": string } = {
-    "@id": `${import.meta.env.VITE_HOST_NAME}${urlOriginal === "/" ? "" : urlOriginal}/#webPage`,
-    "@type": "WebPage",
-    "author": { "@id": owner["@id"] },
-    "creator": { "@id": owner["@id"] },
-    "description": typeof config.description === "string" ?
-      config.description :
-      config.description?.(pageContext) ?? "",
-    "image": `${import.meta.env.VITE_HOST_NAME}/image.webp`,
-    "inLanguage": locale,
-    "isPartOf": { "@id": website["@id"] },
-    "name": typeof config.title === "string" ?
-      config.title :
-      config.title?.(pageContext) ?? "",
-    "url": `${import.meta.env.VITE_HOST_NAME}${urlOriginal === "/" ? "" : urlOriginal}`,
+  const website = buildWebsiteSchema({
+    baseUrl,
+    businessId: business["@id"],
+    description: t("home:description"),
+    inLanguage: locale,
+  });
+
+  const breadcrumbItems: BreadcrumbItem[] = [];
+  const logicalPath = urlLogical ?? urlOriginal;
+
+  const hasKnownRoute = Boolean(getRouteByLogicalPath(logicalPath));
+
+  if (logicalPath !== "/" && hasKnownRoute && isIndexablePath(urlOriginal)) {
+    const isArticle = logicalPath.startsWith("/blog/");
+
+    breadcrumbItems.push({
+      name: capitalize(t("navigation:logo.label")),
+      url: `${baseUrl}/`,
+    });
+
+    if (isArticle) {
+      breadcrumbItems.push({
+        name: capitalize(t("navigation:blog")),
+        url: `${baseUrl}${t("paths:blog")}`,
+      });
+    }
+
+    const [namespace = "error"] = getPageNamespaces(logicalPath);
+    const currentName = isArticle ?
+      t(`articles:articles.${articleId}.article.title`) :
+      cutTitle(t(`${namespace}:title`));
+
+    breadcrumbItems.push({
+      name: currentName,
+      url: pageUrl,
+    });
+  }
+
+  const breadcrumb = breadcrumbItems.length > 0 ?
+    buildBreadcrumbSchema(
+      pageUrl,
+      breadcrumbItems,
+    ) :
+    undefined;
+
+  const webPage = buildWebPageSchema({
+    authorId: owner["@id"],
+    breadcrumbId: breadcrumb?.["@id"],
+    description,
+    image: `${baseUrl}${DEFAULT_IMAGE_PATH}`,
+    inLanguage: locale,
+    name: title,
+    url: pageUrl,
+    websiteId: website["@id"],
+  });
+
+  const entities: Thing[] = [
+    owner,
+    business,
+    website,
+    webPage,
+  ];
+
+  if (breadcrumb) {
+    entities.push(breadcrumb);
+  }
+
+  const graph: Graph = {
+    "@context": "https://schema.org",
+    "@graph": entities,
   };
 
   return {
+    breadcrumb,
+    business,
+    entities,
+    graph,
     owner,
     webPage,
     website,

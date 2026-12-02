@@ -1,18 +1,23 @@
 /* eslint-disable unicorn/no-for-loop */
+// Legacy -> canonical 301 entries. Activate an entry only in the change that
+// ships its replacement route and deletes the legacy route.
+var REDIRECT_MAP = {};
+
 // eslint-disable-next-line no-unused-vars
 function handler(event) {
   var request = event.request;
   var headers = request.headers;
   var originalUri = request.uri;
   var normalizedUri = normalizeUri(request.uri);
+  var targetUri = REDIRECT_MAP[normalizedUri] || normalizedUri;
   var originalQueryString = serializeQueryString(request.querystring);
   var originalHost = headers.host.value;
   var nonWwwHost = originalHost.startsWith("www.") ? originalHost.slice(4) : originalHost;
 
-  if (normalizedUri !== originalUri ||
+  if (targetUri !== originalUri ||
     nonWwwHost !== originalHost) {
     return {
-      headers: { location: { value: "https://" + nonWwwHost + normalizedUri + originalQueryString } },
+      headers: { location: { value: "https://" + nonWwwHost + targetUri + originalQueryString } },
       statusCode: 301,
       statusDescription: "Moved Permanently",
     };

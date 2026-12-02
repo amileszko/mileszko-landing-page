@@ -96,6 +96,8 @@ HOST_NAME=https://mileszko.pl
 
 `GOOGLE_TAG_MANAGER_ID` is optional. `HOST_NAME` is required for production builds so canonical URLs and the sitemap cannot silently fall back to `localhost`.
 
+`INDEXNOW_KEY` is optional in `website/.env` and left empty for local builds. Production always supplies it from `cdk/config/config.ts`, where the public IndexNow verification token is committed (it is not a secret). When the key is set, the build emits the public `/<key>.txt` verification file. Run `pnpm ping-indexnow` from `website/` after a deploy to submit every sitemap URL to IndexNow partners.
+
 ## 🏃‍♂️ Development
 
 ### Start Development Server

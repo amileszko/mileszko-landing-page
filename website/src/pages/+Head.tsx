@@ -1,26 +1,38 @@
 import "../styles.css";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { getRouteByLogicalPath } from "../routes";
+import noindexPaths from "../seo/noindex.json";
+import { DEFAULT_IMAGE_PATH, SITE_NAME } from "../seo/schema";
+
 const Head = () => {
-  const { urlOriginal } = usePageContext();
+  const {
+    urlLogical,
+    urlOriginal,
+  } = usePageContext();
+
+  const hostName = import.meta.env.VITE_HOST_NAME;
+  const canonicalUrl = `${hostName}${urlOriginal}`;
+  const imageUrl = `${hostName}${DEFAULT_IMAGE_PATH}`;
+  const isArticle = urlOriginal.startsWith("/blog/");
+  const isErrorPage = !getRouteByLogicalPath(urlLogical ?? urlOriginal);
+  const isNoindex = isErrorPage || noindexPaths.includes(urlOriginal);
 
   return (
     <>
-      <meta content="/image.webp" property="og:image" />
-      <meta content="/image.webp" name="twitter:image" />
+      <meta content={imageUrl} property="og:image" />
+      <meta content={imageUrl} name="twitter:image" />
       <meta content="summary_large_image" name="twitter:card" />
+      <meta content={canonicalUrl} property="og:url" />
+      <meta content={isArticle ? "article" : "website"} property="og:type" />
+      <meta content="pl_PL" property="og:locale" />
+      <meta content={SITE_NAME} property="og:site_name" />
+      {isNoindex && <meta content="noindex, nofollow" name="robots" />}
       <meta
         content="width=device-width,initial-scale=1,viewport-fit=cover"
         name="viewport"
       />
-      {
-        urlOriginal && (
-          <link
-            href={`${import.meta.env.VITE_HOST_NAME}${urlOriginal}`}
-            rel="canonical"
-          />
-        )
-      }
+      <link href={canonicalUrl} rel="canonical" />
       <link href="/favicon.png" rel="icon" sizes="96x96" type="image/png" />
       <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
       <link href="/favicon.ico" rel="shortcut icon" />
