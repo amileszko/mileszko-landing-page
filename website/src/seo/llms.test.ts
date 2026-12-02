@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 
+import { servicesCatalog } from "../constants/servicesCatalog";
 import aboutMe from "../i18n/pl/aboutMe.json";
 import contact from "../i18n/pl/contact.json";
 import navigation from "../i18n/pl/navigation.json";
-import offer from "../i18n/pl/offer.json";
 import paths from "../i18n/pl/paths.json";
 import projects from "../i18n/pl/projects.json";
 import { buildLlmsFullTxt, buildLlmsTxt } from "./llms";
@@ -37,7 +37,6 @@ const source: LlmsSourceData = {
   articles,
   contact,
   navigation,
-  offer,
   paths,
   projects,
 };
@@ -52,23 +51,15 @@ describe(
   "llms.txt content",
   () => {
     it(
-      "lists the current service packages with starting prices and anchors",
+      "lists the five service pillars with catalog prices",
       () => {
         expect(content.services.map(service => service.title))
-          .toEqual([
-            "Architecture & Cost Audit",
-            "MVP Sprint",
-            "Mentoring CTO / Tech / AI",
-          ]);
+          .toEqual(servicesCatalog.map(service => service.name));
         expect(content.services.map(service => service.price))
-          .toEqual([
-            "od 5 tys. zł netto",
-            "od 40 tys. zł netto",
-            "od 10 tys. zł/mies. netto",
-          ]);
-        expect(content.services.every(service =>
-          service.url.startsWith(`${hostName}/oferta#`)))
-          .toBe(true);
+          .toEqual(servicesCatalog.map(service => service.priceFromLabel));
+        expect(content.services.map(service => service.url))
+          .toEqual(servicesCatalog.map(service =>
+            `${hostName}${service.path}`));
       },
     );
 
@@ -134,8 +125,10 @@ describe(
           .toContain("## Profil i kontakt");
         expect(llmsTxt)
           .toContain("## Przewodniki techniczne");
+        const mvp = servicesCatalog[0];
+
         expect(llmsTxt)
-          .toContain(`- [MVP Sprint](${hostName}/oferta#mvp-sprint): od 40 tys. zł netto —`);
+          .toContain(`- [${mvp.name}](${hostName}${mvp.path}): ${mvp.priceFromLabel} —`);
         expect(llmsTxt)
           .not.toContain("undefined");
         expect(llmsTxt)
@@ -151,9 +144,13 @@ describe(
         const llmsFullTxt = buildLlmsFullTxt(content);
 
         expect(llmsFullTxt.match(/^### /gm))
-          .toHaveLength(29);
+          .toHaveLength(31);
         expect(llmsFullTxt)
-          .toContain("**Cena:** od 5 tys. zł netto");
+          .toContain("**Cena:** od 35 000 zł netto");
+        expect(llmsFullTxt)
+          .toContain("**Bezpieczny start:**");
+        expect(llmsFullTxt)
+          .toContain("**Poziomy:**");
         expect(llmsFullTxt)
           .toContain("**Problem:**");
         expect(llmsFullTxt)

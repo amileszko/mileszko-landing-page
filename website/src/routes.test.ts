@@ -90,8 +90,16 @@ describe(
     it(
       "returns the logical route for prerendering",
       () => {
-        expect(getRouteByLogicalPath("/process")?.paths.pl)
-          .toBe(plPaths.process);
+        expect(getRouteByLogicalPath("/projects")?.paths.pl)
+          .toBe(plPaths.projects);
+      },
+    );
+
+    it(
+      "no longer defines the retired /proces route",
+      () => {
+        expect(getRouteByLogicalPath("/process"))
+          .toBeUndefined();
       },
     );
   },

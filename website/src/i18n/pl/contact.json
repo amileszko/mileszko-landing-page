@@ -164,7 +164,7 @@
           "title": "Proces krok po kroku",
           "subtitle": "Jak wyglądają wdrożenia i na jakim etapie masz wpływ na decyzje.",
           "linkLabel": "Proces współpracy →",
-          "link": "$t(paths:process)"
+          "link": "$t(paths:offerProcess)"
         },
         {
           "icon": "👤",

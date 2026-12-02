@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { type Graph, type Thing } from "schema-dts";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { businessProfile } from "../../constants/businessProfile";
 import { getPageNamespaces, getRouteByLogicalPath } from "../../routes";
 import {
   type BreadcrumbItem,
@@ -10,7 +11,6 @@ import {
   buildOwnerSchema,
   buildWebPageSchema,
   buildWebsiteSchema,
-  DEFAULT_OG_IMAGE_PATH,
 } from "../../seo/schema";
 import { isIndexablePath } from "../../seo/sitemap";
 import { useArticleId } from "./useArticleId";
@@ -115,7 +115,7 @@ const useStructuredData = () => {
     authorId: owner["@id"],
     breadcrumbId: breadcrumb?.["@id"],
     description,
-    image: `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`,
+    image: `${baseUrl}${businessProfile.defaultOgImagePath}`,
     inLanguage: locale,
     name: title,
     url: pageUrl,

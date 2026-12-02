@@ -190,7 +190,7 @@
           "subtitle": "Jak pracuję: od roadmapy do wdrożenia.",
           "icon": "📋",
           "linkLabel": "Zobacz krok po kroku →",
-          "link": "$t(paths:process)"
+          "link": "$t(paths:offerProcess)"
         },
         {
           "title": "Sprawdź stack",

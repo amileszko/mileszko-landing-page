@@ -46,7 +46,6 @@ const content = buildLlmsContent(
     articles,
     contact: readNamespace("contact") as LlmsSourceData["contact"],
     navigation: readNamespace("navigation") as LlmsSourceData["navigation"],
-    offer: readNamespace("offer") as LlmsSourceData["offer"],
     paths: readNamespace("paths") as LlmsSourceData["paths"],
     projects: readNamespace("projects") as LlmsSourceData["projects"],
   },

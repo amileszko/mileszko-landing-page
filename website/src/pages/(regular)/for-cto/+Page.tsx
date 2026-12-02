@@ -260,7 +260,7 @@ const Page = (): JSX.Element => {
               },
               {
                 description: t("forCto:sections.process.cta.links.1.description"),
-                href: t("paths:process"),
+                href: t("paths:offerProcess"),
                 label: t("forCto:sections.process.cta.links.1.title"),
                 variant: "secondary",
               },

@@ -1,3 +1,4 @@
+import { servicesCatalog } from "../constants/servicesCatalog";
 import {
   type LlmsCaseStudy,
   type LlmsContent,
@@ -17,15 +18,6 @@ interface LlmsArticleSource {
   title: string
 }
 
-interface LlmsPackageSource {
-  description: string
-  id: string
-  includes: { items: string[] }
-  outcomes: { items: string[] }
-  price: string
-  title: string
-}
-
 interface LlmsProjectSource {
   effects: { effects: { title: string }[] }
   id: string
@@ -42,12 +34,10 @@ interface LlmsSourceData {
     aboutMe: string
     contact: string
   }
-  offer: { sections: { packages: { packages: LlmsPackageSource[] } } }
   paths: {
     aboutMe: string
     articles: Record<string, string>
     contact: string
-    offer: string
     projects: string
   }
   projects: { sections: { projects: { projects: LlmsProjectSource[] } } }
@@ -119,18 +109,19 @@ const buildLlmsContent = (
       ),
     }));
 
-  const services: LlmsService[] = source.offer.sections.packages.packages
-    .map(item => ({
-      description: cleanText(item.description),
-      effects: item.outcomes.items.map(outcome => cleanText(outcome)),
-      highlights: item.includes.items.map(include => cleanText(include)),
-      price: item.price,
-      title: cleanText(item.title),
-      url: buildSiteUrl(
-        hostName,
-        `${source.paths.offer}#${item.id}`,
-      ),
-    }));
+  const services: LlmsService[] = servicesCatalog.map(service => ({
+    description: cleanText(service.description),
+    entry: `${service.entryTier.name} — ${service.entryTier.priceLabel} (${service.entryTier.timeline})`,
+    highlights: service.deliverables.map(deliverable => cleanText(deliverable)),
+    price: service.priceFromLabel,
+    tiers: service.tiers.map(tier =>
+      `${tier.name} — ${tier.priceLabel} (${tier.timeline})`),
+    title: cleanText(service.name),
+    url: buildSiteUrl(
+      hostName,
+      service.path,
+    ),
+  }));
 
   const pages: LlmsLink[] = [
     {

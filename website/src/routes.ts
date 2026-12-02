@@ -79,11 +79,6 @@ const pageRoutes: RouteDefinition[] = [
     paths: { pl: plPaths.privacyPolicy },
   },
   {
-    logicalPath: "/process",
-    namespaces: ["process"],
-    paths: { pl: plPaths.process },
-  },
-  {
     logicalPath: "/projects",
     namespaces: ["projects"],
     paths: { pl: plPaths.projects },

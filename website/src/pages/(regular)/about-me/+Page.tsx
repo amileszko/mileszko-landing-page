@@ -193,7 +193,7 @@ const Page = (): JSX.Element => {
                 md:text-base
               `
             }
-            href={t("paths:process")}
+            href={t("paths:offerProcess")}
             variant="cta-link"
           >
             {t("aboutMe:sections.styleOfWork.hint.linkTitle")}

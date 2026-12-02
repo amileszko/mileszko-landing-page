@@ -1,32 +1,19 @@
 {
-  "navigation": {
-    "title": "nawigacja",
-    "projects": "projekty",
-    "stack": "stack",
-    "blog": "blog",
-    "aboutMe": "o mnie",
-    "offer": "oferta",
-    "process": "proces",
-    "forCto": "dla CTO",
-    "forFounders": "dla Foundera",
-    "forRecruiters": "dla Rekrutera",
-    "contact": "kontakt"
-  },
-  "shortcuts": {
-    "title": "skróty",
-    "cv": "CV",
-    "github": "GitHub",
-    "linkedin": "LinkedIn"
-  },
-  "trust": "Poznań • Cała Polska (zdalnie)",
+  "cookiesPolicy": "polityka cookies",
+  "copyright": "© {{year}} Amadeusz Mileszko",
   "groups": {
     "services": "Usługi",
     "company": "Firma",
     "contact": "Kontakt",
     "shortcuts": "Skróty"
   },
-  "copyright": "© {{year}} Amadeusz Mileszko",
+  "navigationLabel": "nawigacja",
   "privacyPolicy": "polityka prywatności",
-  "cookiesPolicy": "polityka cookies",
-  "status": "status"
+  "shortcuts": {
+    "title": "skróty",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "status": "status",
+  "trust": "Poznań • Cała Polska (zdalnie)"
 }

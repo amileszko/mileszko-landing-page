@@ -65,7 +65,7 @@
           "title": "Poznaj proces współpracy",
           "subtitle": "Od roadmapy do produkcji – krok po kroku.",
           "linkLabel": "Proces współpracy →",
-          "link": "$t(paths:process)"
+          "link": "$t(paths:offerProcess)"
         },
         {
           "icon": "🧰",

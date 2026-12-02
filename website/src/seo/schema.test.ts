@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { businessProfile } from "../constants/businessProfile";
 import {
   buildBreadcrumbSchema,
   buildBusinessSchema,
@@ -9,8 +10,6 @@ import {
   buildServiceSchema,
   buildWebPageSchema,
   buildWebsiteSchema,
-  DEFAULT_OG_IMAGE_PATH,
-  SITE_NAME,
 } from "./schema";
 
 const baseUrl = "https://mileszko.pl";
@@ -98,7 +97,7 @@ describe(
           .toMatchObject({
             "@id": "https://mileszko.pl/#website",
             "@type": "WebSite",
-            "name": SITE_NAME,
+            "name": businessProfile.siteName,
             "publisher": { "@id": business["@id"] },
             "url": baseUrl,
           });
@@ -127,7 +126,7 @@ describe(
           authorId: owner["@id"],
           breadcrumbId: breadcrumb["@id"],
           description: "Opis oferty",
-          image: `https://mileszko.pl${DEFAULT_OG_IMAGE_PATH}`,
+          image: `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
           inLanguage: "pl",
           name: "Oferta",
           url: pageUrl,
@@ -194,7 +193,7 @@ describe(
           ],
           description: "Audyt architektury i kosztów",
           name: "Architecture & Cost Audit",
-          minPrice: 4500,
+          price: { currency: "PLN", value: 4500 },
           providerId: business["@id"],
           url: "https://mileszko.pl/oferta#audyt",
         });
@@ -249,7 +248,7 @@ describe(
           datePublished: "2025-08-25T00:00:00.000Z",
           description: "Opis artykułu",
           headline: "Tytuł artykułu",
-          image: `https://mileszko.pl${DEFAULT_OG_IMAGE_PATH}`,
+          image: `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
           inLanguage: "pl",
           publisherId: business["@id"],
           type: "BlogPosting",
@@ -262,7 +261,7 @@ describe(
             "@type": "BlogPosting",
             "dateModified": "2025-08-25T00:00:00.000Z",
             "datePublished": "2025-08-25T00:00:00.000Z",
-            "image": `https://mileszko.pl${DEFAULT_OG_IMAGE_PATH}`,
+            "image": `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
             "mainEntityOfPage": { "@id": "https://mileszko.pl/blog/artykul#webPage" },
             "publisher": { "@id": business["@id"] },
           });
@@ -278,7 +277,7 @@ describe(
           datePublished: "2025-08-25T00:00:00.000Z",
           description: "Opis przewodnika",
           headline: "Przewodnik",
-          image: `https://mileszko.pl${DEFAULT_OG_IMAGE_PATH}`,
+          image: `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
           inLanguage: "pl",
           publisherId: business["@id"],
           url: "https://mileszko.pl/przewodniki/przewodnik",

@@ -2,6 +2,7 @@ import {
   type BlogPosting,
   type BreadcrumbList,
   type FAQPage,
+  type OfferCatalog,
   type PersonLeaf,
   type PostalAddress,
   type ProfessionalServiceLeaf,
@@ -11,27 +12,25 @@ import {
   type WebSite,
 } from "schema-dts";
 
+import { businessProfile } from "../constants/businessProfile";
+import { type Money } from "../utils/moneyUtils";
 
-const BUSINESS_NAME =
-  "Amadeusz Mileszko — Tworzenie Aplikacji, Wdrożenia AI i Doradztwo Technologiczne";
-const DEFAULT_OG_IMAGE_PATH = "/og-default.png";
-const KNOWS_ABOUT = [
-  "SaaS",
-  "Web Applications",
-  "AI/LLM/RAG",
-  "Cloud Architecture",
-  "Cost Optimization",
-];
-const PRICE_RANGE = "4500 PLN - 100000 PLN";
-const SITE_NAME = "Amadeusz Mileszko";
-const TAX_ID = "PL2810095737";
+const BUSINESS_NAME = businessProfile.serviceName;
+const KNOWS_ABOUT = businessProfile.knowsAbout;
+const PRICE_RANGE = [
+  businessProfile.priceRange.min,
+  businessProfile.priceRange.max,
+].map(price => `${price.value} ${price.currency}`)
+  .join(" - ");
+const SITE_NAME = businessProfile.siteName;
+const TAX_ID = businessProfile.taxId;
 
 const ADDRESS: PostalAddress = {
   "@type": "PostalAddress",
-  "addressCountry": "PL",
-  "addressLocality": "Poznań",
-  "addressRegion": "Wielkopolskie",
-  "postalCode": "60-514",
+  "addressCountry": businessProfile.address.country,
+  "addressLocality": businessProfile.address.locality,
+  "addressRegion": businessProfile.address.region,
+  "postalCode": businessProfile.address.postalCode,
 };
 
 interface BreadcrumbItem {
@@ -62,6 +61,13 @@ interface GuideInput {
   url: string
 }
 
+interface OfferCatalogItem {
+  description: string
+  name: string
+  price: Money
+  url: string
+}
+
 interface OwnerInput {
   baseUrl: string
   email: string
@@ -73,8 +79,8 @@ interface OwnerInput {
 interface ServiceInput {
   areaServed?: string[]
   description: string
-  minPrice: number
   name: string
+  price: Money
   providerId: string
   url: string
 }
@@ -103,12 +109,12 @@ const buildOwnerSchema = (
   "@id": `${input.baseUrl}/#owner`,
   "@type": "Person",
   "email": input.email,
-  "image": `${input.baseUrl}/avatar.webp`,
+  "image": `${input.baseUrl}${businessProfile.ownerImagePath}`,
   "jobTitle": input.jobTitle,
   "knowsAbout": KNOWS_ABOUT,
   "name": input.name,
   "sameAs": input.profiles,
-  "url": `${input.baseUrl}/o-mnie`,
+  "url": `${input.baseUrl}${businessProfile.ownerAboutPath}`,
 });
 
 const buildBusinessSchema = (
@@ -117,22 +123,16 @@ const buildBusinessSchema = (
   "@id": `${input.baseUrl}/#business`,
   "@type": "ProfessionalService",
   "address": ADDRESS,
-  "areaServed": [
-    {
-      "@type": "Country",
-      "name": "Polska",
-    },
-    {
-      "@type": "City",
-      "name": "Poznań",
-    },
-  ],
+  "areaServed": businessProfile.areaServed.map(area => ({
+    "@type": area.type,
+    "name": area.name,
+  })),
   "founder": { "@id": input.ownerId },
   "name": BUSINESS_NAME,
   "priceRange": PRICE_RANGE,
   "taxID": TAX_ID,
   "url": input.baseUrl,
-  "vatID": TAX_ID,
+  "vatID": businessProfile.vatId,
 });
 
 const buildWebsiteSchema = (
@@ -184,11 +184,11 @@ const buildServiceSchema = (input: ServiceInput): Service => ({
   "name": input.name,
   "offers": {
     "@type": "Offer",
-    "priceCurrency": "PLN",
+    "priceCurrency": input.price.currency,
     "priceSpecification": {
       "@type": "PriceSpecification",
-      "minPrice": input.minPrice,
-      "priceCurrency": "PLN",
+      "minPrice": input.price.value,
+      "priceCurrency": input.price.currency,
     },
     "url": input.url,
   },
@@ -206,6 +206,30 @@ const buildFaqSchema = (items: FaqItem[]): FAQPage => ({
     },
     "name": item.question,
   })),
+});
+
+const buildOfferCatalogSchema = (
+  catalogName: string,
+  items: OfferCatalogItem[],
+): OfferCatalog => ({
+  "@type": "OfferCatalog",
+  "itemListElement": items.map(item => ({
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "description": item.description,
+      "name": item.name,
+      "url": item.url,
+    },
+    "priceCurrency": item.price.currency,
+    "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": item.price.value,
+      "priceCurrency": item.price.currency,
+    },
+    "url": item.url,
+  })),
+  "name": catalogName,
 });
 
 const buildGuideSchema = (
@@ -244,12 +268,12 @@ export {
   buildBusinessSchema,
   buildFaqSchema,
   buildGuideSchema,
+  buildOfferCatalogSchema,
   buildOwnerSchema,
   buildServiceSchema,
   buildWebPageSchema,
   buildWebsiteSchema,
-  DEFAULT_OG_IMAGE_PATH,
   type FaqItem,
   type GuideInput,
-  SITE_NAME,
+  type OfferCatalogItem,
 };

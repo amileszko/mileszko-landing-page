@@ -1,4 +1,4 @@
-export * from "./Accordion/Accordion";
+export * from "./Accordion";
 export * from "./Alert/Alert";
 export * from "./Articles";
 export * from "./AvatarImage";

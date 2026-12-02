@@ -1,31 +1,150 @@
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Badge,
-  Callout,
+  CockpitPanel,
   Content,
   CtaGroup,
   Grid,
+  H1,
+  H2,
+  H3,
+  H4,
+  Kicker,
+  LedgerCard,
   Link,
-  PersonasTextBox,
+  MonoLabel,
+  PrimaryParagraph,
+  SecondaryParagraph,
   Section,
-  SectionHint,
-  Separator,
   Table,
-  TextBox,
+  UnorderedList,
 } from "@components";
-import { LargeBlock, MediumBlock, SmallBlock } from "@components/Block";
-import {
-  Card,
-  CtaCard,
-  ExtendedPackageCard,
-  FeatureCard,
-  StatusCard,
-} from "@components/Card";
-import { H1, H2, H3, H4 } from "@components/Header";
-import { UnorderedList } from "@components/List";
-import { PrimaryParagraph } from "@components/Paragraph";
+import { ChevronDown } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
+
+import { servicesCatalog } from "../../../constants/servicesCatalog";
+
+interface ClosingContent {
+  description: string
+  eyebrow: string
+  primaryLabel: string
+  secondaryLabel: string
+  title: string
+}
+
+interface ComparisonContent {
+  eyebrow: string
+  headers: string[]
+  lead: string
+  rows: ComparisonRow[]
+  title: string
+}
+
+interface ComparisonRow {
+  criterion: string
+  freelancer: string
+  senior: string
+  softwareHouse: string
+}
+
+interface CtaCopy {
+  description: string
+  label: string
+}
+
+interface FaqContent {
+  eyebrow: string
+  items: FaqItemContent[]
+  title: string
+}
+
+interface FaqItemContent {
+  answer: string
+  question: string
+}
+
+interface FitContent {
+  declineItems: string[]
+  declineTitle: string
+  eyebrow: string
+  fitItems: string[]
+  fitTitle: string
+  lead: string
+  title: string
+}
+
+interface GuaranteeContent {
+  description: string
+  title: string
+}
+
+interface HeroContent {
+  badge: string
+  eyebrow: string
+  lead: string
+  primaryCta: CtaCopy
+  secondaryCta: CtaCopy
+  title: string
+  trustBadges: string[]
+}
+
+interface PackagesContent {
+  catalogName: string
+  creditedBadge: string
+  entryLabel: string
+  eyebrow: string
+  lead: string
+  quoteLabel: string
+  title: string
+}
+
+interface ProcessContent {
+  eyebrow: string
+  guarantees: {
+    items: GuaranteeContent[]
+    title: string
+  }
+  lead: string
+  steps: StepContent[]
+  title: string
+}
+
+interface SectionIntroProps {
+  eyebrow: string
+  lead?: string
+  title: string
+}
+
+interface StepContent {
+  description: string
+  number: string
+  title: string
+}
+
+const SectionIntro = ({
+  eyebrow,
+  lead,
+  title,
+}: SectionIntroProps) => (
+  <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-2">
+      <Kicker>{eyebrow}</Kicker>
+      <H2>{title}</H2>
+    </div>
+    {
+      lead && (
+        <PrimaryParagraph className="max-w-3xl">
+          {lead}
+        </PrimaryParagraph>
+      )
+    }
+  </div>
+);
 
 const Page = (): JSX.Element => {
   const { locale } = usePageContext();
@@ -34,397 +153,377 @@ const Page = (): JSX.Element => {
     { lng: locale },
   );
 
+  const hero = t(
+    "offer:sections.hero",
+    { returnObjects: true },
+  ) as HeroContent;
+  const packages = t(
+    "offer:sections.packages",
+    { returnObjects: true },
+  ) as PackagesContent;
+  const comparison = t(
+    "offer:sections.comparison",
+    { returnObjects: true },
+  ) as ComparisonContent;
+  const process = t(
+    "offer:sections.process",
+    { returnObjects: true },
+  ) as ProcessContent;
+  const fit = t(
+    "offer:sections.fit",
+    { returnObjects: true },
+  ) as FitContent;
+  const faq = t(
+    "offer:sections.faq",
+    { returnObjects: true },
+  ) as FaqContent;
+  const closing = t(
+    "offer:sections.closing",
+    { returnObjects: true },
+  ) as ClosingContent;
+
   return (
     <Content>
       <Section>
-        <LargeBlock>
-          <Badge>{t("offer:sections.hero.badge")}</Badge>
-
-          <MediumBlock>
-            <H1>{t("offer:sections.hero.title")}</H1>
-
-            <H2 className="relative text-neutral-600">
-              {t("offer:sections.hero.subtitle")}
-            </H2>
-
-            <Callout>{t("offer:sections.hero.callout")}</Callout>
-
-            <CtaGroup
-              links={
-                [
-                  {
-                    description: t("offer:sections.hero.cta.0.description"),
-                    external: true,
-                    href: t("paths:calendar"),
-                    label: t("offer:sections.hero.cta.0.title"),
-                    variant: "primary",
-                  },
-                  {
-                    description: t("offer:sections.hero.cta.1.description"),
-                    href: t("paths:contactForm"),
-                    label: t("offer:sections.hero.cta.1.title"),
-                    variant: "secondary",
-                  },
-                ]
-              }
-            />
-          </MediumBlock>
-        </LargeBlock>
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("offer:sections.forWho.title")}</H2>
-
-          <Grid columns={1}>
-            {
-              (
-                t(
-                  "offer:sections.forWho.personas",
-                  { returnObjects: true },
-                ) as {
-                  helpAndEffect: string
-                  helpAndEffectTitle: string
-                  icon: string
-                  link: string
-                  linkLabel: string
-                  problems: string
-                  problemsTitle: string
-                  title: string
-                }[]
-              ).map(persona => (
-                <PersonasTextBox
-                  helpAndEffect={persona.helpAndEffect}
-                  helpAndEffectTitle={persona.helpAndEffectTitle}
-                  icon={persona.icon}
-                  key={persona.title}
-                  link={persona.link}
-                  linkLabel={persona.linkLabel}
-                  problems={persona.problems}
-                  problemsTitle={persona.problemsTitle}
-                  title={persona.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <MediumBlock>
-          <H3>{t("offer:sections.forWho.fitCheck.title")}</H3>
-
-          <SmallBlock>
-            <H4>{t("offer:sections.forWho.fitCheck.yes.title")}</H4>
-            <UnorderedList
-              items={
-                t(
-                  "offer:sections.forWho.fitCheck.yes.bullets",
-                  { returnObjects: true },
-                ) as string[]
-              }
-              list="checkmark"
-              variant="primary"
-            />
-          </SmallBlock>
-
-          <SmallBlock>
-            <H4>{t("offer:sections.forWho.fitCheck.no.title")}</H4>
-            <UnorderedList
-              items={
-                t(
-                  "offer:sections.forWho.fitCheck.no.bullets",
-                  { returnObjects: true },
-                ) as string[]
-              }
-              list="cross"
-              variant="primary"
-            />
-          </SmallBlock>
-        </MediumBlock>
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("offer:sections.advantages.title")}</H2>
-
-          <Grid columns={2}>
-            {
-              (
-                t(
-                  "offer:sections.advantages.advantages",
-                  { returnObjects: true },
-                ) as {
-                  description: string
-                  icon: string
-                  title: string
-                }[]
-              ).map(advantage => (
-                <StatusCard
-                  description={advantage.description}
-                  icon={advantage.icon}
-                  key={advantage.title}
-                  title={advantage.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <SectionHint>
-          {t("offer:sections.advantages.hint.title")}
-          {" "}
-          <Link
-            className={
-              `
-                inline-block
-                md:text-base
-              `
-            }
-            href={t("paths:process")}
-            variant="cta-link"
+        <div className="flex w-full flex-col gap-6">
+          <div className={
+            `
+              inline-flex w-fit max-w-full flex-wrap items-center
+              gap-2 rounded-sm border border-border bg-surface
+              px-3 py-1.5
+            `
+          }
           >
-            {t("offer:sections.advantages.hint.linkTitle")}
-          </Link>
-        </SectionHint>
+            <span className="inline-flex min-w-0 items-start gap-2">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 size-1.5 shrink-0 rounded-full bg-success-500"
+              />
+              <MonoLabel className={
+                `
+                  min-w-0 tracking-normal text-ink-secondary
+                  sm:tracking-wider
+                `
+              }
+              >
+                {hero.eyebrow}
+              </MonoLabel>
+            </span>
+            <Badge tone="signal">{hero.badge}</Badge>
+          </div>
 
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("offer:sections.comparison.title")}</H2>
-          <PrimaryParagraph>
-            {t("offer:sections.comparison.description")}
+          <H1 className="max-w-4xl">{hero.title}</H1>
+          <PrimaryParagraph className="max-w-3xl text-base">
+            {hero.lead}
           </PrimaryParagraph>
 
-          <Table
-            headers={
-              t(
-                "offer:sections.comparison.tableHeaders",
-                { returnObjects: true },
-              ) as string[]
-            }
-            highlightLastColumn
-            rows={
-              t(
-                "offer:sections.comparison.tableRows",
-                { returnObjects: true },
-              ) as string[][]
-            }
-          />
-        </MediumBlock>
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("offer:sections.security.title")}</H2>
-
-          <Grid columns={2}>
-            {
-              (
-                t(
-                  "offer:sections.security.principles",
-                  { returnObjects: true },
-                ) as {
-                  description: string
-                  icon: string
-                  number: string
-                  title: string
-                }[]
-              ).map(principle => (
-                <FeatureCard
-                  description={principle.description}
-                  icon={principle.icon}
-                  key={principle.title}
-                  number={principle.number}
-                  title={principle.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <SmallBlock>
-            <H2>{t("offer:sections.packages.title")}</H2>
-
-            <Callout>{t("offer:sections.packages.callout")}</Callout>
-          </SmallBlock>
-
-          <Grid columns={1}>
-            {
-              (
-                t(
-                  "offer:sections.packages.packages",
-                  { returnObjects: true },
-                ) as {
-                  description: string
-                  duration: string
-                  forWhom: string
-                  icon: string
-                  id: string
-                  includes: {
-                    items: string[]
-                    title: string
-                  }
-                  label: string
-                  outcomes: {
-                    items: string[]
-                    title: string
-                  }
-                  price: string
-                  title: string
-                }[]
-              ).map(pkg => (
-                <ExtendedPackageCard
-                  description={pkg.description}
-                  duration={pkg.duration}
-                  forWhom={pkg.forWhom}
-                  icon={pkg.icon}
-                  id={pkg.id}
-                  includes={
-                    {
-                      items: pkg.includes.items,
-                      title: pkg.includes.title,
-                    }
-                  }
-                  key={pkg.id}
-                  label={pkg.label}
-                  outcomes={
-                    {
-                      items: pkg.outcomes.items,
-                      title: pkg.outcomes.title,
-                    }
-                  }
-                  price={pkg.price}
-                  title={pkg.title}
-                />
-              ))
-            }
-          </Grid>
-
-          <CtaCard
-            description={t("offer:sections.packages.cta.description")}
+          <CtaGroup
             links={
               [
                 {
-                  description: t("offer:sections.packages.cta.links.0.description"),
-                  external: true,
-                  href: t("paths:calendar"),
-                  label: t("offer:sections.packages.cta.links.0.title"),
+                  description: hero.primaryCta.description,
+                  href: t("paths:contactForm"),
+                  label: hero.primaryCta.label,
                   variant: "primary",
                 },
                 {
-                  description: t("offer:sections.packages.cta.links.1.description"),
-                  href: t("paths:process"),
-                  label: t("offer:sections.packages.cta.links.1.title"),
+                  description: hero.secondaryCta.description,
+                  external: true,
+                  href: t("paths:calendar"),
+                  label: hero.secondaryCta.label,
                   variant: "secondary",
                 },
               ]
             }
-            title={t("offer:sections.packages.cta.title")}
-            variant="secondary"
           />
-        </MediumBlock>
 
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("offer:sections.faq.title")}</H2>
-
-          <Grid columns={1}>
+          <div className="flex flex-wrap gap-2">
             {
-              (
-                t(
-                  "offer:sections.faq.faqs",
-                  { returnObjects: true },
-                ) as {
-                  answer: string
-                  question: string
-                }[]
-              ).map(faq => (
-                <Card key={faq.question}>
-                  <SmallBlock>
-                    <H4>{faq.question}</H4>
-                    <PrimaryParagraph>{faq.answer}</PrimaryParagraph>
-                  </SmallBlock>
-                </Card>
+              hero.trustBadges.map(badge => (
+                <Badge key={badge} tone="neutral">
+                  {badge}
+                </Badge>
               ))
             }
-          </Grid>
-        </MediumBlock>
-
-        <Separator />
+          </div>
+        </div>
       </Section>
 
-      <Section>
-        <MediumBlock>
-          <H2>{t("offer:sections.nextSteps.title")}</H2>
+      <Section
+        className="
+          py-10
+          md:py-12
+        "
+        id="pakiety"
+        surface="alt"
+      >
+        <div className="flex w-full flex-col gap-8">
+          <SectionIntro
+            eyebrow={packages.eyebrow}
+            lead={packages.lead}
+            title={packages.title}
+          />
 
-          <Grid columns={2}>
-            {
-              (
-                t(
-                  "offer:sections.nextSteps.links",
-                  { returnObjects: true },
-                ) as {
-                  icon: string
-                  link: string
-                  linkLabel: string
-                  subtitle: string
-                  title: string
-                }[]
-              ).map(link => (
-                <TextBox
-                  icon={link.icon}
-                  key={link.title}
-                  link={link.link}
-                  linkLabel={link.linkLabel}
-                  subtitle={link.subtitle}
-                  title={link.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <CtaCard
-          description={t("offer:sections.nextSteps.cta.description")}
-          links={
-            [
-              {
-                description: t("offer:sections.nextSteps.cta.links.0.description"),
-                external: true,
-                href: t("paths:calendar"),
-                label: t("offer:sections.nextSteps.cta.links.0.title"),
-                variant: "primary",
-              },
-              {
-                description: t("offer:sections.nextSteps.cta.links.1.description"),
-                href: t("paths:contactForm"),
-                label: t("offer:sections.nextSteps.cta.links.1.title"),
-                variant: "secondary",
-              },
-            ]
+          <div className={
+            `
+              grid w-full grid-cols-1 gap-4
+              md:grid-cols-2
+              lg:grid-cols-6
+            `
           }
-          title={t("offer:sections.nextSteps.cta.title")}
-          variant="primary"
-        />
+          >
+            {
+              servicesCatalog.map((service, index) => (
+                <LedgerCard
+                  className={index < 3 ? "lg:col-span-2" : "lg:col-span-3"}
+                  footer={
+                    (
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span>{service.priceFromLabel}</span>
+                        <Link
+                          className="text-xs"
+                          href={t("paths:contactForm")}
+                          variant="cta-link"
+                        >
+                          {packages.quoteLabel}
+                        </Link>
+                      </div>
+                    )
+                  }
+                  highlight={index === 0}
+                  key={service.id}
+                  meta={`${service.module} // ${service.primaryTimeline}`}
+                >
+                  <div className="flex h-full flex-col gap-4">
+                    <H4>{service.name}</H4>
+                    <SecondaryParagraph>
+                      {service.description}
+                    </SecondaryParagraph>
+
+                    <div className="rounded-sm border border-border bg-surface-muted p-3">
+                      <MonoLabel>{packages.entryLabel}</MonoLabel>
+                      <div className={
+                        `
+                          mt-1 flex flex-wrap items-baseline justify-between
+                          gap-x-3 gap-y-1
+                        `
+                      }
+                      >
+                        <span className="text-sm font-semibold text-ink">
+                          {service.entryTier.name}
+                        </span>
+                        <span className="font-mono text-sm font-semibold text-brand">
+                          {service.entryTier.priceLabel}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-ink-muted">
+                        {service.entryTier.timeline}
+                      </p>
+                      {
+                        service.entryTier.creditedOnProceed && (
+                          <Badge className="mt-2" tone="signal">
+                            {packages.creditedBadge}
+                          </Badge>
+                        )
+                      }
+                    </div>
+
+                    <UnorderedList
+                      items={service.deliverables}
+                      list="checkmark"
+                      variant="secondary"
+                    />
+                  </div>
+                </LedgerCard>
+              ))
+            }
+          </div>
+        </div>
       </Section>
 
+      <Section id="porownanie">
+        <div className="flex w-full flex-col gap-8">
+          <SectionIntro
+            eyebrow={comparison.eyebrow}
+            lead={comparison.lead}
+            title={comparison.title}
+          />
+
+          <Table
+            headers={comparison.headers}
+            highlightLastColumn
+            rows={
+              comparison.rows.map(row => [
+                row.criterion,
+                row.softwareHouse,
+                row.freelancer,
+                row.senior,
+              ])
+            }
+          />
+        </div>
+      </Section>
+
+      <Section
+        className="
+          py-10
+          md:py-12
+        "
+        id="jak-pracuje"
+        surface="alt"
+      >
+        <div className="flex w-full flex-col gap-10">
+          <SectionIntro
+            eyebrow={process.eyebrow}
+            lead={process.lead}
+            title={process.title}
+          />
+
+          <Grid columns={4} gap="loose">
+            {
+              process.steps.map(step => (
+                <LedgerCard key={step.number}>
+                  <div className="flex flex-col gap-3">
+                    <span className="font-mono text-h3 font-semibold text-brand">
+                      {step.number}
+                    </span>
+                    <H4>{step.title}</H4>
+                    <SecondaryParagraph>{step.description}</SecondaryParagraph>
+                  </div>
+                </LedgerCard>
+              ))
+            }
+          </Grid>
+
+          <div className="flex flex-col gap-4">
+            <H3>{process.guarantees.title}</H3>
+            <Grid columns={3} gap="loose">
+              {
+                process.guarantees.items.map(item => (
+                  <LedgerCard key={item.title}>
+                    <div className="flex flex-col gap-2">
+                      <H4>{item.title}</H4>
+                      <SecondaryParagraph>
+                        {item.description}
+                      </SecondaryParagraph>
+                    </div>
+                  </LedgerCard>
+                ))
+              }
+            </Grid>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="dopasowanie">
+        <div className="flex w-full flex-col gap-8">
+          <SectionIntro
+            eyebrow={fit.eyebrow}
+            lead={fit.lead}
+            title={fit.title}
+          />
+
+          <Grid columns={2} gap="loose">
+            <LedgerCard>
+              <div className="flex flex-col gap-4">
+                <H3>{fit.fitTitle}</H3>
+                <UnorderedList
+                  items={fit.fitItems}
+                  list="checkmark"
+                  variant="secondary"
+                />
+              </div>
+            </LedgerCard>
+            <LedgerCard>
+              <div className="flex flex-col gap-4">
+                <H3>{fit.declineTitle}</H3>
+                <UnorderedList
+                  items={fit.declineItems}
+                  list="cross"
+                  variant="secondary"
+                />
+              </div>
+            </LedgerCard>
+          </Grid>
+        </div>
+      </Section>
+
+      <Section id="faq">
+        <div className="flex w-full flex-col gap-8">
+          <SectionIntro
+            eyebrow={faq.eyebrow}
+            title={faq.title}
+          />
+
+          <Accordion>
+            {
+              faq.items.map((item, index) => (
+                <AccordionItem
+                  className="border-b border-border"
+                  key={item.question}
+                  value={`faq-${index}`}
+                >
+                  <AccordionTrigger className={
+                    `
+                      group flex w-full items-center justify-between
+                      gap-4 py-4 text-left font-heading text-h4
+                      font-semibold text-ink transition-colors
+                      hover:text-brand
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+                    `
+                  }
+                  >
+                    <span>{item.question}</span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={
+                        `
+                          size-4 shrink-0 text-ink-muted transition-transform
+                          group-data-[state=open]:rotate-180
+                        `
+                      }
+                      strokeWidth={2}
+                    />
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4 text-sm text-ink-secondary">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))
+            }
+          </Accordion>
+        </div>
+      </Section>
+
+      <Section>
+        <CockpitPanel tab={closing.eyebrow}>
+          <div className="flex flex-col gap-6">
+            <H2 className="max-w-3xl text-cockpit-ink">{closing.title}</H2>
+            <p className="max-w-2xl text-base text-cockpit-muted">
+              {closing.description}
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href={t("paths:contactForm")}
+                variant="cta-primary"
+              >
+                {closing.primaryLabel}
+              </Link>
+              <Link
+                className="text-brand-bright"
+                href={t("paths:calendar")}
+                rel="noopener noreferrer"
+                target="_blank"
+                variant="cta-link"
+              >
+                {closing.secondaryLabel}
+              </Link>
+            </div>
+          </div>
+        </CockpitPanel>
+      </Section>
     </Content>
   );
 };
 
-export { Page };
+export default Page;

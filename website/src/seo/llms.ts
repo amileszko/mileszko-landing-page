@@ -22,9 +22,10 @@ interface LlmsLink {
 }
 
 interface LlmsService extends LlmsLink {
-  effects: string[]
+  entry: string
   highlights: string[]
   price: string
+  tiers: string[]
 }
 
 const buildLinkList = (links: LlmsLink[]): string => links
@@ -69,13 +70,15 @@ const buildLlmsFullTxt = (content: LlmsContent): string => {
       "",
       service.description,
       "",
+      `**Bezpieczny start:** ${service.entry}`,
+      "",
       "**Zakres:**",
       "",
       buildTextList(service.highlights),
       "",
-      "**Efekty:**",
+      "**Poziomy:**",
       "",
-      buildTextList(service.effects),
+      buildTextList(service.tiers),
     ].join("\n"))
     .join("\n\n");
 

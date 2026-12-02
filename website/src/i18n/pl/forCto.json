@@ -376,7 +376,7 @@
           "title": "Proces współpracy",
           "subtitle": "Współpraca krok po kroku",
           "linkLabel": "Zobacz proces →",
-          "link": "$t(paths:process)"
+          "link": "$t(paths:offerProcess)"
         },
         {
           "icon": "📦",

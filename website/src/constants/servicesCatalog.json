@@ -1,0 +1,217 @@
+{
+  "services": [
+    {
+      "id": "mvp",
+      "name": "Budowa aplikacji webowych i SaaS MVP",
+      "description": "Systemy B2B, portale klienta i SaaS MVP — od warsztatu i architektury po wdrożenie na produkcję.",
+      "billing": "project",
+      "priceFrom": {
+        "currency": "PLN",
+        "value": 35000
+      },
+      "primaryTimeline": "4–6 tyg.",
+      "path": "/uslugi/budowa-aplikacji-mvp",
+      "deliverables": [
+        "Warsztat celu, zakresu i metryk MVP",
+        "Architektura, stack i plan sprintów",
+        "Działający produkt z CI/CD, testami i dokumentacją",
+        "Wdrożenie produkcyjne i 30 dni wsparcia"
+      ],
+      "entryTier": {
+        "name": "Blueprint Architektury i Makiet",
+        "price": {
+          "currency": "PLN",
+          "value": 4500
+        },
+        "isFromPrice": false,
+        "timeline": "3–5 dni",
+        "creditedOnProceed": true
+      },
+      "tiers": [
+        {
+          "id": "poc",
+          "name": "PoC / kluczowy proces (1–2 moduły)",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 12000
+          },
+          "timeline": "1–2 tyg."
+        },
+        {
+          "id": "mvp",
+          "name": "Produkcyjne MVP / system B2B",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 35000
+          },
+          "timeline": "4–6 tyg."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "Bezpieczne wdrożenia AI i automatyzacje w firmie",
+      "description": "Prywatne AI, bazy wiedzy RAG i automatyzacje procesów z integracjami ERP, CRM i KSeF.",
+      "billing": "project",
+      "priceFrom": {
+        "currency": "PLN",
+        "value": 20000
+      },
+      "primaryTimeline": "3–5 tyg.",
+      "path": "/uslugi/wdrozenia-ai-dla-firm",
+      "deliverables": [
+        "Wybór procesu i modelu AI pod realny zwrot",
+        "Prywatna baza wiedzy (RAG) lub agent AI",
+        "Integracje ERP, CRM i KSeF z kontrolą uprawnień",
+        "Wdrożenie z monitoringiem kosztów i umową DPA"
+      ],
+      "entryTier": {
+        "name": "Pilotaż / pojedynczy proces AI",
+        "price": {
+          "currency": "PLN",
+          "value": 9000
+        },
+        "isFromPrice": true,
+        "timeline": "1–2 tyg.",
+        "creditedOnProceed": false
+      },
+      "tiers": [
+        {
+          "id": "rag",
+          "name": "Firmowa baza wiedzy (RAG) / agent AI",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 20000
+          },
+          "timeline": "3–5 tyg."
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "name": "Dokończenie aplikacji po AI i modernizacja systemów",
+      "description": "Wyprowadzenie prototypów z Lovable, Bolt i Cursor na produkcję oraz modernizacja legacy bez przestojów.",
+      "billing": "project",
+      "priceFrom": {
+        "currency": "PLN",
+        "value": 6500
+      },
+      "primaryTimeline": "1–2 tyg.",
+      "path": "/uslugi/dokonczenie-i-naprawa-aplikacji",
+      "deliverables": [
+        "Diagnoza repozytorium i lista ryzyk",
+        "Plan naprawy z zamkniętym budżetem etapu",
+        "Uszczelnienie auth, RLS, kluczy i płatności",
+        "Wdrożenie na produkcję z testami i monitoringiem"
+      ],
+      "entryTier": {
+        "name": "Diagnoza repozytorium i plan ratunkowy",
+        "price": {
+          "currency": "PLN",
+          "value": 2500
+        },
+        "isFromPrice": false,
+        "timeline": "48 h",
+        "creditedOnProceed": true
+      },
+      "tiers": [
+        {
+          "id": "rescue",
+          "name": "Pakiet uszczelnienia i wdrożenia na prod",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 6500
+          },
+          "timeline": "1–2 tyg."
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "name": "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
+      "description": "Niezależna ocena kodu, architektury, bezpieczeństwa i kosztów chmury oraz weryfikacja obecnego wykonawcy.",
+      "billing": "project",
+      "priceFrom": {
+        "currency": "PLN",
+        "value": 4500
+      },
+      "primaryTimeline": "2–4 dni",
+      "path": "/uslugi/audyt-aplikacji-i-kosztow",
+      "deliverables": [
+        "Przegląd kodu, architektury i bezpieczeństwa",
+        "Analiza kosztów chmury i AI (OPEX/TCO)",
+        "Lista ryzyk i rekomendacje w kolejności wpływu",
+        "Plan usprawnień z estymacją nakładu"
+      ],
+      "entryTier": {
+        "name": "Szybki audyt kosztów chmury/AI lub modułu",
+        "price": {
+          "currency": "PLN",
+          "value": 4500
+        },
+        "isFromPrice": true,
+        "timeline": "2–4 dni",
+        "creditedOnProceed": false
+      },
+      "tiers": [
+        {
+          "id": "audit-360",
+          "name": "Audyt 360°",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 9500
+          },
+          "timeline": "5–8 dni"
+        }
+      ]
+    },
+    {
+      "id": "advisory",
+      "name": "Doradztwo technologiczne i wsparcie architekta",
+      "description": "Decyzje technologiczne, FinOps i wsparcie architekta dla founderów, CTO i zespołów produktowych.",
+      "billing": "monthly",
+      "priceFrom": {
+        "currency": "PLN",
+        "value": 5000
+      },
+      "primaryTimeline": "miesięcznie",
+      "path": "/uslugi/doradztwo-technologiczne",
+      "deliverables": [
+        "Sesje decyzyjne 1:1 z architektem",
+        "Przegląd architektury, kosztów i roadmapy",
+        "Wsparcie zespołu w code review i refaktoryzacji",
+        "Miesięczny raport z liczbami i rekomendacjami"
+      ],
+      "entryTier": {
+        "name": "Konsultacja decyzyjna 1:1",
+        "price": {
+          "currency": "PLN",
+          "value": 1200
+        },
+        "isFromPrice": false,
+        "timeline": "90 min + pisemna rekomendacja",
+        "creditedOnProceed": false
+      },
+      "tiers": [
+        {
+          "id": "retainer",
+          "name": "Pakiet doradczy",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 5000
+          },
+          "timeline": "10–12 h/mies."
+        },
+        {
+          "id": "support",
+          "name": "Aktywne wsparcie architekta i zespołu",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 10000
+          },
+          "timeline": "25–40 h/mies."
+        }
+      ]
+    }
+  ]
+}

@@ -359,7 +359,7 @@
           "title": "Proces krok po kroku",
           "subtitle": "Od pomysłu do produkcji w 6 tygodni",
           "linkLabel": "Zobacz proces →",
-          "link": "$t(paths:process)"
+          "link": "$t(paths:offerProcess)"
         },
         {
           "icon": "📦",

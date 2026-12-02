@@ -1,7 +1,9 @@
 /* eslint-disable unicorn/no-for-loop */
 // Legacy -> canonical 301 entries. Activate an entry only in the change that
 // ships its replacement route and deletes the legacy route.
-var REDIRECT_MAP = {};
+var REDIRECT_MAP = {
+  "/proces": "/oferta",
+};
 
 // eslint-disable-next-line no-unused-vars
 function handler(event) {

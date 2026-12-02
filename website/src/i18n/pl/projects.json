@@ -589,7 +589,7 @@
           "title": "Proces współpracy",
           "subtitle": "Jak wygląda roadmapa, wdrożenie i feedback w praktyce.",
           "linkLabel": "Zobacz proces →",
-          "link": "$t(paths:process)"
+          "link": "$t(paths:offerProcess)"
         },
         {
           "icon": "💡",

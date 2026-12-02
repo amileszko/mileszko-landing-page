@@ -1,414 +1,211 @@
 {
-  "title": "Oferta współpracy — jasne zasady, efekt i własność kodu | Amadeusz Mileszko",
-  "description": "Współpraca na jasnych zasadach: MVP, FinOps i refaktoryzacje bez lock-inu. Pełna własność kodu od 1 dnia, elastyczne modele, efekt gwarantowany — zero haczyków, cały progres widzisz na bieżąco.",
+  "title": "Oferta i Cennik Usług IT: Aplikacje Webowe, Wdrożenia AI, Audyty | Amadeusz Mileszko",
+  "description": "Sprawdź zakres i widełki cenowe: budowa aplikacji webowych i MVP, prywatne wdrożenia AI zgodne z RODO, dokończenie aplikacji po AI oraz audyty kodu i kosztów chmury. Kod Twój od 1. dnia.",
   "sections": {
     "hero": {
-      "id": "hero",
-      "badge": "Oferta",
-      "title": "🤝 Jasne zasady. Współpraca bez lock-inu.",
-      "subtitle": "Wchodzisz na własnych warunkach, wychodzisz bez haczyków. Własność kodu od dnia 1.",
-      "callout": "Realny efekt, zero outsourcowania, wszystko pod Twoją kontrolą. Możesz rozstać się w każdej chwili – rezultat zostaje u Ciebie. Bez zbędnych formalności i ukrytych kosztów.",
-      "cta": [
-        {
-          "title": "📅 Umów rozmowę",
-          "description": "W 30 min otrzymasz plan działania i widełki kosztów."
-        },
-        {
-          "title": "📬 Wyślij brief",
-          "description": "Odpowiem w 24h z konkretną propozycją."
-        }
-      ]
-    },
-    "forWho": {
-      "id": "dla-kogo",
-      "title": "👥 Dla kogo?",
-      "personas": [
-        {
-          "icon": "🏗️",
-          "title": "CTO / Head of Engineering",
-          "problemsTitle": "Masz na głowie:",
-          "problems": "OPEX rośnie, architektura nie działa, roadmapa stoi.",
-          "helpAndEffectTitle": "Co zyskasz:",
-          "helpAndEffect": "Koszty pod kontrolą, refaktor bez ryzyka i roadmapa wraca na tory.",
-          "linkLabel": "Zobacz więcej dla CTO →",
-          "link": "$t(paths:forCto)"
-        },
-        {
-          "icon": "🚀",
-          "title": "Founder / CEO",
-          "problemsTitle": "Twój case:",
-          "problems": "Brak gotowego produktu, koniec runway, decyzje tech stoją.",
-          "helpAndEffectTitle": "Co zyskasz:",
-          "helpAndEffect": "MVP online w tygodniach, kontrolę kosztów i jasne decyzje.",
-          "linkLabel": "Zobacz więcej dla Foundera →",
-          "link": "$t(paths:forFounders)"
-        },
-        {
-          "icon": "📋",
-          "title": "Rekruter / Talent Partner",
-          "problemsTitle": "Szukasz:",
-          "problems": "Seniorskiego delivery, bez ściemniania i zbędnego wdrożenia.",
-          "helpAndEffectTitle": "Co dostajesz:",
-          "helpAndEffect": "Samodzielność od dnia 1, portfolio, szybkie wejście.",
-          "linkLabel": "Zobacz więcej dla Rekrutera →",
-          "link": "$t(paths:forRecruiters)"
-        }
+      "eyebrow": "OFERTA I ZASADY WSPÓŁPRACY // B2B PL & UE",
+      "badge": "BEZ LOCK-INU",
+      "title": "Jasne zasady, jawne widełki i własność kodu od 1. dnia",
+      "lead": "Pracujesz bezpośrednio z niezależnym Senior Architektem, z zamkniętym budżetem etapu i cotygodniowym demo. Repozytorium i konta chmurowe należą do Ciebie od 1. dnia, a współpracę zabezpieczają NDA, RODO/DPA oraz 30 dni gwarancji.",
+      "trustBadges": [
+        "Bez lock-inu",
+        "Kod od 1. dnia",
+        "NDA & RODO/DPA"
       ],
-      "fitCheck": {
-        "title": "✅ Fit quick-check",
-        "yes": {
-          "title": "Działam najlepiej, jeśli:",
-          "bullets": [
-            "Chcesz MVP, FinOps lub refaktoryzację bez lock-inu.",
-            "Decydujesz o priorytetach, liczysz na efekt (nie godziny).",
-            "Współpraca min. 3 tygodnie/miesiące, produkt SaaS/AI/Cloud."
-          ]
-        },
-        "no": {
-          "title": "Nie działam, jeśli:",
-          "bullets": [
-            "Szukasz typowej agencji lub software house'u z zespołem juniorów.",
-            "Potrzebujesz tylko maintenance, pojedynczych ticketów lub supportu 24/7.",
-            "Oczekujesz najtańszej opcji na rynku."
-          ]
-        }
+      "primaryCta": {
+        "label": "Skonfiguruj zakres i wycenę →",
+        "description": "Sprawdź jawne widełki budżetowe i orientacyjny harmonogram jeszcze przed rozmową."
+      },
+      "secondaryCta": {
+        "label": "Umów bezpłatną rozmowę 1:1 (30 min)",
+        "description": "Omów architekturę, wymagania i ryzyka bezpośrednio ze mną, bez działu sprzedaży."
       }
-    },
-    "advantages": {
-      "id": "przewagi",
-      "title": "🛡️ Przewagi mojego modelu współpracy",
-      "advantages": [
-        {
-          "icon": "👨‍💻",
-          "title": "Osobiście odpowiadam za efekt",
-          "description": "Nie podzlecam zadań, nie wprowadzam juniorów. Masz pełną kontrolę i kontakt bezpośrednio ze mną."
-        },
-        {
-          "icon": "🔄",
-          "title": "Możesz rozstać się w dowolnym momencie",
-          "description": "Proces podzielony na jasne etapy – każdy kończy się mierzalnym wynikiem. Nie blokuję wyjścia, efekt zostaje u Ciebie."
-        },
-        {
-          "icon": "👀",
-          "title": "Widoczny progres co tydzień",
-          "description": "Cotygodniowe demo, dostęp do kodu i checklisty postępu – zawsze wiesz, na jakim jesteśmy etapie."
-        },
-        {
-          "icon": "🔓",
-          "title": "Zero lock-inu technologicznego",
-          "description": "Stawiam Cię w roli właściciela produktu, nie zależnego od dostawcy platform czy custom narzędzi."
-        },
-        {
-          "icon": "🤝",
-          "title": "Komunikacja po Twojemu",
-          "description": "Wybierasz narzędzia i rytm kontaktu – Slack, Discord, Teams, e-mail, async lub sync. Klarowna dokumentacja każdej decyzji."
-        },
-        {
-          "icon": "⚡",
-          "title": "Ekspresowy start i szybkie efekty",
-          "description": "Pierwsza rozmowa, diagnoza bottlenecków i mikro-plan zwykle już w 24h. Nie czekasz tygodni aż ruszy projekt."
-        }
-      ],
-      "hint": {
-        "title": "Chcesz zobaczyć dokładny przebieg współpracy?",
-        "linkTitle": "Zobacz cały proces krok po kroku →"
-      }
-    },
-    "comparison": {
-      "id": "porownanie",
-      "title": "🔍 Agencja, software house czy ja? – Porównanie zasad i kosztów",
-      "description": "Wiem, że boisz się niespodzianek na fakturze, scalonych teamów i rozmytej odpowiedzialności. U mnie masz jasność: zakres, efekt, koszt – przed startem. Poniżej – konkretne różnice:",
-      "tableHeaders": ["", "Agencja", "Software house", "Amadeusz"],
-      "tableRows": [
-        [
-          "Kto dostarcza kod?",
-          "Mix juniorów, dev lead, często zmienny zespół.",
-          "Zespół (często mix doświadczenia, rotacje w projekcie).",
-          "Tylko ja – senior, odpowiedzialność end-to-end."
-        ],
-        [
-          "Własność kodu/infra",
-          "Bywa lock-in lub przeniesienie dopiero na koniec projektu.",
-          "Zazwyczaj przekazanie po pełnej płatności.",
-          "Twoje od 1 dnia – pełen dostęp od startu."
-        ],
-        [
-          "Koszt projektu",
-          "Często rośnie przez CR, scope creep, call'e i support.",
-          "Widełki na starcie, ale realnie końcowy koszt jest wyższy o 20–50% z powodu CR / zmian zakresu.",
-          "Cena lub widełki ustalone na początku – pakiet = efekt, zero zaskoczenia."
-        ],
-        [
-          "Rozliczenie",
-          "Godziny, CR, tickety, bywa niejasno.",
-          "Godziny, milestone, CR możliwe w trakcie.",
-          "Pakiet / fixed price lub retainer – jasny zakres, bez CR."
-        ],
-        [
-          "Demo / progres",
-          "Rzadko, najczęściej na koniec sprintów lub po miesiącach.",
-          "Co 2–4 tygodnie (w teorii), różna jakość.",
-          "Co tydzień demo, feedback i pełna przejrzystość."
-        ],
-        [
-          "Elastyczność wyjścia",
-          "Kary, notice period, często minimum miesięczny okres wypowiedzenia.",
-          "Najczęściej 4–8 tyg. notice.",
-          "Przerywasz współpracę w każdej chwili, efekt zawsze zostaje u Ciebie."
-        ],
-        [
-          "Komunikacja",
-          "Przez account / project managera.",
-          "Zespół, PM, scrum master.",
-          "Wyłącznie bezpośredni kontakt ze mną."
-        ],
-        [
-          "Outsourcing",
-          "Często podzlecanie, nie zawsze znasz zespół.",
-          "Bywa podzlecanie części usług.",
-          "Nigdy – robię całość osobiście."
-        ],
-        [
-          "Stack/technologia",
-          "Często narzucony, ograniczony przez firmę.",
-          "Stack firmy, adaptacja w ramach ofertowych.",
-          "Każdy stack dobieram do Twojego projektu, nie odwrotnie."
-        ]
-      ]
-    },
-    "security": {
-      "id": "bezpieczenstwo",
-      "title": "📄 Formalności, bezpieczeństwo i własność projektu",
-      "principles": [
-        {
-          "number": "1",
-          "icon": "🤝",
-          "title": "Umowa B2B / NDA",
-          "description": "Twoja lub moja umowa, pełna zgodność PL/EU, faktura VAT/UE. NDA podpisuję przed startem – także Twój wzór."
-        },
-        {
-          "number": "2",
-          "icon": "🔑",
-          "title": "Pełna własność kodu i środowisk",
-          "description": "Kod, repozytoria i wszystkie środowiska – zawsze na Twoich kontach. Masz dostęp od pierwszego dnia."
-        },
-        {
-          "number": "3",
-          "icon": "📚",
-          "title": "Dokumentacja i transfer wiedzy",
-          "description": "Przy każdej fazie projektu przekazuję checklistę oraz pełną dokumentację – onboarding następcy bez problemu."
-        },
-        {
-          "number": "4",
-          "icon": "💸",
-          "title": "Transparentne rozliczenia",
-          "description": "Faktury PLN, EUR, USD (VAT, reverse charge). Cena, zakres, harmonogram – zawsze na piśmie. Zero kar, zero ukrytych kosztów."
-        },
-        {
-          "number": "5",
-          "icon": "🔄",
-          "title": "Swobodny offboarding",
-          "description": "Możesz zakończyć współpracę w każdej chwili – efekt, kod i wiedza zostają u Ciebie, nie blokuję projektu."
-        },
-        {
-          "number": "6",
-          "icon": "🛡️",
-          "title": "Bezpieczeństwo i ochrona danych",
-          "description": "Respektuję poufność (NDA), dbam o bezpieczeństwo środowisk i minimalizuję ryzyka już na etapie wdrożenia."
-        }
-      ]
     },
     "packages": {
-      "id": "pakiety",
-      "title": "📦 Pakiety współpracy – co możesz wybrać?",
-      "callout": "Wybierz gotowy model współpracy – od audytu, przez MVP end-to-end, po długoterminowy mentoring. Każdy pakiet = mierzony efekt, stała cena, jasny zakres.",
-      "packages": [
-        {
-          "id": "audyt",
-          "icon": "🔍",
-          "title": "Architecture & Cost Audit",
-          "price": "od 5 tys. zł netto",
-          "duration": "2–3 dni",
-          "forWhom": "CTO, Head of Engineering",
-          "description": "Szybka analiza architektury, wydajności i kosztów chmurowych. Otrzymujesz gotową listę rekomendacji, kalkulację OPEX/TCO i plan natychmiastowych usprawnień.",
-          "includes": {
-            "title": "Zawiera:",
-            "items": [
-              "Przegląd architektury, pipeline’ów, kosztów.",
-              "Identyfikacja bottlenecków i punktów ryzyka.",
-              "Kalkulacja oszczędności (OPEX↓, TCO↓).",
-              "Szybkie rekomendacje do wdrożenia od razu.",
-              "Plan działań: co poprawić, gdzie są rezerwy."
-            ]
-          },
-          "outcomes": {
-            "title": "Efekty:",
-            "items": [
-              "OPEX ↓ nawet o 80% (udokumentowane).",
-              "Gotowe alerty / monitoring na chmurę.",
-              "Decyzje operacyjne podejmujesz na liczbach."
-            ]
-          },
-          "label": "SZYBKI START"
-        },
-        {
-          "id": "mvp-sprint",
-          "icon": "🚀",
-          "title": "MVP Sprint",
-          "price": "od 40 tys. zł netto",
-          "duration": "4–6 tygodni",
-          "forWhom": "Founder, CEO, PM",
-          "description": "End-to-end MVP: od warsztatu i roadmapy po skalowalny produkt na produkcji. Stack pod AI i szybki growth, bez technicznego długu.",
-          "includes": {
-            "title": "Zawiera:",
-            "items": [
-              "Warsztat celów, priorytetów i metryk MVP (1 dzień).",
-              "Projekt architektury i stacku (Front+Back+Cloud).",
-              "Budowa MVP z pełnym CI/CD, dokumentacją i testami.",
-              "Pierwsze demo na stagingu po 2 tygodniach.",
-              "Wdrożenie produkcyjne, onboarding Twojego teamu.",
-              "30 dni wsparcia po przekazaniu."
-            ]
-          },
-          "outcomes": {
-            "title": "Efekty:",
-            "items": [
-              "MVP gotowe do onboardingu i demo inwestorskiego.",
-              "Możliwe płatności/testy z realnymi klientami po 6 tygodniach.",
-              "Brak lock-inu – możesz przejąć i rozwijać dalej."
-            ]
-          },
-          "label": "NAJPOPULARNIEJSZY"
-        },
-        {
-          "id": "mentoring",
-          "icon": "🧭",
-          "title": "Mentoring CTO / Tech / AI",
-          "price": "od 10 tys. zł/mies. netto",
-          "duration": "minimum 3 miesiące",
-          "forWhom": "CTO, dev team, Founder",
-          "description": "Wsparcie na poziomie decyzji technologicznych, FinOps, AI, strategicznych roadmap i rozwoju zespołu. Połączenie mentoringu i konsultingu – efekt co miesiąc.",
-          "includes": {
-            "title": "Zawiera:",
-            "items": [
-              "Regularne sesje 1:1/1:N (on demand lub tygodniowe).",
-              "Przegląd kodu, architektury, kosztów.",
-              "Planowanie roadmap, decyzje w AI/ML/Cloud.",
-              "Support dla zespołu devów (code review, refaktoryzacja, optymalizacja stacku).",
-              "Raport miesięczny – liczby i rekomendacje."
-            ]
-          },
-          "outcomes": {
-            "title": "Efekty:",
-            "items": [
-              "Decyzje szybciej, mniej ryzyka.",
-              "Roadmapa wraca na tory, zespół dowozi szybciej.",
-              "OPEX i architektura pod kontrolą (FinOps/Cloud/AI)."
-            ]
-          },
-          "label": "DŁUGOTERMINOWO"
-        }
-      ],
-      "cta": {
-        "title": "Nie wiesz, który pakiet wybrać?",
-        "description": "Umów krótką rozmowę – podpowiem, który model dowiezie Twój efekt najszybciej.",
-        "links": [
-          {
-            "title": "📅 Umów rozmowę",
-            "description": "W 30 min otrzymasz roadmapę – bez zobowiązań."
-          },
-          {
-            "title": "🤝 Zobacz proces współpracy",
-            "description": "Poznasz tempo, decyzje i efekty."
-          }
-        ]
-      }
+      "eyebrow": "01 // MODELE WSPÓŁPRACY",
+      "title": "Wybierz model dopasowany do etapu projektu",
+      "lead": "Każdy model ma jawne widełki przed startem, zamknięty budżet etapu, cotygodniowe demo oraz pełną własność kodu i kont chmurowych.",
+      "catalogName": "Usługi IT",
+      "entryLabel": "Bezpieczny start",
+      "creditedBadge": "100% odliczane przy wdrożeniu",
+      "quoteLabel": "Wyceń online →"
     },
-    "faq": {
-      "id": "faq",
-      "title": "🤔 Najczęstsze pytania o współpracę",
-      "faqs": [
+    "comparison": {
+      "eyebrow": "02 // PORÓWNANIE MODELI",
+      "title": "Bezpośrednia współpraca na tle alternatyw",
+      "lead": "Porównanie odpowiedzialności, przewidywalności budżetu, bezpieczeństwa danych i łatwości przejęcia systemu w trzech modelach.",
+      "headers": [
+        "Kryterium",
+        "Tradycyjny Software House",
+        "Przypadkowy Freelancer / Samo AI",
+        "Współpraca ze mną"
+      ],
+      "rows": [
         {
-          "question": "Ile trwa start – jak szybko możesz wejść do projektu?",
-          "answer": "Najczęściej jestem gotowy wejść w ciągu 1–2 tygodni od pierwszej rozmowy. W trybie ratunkowym – nawet w 3 dni."
+          "criterion": "Kto odpowiada za architekturę i kod",
+          "softwareHouse": "Zespół z podziałem ról; projekt prowadzi lead, ale bieżący kod często piszą młodsi programiści.",
+          "freelancer": "Jedna osoba bez wsparcia albo samo AI; wysokie ryzyko niespójnej architektury i błędów w kodzie.",
+          "senior": "Ten sam architekt projektuje system i pisze kod, odpowiadając osobiście za jakość całości."
         },
         {
-          "question": "Czy pomagasz zaplanować rozwój po MVP / po refaktorze?",
-          "answer": "Tak, do każdego projektu dołączam roadmapę i rekomendacje. Chcesz kontynuować ze mną lub własnym zespołem – masz jasny plan na kolejne miesiące."
+          "criterion": "Szybkość startu i wdrożenia",
+          "softwareHouse": "Start wydłużają umowy i faza analizy; większy zespół pomaga głównie w rozbudowanych projektach.",
+          "freelancer": "Prototyp powstaje w kilka dni, ale wdrożenie stabilnej wersji produkcyjnej często się przeciąga.",
+          "senior": "Start w kilka dni bez pośredników; działająca wersja produkcyjna powstaje zwykle w kilka tygodni."
         },
         {
-          "question": "Jak wygląda wsparcie po oddaniu projektu?",
-          "answer": "Standard to 30 dni darmowego wsparcia na produkcji – poprawki, konsultacje, szybka reakcja na incydenty. Jeśli chcesz więcej, możesz przejść na mentoring lub CTO-as-a-service."
+          "criterion": "Bezpieczeństwo danych, RODO i umowy DPA",
+          "softwareHouse": "Ustalone procedury, wsparcie prawne i standardowe umowy DPA, choć ich negocjacje wydłużają start.",
+          "freelancer": "Często pomijane; brak umów DPA oraz ryzyko wysyłania wrażliwych danych do publicznych modeli AI.",
+          "senior": "Jasna umowa DPA, przetwarzanie danych w UE oraz konfiguracja API wykluczająca trenowanie modeli."
         },
         {
-          "question": "Czy mogę obejrzeć Twój kod lub podejście techniczne przed decyzją?",
-          "answer": "Tak: możesz dostać dostęp do wybranych repo/projektów demo pod NDA lub zobaczyć fragmenty na rozmowie tech."
+          "criterion": "Przewidywalność budżetu",
+          "softwareHouse": "Stawki obejmują narzut na zarządzanie i biuro; przy rozliczeniu godzinowym budżet łatwo rośnie.",
+          "freelancer": "Niski koszt startu, ale poprawki lub przepisanie wadliwego kodu często podnoszą wydatki końcowe.",
+          "senior": "Bez narzutu agencyjnego; budżet kontrolują uzgodniony zakres prac i rozliczenia za krótkie etapy."
         },
         {
-          "question": "Z kim pracujesz po mojej stronie – tylko z CTO, Product Ownerem, Founderm?",
-          "answer": "Jestem elastyczny – najlepiej, gdy blisko współpracuję z decyzyjną osobą biznes/tech (CTO, Founder, Product Owner), ale mogę też współdziałać z developerami lub teamem produktowym."
+          "criterion": "Własność repozytorium i kont chmurowych",
+          "softwareHouse": "Prawa przechodzą po opłaceniu faktur, lecz kod i środowiska bywają początkowo na kontach agencji.",
+          "freelancer": "Kod i klucze API często zostają na prywatnych kontach wykonawcy, co utrudnia odzyskanie kontroli.",
+          "senior": "Repozytorium i chmura należą od pierwszego dnia do klienta; architekt korzysta z nadanego dostępu."
         },
         {
-          "question": "Co jeśli nie znamy jeszcze wszystkich wymagań lub zakresu na starcie?",
-          "answer": "Wspólnie wypracujemy MVP/core zakres na warsztacie. Zmiany możesz dorzucać w iteracjach, zawsze estymuję czas/koszt przed startem sprintu."
+          "criterion": "Koszty utrzymania po starcie (serwery i tokeny AI)",
+          "softwareHouse": "Rozbudowana chmura i stały abonament SLA dają wsparcie, lecz podnoszą miesięczne rachunki.",
+          "freelancer": "Brak limitów i optymalizacji zapytań do modeli AI grozi niekontrolowanym wzrostem rachunków.",
+          "senior": "Lekka infrastruktura, limity tokenów, buforowanie i alerty kosztowe utrzymują niskie rachunki."
         },
         {
-          "question": "Czy są jakieś limity liczby iteracji/poprawek?",
-          "answer": "W ramach ustalonego zakresu i czasu nie limituję poprawek – MVP/projekt musi działać realnie, nie tylko „na papierze”. Feedback loop i szybkie poprawki są standardem."
+          "criterion": "Komunikacja i widoczność postępów",
+          "softwareHouse": "Kontakt przez Project Managera i cykliczne spotkania; ustalenia trafiają do zespołu pośrednio.",
+          "freelancer": "Kontakt bywa nieregularny, a przy pracy z samym AI weryfikacja postępu i jakości spada na klienta.",
+          "senior": "Bezpośredni kontakt z osobą piszącą kod, regularne pokazy i podgląd działającej wersji testowej."
         },
         {
-          "question": "Co się dzieje, jeśli zmienią się priorytety w trakcie?",
-          "answer": "Zmiana priorytetów to standard w startupach – ważne by decydować razem. Przekładam roadmapę, informuję od razu o wpływie na czas/koszt i wspólnie zdecydujemy, co ma sens dowieźć."
+          "criterion": "Gwarancja i łatwość przekazania systemu dalej",
+          "softwareHouse": "Formalna gwarancja i zastępowalność w zespole, lecz rozbudowany kod bywa trudny do przejęcia.",
+          "freelancer": "Zwykle brak gwarancji, testów i dokumentacji; kolejny programista często woli zacząć od zera.",
+          "senior": "Okres gwarancji, testy automatyczne i dokumentacja pozwalają płynnie przekazać system dalej."
         }
       ]
     },
-    "nextSteps": {
-      "id": "nie-wiesz-od-czego-zaczac",
-      "title": "🧭 Nie wiesz, od czego zacząć?",
-      "links": [
+    "process": {
+      "eyebrow": "03 // STANDARD WSPÓŁPRACY",
+      "title": "Przewidywalny proces od pierwszej rozmowy do wdrożenia",
+      "lead": "Bez rozmytej odpowiedzialności i niespodzianek budżetowych. Każdy etap ma jasno określony cel, koszt oraz mierzalny efekt.",
+      "steps": [
         {
-          "icon": "📂",
-          "title": "Zobacz projekty i efekty",
-          "subtitle": "Sprawdź MVP, FinOps, AI – dowiezione i zweryfikowane na produkcji",
-          "linkLabel": "Case studies →",
-          "link": "$t(paths:projects)"
+          "number": "01",
+          "title": "Konfigurator lub 30-min rozmowa",
+          "description": "Wypełniasz krótki konfigurator wyceny albo umawiasz 30-minutową rozmowę bez zobowiązań. Ustalam z Tobą cel biznesowy, kluczowe ograniczenia i sprawdzam dopasowanie."
         },
         {
-          "icon": "📋",
-          "title": "Poznaj proces współpracy",
-          "subtitle": "Zobacz krok po kroku: od roadmapy do produkcji",
-          "linkLabel": "Proces współpracy →",
-          "link": "$t(paths:process)"
+          "number": "02",
+          "title": "Blueprint i zamknięty budżet etapu",
+          "description": "Opracowuję konkretny plan techniczny, zakres prac oraz harmonogram odbiorów. Zanim powstanie pierwsza linia kodu, znasz zamknięty budżet i oczekiwane rezultaty."
         },
         {
-          "icon": "🧰",
-          "title": "Sprawdź stack technologiczny",
-          "subtitle": "Technologie, których używam w produkcji",
-          "linkLabel": "Stack technologiczny →",
-          "link": "$t(paths:stack)"
+          "number": "03",
+          "title": "Sprinty z cotygodniowym demo na żywo",
+          "description": "Realizuję prace w krótkich sprintach i co tydzień prezentuję działające przyrosty na żywo. Masz stały wgląd w postęp oraz możliwość bieżącej korekty priorytetów."
         },
         {
-          "icon": "👨‍💻",
-          "title": "Poznaj podejście i decyzje",
-          "subtitle": "Kim jestem, jak dowożę i czego nie robię",
-          "linkLabel": "O mnie →",
-          "link": "$t(paths:aboutMe)"
+          "number": "04",
+          "title": "Wdrożenie produkcyjne i 30 dni gwarancji",
+          "description": "Uruchamiam rozwiązanie na Twojej infrastrukturze, przekazuję dokumentację techniczną i wspieram przejęcie systemu. Przez 30 dni po wdrożeniu bezpłatnie usuwam ewentualne błędy."
         }
       ],
-      "cta": {
-        "title": "Wolisz konkretną rozmowę?",
-        "description": "Umów 30 min call – szybko przejdziemy przez Twój temat i zobaczysz możliwy plan działania. Jeśli wolisz napisać – wyślij brief/problem, odpowiem w 24h.",
-        "links": [
+      "guarantees": {
+        "title": "Gwarancje wpisane w standard współpracy",
+        "items": [
           {
-            "title": "📅 Umów rozmowę",
-            "description": "Otrzymasz roadmapę i mikro-plan w 30 min."
+            "title": "Umowa B2B i NDA przed szczegółami",
+            "description": "Poufność zabezpieczam formalnie, zanim przekażesz dostęp do kodu, danych firmowych lub planów produktowych."
           },
           {
-            "title": "📬 Wyślij brief",
-            "description": "Odpowiem w 24h z propozycją podejścia."
+            "title": "Konta chmurowe i Git po stronie klienta od 1. dnia",
+            "description": "Od pierwszego dnia repozytoria, domeny oraz zasoby chmurowe są zakładane bezpośrednio na Twoją firmę."
+          },
+          {
+            "title": "Zamknięty budżet etapu i tygodniowa korekta priorytetów",
+            "description": "Koszt uzgodnionego etapu pozostaje stały, a na cotygodniowych spotkaniach dopasowuję kolejność zadań do potrzeb biznesu."
+          },
+          {
+            "title": "Faktury VAT PLN/EUR bez ukrytych opłat",
+            "description": "Rozliczam się przejrzyście w złotówkach lub euro według ustalonego harmonogramu, bez doliczania nieuzgodnionych pozycji."
+          },
+          {
+            "title": "Dokumentacja techniczna do łatwego przejęcia",
+            "description": "Dostarczam czytelny kod oraz opis architektury i procesu wdrożenia, aby Twój zespół mógł bez trudu przejąć dalszy rozwój."
+          },
+          {
+            "title": "Bezpłatna 30-dniowa gwarancja powdrożeniowa",
+            "description": "Po starcie na produkcji przez 30 dni bez dodatkowych kosztów reaguję na usterki w dostarczonym zakresie."
           }
         ]
       }
+    },
+    "fit": {
+      "eyebrow": "04 // UCZCIWE DOPASOWANIE",
+      "title": "Kiedy współpraca daje najszybszy zwrot",
+      "lead": "Stawiam na projekty, w których moja specjalizacja realnie skraca drogę do wyniku. Równie otwarcie wskazuję sytuacje, w których lepiej wybrać inne rozwiązanie.",
+      "fitTitle": "Najlepsze dopasowanie, gdy:",
+      "fitItems": [
+        "Wdrażasz dedykowaną aplikację, integrację lub automatyzację nastawioną na mierzalną oszczędność czasu albo wzrost sprzedaży.",
+        "Zależy Ci na bezpośredniej pracy z doświadczonym inżynierem, bez pośredników i wielopoziomowej biurokracji.",
+        "Chcesz zachować pełną własność kodu, infrastruktury i dokumentacji, by swobodnie rozwijać system w przyszłości.",
+        "Cenisz przewidywalny budżet etapowy oraz regularne, namacalne efekty widoczne co tydzień na działającym środowisku."
+      ],
+      "declineTitle": "Uczciwie polecę inne rozwiązanie, gdy:",
+      "declineItems": [
+        "Potrzebujesz prostego landingu na WordPressie za ok. 2 tys. zł — tu szybszy i bardziej opłacalny będzie specjalista od gotowych szablonów.",
+        "Szukasz całodobowego helpdesku L1 24/7 do bieżącej obsługi zgłoszeń użytkowników końcowych.",
+        "Głównym kryterium jest najniższa cena na rynku bez dbałości o architekturę, testy i bezpieczeństwo danych.",
+        "Projekt ma czysto korporacyjny charakter i od pierwszego dnia wymaga 20-osobowego zespołu realizacyjnego."
+      ]
+    },
+    "faq": {
+      "eyebrow": "05 // PYTANIA KUPUJĄCYCH",
+      "title": "Najczęstsze pytania przed startem",
+      "items": [
+        {
+          "question": "Jak szybko mogę rozpocząć współpracę?",
+          "answer": "Na zgłoszenie z konfiguratora odpowiadam zazwyczaj w ciągu 1–2 dni roboczych, a w tym samym czasie możesz też zarezerwować rozmowę. Start prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwy w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
+        },
+        {
+          "question": "Co jeśli specyfikacja projektu jest jeszcze niekompletna?",
+          "answer": "Nie musisz przygotowywać obszernej dokumentacji przed pierwszym kontaktem. Zaczynam od krótkiego etapu Blueprint, podczas którego porządkuję cele, projektuję architekturę i dzielę wdrożenie na sensowne kroki. Przed rozpoczęciem programowania otrzymujesz gotowy plan oraz zamkniętą wycenę kolejnego etapu."
+        },
+        {
+          "question": "Czy podpisujesz NDA przed dostępem do kodu i danych?",
+          "answer": "Tak, umowę o poufności podpisuję zawsze przed udostępnieniem repozytoriów, danych operacyjnych czy szczegółów biznesowych. Mogę udostępnić swój zwięzły, obustronny wzór NDA albo podpisać dokument przygotowany przez Twoją firmę."
+        },
+        {
+          "question": "Jak wygląda wsparcie i SLA po upływie 30 dni gwarancji?",
+          "answer": "Po zakończeniu 30-dniowej gwarancji możesz w pełni samodzielnie przejąć utrzymanie rozwiązania albo przejść na opcjonalną umowę SLA. Taka umowa określa gwarantowane czasy reakcji, aktualizacje zależności, monitoring oraz pulę godzin na rozwój. Warunki dobieram do wagi biznesowej systemu, bez narzucania zbędnych pakietów."
+        },
+        {
+          "question": "Czy mogę zmienić priorytety w trakcie realizacji etapu?",
+          "answer": "Tak, co tydzień podczas spotkania z prezentacją postępów weryfikuję listę zadań i bieżące potrzeby Twojej firmy. Pilniejsze elementy mogę zamienić miejscami z zadaniami o porównywalnej pracochłonności bez przekraczania ustalonego budżetu. Jeśli zakres wymaga realnego rozszerzenia, wyceniam je jawnie przed dodaniem do prac."
+        },
+        {
+          "question": "Czy pracujesz wspólnie z istniejącym zespołem klienta?",
+          "answer": "Tak, regularnie współpracuję z wewnętrznymi programistami, projektantami i osobami odpowiedzialnymi za produkt po stronie klienta. Dopasowuję się do obowiązujących standardów kodu, procesów przeglądu zmian i używanych narzędzi projektowych. Dbam o bieżące dzielenie się wiedzą, aby kompetencje zostawały wewnątrz organizacji."
+        },
+        {
+          "question": "Jak wyglądają kamienie milowe i harmonogram płatności?",
+          "answer": "Każdy etap dzielę na konkretne kamienie milowe powiązane z odbiorem mierzalnych rezultatów, takich jak gotowy Blueprint, działające moduły czy wdrożenie produkcyjne. Standardowo stosuję zaliczkę na start oraz kolejne płatności po akceptacji uzgodnionych etapów na podstawie faktury VAT w PLN lub EUR. Dokładny harmonogram rozliczeń zapisuję w umowie B2B przed rozpoczęciem prac."
+        }
+      ]
+    },
+    "closing": {
+      "eyebrow": "06 // NASTĘPNY KROK",
+      "title": "Poznaj szacunkowy koszt albo porozmawiaj ze mną o projekcie",
+      "description": "Wybierz najwygodniejszą ścieżkę. Możesz przygotować wstępną wycenę samodzielnie bez umawiania spotkania albo zarezerwować 30-minutową rozmowę techniczną.",
+      "primaryLabel": "Wyceń projekt bez rozmowy",
+      "secondaryLabel": "Umów 30-min rozmowę w Cal.com"
     }
   }
 }

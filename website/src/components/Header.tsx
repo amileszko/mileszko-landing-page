@@ -109,4 +109,27 @@ const MonoLabel = ({
   );
 };
 
-export { H1, H2, H3, H4, MonoLabel };
+const Kicker = ({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"span">) => {
+  return (
+    <span
+      className={
+        cn(
+          `
+            font-mono text-xs font-semibold tracking-wider text-brand
+            uppercase
+          `,
+          className,
+        )
+      }
+      {...props}
+    >
+      {children}
+    </span>
+  );
+};
+
+export { H1, H2, H3, H4, Kicker, MonoLabel };

@@ -215,6 +215,22 @@ describe(
     );
 
     it(
+      "resolves the retired /proces route to /oferta in one hop",
+      () => {
+        const response = handler(urlEvent({
+          host: "www.mileszko.pl",
+          querystring: { utm_source: { value: "legacy" } },
+          uri: "/Proces/",
+        }));
+
+        expect(response.statusCode)
+          .toBe(301);
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/oferta?utm_source=legacy");
+      },
+    );
+
+    it(
       "rewrites extensionless routes to index.html",
       () => {
         expect(handler(urlEvent({ uri: "/kontakt" })).uri)

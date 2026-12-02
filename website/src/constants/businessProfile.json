@@ -1,0 +1,42 @@
+{
+  "address": {
+    "country": "PL",
+    "locality": "Poznań",
+    "postalCode": "60-514",
+    "region": "Wielkopolskie"
+  },
+  "areaServed": [
+    {
+      "name": "Polska",
+      "type": "Country"
+    },
+    {
+      "name": "Poznań",
+      "type": "City"
+    }
+  ],
+  "defaultOgImagePath": "/og-default.png",
+  "knowsAbout": [
+    "SaaS",
+    "Web Applications",
+    "AI/LLM/RAG",
+    "Cloud Architecture",
+    "Cost Optimization"
+  ],
+  "ownerAboutPath": "/o-mnie",
+  "ownerImagePath": "/avatar.webp",
+  "priceRange": {
+    "min": {
+      "currency": "PLN",
+      "value": 4500
+    },
+    "max": {
+      "currency": "PLN",
+      "value": 100000
+    }
+  },
+  "serviceName": "Amadeusz Mileszko — Tworzenie Aplikacji, Wdrożenia AI i Doradztwo Technologiczne",
+  "siteName": "Amadeusz Mileszko",
+  "taxId": "PL2810095737",
+  "vatId": "PL2810095737"
+}

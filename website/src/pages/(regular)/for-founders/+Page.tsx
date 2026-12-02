@@ -101,7 +101,7 @@ const Page = (): JSX.Element => {
             [
               {
                 description: t("forFounders:sections.problems.cta.link.description"),
-                href: t("paths:process"),
+                href: t("paths:offerProcess"),
                 label: t("forFounders:sections.problems.cta.link.title"),
                 variant: "secondary",
               },
@@ -269,7 +269,7 @@ const Page = (): JSX.Element => {
               },
               {
                 description: t("forFounders:sections.process.cta.links.1.description"),
-                href: t("paths:process"),
+                href: t("paths:offerProcess"),
                 label: t("forFounders:sections.process.cta.links.1.title"),
                 variant: "secondary",
               },

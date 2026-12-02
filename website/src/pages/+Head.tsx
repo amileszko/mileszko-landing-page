@@ -1,8 +1,8 @@
 import "../styles.css";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { businessProfile } from "../constants/businessProfile";
 import { getRouteByLogicalPath } from "../routes";
-import { DEFAULT_OG_IMAGE_PATH, SITE_NAME } from "../seo/schema";
 import noindexPaths from "../seo/noindex.json";
 
 const Head = () => {
@@ -13,7 +13,7 @@ const Head = () => {
 
   const hostName = import.meta.env.VITE_HOST_NAME;
   const canonicalUrl = `${hostName}${urlOriginal}`;
-  const imageUrl = `${hostName}${DEFAULT_OG_IMAGE_PATH}`;
+  const imageUrl = `${hostName}${businessProfile.defaultOgImagePath}`;
   const isArticle = urlOriginal.startsWith("/blog/");
   const isErrorPage = !getRouteByLogicalPath(urlLogical ?? urlOriginal);
   const isNoindex = isErrorPage || noindexPaths.includes(urlOriginal);
@@ -26,7 +26,7 @@ const Head = () => {
       <meta content={canonicalUrl} property="og:url" />
       <meta content={isArticle ? "article" : "website"} property="og:type" />
       <meta content="pl_PL" property="og:locale" />
-      <meta content={SITE_NAME} property="og:site_name" />
+      <meta content={businessProfile.siteName} property="og:site_name" />
       {isNoindex && <meta content="noindex, nofollow" name="robots" />}
       <meta
         content="width=device-width,initial-scale=1,viewport-fit=cover"

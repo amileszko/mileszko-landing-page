@@ -141,7 +141,7 @@ const Footer = (): JSX.Element => {
             </div>
 
             <nav
-              aria-label={t("footer:navigation.title")}
+              aria-label={t("footer:navigationLabel")}
               className={
                 `
                   grid w-full max-w-3xl grid-cols-2 gap-8
