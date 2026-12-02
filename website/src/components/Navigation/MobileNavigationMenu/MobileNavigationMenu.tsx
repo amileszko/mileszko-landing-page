@@ -20,10 +20,12 @@ import { MobileNavigationMenuTrigger } from "./MobileNavigationMenuTrigger";
 interface MobileNavigationMenuProps extends
   React.ComponentProps<typeof NavigationMenu> {
   links: NavigationMenuLinkProps[]
+  services: NavigationMenuLinkProps[]
 }
 
 const MobileNavigationMenu = ({
   links,
+  services,
   ...props
 }: MobileNavigationMenuProps) => {
   const { locale } = usePageContext();
@@ -70,20 +72,21 @@ const MobileNavigationMenu = ({
           <NavigationMenuLink asChild href={t("paths:home")}>
             <Link
               aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} — ${t("navigation:logo.label")}`}
-              className="gap-2 py-1"
+              className="group gap-2 py-1"
               href={t("paths:home")}
               onClick={
                 () => {
                   onCloseHandler();
                 }
               }
-              variant="navigation-link"
+              variant="brand-link"
             >
               <span className={
                 `
                   rounded-sm border-l-[3px] border-brand-spine bg-cockpit px-2
                   py-1 font-mono text-xs font-semibold tracking-wider
-                  text-canvas
+                  text-canvas transition-colors
+                  group-hover:border-brand-bright
                 `
               }
               >
@@ -96,8 +99,8 @@ const MobileNavigationMenu = ({
         <NavigationMenuItem value="menu">
           <div className="flex items-center gap-2">
             <Link
-              className="px-3 py-1.5 text-xs shadow-none"
               href={t("paths:contactForm")}
+              size="sm"
               variant="cta-primary"
             >
               {t("navigation:quoteShort")}
@@ -105,31 +108,110 @@ const MobileNavigationMenu = ({
             <MobileNavigationMenuTrigger />
           </div>
           <MobileNavigationMenuContent>
-            <ul className="flex w-full flex-col items-start gap-2">
-              {
-                links.map(link => (
-                  <NavigationMenuItem key={link.name} value={link.name}>
-                    <NavigationMenuLink
-                      asChild
-                      href={link.path}
-                      onClick={
-                        () => {
-                          onCloseHandler();
-                        }
+            <div className="flex min-h-0 w-full flex-1 flex-col">
+              <ul className="flex w-full flex-1 flex-col overflow-y-auto">
+                <li className="border-b border-border py-3">
+                  <Link
+                    className="block text-base font-semibold text-ink"
+                    href={t("paths:offer")}
+                    onClick={
+                      () => {
+                        onCloseHandler();
                       }
-                    >
+                    }
+                    variant="navigation-link"
+                  >
+                    {t("navigation:services")}
+                  </Link>
+                  <ul className="mt-2 flex flex-col gap-1 pl-4">
+                    {
+                      services.map(service => (
+                        <li key={service.name}>
+                          <Link
+                            className="flex items-start gap-2 py-1.5 text-sm"
+                            href={service.path}
+                            onClick={
+                              () => {
+                                onCloseHandler();
+                              }
+                            }
+                            variant="navigation-link"
+                          >
+                            <span className={
+                              `
+                                mt-0.5 shrink-0 font-mono text-xs font-semibold
+                                whitespace-nowrap text-brand
+                              `
+                            }
+                            >
+                              {service.code}
+                            </span>
+                            <span className="text-ink-secondary">
+                              {service.name}
+                            </span>
+                          </Link>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </li>
+
+                {
+                  links.map(link => (
+                    <li className="border-b border-border" key={link.name}>
                       <Link
-                        className="py-2 text-base font-medium"
+                        className="block py-3 text-base font-medium"
                         href={link.path}
+                        onClick={
+                          () => {
+                            onCloseHandler();
+                          }
+                        }
                         variant="navigation-link"
                       >
                         {link.name}
                       </Link>
-                    </NavigationMenuLink>
-                  </NavigationMenuItem>
-                ))
-              }
-            </ul>
+                    </li>
+                  ))
+                }
+              </ul>
+
+              <div className="
+                mt-auto flex w-full shrink-0 flex-col
+                gap-3 border-t border-border pt-4
+              "
+              >
+                <Link
+                  className="w-full"
+                  href={t("paths:contactForm")}
+                  onClick={
+                    () => {
+                      onCloseHandler();
+                    }
+                  }
+                  size="lg"
+                  variant="cta-primary"
+                >
+                  {t("navigation:quote")}
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  className="w-full"
+                  href={t("paths:calendar")}
+                  onClick={
+                    () => {
+                      onCloseHandler();
+                    }
+                  }
+                  rel="noopener noreferrer"
+                  size="md"
+                  target="_blank"
+                  variant="cta-secondary"
+                >
+                  {t("navigation:bookCall")}
+                </Link>
+              </div>
+            </div>
           </MobileNavigationMenuContent>
         </NavigationMenuItem>
       </NavigationMenuList>
@@ -140,7 +222,7 @@ const MobileNavigationMenu = ({
             <AnimatedMobileNavigationMenuViewport
               animate={
                 {
-                  height: "100dvh",
+                  height: "calc(100dvh - 4rem)",
                   opacity: 1,
                 }
               }

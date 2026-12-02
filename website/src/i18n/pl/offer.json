@@ -4,17 +4,17 @@
   "sections": {
     "hero": {
       "eyebrow": "OFERTA I ZASADY WSPÓŁPRACY // B2B PL & UE",
-      "badge": "BEZ LOCK-INU",
+      "badge": "ODPOWIEDŹ W 24H",
       "title": "Jasne zasady, jawne widełki i własność kodu od 1. dnia",
       "lead": "Pracujesz bezpośrednio z niezależnym Senior Architektem, z zamkniętym budżetem etapu i cotygodniowym demo. Repozytorium i konta chmurowe należą do Ciebie od 1. dnia, a współpracę zabezpieczają NDA, RODO/DPA oraz 30 dni gwarancji.",
       "trustBadges": [
-        "Bez lock-inu",
-        "Kod od 1. dnia",
-        "NDA & RODO/DPA"
+        "Zamknięty budżet etapu",
+        "Kod i chmura Twoje od 1. dnia",
+        "NDA, RODO/DPA i 30 dni gwarancji"
       ],
       "primaryCta": {
-        "label": "Skonfiguruj zakres i wycenę →",
-        "description": "Sprawdź jawne widełki budżetowe i orientacyjny harmonogram jeszcze przed rozmową."
+        "label": "Wyślij zapytanie o wycenę →",
+        "description": "Opisz projekt w krótkim formularzu — w ciągu 24 godzin w dni robocze prześlę wstępne widełki i harmonogram."
       },
       "secondaryCta": {
         "label": "Umów bezpłatną rozmowę 1:1 (30 min)",
@@ -27,13 +27,14 @@
       "lead": "Każdy model ma jawne widełki przed startem, zamknięty budżet etapu, cotygodniowe demo oraz pełną własność kodu i kont chmurowych.",
       "catalogName": "Usługi IT",
       "entryLabel": "Bezpieczny start",
-      "creditedBadge": "100% odliczane przy wdrożeniu",
-      "quoteLabel": "Wyceń online →"
+      "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
+      "quoteLabel": "Zapytaj o wycenę →"
     },
     "comparison": {
       "eyebrow": "02 // PORÓWNANIE MODELI",
       "title": "Bezpośrednia współpraca na tle alternatyw",
       "lead": "Porównanie odpowiedzialności, przewidywalności budżetu, bezpieczeństwa danych i łatwości przejęcia systemu w trzech modelach.",
+      "scrollHint": "Przewiń tabelę w bok →",
       "headers": [
         "Kryterium",
         "Tradycyjny Software House",
@@ -98,8 +99,8 @@
       "steps": [
         {
           "number": "01",
-          "title": "Konfigurator lub 30-min rozmowa",
-          "description": "Wypełniasz krótki konfigurator wyceny albo umawiasz 30-minutową rozmowę bez zobowiązań. Ustalam z Tobą cel biznesowy, kluczowe ograniczenia i sprawdzam dopasowanie."
+          "title": "Krótki formularz lub 30-min rozmowa",
+          "description": "Opisujesz projekt w krótkim formularzu albo umawiasz 30-minutową rozmowę bez zobowiązań. Odpowiadam w ciągu 24 godzin w dni robocze — ustalam z Tobą cel biznesowy, kluczowe ograniczenia i sprawdzam dopasowanie."
         },
         {
           "number": "02",
@@ -172,7 +173,7 @@
       "items": [
         {
           "question": "Jak szybko mogę rozpocząć współpracę?",
-          "answer": "Na zgłoszenie z konfiguratora odpowiadam zazwyczaj w ciągu 1–2 dni roboczych, a w tym samym czasie możesz też zarezerwować rozmowę. Start prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwy w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
+          "answer": "Na zgłoszenie z formularza kontaktowego odpowiadam w ciągu 24 godzin w dni robocze; możesz też od razu zarezerwować rozmowę. Start prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwy w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
         },
         {
           "question": "Co jeśli specyfikacja projektu jest jeszcze niekompletna?",
@@ -203,8 +204,8 @@
     "closing": {
       "eyebrow": "06 // NASTĘPNY KROK",
       "title": "Poznaj szacunkowy koszt albo porozmawiaj ze mną o projekcie",
-      "description": "Wybierz najwygodniejszą ścieżkę. Możesz przygotować wstępną wycenę samodzielnie bez umawiania spotkania albo zarezerwować 30-minutową rozmowę techniczną.",
-      "primaryLabel": "Wyceń projekt bez rozmowy",
+      "description": "Wybierz najwygodniejszą ścieżkę. Możesz wysłać krótki opis projektu przez formularz i otrzymać wstępne widełki w ciągu 24 godzin w dni robocze albo zarezerwować 30-minutową rozmowę techniczną.",
+      "primaryLabel": "Opisz projekt do wyceny",
       "secondaryLabel": "Umów 30-min rozmowę w Cal.com"
     }
   }

@@ -1,12 +1,16 @@
+import { cn } from "@utils/classNameUtils";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import {
+  getServicePublicPath,
+  servicesCatalog,
+} from "../../constants/servicesCatalog";
 import { Button } from "../Button/Button";
 import { useCookiesPreferences } from "../Cookies";
 import { MonoLabel } from "../Header";
 import { Link } from "../Link";
-import { Point } from "../Point";
 import { Section } from "../Section";
 import { Separator } from "../Separator";
 
@@ -34,24 +38,10 @@ const Footer = (): JSX.Element => {
 
   const footerLinkGroups: FooterGroup[] = [
     {
-      links: [
-        {
-          name: t("navigation:offer"),
-          path: t("paths:offer"),
-        },
-        {
-          name: t("navigation:mvpSprint"),
-          path: t("paths:mvpSprint"),
-        },
-        {
-          name: t("navigation:audit"),
-          path: t("paths:audit"),
-        },
-        {
-          name: t("navigation:mentoring"),
-          path: t("paths:mentoring"),
-        },
-      ],
+      links: servicesCatalog.map(service => ({
+        name: service.name,
+        path: getServicePublicPath(service),
+      })),
       title: t("footer:groups.services"),
     },
     {
@@ -103,12 +93,8 @@ const Footer = (): JSX.Element => {
 
   return (
     <footer className="bg-cockpit dot-matrix text-cockpit-ink">
-      <Section size="wide">
-        <div className="
-          flex w-full flex-col gap-10 py-12
-          md:py-16
-        "
-        >
+      <Section density="compact" size="wide">
+        <div className="flex w-full flex-col gap-10">
           <div className="
             flex w-full flex-col justify-between gap-10
             lg:flex-row
@@ -117,9 +103,9 @@ const Footer = (): JSX.Element => {
             <div className="flex max-w-sm flex-col gap-4">
               <Link
                 aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} — ${t("navigation:logo.label")}`}
-                className="w-fit gap-2 py-1"
+                className="group w-fit gap-2 py-1"
                 href={t("paths:home")}
-                variant="footer-link"
+                variant="brand-link"
               >
                 <span className={
                   `
@@ -131,7 +117,11 @@ const Footer = (): JSX.Element => {
                 >
                   {t("navigation:logo.title")}
                 </span>
-                <span className="font-heading text-sm font-semibold">
+                <span className="
+                  font-heading text-sm font-semibold transition-colors
+                  group-hover:text-brand-bright
+                "
+                >
                   {t("common:structuredData.owner.name")}
                 </span>
               </Link>
@@ -145,13 +135,24 @@ const Footer = (): JSX.Element => {
               className={
                 `
                   grid w-full max-w-3xl grid-cols-2 gap-8
-                  sm:grid-cols-4
+                  sm:grid-cols-[2fr_1fr_1fr_1fr]
                 `
               }
             >
               {
-                footerLinkGroups.map(group => (
-                  <div className="flex flex-col gap-3" key={group.title}>
+                footerLinkGroups.map((group, groupIndex) => (
+                  <div
+                    className={
+                      cn(
+                        "flex flex-col gap-3",
+                        groupIndex === 0 && `
+                          col-span-2
+                          sm:col-span-1
+                        `,
+                      )
+                    }
+                    key={group.title}
+                  >
                     <MonoLabel className="text-cockpit-muted">
                       {group.title}
                     </MonoLabel>
@@ -159,14 +160,20 @@ const Footer = (): JSX.Element => {
                       {
                         group.links.map(link => (
                           <Link
-                            className="w-fit text-sm"
+                            className="group w-fit text-sm"
                             href={link.path}
                             key={link.name}
                             rel={link.external ? "noopener noreferrer" : undefined}
                             target={link.external ? "_blank" : undefined}
                             variant="footer-link"
                           >
-                            {link.name}
+                            <span className="
+                              underline-offset-4
+                              group-hover:underline
+                            "
+                            >
+                              {link.name}
+                            </span>
                           </Link>
                         ))
                       }
@@ -198,29 +205,45 @@ const Footer = (): JSX.Element => {
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link
+                className="group"
                 href={t("paths:privacyPolicy")}
                 variant="footer-link-secondary"
               >
-                {t("footer:privacyPolicy")}
+                <span className="
+                  underline-offset-4
+                  group-hover:underline
+                "
+                >
+                  {t("footer:privacyPolicy")}
+                </span>
               </Link>
               <Link
+                className="group"
                 href={t("paths:cookiesPolicy")}
                 variant="footer-link-secondary"
               >
-                {t("footer:cookiesPolicy")}
+                <span className="
+                  underline-offset-4
+                  group-hover:underline
+                "
+                >
+                  {t("footer:cookiesPolicy")}
+                </span>
               </Link>
               <Button
                 aria-label={t("cookies:buttonLabel")}
-                className="shrink-0 justify-start px-0 whitespace-nowrap"
+                className="group shrink-0 justify-start whitespace-nowrap"
                 onClick={openCookiesDialog}
                 variant="footer-link-secondary"
               >
-                {t("cookies:footerLink")}
+                <span className="
+                  underline-offset-4
+                  group-hover:underline
+                "
+                >
+                  {t("cookies:footerLink")}
+                </span>
               </Button>
-              <div className="flex items-center gap-2 text-success-400">
-                <Point />
-                {t("footer:status")}
-              </div>
             </div>
           </div>
         </div>

@@ -23,7 +23,7 @@ const FormItem = ({
       <div
         className={
           cn(
-            "flex flex-col gap-2",
+            "flex flex-col gap-1.5",
             className,
           )
         }

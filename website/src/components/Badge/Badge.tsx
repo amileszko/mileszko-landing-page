@@ -5,8 +5,7 @@ const badgeVariants = cva(
   `
     inline-flex w-fit items-center justify-center gap-1.5
     rounded-sm border px-2.5 py-1 font-mono
-    text-xs font-semibold tracking-wider break-words hyphens-auto
-    uppercase
+    text-xs font-semibold tracking-wider break-words uppercase
   `,
   {
     defaultVariants: { tone: "brand" },

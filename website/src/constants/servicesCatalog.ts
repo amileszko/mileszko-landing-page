@@ -1,3 +1,5 @@
+import plPaths from "../i18n/pl/paths.json";
+import { getRouteByPathname } from "../routes";
 import { formatMoney, type Money } from "../utils/moneyUtils";
 import servicesCatalogSource from "./servicesCatalog.json";
 
@@ -37,14 +39,19 @@ interface ServiceSource {
   tiers: ServiceTierSource[]
 }
 
-interface ServiceTier extends ServiceTierSource {
+interface ServiceTier {
+  id: string
+  name: string
+  priceFrom?: Money
   priceLabel: string
+  timeline: string
 }
 
 interface ServiceTierSource {
   id: string
   name: string
-  priceFrom: Money
+  priceFrom?: Money
+  priceLabel?: string
   timeline: string
 }
 
@@ -61,6 +68,25 @@ const formatPriceLabel = (
   const amount = `${formatMoney(price)}${unit} netto`;
 
   return isFromPrice ? `od ${amount}` : amount;
+};
+
+const formatTierPriceLabel = (
+  tier: ServiceTierSource,
+  billing: ServiceBilling,
+): string => {
+  if (tier.priceFrom) {
+    return formatPriceLabel(
+      tier.priceFrom,
+      billing,
+      true,
+    );
+  }
+
+  if (tier.priceLabel) {
+    return tier.priceLabel;
+  }
+
+  throw new Error(`Missing price for service tier: ${tier.id}`);
 };
 
 const servicesSource = servicesCatalogSource.services as ServiceSource[];
@@ -84,10 +110,9 @@ const servicesCatalog: readonly ServiceDefinition[] = servicesSource.map(
     ),
     tiers: service.tiers.map(tier => ({
       ...tier,
-      priceLabel: formatPriceLabel(
-        tier.priceFrom,
+      priceLabel: formatTierPriceLabel(
+        tier,
         service.billing,
-        true,
       ),
     })),
   }),
@@ -102,9 +127,17 @@ const servicesById = Object.fromEntries(
 
 const getServiceById = (id: ServiceId): ServiceDefinition => servicesById[id];
 
+const getServicePublicPath = (
+  service: Pick<ServiceDefinition, "id" | "path">,
+): string =>
+  getRouteByPathname(service.path) ?
+    service.path :
+    `${plPaths.offer}#mod-${service.id}`;
+
 export {
   type EntryTier,
   getServiceById,
+  getServicePublicPath,
   type ServiceBilling,
   type ServiceDefinition,
   type ServiceId,

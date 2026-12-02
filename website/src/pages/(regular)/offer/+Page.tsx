@@ -22,6 +22,7 @@ import {
   Table,
   UnorderedList,
 } from "@components";
+import { cn } from "@utils/classNameUtils";
 import { ChevronDown } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
@@ -42,6 +43,7 @@ interface ComparisonContent {
   headers: string[]
   lead: string
   rows: ComparisonRow[]
+  scrollHint: string
   title: string
 }
 
@@ -138,7 +140,7 @@ const SectionIntro = ({
     </div>
     {
       lead && (
-        <PrimaryParagraph className="max-w-3xl">
+        <PrimaryParagraph className="max-w-3xl text-ink-secondary">
           {lead}
         </PrimaryParagraph>
       )
@@ -213,7 +215,7 @@ const Page = (): JSX.Element => {
           </div>
 
           <H1 className="max-w-4xl">{hero.title}</H1>
-          <PrimaryParagraph className="max-w-3xl text-base">
+          <PrimaryParagraph className="max-w-3xl text-base text-ink-secondary">
             {hero.lead}
           </PrimaryParagraph>
 
@@ -235,6 +237,7 @@ const Page = (): JSX.Element => {
                 },
               ]
             }
+            size="lg"
           />
 
           <div className="flex flex-wrap gap-2">
@@ -249,14 +252,7 @@ const Page = (): JSX.Element => {
         </div>
       </Section>
 
-      <Section
-        className="
-          py-10
-          md:py-12
-        "
-        id="pakiety"
-        surface="alt"
-      >
+      <Section id="pakiety" surface="alt">
         <div className="flex w-full flex-col gap-8">
           <SectionIntro
             eyebrow={packages.eyebrow}
@@ -275,7 +271,12 @@ const Page = (): JSX.Element => {
             {
               servicesCatalog.map((service, index) => (
                 <LedgerCard
-                  className={index < 3 ? "lg:col-span-2" : "lg:col-span-3"}
+                  className={
+                    cn(
+                      index < 3 ? "lg:col-span-2" : "lg:col-span-3",
+                      "scroll-mt-24",
+                    )
+                  }
                   footer={
                     (
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -291,6 +292,7 @@ const Page = (): JSX.Element => {
                     )
                   }
                   highlight={index === 0}
+                  id={`mod-${service.id}`}
                   key={service.id}
                   meta={`${service.module} // ${service.primaryTimeline}`}
                 >
@@ -300,7 +302,7 @@ const Page = (): JSX.Element => {
                       {service.description}
                     </SecondaryParagraph>
 
-                    <div className="rounded-sm border border-border bg-surface-muted p-3">
+                    <div className="rounded-sm border border-border bg-surface-muted p-3.5">
                       <MonoLabel>{packages.entryLabel}</MonoLabel>
                       <div className={
                         `
@@ -328,11 +330,46 @@ const Page = (): JSX.Element => {
                       }
                     </div>
 
-                    <UnorderedList
-                      items={service.deliverables}
-                      list="checkmark"
-                      variant="secondary"
-                    />
+                    <div className="
+                      flex flex-col gap-1.5 border-y border-border
+                      py-2.5
+                    "
+                    >
+                      {
+                        service.tiers.map(tier => (
+                          <div
+                            className="flex items-baseline justify-between gap-3"
+                            key={tier.id}
+                          >
+                            <div className="flex flex-col gap-0.5">
+                              <span className="text-xs font-medium text-ink-secondary">
+                                {tier.name}
+                              </span>
+                              <span className="font-mono text-xs text-ink-muted">
+                                {tier.timeline}
+                              </span>
+                            </div>
+                            <span className={
+                              `
+                                shrink-0 font-mono text-xs font-semibold whitespace-nowrap
+                                text-ink
+                              `
+                            }
+                            >
+                              {tier.priceLabel}
+                            </span>
+                          </div>
+                        ))
+                      }
+                    </div>
+
+                    <div className="flex-1">
+                      <UnorderedList
+                        items={service.deliverables}
+                        list="checkmark"
+                        variant="secondary"
+                      />
+                    </div>
                   </div>
                 </LedgerCard>
               ))
@@ -350,6 +387,7 @@ const Page = (): JSX.Element => {
           />
 
           <Table
+            caption={comparison.title}
             headers={comparison.headers}
             highlightLastColumn
             rows={
@@ -360,18 +398,12 @@ const Page = (): JSX.Element => {
                 row.senior,
               ])
             }
+            scrollHint={comparison.scrollHint}
           />
         </div>
       </Section>
 
-      <Section
-        className="
-          py-10
-          md:py-12
-        "
-        id="jak-pracuje"
-        surface="alt"
-      >
+      <Section id="jak-pracuje" surface="alt">
         <div className="flex w-full flex-col gap-10">
           <SectionIntro
             eyebrow={process.eyebrow}
@@ -448,7 +480,7 @@ const Page = (): JSX.Element => {
         </div>
       </Section>
 
-      <Section id="faq">
+      <Section id="faq" surface="alt">
         <div className="flex w-full flex-col gap-8">
           <SectionIntro
             eyebrow={faq.eyebrow}
@@ -497,24 +529,47 @@ const Page = (): JSX.Element => {
 
       <Section>
         <CockpitPanel tab={closing.eyebrow}>
-          <div className="flex flex-col gap-6">
-            <H2 className="max-w-3xl text-cockpit-ink">{closing.title}</H2>
-            <p className="max-w-2xl text-base text-cockpit-muted">
-              {closing.description}
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
+          <div className="
+            grid gap-8
+            lg:grid-cols-[1fr_auto] lg:items-center
+          "
+          >
+            <div className="flex flex-col gap-6">
+              <H2 className="max-w-2xl text-cockpit-ink">{closing.title}</H2>
+              <p className="max-w-xl text-base text-cockpit-muted">
+                {closing.description}
+              </p>
+            </div>
+            <div className={
+              `
+                flex flex-col gap-3
+                sm:flex-row
+                lg:flex-col
+                xl:flex-row
+              `
+            }
+            >
               <Link
+                className="
+                  w-full
+                  sm:w-auto
+                "
                 href={t("paths:contactForm")}
+                size="lg"
                 variant="cta-primary"
               >
                 {closing.primaryLabel}
               </Link>
               <Link
-                className="text-brand-bright"
+                className="
+                  w-full
+                  sm:w-auto
+                "
                 href={t("paths:calendar")}
                 rel="noopener noreferrer"
+                size="lg"
                 target="_blank"
-                variant="cta-link"
+                variant="cta-cockpit-secondary"
               >
                 {closing.secondaryLabel}
               </Link>

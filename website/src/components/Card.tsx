@@ -119,8 +119,8 @@ const LedgerCard = ({
         footer && (
           <div className={
             `
-              border-t-[1.5px] border-dashed border-border-strong px-5 py-3.5
-              font-mono text-sm font-semibold text-ink
+              border-t-[1.5px] border-dashed border-border-strong bg-surface-muted/40 px-5
+              py-3.5 font-mono text-sm font-semibold text-ink
               md:px-5
             `
           }

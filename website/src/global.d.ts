@@ -9,6 +9,14 @@ declare global {
   }
 
   namespace Vike {
+    interface Config {
+      ogImage?: string
+    }
+
+    interface ConfigResolved {
+      ogImage?: string
+    }
+
     interface PageContext {
       locale: string
       Page: () => React.JSX.Element

@@ -141,7 +141,7 @@ const CookiesDialog = ({
           value={tabValue}
         >
           <div className="flex shrink-0 flex-col gap-4">
-            <TabsList className="flex gap-4">
+            <TabsList>
               <TabsTrigger value="agreement">
                 {t("cookies:agreement.title")}
               </TabsTrigger>
@@ -152,8 +152,6 @@ const CookiesDialog = ({
                 {t("cookies:about.title")}
               </TabsTrigger>
             </TabsList>
-
-            <Separator />
           </div>
 
           <CookiesDialogTabsContent value="agreement">

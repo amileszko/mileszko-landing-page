@@ -42,7 +42,10 @@ describe(
     const { handler } = loadFunction("./cache-headers-function.js") as {
       handler: (event: {
         request: { uri: string }
-        response: { headers: Record<string, { value: string }> }
+        response: {
+          headers: Record<string, { value: string }>
+          statusCode?: number
+        }
       }) => {
         headers: Record<string, { value: string }>
       }
@@ -137,6 +140,22 @@ describe(
           response: { headers: {} },
         }).headers["x-robots-tag"])
           .toBeUndefined();
+      },
+    );
+
+    it(
+      "marks custom error responses noindex regardless of the request URI",
+      () => {
+        const response = handler({
+          request: { uri: "/stary-link/index.html" },
+          response: {
+            headers: {},
+            statusCode: 404,
+          },
+        });
+
+        expect(response.headers["x-robots-tag"].value)
+          .toBe("noindex, nofollow");
       },
     );
 

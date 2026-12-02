@@ -4,6 +4,7 @@ import { buildOfferCatalogSchema, buildServiceSchema } from "../seo/schema";
 import { type Money } from "../utils/moneyUtils";
 import {
   getServiceById,
+  getServicePublicPath,
   type ServiceId,
   servicesById,
   servicesCatalog,
@@ -81,14 +82,20 @@ describe(
           );
 
           for (const tier of service.tiers) {
-            expect(tier.priceFrom.value)
-              .toBeGreaterThan(0);
-            expectPriceLabel(
-              tier.priceLabel,
-              tier.priceFrom,
-              service.billing,
-              true,
-            );
+            if (tier.priceFrom) {
+              expect(tier.priceFrom.value)
+                .toBeGreaterThan(0);
+              expectPriceLabel(
+                tier.priceLabel,
+                tier.priceFrom,
+                service.billing,
+                true,
+              );
+            }
+            else {
+              expect(tier.priceLabel)
+                .toBe("wycena etapowa");
+            }
           }
 
           expect(service.entryTier.price.value)
@@ -127,6 +134,19 @@ describe(
           expect(service.entryTier.price.value)
             .toBeLessThanOrEqual(service.priceFrom.value);
         }
+      },
+    );
+
+    it(
+      "includes a staged legacy modernization tier on the rescue service",
+      () => {
+        const legacyTier = getServiceById("rescue").tiers.find(tier =>
+          tier.id === "legacy");
+
+        expect(legacyTier?.priceLabel)
+          .toBe("wycena etapowa");
+        expect(legacyTier?.priceFrom)
+          .toBeUndefined();
       },
     );
 
@@ -197,17 +217,25 @@ describe(
             description: service.description,
             name: service.name,
             price: service.priceFrom,
-            url: `${baseUrl}${service.path}`,
+            url: `${baseUrl}${getServicePublicPath(service)}`,
           })),
+          `${baseUrl}/oferta`,
         );
 
         expect(catalog["@type"])
           .toBe("OfferCatalog");
+        expect(catalog["@id"])
+          .toBe(`${baseUrl}/oferta#offerCatalog`);
         expect(catalog.name)
           .toBe("Usługi IT");
 
         const items = catalog.itemListElement as unknown as {
-          itemOffered: { "@type": string, "name": string }
+          itemOffered: {
+            "@type": string
+            "name": string
+            "provider": { "@id": string }
+            "url": string
+          }
           priceCurrency: string
           priceSpecification: { minPrice: number }
         }[];
@@ -221,6 +249,11 @@ describe(
         expect(items.map(item => item.priceCurrency))
           .toEqual(servicesCatalog.map(service => service.priceFrom.currency));
         expect(items.every(item => item.itemOffered["@type"] === "Service"))
+          .toBe(true);
+        expect(items.map(item => item.itemOffered.url))
+          .toEqual(servicesCatalog.map(service =>
+            `${baseUrl}${getServicePublicPath(service)}`));
+        expect(items.every(item => item.itemOffered.provider["@id"] === providerId))
           .toBe(true);
       },
     );

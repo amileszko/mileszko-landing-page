@@ -10,7 +10,7 @@ const Label = ({
       className={
         cn(
           `
-            text-sm
+            text-xs font-semibold text-ink
             peer-disabled:cursor-not-allowed peer-disabled:opacity-70
           `,
           className,

@@ -9,15 +9,14 @@ const TextArea = ({
       className={
         cn(
           `
-            min-h-36 w-full rounded-sm border border-border-input
-            bg-surface p-4 text-sm text-ink transition-all
-            duration-200 ease-in-out outline-none
+            min-h-32 w-full rounded-sm border border-border-input
+            bg-surface px-3.5 py-3 text-sm text-ink
+            transition-colors duration-200 outline-none
             placeholder:text-ink-muted
-            hover:border-brand
-            focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand
+            hover:border-ink
+            focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-ink-muted
             aria-[invalid=true]:border-error
-            md:p-6
           `,
           className,
         )

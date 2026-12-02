@@ -66,7 +66,7 @@ const Page = (): JSX.Element => {
         <Separator />
       </Section>
 
-      <Section>
+      <Section className="scroll-mt-24" id="formularz">
         <MediumBlock>
           <H2>{t("contact:sections.brief.title")}</H2>
 

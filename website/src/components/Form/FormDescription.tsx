@@ -12,7 +12,7 @@ const FormDescription = ({
     <p
       className={
         cn(
-          "text-sm text-neutral-600",
+          "text-xs text-ink-muted",
           className,
         )
       }

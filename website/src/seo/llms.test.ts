@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { servicesCatalog } from "../constants/servicesCatalog";
+import {
+  getServicePublicPath,
+  servicesCatalog,
+} from "../constants/servicesCatalog";
 import aboutMe from "../i18n/pl/aboutMe.json";
 import contact from "../i18n/pl/contact.json";
 import navigation from "../i18n/pl/navigation.json";
@@ -59,7 +62,9 @@ describe(
           .toEqual(servicesCatalog.map(service => service.priceFromLabel));
         expect(content.services.map(service => service.url))
           .toEqual(servicesCatalog.map(service =>
-            `${hostName}${service.path}`));
+            `${hostName}${getServicePublicPath(service)}`));
+        expect(content.services.every(service => !service.url.includes("/uslugi/")))
+          .toBe(true);
       },
     );
 
@@ -128,7 +133,7 @@ describe(
         const mvp = servicesCatalog[0];
 
         expect(llmsTxt)
-          .toContain(`- [${mvp.name}](${hostName}${mvp.path}): ${mvp.priceFromLabel} —`);
+          .toContain(`- [${mvp.name}](${hostName}${getServicePublicPath(mvp)}): ${mvp.priceFromLabel} —`);
         expect(llmsTxt)
           .not.toContain("undefined");
         expect(llmsTxt)

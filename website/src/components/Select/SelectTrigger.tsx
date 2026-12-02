@@ -12,17 +12,16 @@ const SelectTrigger = ({
       className={
         cn(
           `
-            flex items-center justify-between gap-4 rounded-sm
-            border border-border-input bg-surface p-4 text-left
-            text-sm text-ink transition-all duration-200 ease-in-out
-            outline-none
-            hover:border-brand
-            focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand
+            flex h-11 items-center justify-between gap-4
+            rounded-sm border border-border-input bg-surface px-3.5
+            py-2.5 text-left text-sm text-ink transition-colors
+            duration-200 outline-none
+            hover:border-ink
+            focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-ink-muted
             aria-[invalid=true]:border-error
             data-[placeholder]:text-ink-muted
             data-[state=open]:border-brand
-            md:p-6
           `,
           className,
         )

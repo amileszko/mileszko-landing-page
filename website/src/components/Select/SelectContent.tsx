@@ -17,8 +17,8 @@ const SelectContent = ({
         className={
           cn(
             `
-              relative z-50 max-h-64 overflow-hidden rounded-md
-              border border-neutral-500 bg-neutral-50 text-sm
+              relative z-50 max-h-64 overflow-hidden rounded-sm
+              border border-border bg-surface text-sm shadow-lg
             `,
             className,
           )

@@ -2,6 +2,10 @@ import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import {
+  getServicePublicPath,
+  servicesCatalog,
+} from "../../constants/servicesCatalog";
 import { DesktopNavigationMenu } from "./DesktopNavigationMenu";
 import {
   MobileNavigationMenu,
@@ -15,24 +19,13 @@ const Navigation = (): JSX.Element => {
     { lng: locale },
   );
 
-  const servicesLinks: NavigationMenuLinkProps[] = [
-    {
-      name: t("navigation:offer"),
-      path: t("paths:offer"),
-    },
-    {
-      name: t("navigation:mvpSprint"),
-      path: t("paths:mvpSprint"),
-    },
-    {
-      name: t("navigation:audit"),
-      path: t("paths:audit"),
-    },
-    {
-      name: t("navigation:mentoring"),
-      path: t("paths:mentoring"),
-    },
-  ];
+  const servicesLinks: NavigationMenuLinkProps[] = servicesCatalog.map(
+    service => ({
+      code: service.module,
+      name: service.name,
+      path: getServicePublicPath(service),
+    }),
+  );
 
   const navigationMenuLinks: NavigationMenuLinkProps[] = [
     {
@@ -62,15 +55,8 @@ const Navigation = (): JSX.Element => {
             md:hidden
           `
         }
-        links={
-          [
-            {
-              name: t("navigation:services"),
-              path: t("paths:offer"),
-            },
-            ...navigationMenuLinks,
-          ]
-        }
+        links={navigationMenuLinks}
+        services={servicesLinks}
       />
       <DesktopNavigationMenu
         className={

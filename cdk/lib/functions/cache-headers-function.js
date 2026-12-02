@@ -48,7 +48,7 @@ function handler(event) {
     }
   }
 
-  if (isRobotsBlockedUri(uri)) {
+  if (isRobotsBlockedUri(uri) || response.statusCode >= 400) {
     response.headers["x-robots-tag"] = { value: "noindex, nofollow" };
   }
 

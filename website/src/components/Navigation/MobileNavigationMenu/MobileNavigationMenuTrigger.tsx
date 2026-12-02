@@ -43,7 +43,10 @@ const MobileNavigationMenuTrigger = ({
     >
       <Button
         aria-label={t("navigation:mobileNavigationMenu.buttonLabel")}
-        className="text-inherit uppercase"
+        className="
+          text-inherit uppercase
+          hover:no-underline
+        "
         variant="navigation-link"
       >
         <span

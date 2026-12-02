@@ -1,10 +1,10 @@
 import { cn } from "@utils/classNameUtils";
 
-import { SmallBlock } from "./Block";
-import { Button, CtaButtonLabelWithDescription } from "./Button/Button";
+import { Button } from "./Button/Button";
 
 interface CtaGroupProps extends React.ComponentProps<"div"> {
   links: CtaLink[]
+  size?: "lg" | "md" | "sm"
 }
 
 interface CtaLink {
@@ -19,13 +19,17 @@ interface CtaLink {
 const CtaGroup = ({
   className,
   links,
+  size = "md",
   ...props
 }: CtaGroupProps) => {
   return (
-    <SmallBlock
+    <div
       className={
         cn(
-          "md:flex-row",
+          `
+            flex w-full flex-col gap-4
+            sm:flex-row sm:flex-wrap sm:items-start
+          `,
           className,
         )
       }
@@ -39,18 +43,22 @@ const CtaGroup = ({
           href,
           label,
           variant = "primary",
-        }) => {
-          const buttonVariant = variant === "primary" ?
-            "cta-primary-with-description" :
-            "cta-secondary-with-description";
-
-          return (
-
+        }) => (
+          <div
+            className="
+              flex w-full flex-col gap-2
+              sm:w-auto
+            "
+            key={`${variant}-${href}`}
+          >
             <Button
               asChild
-              className="w-full"
-              key={href}
-              variant={buttonVariant}
+              className="
+                w-full
+                sm:w-auto
+              "
+              size={size}
+              variant={variant === "primary" ? "cta-primary" : "cta-secondary"}
             >
               <a
                 download={download}
@@ -58,16 +66,20 @@ const CtaGroup = ({
                 rel={external ? "noopener noreferrer" : undefined}
                 target={external ? "_blank" : undefined}
               >
-                <CtaButtonLabelWithDescription
-                  description={description}
-                  label={label}
-                />
+                {label}
               </a>
             </Button>
-          );
-        })
+            {
+              description && (
+                <p className="max-w-xs text-xs text-ink-muted">
+                  {description}
+                </p>
+              )
+            }
+          </div>
+        ))
       }
-    </SmallBlock>
+    </div>
   );
 };
 

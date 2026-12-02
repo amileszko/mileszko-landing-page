@@ -2,6 +2,7 @@ import { Root } from "@radix-ui/react-navigation-menu";
 import { cn } from "@utils/classNameUtils";
 
 interface NavigationMenuLinkProps {
+  code?: string
   name: string
   path: string
 }

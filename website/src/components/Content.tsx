@@ -5,10 +5,7 @@ const Content = ({ children, className }: React.ComponentProps<"div">) => {
     <div
       className={
         cn(
-          `
-            flex flex-col gap-12 py-8
-            md:gap-16 md:py-16
-          `,
+          "flex flex-col gap-0 py-0",
           className,
         )
       }

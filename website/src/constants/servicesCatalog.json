@@ -123,6 +123,12 @@
             "value": 6500
           },
           "timeline": "1–2 tyg."
+        },
+        {
+          "id": "legacy",
+          "name": "Modernizacja systemów legacy",
+          "priceLabel": "wycena etapowa",
+          "timeline": "zakres etapowy"
         }
       ]
     },

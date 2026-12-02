@@ -10,7 +10,9 @@ const readBase64 = relativePath =>
     .toString("base64");
 
 const interFont = readBase64("fonts/inter-normal-latin.woff2");
+const interFontExt = readBase64("fonts/inter-normal-latin-ext.woff2");
 const monoFont = readBase64("fonts/jetbrains-mono-latin.woff2");
+const monoFontExt = readBase64("fonts/jetbrains-mono-latin-ext.woff2");
 const avatar = readBase64("avatar.webp");
 
 const palette = {
@@ -34,13 +36,43 @@ const fontFaces = `
     font-family: Inter;
     font-style: normal;
     font-weight: 100 900;
+    font-display: block;
     src: url(data:font/woff2;base64,${interFont}) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+      U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+      U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: block;
+    src: url(data:font/woff2;base64,${interFontExt}) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+      U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+      U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
   }
   @font-face {
     font-family: "JetBrains Mono";
     font-style: normal;
     font-weight: 500 600;
+    font-display: block;
     src: url(data:font/woff2;base64,${monoFont}) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+      U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+      U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: block;
+    src: url(data:font/woff2;base64,${monoFontExt}) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+      U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+      U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
   }
 `;
 
@@ -216,25 +248,23 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     gap: 14px;
     padding: 0 20px 20px;
   }
+  .portrait {
+    border: 1px solid #2a3c3e;
+    border-radius: 4px;
+    background: #0d191a;
+    padding: 8px;
+  }
   .avatar {
+    display: block;
     width: 100%;
     height: 190px;
-    border: 1px solid #1c2b2d;
+    border-radius: 2px;
     object-fit: cover;
-    object-position: center 20%;
-  }
-  .name {
-    font-size: 23px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .role {
-    color: ${palette.cockpitMuted};
-    font-size: 11px;
+    object-position: center 18%;
   }
   .metrics {
     display: flex;
-    gap: 28px;
+    gap: 20px;
     border-top: 1.5px dashed #3a4a4c;
     padding-top: 14px;
   }
@@ -242,15 +272,15 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     display: block;
     color: ${palette.brandBright};
     font-family: "JetBrains Mono";
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .metric span {
     color: ${palette.cockpitMuted};
     font-family: "JetBrains Mono";
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    font-size: 9px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .footer {
@@ -267,35 +297,36 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
   <div class="frame">
     <div class="top mono">
       <span class="brand">am<span>_</span></span>
-      <span>Niezależny architekt aplikacji</span>
+      <span>Niezależny architekt oprogramowania</span>
       <span class="url">mileszko.pl</span>
     </div>
     <div class="content">
       <div>
-        <div class="eyebrow mono">NIEZALEŻNY ARCHITEKT APLIKACJI</div>
+        <div class="eyebrow mono">OD KONCEPCJI DO WDROŻENIA</div>
         <h1>Amadeusz<br>Mileszko</h1>
-        <p class="headline">Budowa MVP SaaS, wdrożenia AI i kontrola kosztów IT</p>
+        <p class="headline">Aplikacje webowe, bezpieczne AI i niższe koszty utrzymania.</p>
         <div class="trust">
           <span class="dot"></span>
-          <span class="mono">Współpraca w Poznaniu i zdalnie w całej Polsce</span>
+          <span class="mono">Poznań · cała Polska (zdalnie)</span>
         </div>
       </div>
       <div class="card">
-        <div class="card-tab mono">SPECYFIKACJA ONLINE // PROFIL</div>
+        <div class="card-tab mono">EFEKTY W LICZBACH</div>
         <div class="card-body">
-          <img class="avatar" src="data:image/webp;base64,${avatar}" alt="">
-          <div class="name">Amadeusz Mileszko</div>
-          <div class="role mono">MVP SaaS • AI • FinOps</div>
+          <div class="portrait">
+            <img class="avatar" src="data:image/webp;base64,${avatar}" alt="">
+          </div>
           <div class="metrics">
-            <div class="metric"><b>6 tyg.</b><span>MVP</span></div>
-            <div class="metric"><b>↓ 80%</b><span>OPEX</span></div>
+            <div class="metric"><b>12+</b><span>WDROŻEŃ MVP</span></div>
+            <div class="metric"><b>6 tyg.</b><span>DO PRODUKCJI</span></div>
+            <div class="metric"><b>↓ 80%</b><span>OPEX CHMURY</span></div>
           </div>
         </div>
       </div>
     </div>
     <div class="footer mono">
-      <span>Poznań • Cała Polska (zdalnie)</span>
-      <span><strong>mileszko.pl</strong> →</span>
+      <span>Współpraca B2B · NDA i RODO/DPA · 30 dni gwarancji</span>
+      <span><strong>Umów rozmowę</strong> →</span>
     </div>
   </div>
 </body></html>`;

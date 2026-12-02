@@ -9,7 +9,10 @@ export default {
   ],
   passToClient: [
     "locale",
+    "ogImage",
     "urlLogical",
   ],
   prerender: true,
+  // eslint-disable-next-line unicorn/no-null -- vike-react uses null to disable its injected viewport tag.
+  viewport: null,
 } satisfies Config;

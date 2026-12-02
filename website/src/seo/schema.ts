@@ -211,26 +211,33 @@ const buildFaqSchema = (items: FaqItem[]): FAQPage => ({
 const buildOfferCatalogSchema = (
   catalogName: string,
   items: OfferCatalogItem[],
-): OfferCatalog => ({
-  "@type": "OfferCatalog",
-  "itemListElement": items.map(item => ({
-    "@type": "Offer",
-    "itemOffered": {
-      "@type": "Service",
-      "description": item.description,
-      "name": item.name,
-      "url": item.url,
-    },
-    "priceCurrency": item.price.currency,
-    "priceSpecification": {
-      "@type": "PriceSpecification",
-      "minPrice": item.price.value,
+  pageUrl: string,
+): OfferCatalog => {
+  const providerId = `${new URL(pageUrl).origin}/#business`;
+
+  return {
+    "@id": `${pageUrl}#offerCatalog`,
+    "@type": "OfferCatalog",
+    "itemListElement": items.map(item => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "description": item.description,
+        "name": item.name,
+        "provider": { "@id": providerId },
+        "url": item.url,
+      },
       "priceCurrency": item.price.currency,
-    },
-    "url": item.url,
-  })),
-  "name": catalogName,
-});
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": item.price.value,
+        "priceCurrency": item.price.currency,
+      },
+      "url": item.url,
+    })),
+    "name": catalogName,
+  };
+};
 
 const buildGuideSchema = (
   input: GuideInput,

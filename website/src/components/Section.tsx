@@ -1,6 +1,5 @@
 import { cn } from "@utils/classNameUtils";
-import { type VariantProps } from "class-variance-authority";
-import { cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { Slot } from "./Slot";
 
@@ -13,6 +12,29 @@ const sectionSurfaceVariants = cva(
         alt: "border-y border-border bg-canvas-alt",
         cockpit: "bg-cockpit text-cockpit-ink",
         default: "bg-transparent",
+      },
+    },
+  },
+);
+
+const sectionDensityVariants = cva(
+  "",
+  {
+    defaultVariants: { density: "default" },
+    variants: {
+      density: {
+        compact: `
+          py-8
+          md:py-10
+        `,
+        default: `
+          py-10
+          md:py-12
+        `,
+        hero: `
+          pt-8 pb-10
+          md:pt-10 md:pb-12
+        `,
       },
     },
   },
@@ -38,15 +60,19 @@ const sectionWidthVariants = cva(
 
 interface SectionProps
   extends React.ComponentProps<"section">,
+  VariantProps<typeof sectionDensityVariants>,
   VariantProps<typeof sectionSurfaceVariants>,
   VariantProps<typeof sectionWidthVariants> {
   asChild?: boolean
+  divider?: boolean
 }
 
 const Section = ({
   asChild,
   children,
   className,
+  density,
+  divider = false,
   size,
   surface,
   ...props
@@ -56,8 +82,10 @@ const Section = ({
   return (
     <div className={
       cn(
-        "overflow-hidden",
+        "relative flex flex-col overflow-x-clip",
         sectionSurfaceVariants({ surface }),
+        sectionDensityVariants({ density }),
+        divider && "border-b border-border",
       )
     }
     >

@@ -1,155 +1,136 @@
 import { cn } from "@utils/classNameUtils";
 
-import { SmallBlock } from "./Block";
-import { Card } from "./Card";
-import { H4, MonoLabel } from "./Header";
-import { PrimaryParagraph } from "./Paragraph";
-
 interface TableProps extends React.ComponentProps<"div"> {
+  caption?: string
   headers: string[]
   highlightLastColumn?: boolean
   rows: string[][]
+  scrollHint?: string
 }
 
 const Table = ({
+  caption,
   className,
   headers,
   highlightLastColumn = false,
   rows,
+  scrollHint,
   ...props
 }: TableProps) => {
   const lastColumnIndex = headers.length - 1;
 
   return (
     <div
-      className={
-        cn(
-          "w-full overflow-hidden",
-          className,
-        )
-      }
+      className={cn("w-full", className)}
       {...props}
     >
+      {
+        scrollHint && (
+          <p className="
+            mb-2 font-mono text-xs text-ink-muted
+            md:hidden
+          "
+          >
+            {scrollHint}
+          </p>
+        )
+      }
+
       <div
+        aria-label={caption}
         className={
           `
-            hidden
-            lg:block
+            w-full overflow-x-auto rounded-sm border border-border
+            bg-surface outline-none
+            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
           `
         }
+        role={caption ? "region" : undefined}
+        tabIndex={0}
       >
-        <Card className="overflow-hidden p-0">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-border bg-surface-muted">
-                {
-                  headers.map((header, index) => (
+        <table className="w-full border-collapse text-left">
+          {
+            caption && <caption className="sr-only">{caption}</caption>
+          }
+          <thead>
+            <tr className={
+              `
+                border-b border-border bg-surface-muted text-xs font-semibold
+                tracking-wider text-ink-muted uppercase
+              `
+            }
+            >
+              {
+                headers.map((header, index) => {
+                  const isFirstColumn = index === 0;
+                  const isHighlighted = highlightLastColumn &&
+                    index === lastColumnIndex;
+
+                  return (
                     <th
                       className={
                         cn(
-                          "p-4 text-left font-heading font-medium",
-                          highlightLastColumn && index === lastColumnIndex ?
-                            "font-mono text-brand" :
-                            "text-ink",
-                          index === 0 ? "w-1/4" : "w-1/4",
+                          "px-4 py-3.5 text-left",
+                          isFirstColumn && `
+                            sticky left-0 z-10 max-w-52 min-w-40
+                            border-r border-border bg-surface-muted
+                          `,
+                          isHighlighted && "min-w-56 border-t-2 border-t-brand bg-brand-soft text-brand",
                         )
                       }
                       key={header}
+                      scope="col"
                     >
                       {header}
                     </th>
-                  ))
-                }
-              </tr>
-            </thead>
-            <tbody>
-              {
-                rows.map(row => (
-                  <tr
-                    className={
-                      `
-                        border-b border-border transition-colors duration-200
-                        last:border-b-0
-                      `
-                    }
-                    key={row.join("-")}
-                  >
-                    {
-                      row.map((cell, cellIndex) => (
+                  );
+                })
+              }
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map(row => (
+                <tr
+                  className="
+                    border-b border-border
+                    last:border-b-0
+                  "
+                  key={row.join("-")}
+                >
+                  {
+                    row.map((cell, cellIndex) => {
+                      const isFirstColumn = cellIndex === 0;
+                      const isHighlighted = highlightLastColumn &&
+                        cellIndex === lastColumnIndex;
+
+                      return (
                         <td
                           className={
                             cn(
-                              "p-4 align-top text-sm",
-                              cellIndex === 0 ?
-                                "font-medium text-ink" :
-                                (highlightLastColumn && cellIndex ===
-                                lastColumnIndex ?
-                                  "font-mono font-medium text-brand" :
-                                  "text-ink-secondary"),
+                              "px-4 py-3.5 align-top text-sm",
+                              isFirstColumn ?
+                                `
+                                  sticky left-0 z-10 max-w-52 min-w-40
+                                  border-r border-border bg-surface font-semibold text-ink
+                                ` :
+                                (isHighlighted ?
+                                  "min-w-56 bg-brand-soft/45 font-medium text-ink" :
+                                  "min-w-52 text-ink-secondary"),
                             )
                           }
-                          key={cell}
+                          key={headers[cellIndex] ?? cell}
                         >
                           {cell}
                         </td>
-                      ))
-                    }
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </Card>
-      </div>
-
-      <div
-        className={
-          `
-            flex flex-col gap-4
-            lg:hidden
-          `
-        }
-      >
-        {
-          rows.map(row => (
-            <Card key={row.join("-")}>
-              <SmallBlock>
-                <H4>{row[0]}</H4>
-                <SmallBlock>
-                  {
-                    headers.slice(1)
-                      .map((header, headerIndex) => {
-                        const actualColumnIndex = headerIndex + 1;
-                        const isHighlighted =
-                          highlightLastColumn &&
-                          actualColumnIndex === lastColumnIndex;
-
-                        return (
-                          <div key={header}>
-                            <MonoLabel>
-                              {header}
-                            </MonoLabel>
-                            <PrimaryParagraph
-                              className={
-                                cn(
-                                  "text-sm",
-                                  isHighlighted ?
-                                    "font-mono font-medium text-brand" :
-                                    "text-ink-secondary",
-                                )
-                              }
-                            >
-                              {row[actualColumnIndex]}
-                            </PrimaryParagraph>
-                          </div>
-                        );
-                      })
+                      );
+                    })
                   }
-                </SmallBlock>
-              </SmallBlock>
-            </Card>
-          ))
-        }
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
     </div>
   );

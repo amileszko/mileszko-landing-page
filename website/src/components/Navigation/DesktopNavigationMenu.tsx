@@ -1,4 +1,6 @@
+import { cn } from "@utils/classNameUtils";
 import { ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
@@ -17,16 +19,244 @@ interface DesktopNavigationMenuProps extends
   services: NavigationMenuLinkProps[]
 }
 
+interface ServicesDropdownProps {
+  services: NavigationMenuLinkProps[]
+}
+
+const ServicesDropdown = ({
+  services,
+}: ServicesDropdownProps) => {
+  type CloseTimeout = ReturnType<typeof setTimeout>;
+
+  const { locale, urlOriginal } = usePageContext();
+  const { t } = useTranslation(
+    undefined,
+    { lng: locale },
+  );
+  const [isOpen, setIsOpen] = useState(false);
+  const closeTimeoutRef = useRef<CloseTimeout | undefined>(undefined);
+  const rootRef = useRef<HTMLLIElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const isServicesActive = urlOriginal.split(/[?#]/)[0] === t("paths:offer");
+
+  const cancelClose = () => {
+    if (closeTimeoutRef.current !== undefined) {
+      globalThis.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = undefined;
+    }
+  };
+
+  const openMenu = () => {
+    cancelClose();
+    setIsOpen(true);
+  };
+
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimeoutRef.current = globalThis.setTimeout(
+      () => {
+        setIsOpen(false);
+        closeTimeoutRef.current = undefined;
+      },
+      120,
+    );
+  };
+
+  useEffect(
+    () => () => {
+      if (closeTimeoutRef.current !== undefined) {
+        globalThis.clearTimeout(closeTimeoutRef.current);
+      }
+    },
+    [],
+  );
+
+  useEffect(
+    () => {
+      if (!isOpen) {
+        return;
+      }
+
+      const onPointerDown = (event: PointerEvent) => {
+        if (!rootRef.current?.contains(event.target as Node)) {
+          setIsOpen(false);
+        }
+      };
+
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setIsOpen(false);
+          triggerRef.current?.focus();
+        }
+      };
+
+      document.addEventListener("pointerdown", onPointerDown);
+      document.addEventListener("keydown", onKeyDown);
+
+      return () => {
+        document.removeEventListener("pointerdown", onPointerDown);
+        document.removeEventListener("keydown", onKeyDown);
+      };
+    },
+    [isOpen],
+  );
+
+  return (
+    <li
+      className="relative"
+      onPointerEnter={
+        (event) => {
+          if (event.pointerType === "mouse") {
+            openMenu();
+          }
+        }
+      }
+      onPointerLeave={
+        (event) => {
+          if (event.pointerType === "mouse") {
+            scheduleClose();
+          }
+        }
+      }
+      ref={rootRef}
+    >
+      <button
+        aria-controls="desktop-services-menu"
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        className={
+          cn(
+            `
+              flex cursor-pointer items-center gap-1 py-2
+              text-sm transition-colors outline-none
+              hover:text-brand
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+            `,
+            isServicesActive ?
+              "font-semibold text-ink" :
+              "font-medium text-ink-secondary",
+          )
+        }
+        onClick={
+          (event) => {
+            if (event.detail === 0) {
+              setIsOpen(value => !value);
+            }
+            else {
+              openMenu();
+            }
+          }
+        }
+        ref={triggerRef}
+        type="button"
+      >
+        {t("navigation:services")}
+        <ChevronDown
+          aria-hidden="true"
+          className={
+            cn(
+              "size-3.5 transition-transform",
+              isOpen && "rotate-180",
+            )
+          }
+          strokeWidth={2}
+        />
+      </button>
+
+      {
+        isOpen && (
+          <div
+            className={
+              `
+                absolute top-full left-0 z-40 mt-2
+                w-96 max-w-[calc(100vw-2rem)] rounded-sm border border-border
+                bg-surface p-2 shadow-lg
+              `
+            }
+            id="desktop-services-menu"
+            onPointerEnter={
+              (event) => {
+                if (event.pointerType === "mouse") {
+                  cancelClose();
+                }
+              }
+            }
+            onPointerLeave={
+              (event) => {
+                if (event.pointerType === "mouse") {
+                  scheduleClose();
+                }
+              }
+            }
+          >
+            <a
+              className={
+                `
+                  block border-b border-border px-3 py-2.5
+                  text-sm font-semibold text-ink transition-colors
+                  hover:bg-surface-muted
+                `
+              }
+              href={t("paths:offer")}
+              onClick={
+                () => {
+                  setIsOpen(false);
+                }
+              }
+            >
+              {t("navigation:servicesOverview")}
+            </a>
+            {
+              services.map(service => (
+                <a
+                  className={
+                    `
+                      flex items-start gap-3 px-3 py-2.5
+                      transition-colors
+                      hover:bg-surface-muted
+                    `
+                  }
+                  href={service.path}
+                  key={service.name}
+                  onClick={
+                    () => {
+                      setIsOpen(false);
+                    }
+                  }
+                >
+                  <span className={
+                    `
+                      mt-0.5 shrink-0 font-mono text-xs font-semibold
+                      whitespace-nowrap text-brand
+                    `
+                  }
+                  >
+                    {service.code}
+                  </span>
+                  <span className="text-sm text-ink-secondary">
+                    {service.name}
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        )
+      }
+    </li>
+  );
+};
+
 const DesktopNavigationMenu = ({
   links,
   services,
   ...props
 }: DesktopNavigationMenuProps) => {
-  const { locale } = usePageContext();
+  const { locale, urlOriginal } = usePageContext();
   const { t } = useTranslation(
     undefined,
     { lng: locale },
   );
+  const currentPath = urlOriginal.split(/[?#]/)[0];
 
   return (
     <NavigationMenu {...props}>
@@ -35,9 +265,9 @@ const DesktopNavigationMenu = ({
           <NavigationMenuLink asChild href={t("paths:home")}>
             <Link
               aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} — ${t("navigation:logo.label")}`}
-              className="gap-2 py-1"
+              className="group gap-2 py-1"
               href={t("paths:home")}
-              variant="navigation-link"
+              variant="brand-link"
             >
               <span className={
                 `
@@ -49,7 +279,11 @@ const DesktopNavigationMenu = ({
               >
                 {t("navigation:logo.title")}
               </span>
-              <span className="font-heading text-sm font-semibold tracking-[-0.02em]">
+              <span className="
+                font-heading text-sm font-semibold tracking-[-0.02em] transition-colors
+                group-hover:text-brand
+              "
+              >
                 {t("common:structuredData.owner.name")}
               </span>
             </Link>
@@ -58,82 +292,50 @@ const DesktopNavigationMenu = ({
 
         <li className="flex items-center gap-6">
           <ul className="flex items-center gap-6">
-            <li className="relative">
-              <details className="group">
-                <summary
-                  className={
-                    `
-                      flex cursor-pointer list-none items-center gap-1
-                      py-2 text-sm font-medium text-ink-secondary transition-colors
-                      hover:text-brand
-                      [&::-webkit-details-marker]:hidden
-                    `
-                  }
-                >
-                  {t("navigation:services")}
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="
-                      size-3.5 transition-transform
-                      group-open:rotate-180
-                    "
-                    strokeWidth={2}
-                  />
-                </summary>
-                <div className={
-                  `
-                    absolute top-full left-0 z-40 mt-2
-                    w-72 rounded-sm border border-border bg-surface
-                    p-2 shadow-lg
-                  `
-                }
-                >
-                  {
-                    services.map(service => (
-                      <a
-                        className={
-                          `
-                            block rounded-sm px-3 py-2 text-sm
-                            text-ink-secondary transition-colors
-                            hover:bg-surface-muted hover:text-ink
-                          `
-                        }
-                        href={service.path}
-                        key={service.name}
-                      >
-                        {service.name}
-                      </a>
-                    ))
-                  }
-                </div>
-              </details>
-            </li>
+            <ServicesDropdown key={currentPath} services={services} />
 
             {
-              links.map(link => (
-                <NavigationMenuItem key={link.name} value={link.name}>
-                  <NavigationMenuLink asChild href={link.path}>
-                    <Link
-                      className="
-                        py-2 text-sm font-medium text-ink-secondary
-                        hover:text-brand
-                      "
-                      href={link.path}
-                      variant="navigation-link"
-                    >
-                      {link.name}
-                    </Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))
+              links.map((link) => {
+                const isActive = link.path.split(/[?#]/)[0] === currentPath;
+
+                return (
+                  <NavigationMenuItem key={link.name} value={link.name}>
+                    <NavigationMenuLink asChild href={link.path}>
+                      <Link
+                        aria-current={isActive ? "page" : undefined}
+                        className={
+                          cn(
+                            "py-2 text-sm font-medium",
+                            isActive ?
+                              `
+                                font-semibold text-ink
+                                after:absolute after:right-0 after:bottom-2 after:left-0 after:h-px
+                                after:bg-brand
+                                hover:no-underline
+                              ` :
+                              `
+                                text-ink-secondary
+                                hover:text-brand
+                              `,
+                          )
+                        }
+                        href={link.path}
+                        variant="navigation-link"
+                      >
+                        {link.name}
+                      </Link>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                );
+              })
             }
           </ul>
         </li>
 
         <li>
           <Link
-            className="px-4 py-2 text-xs shadow-none"
             href={t("paths:contactForm")}
+            size="sm"
             variant="cta-primary"
           >
             {t("navigation:quote")}

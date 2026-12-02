@@ -1,4 +1,7 @@
-import { servicesCatalog } from "../constants/servicesCatalog";
+import {
+  getServicePublicPath,
+  servicesCatalog,
+} from "../constants/servicesCatalog";
 import {
   type LlmsCaseStudy,
   type LlmsContent,
@@ -119,7 +122,7 @@ const buildLlmsContent = (
     title: cleanText(service.name),
     url: buildSiteUrl(
       hostName,
-      service.path,
+      getServicePublicPath(service),
     ),
   }));
 

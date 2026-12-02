@@ -20,7 +20,7 @@ const Form = <TFieldValues extends FieldValues = FieldValues>({
       <form
         className={
           cn(
-            "flex w-full flex-col gap-6",
+            "flex w-full flex-col gap-5",
             className,
           )
         }

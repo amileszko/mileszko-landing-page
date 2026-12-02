@@ -1,5 +1,5 @@
 {
-  "cookiesPolicy": "polityka cookies",
+  "cookiesPolicy": "Polityka cookies",
   "copyright": "© {{year}} Amadeusz Mileszko",
   "groups": {
     "services": "Usługi",
@@ -7,13 +7,12 @@
     "contact": "Kontakt",
     "shortcuts": "Skróty"
   },
-  "navigationLabel": "nawigacja",
-  "privacyPolicy": "polityka prywatności",
+  "navigationLabel": "Nawigacja w stopce",
+  "privacyPolicy": "Polityka prywatności",
   "shortcuts": {
     "title": "skróty",
     "github": "GitHub",
     "linkedin": "LinkedIn"
   },
-  "status": "status",
   "trust": "Poznań • Cała Polska (zdalnie)"
 }

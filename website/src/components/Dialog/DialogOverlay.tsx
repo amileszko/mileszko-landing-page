@@ -11,7 +11,7 @@ const DialogOverlay = ({
     <Overlay
       className={
         cn(
-          "fixed inset-0 z-50 bg-neutral-900/80",
+          "fixed inset-0 z-50 bg-cockpit/75 backdrop-blur-xs",
           className,
         )
       }

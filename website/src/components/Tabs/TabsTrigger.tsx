@@ -1,9 +1,6 @@
 import { Trigger } from "@radix-ui/react-tabs";
 import { cn } from "@utils/classNameUtils";
 
-import { Button } from "../Button/Button";
-import { H4 } from "../Header";
-
 const TabsTrigger = ({
   children,
   className,
@@ -13,24 +10,19 @@ const TabsTrigger = ({
     className={
       cn(
         `
-          group mx-auto flex flex-col items-center
-          justify-center outline-none
+          -mb-px cursor-pointer border-b-2 border-transparent py-2.5
+          text-sm font-medium whitespace-nowrap text-ink-muted transition-colors
+          outline-none
+          hover:text-ink
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+          data-[state=active]:border-brand data-[state=active]:font-semibold data-[state=active]:text-brand
         `,
         className,
       )
     }
     {...props}
-    asChild
   >
-    <Button variant="navigation-link">
-      <H4 className="
-        whitespace-nowrap text-ink-muted
-        group-data-[state=active]:font-bold group-data-[state=active]:text-brand
-      "
-      >
-        {children}
-      </H4>
-    </Button>
+    {children}
   </Trigger>
 );
 

@@ -8,7 +8,10 @@ const TabsList = ({
   <List
     className={
       cn(
-        "inline-flex w-full items-center justify-between",
+        `
+          flex w-full items-center gap-6 overflow-x-auto
+          border-b border-border
+        `,
         className,
       )
     }

@@ -18,11 +18,7 @@ import { useSendContactMessageMutation } from "../features/contact/api";
 import { trackEvent } from "../utils/gtmUtils";
 import { AlertDescription } from "./Alert/AlertDescription";
 import { AnimatedAlert } from "./Alert/AnimatedAlert";
-import {
-  Button,
-  ButtonLoadingIndicator,
-  CtaButtonLabelWithDescription,
-} from "./Button/Button";
+import { Button, ButtonLoadingIndicator } from "./Button/Button";
 import { FileUpload } from "./FileUpload";
 import { Form } from "./Form/Form";
 import { FormControl } from "./Form/FormControl";
@@ -383,20 +379,31 @@ const ContactForm = () => {
         <AlertDescription>{success}</AlertDescription>
       </AnimatedAlert>
 
-      <Button
-        disabled={isValidating}
-        isLoading={isSubmitting}
-        type="submit"
-        variant="cta-primary-with-description"
+      <div className="
+        flex flex-col items-stretch gap-2
+        sm:items-start
+      "
       >
-        <CtaButtonLabelWithDescription
-          description={t("contact:sections.brief.submit.description")}
-          label={t("contact:sections.brief.submit.title")}
-        />
-        <ButtonLoadingIndicator />
-      </Button>
+        <Button
+          className="
+            w-full
+            sm:w-auto
+          "
+          disabled={isValidating}
+          isLoading={isSubmitting}
+          size="lg"
+          type="submit"
+          variant="cta-primary"
+        >
+          {t("contact:sections.brief.submit.title")}
+          <ButtonLoadingIndicator />
+        </Button>
+        <p className="text-xs text-ink-muted">
+          {t("contact:sections.brief.submit.description")}
+        </p>
+      </div>
 
-      <p className="text-xs leading-relaxed text-neutral-600">
+      <p className="text-xs leading-relaxed text-ink-muted">
         <Trans
           components={
             {
