@@ -4,6 +4,7 @@ import {
   MAX_ATTACHMENTS as apiAttachments,
   MAX_ATTACHMENT_SIZE as apiAttachmentSize,
   MAX_ATTACHMENT_SIZE_MB as apiAttachmentSizeMb,
+  MAX_CONFIGURATION_LENGTH as apiConfigurationLength,
   MAX_DESCRIPTION_LENGTH as apiDescriptionLength,
   MAX_EMAIL_LENGTH as apiEmailLength,
   MAX_NDA_LENGTH as apiNdaLength,
@@ -17,6 +18,7 @@ import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENT_SIZE_MB,
   MAX_ATTACHMENTS,
+  MAX_CONFIGURATION_LENGTH,
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
   MAX_NDA_LENGTH,
@@ -41,6 +43,10 @@ describe(
           [
             MAX_ATTACHMENT_SIZE,
             apiAttachmentSize,
+          ],
+          [
+            MAX_CONFIGURATION_LENGTH,
+            apiConfigurationLength,
           ],
           [
             MAX_EMAIL_LENGTH,

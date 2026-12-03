@@ -1,20 +1,42 @@
 {
   "delivered": {
-    "attachmentsText": "Masz dodatkowe materiały? Doślij je — każda informacja pomaga przygotować precyzyjny plan.",
+    "attachmentsText": "Masz dodatkowe materiały? Doślij je — pomogą mi przygotować precyzyjny plan.",
     "footerHelpLink": "LinkedIn.",
-    "footerHelpPrefix": "💡 W razie pytań lub wątpliwości odpisz na tę wiadomość albo napisz do mnie na",
-    "heading": "📬 Twoja wiadomość dotarła — czas na konkrety",
-    "intro": "Twój temat jest już u mnie. W ciągu 24 godzin odezwę się z roadmapą, propozycją działania lub diagnozą, jeśli sprawa wykracza poza mój zakres. Nie tracisz czasu — zawsze dostajesz jasną informację, na czym stoisz.",
-    "ndaText": "Potrzebujesz NDA? Prześlij dane lub szablon — podpiszę umowę, zanim przejdziemy do szczegółów.",
-    "nextStepsHeading": "🚀 Co możesz zrobić teraz?",
-    "plainTextTitle": "🚦 Szybka analiza i jasny plan w 24 h — dziękuję za kontakt",
-    "preview": "Twoja wiadomość już do mnie dotarła. Sprawdzam, jak mogę Ci pomóc, i odpowiem tak szybko, jak to możliwe.",
+    "footerHelpPrefix": "W razie pytań odpisz na tę wiadomość albo napisz do mnie na",
+    "heading": "Twoja wiadomość dotarła — konkretna odpowiedź w 24h",
+    "intro": "Twoje zgłoszenie jest już u mnie. W ciągu 24 godzin wrócę z planem i propozycją działania albo rzetelną diagnozą, jeśli sprawa wykracza poza mój zakres. Nie tracisz czasu — zawsze wiesz, na czym stoisz.",
+    "ndaText": "Potrzebujesz NDA? Prześlij dane lub wzór — podpiszę umowę, zanim przejdziemy do szczegółów.",
+    "nextStepsHeading": "Co możesz zrobić teraz?",
+    "plainTextTitle": "Potwierdzenie zgłoszenia — odpowiedź i plan działania w 24 h",
+    "preview": "Twoja wiadomość dotarła. Zapoznaję się z tematem i wrócę z konkretną odpowiedzią w ciągu 24 godzin.",
     "scheduleLink": "Umów krótką rozmowę",
     "schedulePrefix": "Chcesz przyspieszyć?",
-    "scheduleSuffix": "— wspólnie sprawdzimy, w którym kierunku najlepiej pójść.",
+    "scheduleSuffix": "— wspólnie ustalimy najlepszy kierunek.",
     "signature": "Amadeusz Mileszko",
     "signOff": "Pozdrawiam",
-    "subject": "🚦 Szybka analiza i jasny plan w 24 h — dziękuję za kontakt"
+    "subject": "Potwierdzenie zgłoszenia — odpowiedź i plan działania w 24h | Amadeusz Mileszko"
+  },
+  "deliveredConfigurator": {
+    "footerHelpLink": "LinkedIn.",
+    "footerHelpPrefix": "W razie pytań odpisz na tę wiadomość albo napisz do mnie na",
+    "heading": "Twoja konfiguracja dotarła — zweryfikuję ją osobiście w 24h",
+    "intro": "Twoja konfiguracja została zapisana. Poniżej znajdziesz podsumowanie zakresu i orientacyjne widełki. W ciągu 24 godzin osobiście je zweryfikuję i wrócę z rekomendacją kolejnego kroku.",
+    "plainTextTitle": "Twoja specyfikacja i orientacyjna wycena online — odpowiedź w 24 h",
+    "preview": "Twoja konfiguracja jest już u mnie. Sprawdzam zakres i w ciągu 24 godzin wrócę z osobistą rekomendacją.",
+    "setupNote": "Konfiguracja jest punktem wyjścia do rozmowy — żaden z wyborów nie jest wiążący.",
+    "signature": "Amadeusz Mileszko",
+    "signOff": "Pozdrawiam",
+    "subject": "Twoja specyfikacja i orientacyjna wycena online — odpowiedź w 24h | Amadeusz Mileszko"
+  },
+  "ledger": {
+    "disclaimer": "Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej — w ciągu 24h wrócę z osobistą weryfikacją zakresu.",
+    "kicker": "{{moduleCode}} — SPECYFIKACJA Z KONFIGURATORA",
+    "openLink": "Otwórz lub edytuj swoją konfigurację →",
+    "opex": "Szacowany koszt utrzymania (OPEX)",
+    "safeStart": "Bezpieczny start",
+    "timeline": "Szacowany czas realizacji",
+    "total": "Orientacyjna inwestycja",
+    "context": "Kontekst"
   },
   "legal": {
     "company": "Administratorem danych osobowych jest Amadeusz Mileszko z siedzibą przy ul. Augustyna Szamarzewskiego 21/lok. 2, 60-514 Poznań, NIP 2810095737.",
@@ -22,20 +44,21 @@
     "privacyPolicyPrefix": "Więcej informacji na temat przetwarzania danych osobowych znajdziesz w mojej"
   },
   "notification": {
-    "body": "W panelu administracyjnym czeka nowe zgłoszenie. Ze względu na ochronę prywatności ta wiadomość nie zawiera jego treści ani danych kontaktowych.",
+    "body": "W panelu administracyjnym czeka nowe zgłoszenie. Ze względu na ochronę prywatności wiadomość nie zawiera jego treści ani danych kontaktowych.",
     "footerMessage": "To wiadomość systemowa. Pełna treść zgłoszenia i załączniki są dostępne wyłącznie w chronionym panelu administracyjnym.",
-    "heading": "📋 Nowe zgłoszenie w skrzynce kontaktowej",
+    "heading": "Nowe zgłoszenie w skrzynce kontaktowej",
     "kicker": "Powiadomienie systemowe",
     "link": "Otwórz skrzynkę kontaktową",
-    "plainTextTitle": "🚨 Nowe zgłoszenie w skrzynce kontaktowej — sprawdź szczegóły",
+    "plainTextTitle": "Nowe zgłoszenie w skrzynce kontaktowej — sprawdź szczegóły",
     "preview": "Nowe zgłoszenie w skrzynce kontaktowej. Otwórz panel, aby zobaczyć szczegóły.",
-    "subject": "🚨 Nowe zgłoszenie w skrzynce kontaktowej"
+    "subject": "[mileszko.pl] Nowe zgłoszenie w skrzynce kontaktowej"
   },
   "paths": {
     "adminInbox": "https://admin.mileszko.pl/",
     "calendar": "https://cal.com/amadeusz-mileszko",
     "linkedin": "https://www.linkedin.com/in/amadeusz-mileszko",
-    "privacyPolicy": "https://mileszko.pl/polityki/polityka-prywatnosci"
+    "privacyPolicy": "https://mileszko.pl/polityki/polityka-prywatnosci",
+    "website": "https://mileszko.pl"
   },
   "reply": {
     "subjectFallback": "Wiadomość"

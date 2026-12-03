@@ -11,7 +11,10 @@
   <body data-auth="pending">
     <p class="auth-status" id="auth-status" data-copy="loading" role="status" aria-live="polite">Ładowanie…</p>
     <header class="topbar">
-      <strong data-copy="header"></strong>
+      <div class="topbar-brand">
+        <span class="brand-mark">am_</span>
+        <strong data-copy="header"></strong>
+      </div>
       <button class="link-button" id="logout" type="button" data-copy="logout" hidden></button>
     </header>
 
@@ -30,6 +33,7 @@
         <p class="status" id="detail-status" data-copy="selectMessage"></p>
         <article id="message-detail" hidden>
           <dl class="metadata" id="message-metadata"></dl>
+          <section class="config-dossier" id="message-configuration" hidden></section>
           <pre class="message-body" id="message-body"></pre>
           <div class="attachments" id="message-attachments"></div>
           <form class="reply-form" id="reply-form">

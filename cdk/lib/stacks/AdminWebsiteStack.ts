@@ -40,6 +40,7 @@ interface AdminWebsiteStackProps extends StackProps {
   adminWebsiteDomainName: string
   certificate: ICertificate
   hostedZone: IHostedZone
+  websiteDomainName: string
 }
 
 class AdminWebsiteStack extends Stack {
@@ -179,6 +180,7 @@ class AdminWebsiteStack extends Stack {
                 messages: ADMIN_MESSAGES_PATH,
                 reply: ADMIN_MESSAGE_REPLY_PATH,
               },
+              websiteOrigin: `https://${props.websiteDomainName}`,
             })};\n`,
           ),
         ],

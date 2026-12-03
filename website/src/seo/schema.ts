@@ -8,6 +8,7 @@ import {
   type ProfessionalServiceLeaf,
   type Service,
   type TechArticle,
+  type WebApplication,
   type WebPage,
   type WebSite,
 } from "schema-dts";
@@ -85,6 +86,13 @@ interface ServiceInput {
   url: string
 }
 
+interface WebApplicationInput {
+  description: string
+  inLanguage: string
+  name: string
+  url: string
+}
+
 interface WebPageInput {
   authorId: string
   breadcrumbId?: string
@@ -146,6 +154,29 @@ const buildWebsiteSchema = (
   "publisher": { "@id": input.businessId },
   "url": input.baseUrl,
 });
+
+const buildWebApplicationSchema = (
+  input: WebApplicationInput,
+): WebApplication & { "@id": string } => {
+  const origin = new URL(input.url).origin;
+
+  return {
+    "@id": `${input.url}#webApplication`,
+    "@type": "WebApplication",
+    "applicationCategory": "BusinessApplication",
+    "description": input.description,
+    "inLanguage": input.inLanguage,
+    "name": input.name,
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "PLN",
+    },
+    "operatingSystem": "Web",
+    "provider": { "@id": `${origin}/#business` },
+    "url": input.url,
+  };
+};
 
 const buildWebPageSchema = (
   input: WebPageInput,
@@ -278,9 +309,11 @@ export {
   buildOfferCatalogSchema,
   buildOwnerSchema,
   buildServiceSchema,
+  buildWebApplicationSchema,
   buildWebPageSchema,
   buildWebsiteSchema,
   type FaqItem,
   type GuideInput,
   type OfferCatalogItem,
+  type WebApplicationInput,
 };

@@ -4,8 +4,10 @@ import { useTranslation } from "react-i18next";
 import { EmailLayout, Spacer } from "../components/EmailLayout";
 import { EmailLegalFooter } from "../components/EmailLegalFooter";
 
-const linkClassName =
-  "inline cursor-pointer text-brand-500 no-underline duration-200 ease-in-out hover:text-brand-600 hover:underline";
+const bodyLinkClassName =
+  "inline cursor-pointer text-brand-500 underline";
+const footerLinkClassName =
+  "inline cursor-pointer text-brand-300 underline";
 
 const ContactMessageDeliveredEmail = () => {
   const { t } = useTranslation();
@@ -15,11 +17,11 @@ const ContactMessageDeliveredEmail = () => {
       footer={
         (
           <>
-            <Text className="m-0 text-sm text-neutral-50">
+            <Text className="m-0 text-sm text-footer-text">
               {t("delivered.footerHelpPrefix")}
               {" "}
               <Link
-                className={`${linkClassName} text-sm`}
+                className={`${footerLinkClassName} text-sm`}
                 href={t("paths.linkedin")}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -28,14 +30,14 @@ const ContactMessageDeliveredEmail = () => {
               </Link>
             </Text>
             <Spacer className="h-6" />
-            <Text className="m-0 text-neutral-50">
+            <Text className="m-0 text-footer-text">
               {t("delivered.signOff")}
               <br />
               {t("delivered.signature")}
             </Text>
             <Spacer className="h-6" />
             <Hr
-              className="m-0 h-px border-0 bg-neutral-800"
+              className="m-0 h-px border-0 bg-footer-line"
               data-skip-in-text="true"
             />
             <Spacer className="h-6" />
@@ -48,50 +50,50 @@ const ContactMessageDeliveredEmail = () => {
     >
       <Heading
         as="h1"
-        className="m-0 font-heading text-h2 font-semibold text-neutral-800"
+        className="m-0 font-heading text-h1 font-semibold text-ink"
       >
         {t("delivered.heading")}
       </Heading>
       <Spacer className="h-6" />
-      <Text className="m-0 text-base text-neutral-800">
+      <Text className="m-0 text-base text-muted">
         {t("delivered.intro")}
       </Text>
-      <Spacer className="h-6" />
+      <Spacer className="h-8" />
       <Heading
-        as="h3"
-        className="m-0 font-heading text-h3 font-medium text-neutral-800"
+        as="h2"
+        className="m-0 font-heading text-h3 font-semibold text-ink"
       >
         {t("delivered.nextStepsHeading")}
       </Heading>
-      <Spacer className="h-2" />
+      <Spacer className="h-4" />
       <table
         cellPadding="0"
         cellSpacing="0"
-        className="text-base text-neutral-800"
+        className="text-base text-ink"
         width="100%"
       >
         <tbody>
           <tr>
-            <td className="pl-4 pr-2 align-top">
-              <span className="text-brand-600">→</span>
+            <td className="pl-0 pr-3 align-top text-brand-500">
+              →
             </td>
             <td className="align-top">
               <Text className="m-0">
                 {t("delivered.ndaText")}
               </Text>
-              <Spacer className="h-2" />
+              <Spacer className="h-3" />
             </td>
           </tr>
           <tr>
-            <td className="pl-4 pr-2 align-top">
-              <span className="text-brand-600">→</span>
+            <td className="pl-0 pr-3 align-top text-brand-500">
+              →
             </td>
             <td className="align-top">
               <Text className="m-0">
                 {t("delivered.schedulePrefix")}
                 {" "}
                 <Link
-                  className={`${linkClassName} text-base`}
+                  className={bodyLinkClassName}
                   href={t("paths.calendar")}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -101,12 +103,12 @@ const ContactMessageDeliveredEmail = () => {
                 {" "}
                 {t("delivered.scheduleSuffix")}
               </Text>
-              <Spacer className="h-2" />
+              <Spacer className="h-3" />
             </td>
           </tr>
           <tr>
-            <td className="pl-4 pr-2 align-top">
-              <span className="text-brand-600">→</span>
+            <td className="pl-0 pr-3 align-top text-brand-500">
+              →
             </td>
             <td className="align-top">
               <Text className="m-0">

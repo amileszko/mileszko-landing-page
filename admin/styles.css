@@ -1,8 +1,21 @@
 :root {
   color-scheme: light;
+  --canvas: #F5F5F1;
+  --panel: #FFFFFF;
+  --panel-muted: #FAFAF7;
+  --line: #E4E4DD;
+  --line-strong: #D6D6CE;
+  --ink: #0A1314;
+  --muted: #5F6B69;
+  --brand: #0F766E;
+  --brand-strong: #0B5F59;
+  --brand-soft: #E6F4F1;
+  --danger: #B42318;
+  --danger-border: #F0B4AE;
+  --danger-soft: #FFF4F3;
   font-family: Inter, system-ui, sans-serif;
-  background: #fafafa;
-  color: #171717;
+  background: var(--canvas);
+  color: var(--ink);
 }
 
 * {
@@ -14,7 +27,7 @@ body {
 }
 
 .auth-status {
-  color: #525252;
+  color: var(--muted);
   margin: 2rem auto;
   max-width: 32rem;
   padding: 0 1.5rem;
@@ -32,11 +45,30 @@ body[data-auth="pending"] .layout {
 
 .topbar {
   align-items: center;
-  background: #171717;
-  color: #fafafa;
+  background: var(--ink);
+  color: var(--canvas);
   display: flex;
+  gap: 1rem;
   justify-content: space-between;
-  padding: 1rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.topbar-brand {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.brand-mark {
+  background: var(--canvas);
+  border-left: 3px solid var(--brand);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.5rem;
 }
 
 .layout {
@@ -47,26 +79,29 @@ body[data-auth="pending"] .layout {
 }
 
 .panel {
-  background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgb(10 19 20 / 4%);
   padding: 1.25rem;
 }
 
 .panel-heading {
   align-items: center;
   display: flex;
+  gap: 1rem;
   justify-content: space-between;
 }
 
 h1,
 h2 {
   font-size: 1.125rem;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
 .status {
-  color: #737373;
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
@@ -80,22 +115,30 @@ h2 {
 }
 
 .message-list button {
-  background: #fafafa;
-  border: 1px solid #e5e5e5;
-  border-radius: 0.5rem;
+  background: var(--panel-muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
   cursor: pointer;
   padding: 0.75rem;
   text-align: left;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
   width: 100%;
 }
 
 .message-list button:hover,
 .message-list button[aria-current="true"] {
-  border-color: #2563eb;
+  border-color: var(--brand);
+}
+
+.message-list button[aria-current="true"] {
+  background: var(--brand-soft);
+  box-shadow: inset 3px 0 0 var(--brand);
 }
 
 .message-list small {
-  color: #737373;
+  color: var(--muted);
   display: block;
   margin-top: 0.25rem;
 }
@@ -108,8 +151,12 @@ h2 {
 }
 
 .metadata dt {
-  color: #737373;
-  font-size: 0.8125rem;
+  color: var(--muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  padding-top: 0.2rem;
+  text-transform: uppercase;
 }
 
 .metadata dd {
@@ -117,11 +164,105 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+.config-dossier {
+  background: var(--canvas);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  margin: 1rem 0;
+  padding: 1rem;
+}
+
+.config-dossier h3 {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+}
+
+.config-dossier-kicker {
+  color: var(--brand);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+}
+
+.config-dossier-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.config-dossier-items,
+.config-dossier-summary {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.config-dossier-item,
+.config-dossier-summary-row {
+  align-items: baseline;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.config-dossier-item dt,
+.config-dossier-summary-row dt {
+  color: var(--ink);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.config-dossier-item dd,
+.config-dossier-summary-row dd {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.config-dossier-total {
+  border-top: 1px dashed var(--line-strong);
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.config-dossier-total dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.config-dossier-total dd {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.config-dossier-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  margin: 0.75rem 0 0;
+}
+
+.config-dossier-link {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  text-underline-offset: 3px;
+}
+
 .message-body {
-  background: #fafafa;
-  border: 1px solid #e5e5e5;
-  border-radius: 0.5rem;
+  background: var(--panel-muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
   font-family: inherit;
+  line-height: 1.6;
   max-height: 26rem;
   overflow: auto;
   padding: 1rem;
@@ -136,7 +277,7 @@ h2 {
 }
 
 .reply-form {
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -145,12 +286,20 @@ h2 {
 }
 
 textarea {
-  border: 1px solid #d4d4d4;
-  border-radius: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink);
   font: inherit;
   padding: 0.75rem;
   resize: vertical;
   width: 100%;
+}
+
+textarea:focus-visible {
+  border-color: var(--brand);
+  outline: 2px solid var(--brand);
+  outline-offset: 0;
 }
 
 .actions {
@@ -164,13 +313,25 @@ button {
   font: inherit;
 }
 
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .primary-button,
 .small-button {
-  background: #2563eb;
-  border: 1px solid #2563eb;
-  border-radius: 0.5rem;
-  color: #fff;
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: 4px;
+  color: #FFFFFF;
   padding: 0.55rem 0.9rem;
+}
+
+.primary-button:hover,
+.small-button:hover {
+  background: var(--brand-strong);
+  border-color: var(--brand-strong);
 }
 
 .small-button {
@@ -179,27 +340,50 @@ button {
 }
 
 .danger-button {
-  background: #fff;
-  border: 1px solid #dc2626;
-  border-radius: 0.5rem;
-  color: #b91c1c;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  border-radius: 4px;
+  color: var(--danger);
   padding: 0.55rem 0.9rem;
+}
+
+.danger-button:hover {
+  background: #FFE9E6;
 }
 
 .link-button {
   background: transparent;
   border: 0;
-  color: #fafafa;
+  color: var(--canvas);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 a {
-  color: #2563eb;
+  color: var(--brand);
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 760px) {
   .layout {
     grid-template-columns: 1fr;
     padding: 1rem;
+  }
+
+  .topbar {
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .config-dossier-item,
+  .config-dossier-summary-row {
+    gap: 0.15rem;
+    grid-template-columns: 1fr;
+  }
+
+  .config-dossier-item dd,
+  .config-dossier-summary-row dd {
+    white-space: normal;
   }
 }

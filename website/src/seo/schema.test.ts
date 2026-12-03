@@ -8,6 +8,7 @@ import {
   buildGuideSchema,
   buildOwnerSchema,
   buildServiceSchema,
+  buildWebApplicationSchema,
   buildWebPageSchema,
   buildWebsiteSchema,
 } from "./schema";
@@ -235,6 +236,34 @@ describe(
               },
               "name": "Ile kosztuje audyt?",
             }],
+          });
+      },
+    );
+
+    it(
+      "builds the configurator as a business web application",
+      () => {
+        expect(buildWebApplicationSchema({
+          description: "Sprawdź orientacyjną wycenę.",
+          inLanguage: "pl",
+          name: "Konfigurator wyceny",
+          url: "https://mileszko.pl/wycena",
+        }))
+          .toEqual({
+            "@id": "https://mileszko.pl/wycena#webApplication",
+            "@type": "WebApplication",
+            "applicationCategory": "BusinessApplication",
+            "description": "Sprawdź orientacyjną wycenę.",
+            "inLanguage": "pl",
+            "name": "Konfigurator wyceny",
+            "offers": {
+              "@type": "Offer",
+              "price": 0,
+              "priceCurrency": "PLN",
+            },
+            "operatingSystem": "Web",
+            "provider": { "@id": "https://mileszko.pl/#business" },
+            "url": "https://mileszko.pl/wycena",
           });
       },
     );

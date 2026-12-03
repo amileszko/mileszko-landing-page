@@ -344,7 +344,7 @@ const DesktopNavigationMenu = ({
 
         <li>
           <Link
-            href={t("paths:contactForm")}
+            href={t("paths:pricingConfigurator")}
             size="sm"
             variant="cta-primary"
           >

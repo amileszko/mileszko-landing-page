@@ -69,6 +69,14 @@ const pageRoutes: RouteDefinition[] = [
     paths: { pl: plPaths.offer },
   },
   {
+    logicalPath: "/pricing-configurator",
+    namespaces: [
+      "configurator",
+      "contact",
+    ],
+    paths: { pl: plPaths.pricingConfigurator },
+  },
+  {
     logicalPath: "/policies/cookies-policy",
     namespaces: ["cookiesPolicy"],
     paths: { pl: plPaths.cookiesPolicy },

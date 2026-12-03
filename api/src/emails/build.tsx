@@ -6,16 +6,21 @@ import { type ReactElement } from "react";
 
 import { emailI18n } from "./i18n/config";
 import {
+  ContactMessageDeliveredConfiguratorEmail,
+} from "./messages/ContactMessageDeliveredConfiguratorEmail";
+import {
   ContactMessageDeliveredEmail,
 } from "./messages/ContactMessageDeliveredEmail";
 import {
   ContactMessageNotificationEmail,
 } from "./messages/ContactMessageNotificationEmail";
+import { CONFIGURATOR_LEDGER_PLACEHOLDER } from "./renderConfiguratorLedger";
 
 interface EmailBuild {
   component: ReactElement
   directory: string
   name: string
+  requiredPlaceholder?: string
   title: string
 }
 
@@ -25,6 +30,17 @@ const emails: EmailBuild[] = [
     directory: "dist/contactMessageDeliveredEmailHandler/templates",
     name: "contact-message-delivered",
     title: emailI18n.t("delivered.plainTextTitle"),
+  },
+  {
+    component: (
+      <ContactMessageDeliveredConfiguratorEmail
+        ledgerPlaceholder={CONFIGURATOR_LEDGER_PLACEHOLDER}
+      />
+    ),
+    directory: "dist/contactMessageDeliveredEmailHandler/templates",
+    name: "contact-message-delivered-configurator",
+    requiredPlaceholder: CONFIGURATOR_LEDGER_PLACEHOLDER,
+    title: emailI18n.t("deliveredConfigurator.plainTextTitle"),
   },
   {
     component: <ContactMessageNotificationEmail />,
@@ -56,19 +72,30 @@ const buildEmail = async ({
   component,
   directory,
   name,
+  requiredPlaceholder,
   title,
 }: EmailBuild) => {
   const html = await render(
     component,
     { pretty: true },
   );
-  const text = await render(
+  const text = (await render(
     component,
     {
       htmlToTextOptions: plainTextOptions,
       plainText: true,
     },
-  );
+  ))
+    .replaceAll(/\n{3,}/g, "\n\n");
+
+  if (
+    requiredPlaceholder &&
+    (!html.includes(requiredPlaceholder) || !text.includes(requiredPlaceholder))
+  ) {
+    throw new Error(
+      `Email template "${name}" is missing the required placeholder "${requiredPlaceholder}".`,
+    );
+  }
 
   await fs.promises.mkdir(
     directory,

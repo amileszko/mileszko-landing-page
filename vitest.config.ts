@@ -1,6 +1,13 @@
+import path from "node:path";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@components": path.resolve(import.meta.dirname, "website/src/components"),
+      "@utils": path.resolve(import.meta.dirname, "website/src/utils"),
+    },
+  },
   test: {
     coverage: {
       include: [
@@ -29,6 +36,7 @@ export default defineConfig({
       "cdk/lib/functions/**/*.test.ts",
       "tests/**/*.test.ts",
       "website/src/**/*.test.ts",
+      "website/src/**/*.test.tsx",
     ],
   },
 });

@@ -68,6 +68,7 @@ export class ApiStack extends Stack {
         notificationRecipientEmail: props.notificationRecipientEmail,
         notificationSenderEmail: props.notificationSenderEmail,
         notificationSenderName: props.notificationSenderName,
+        websiteDomainName: props.websiteDomainName,
       },
     );
     const api = createContactApi(

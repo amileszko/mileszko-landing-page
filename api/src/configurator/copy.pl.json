@@ -1,0 +1,24 @@
+{
+  "format": {
+    "currency": "zł",
+    "customQuote": "Wycena indywidualna",
+    "day": "dzień",
+    "days": "dni",
+    "included": "W cenie",
+    "netto": "netto",
+    "oneTime": "(jednorazowo)",
+    "perMonth": "/ mies.",
+    "perMonthNetto": "/ mies. netto",
+    "weeks": "tyg."
+  },
+  "advisory": {
+    "consultTimeline": "termin w 48 h",
+    "customQuote": "Wycena indywidualna w 24 h",
+    "customTimeline": "wycena w 24 h",
+    "retainerTimeline": "stała współpraca miesięczna"
+  },
+  "configurator": {
+    "subjectPrefix": "[Wycena z konfiguratora]",
+    "inboxFallback": "Zgłoszenie z konfiguratora wyceny bez dodatkowego opisu — szczegóły w specyfikacji powyżej."
+  }
+}

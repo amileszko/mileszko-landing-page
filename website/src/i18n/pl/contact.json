@@ -51,11 +51,12 @@
           "label": "Preferowany model współpracy",
           "placeholder": "Wybierz model współpracy",
           "options": [
-            "Audyt architektury / kosztów (FinOps)",
-            "MVP Sprint",
-            "Refaktoryzacja",
-            "Mentoring Tech/CTO/AI",
-            "Inny / jeszcze nie wiem"
+            "Budowa aplikacji internetowej, portalu B2B lub MVP",
+            "Bezpieczne wdrożenie AI i automatyzacja procesów",
+            "Dokończenie aplikacji wygenerowanej przez AI i modernizacja",
+            "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
+            "Doradztwo technologiczne i wsparcie architekta",
+            "Inny temat lub konsultacja ogólna"
           ],
           "validation": {
             "required": "Wybór jest wymagany."

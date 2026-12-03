@@ -8,6 +8,7 @@
   "cashbackProject": "/projekty#cashback",
   "stack": "/stack",
   "offer": "/oferta",
+  "pricingConfigurator": "/wycena",
   "offerProcess": "/oferta#jak-pracuje",
   "mvpSprint": "/oferta#mvp-sprint",
   "audit": "/oferta#audyt",

@@ -99,7 +99,7 @@ const MobileNavigationMenu = ({
         <NavigationMenuItem value="menu">
           <div className="flex items-center gap-2">
             <Link
-              href={t("paths:contactForm")}
+              href={t("paths:pricingConfigurator")}
               size="sm"
               variant="cta-primary"
             >
@@ -192,7 +192,7 @@ const MobileNavigationMenu = ({
               >
                 <Link
                   className="w-full"
-                  href={t("paths:contactForm")}
+                  href={t("paths:pricingConfigurator")}
                   onClick={
                     () => {
                       onCloseHandler();

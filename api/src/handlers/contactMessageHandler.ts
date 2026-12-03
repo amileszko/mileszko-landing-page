@@ -11,6 +11,11 @@ import {
 import { randomUUID } from "node:crypto";
 
 import {
+  buildComputedConfigurationSummary,
+  buildConfiguratorTopic,
+  CONFIGURATOR_INBOX_FALLBACK,
+} from "../configurator";
+import {
   CONTACT_ATTACHMENTS_PREFIX,
   CONTACT_RETENTION_SECONDS,
   MAX_ATTACHMENT_SIZE,
@@ -59,6 +64,11 @@ const contactEmail =
   process.env.CONTACT_EMAIL ??
   (() => {
     throw new Error("CONTACT_EMAIL is not set");
+  })();
+const websiteUrl =
+  process.env.WEBSITE_URL ??
+  (() => {
+    throw new Error("WEBSITE_URL is not set");
   })();
 
 const ddbClient = new DynamoDBClient({ region });
@@ -174,6 +184,7 @@ const handler = async (event: ContactMessageMultipartRequest):
 
     const {
       attachments,
+      configuration,
       cooperation,
       description,
       email,
@@ -183,6 +194,7 @@ const handler = async (event: ContactMessageMultipartRequest):
       ContactMessageRequestSchema,
       {
         attachments: files,
+        configuration: fields.configuration,
         cooperation: fields.cooperation,
         description: fields.description,
         email: fields.email,
@@ -190,6 +202,18 @@ const handler = async (event: ContactMessageMultipartRequest):
         topic: fields.topic,
       },
     );
+
+    const configurationSummary = configuration ?
+      buildComputedConfigurationSummary(configuration, websiteUrl) :
+      undefined;
+    const trimmedTopic = topic?.trim() ?? "";
+    const resolvedTopic = trimmedTopic === "" ?
+      (configurationSummary ? buildConfiguratorTopic(configurationSummary) : "") :
+      trimmedTopic;
+    const resolvedDescription = description?.trim() ?? "";
+    const inboxText = resolvedDescription === "" ?
+      (configurationSummary ? CONFIGURATOR_INBOX_FALLBACK : "") :
+      resolvedDescription;
 
     const now = new Date()
       .toISOString();
@@ -207,12 +231,13 @@ const handler = async (event: ContactMessageMultipartRequest):
     const messageItem = {
       AttachmentsKeys: attachmentsKeys,
       [CONTACT_MESSAGES_PARTITION_KEY]: messageId,
+      ...(configurationSummary && { Configuration: configurationSummary }),
       Cooperation: cooperation,
       CreatedAt: now,
-      Description: description,
+      Description: resolvedDescription,
       Email: email,
       Nda: nda,
-      Topic: topic,
+      Topic: resolvedTopic,
       [TTL_ATTRIBUTE]: Math.floor(Date.now() / 1000) +
         CONTACT_RETENTION_SECONDS,
       UpdatedAt: now,
@@ -242,14 +267,15 @@ const handler = async (event: ContactMessageMultipartRequest):
         Mailbox: INBOX_MAILBOX,
         MessageId: messageId,
         Metadata: {
+          ...(configurationSummary && { configuration: configurationSummary }),
           cooperation,
           nda,
         },
         ReceivedAt: now,
         ReplyTo: email,
         Source: CONTACT_FORM_SOURCE,
-        Subject: topic,
-        Text: description,
+        Subject: resolvedTopic,
+        Text: inboxText,
         To: contactEmail,
       },
       TableName: inboundEmailTableName,
@@ -257,12 +283,13 @@ const handler = async (event: ContactMessageMultipartRequest):
 
     const snsMessage: ContactMessagePayload = {
       attachmentsKeys,
+      configuration,
       cooperation,
-      description,
+      description: resolvedDescription,
       email,
       messageId,
       nda,
-      topic,
+      topic: resolvedTopic,
     };
 
     const snsMessageParams = {

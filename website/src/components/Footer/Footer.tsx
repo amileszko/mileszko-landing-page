@@ -69,7 +69,7 @@ const Footer = (): JSX.Element => {
         },
         {
           name: t("navigation:quote"),
-          path: t("paths:contactForm"),
+          path: t("paths:pricingConfigurator"),
         },
       ],
       title: t("footer:groups.contact"),

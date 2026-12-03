@@ -14,7 +14,10 @@ import {
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
 } from "../constants/contact";
-import { useSendContactMessageMutation } from "../features/contact/api";
+import {
+  serializeContactMessageFormData,
+  useSendContactMessageMutation,
+} from "../features/contact/api";
 import { trackEvent } from "../utils/gtmUtils";
 import { AlertDescription } from "./Alert/AlertDescription";
 import { AnimatedAlert } from "./Alert/AnimatedAlert";
@@ -36,11 +39,12 @@ import { TextArea } from "./TextArea";
 import { TextLink } from "./TextLink";
 
 enum CooperationType {
-  AUDIT = "AUDIT",
-  MENTORING = "MENTORING",
-  MVP = "MVP",
+  AI_AUTOMATION = "AI_AUTOMATION",
+  APP_COST_AUDIT = "APP_COST_AUDIT",
+  APP_RESCUE = "APP_RESCUE",
+  MVP_APP = "MVP_APP",
   OTHER = "OTHER",
-  REFACTORING = "REFACTORING",
+  TECH_ADVISORY = "TECH_ADVISORY",
 }
 
 const ContactForm = () => {
@@ -54,22 +58,26 @@ const ContactForm = () => {
     () => [
       {
         label: t("contact:sections.brief.fields.cooperation.options.0"),
-        value: CooperationType.AUDIT,
+        value: CooperationType.MVP_APP,
       },
       {
         label: t("contact:sections.brief.fields.cooperation.options.1"),
-        value: CooperationType.MVP,
+        value: CooperationType.AI_AUTOMATION,
       },
       {
         label: t("contact:sections.brief.fields.cooperation.options.2"),
-        value: CooperationType.REFACTORING,
+        value: CooperationType.APP_RESCUE,
       },
       {
         label: t("contact:sections.brief.fields.cooperation.options.3"),
-        value: CooperationType.MENTORING,
+        value: CooperationType.APP_COST_AUDIT,
       },
       {
         label: t("contact:sections.brief.fields.cooperation.options.4"),
+        value: CooperationType.TECH_ADVISORY,
+      },
+      {
+        label: t("contact:sections.brief.fields.cooperation.options.5"),
         value: CooperationType.OTHER,
       },
     ],
@@ -178,32 +186,7 @@ const ContactForm = () => {
               nda: data.nda,
               topic: data.topic,
             },
-            bodySerializer(body) {
-              const formData = new FormData();
-
-              if (!body) {
-                return formData;
-              }
-
-              for (const name of Object.keys(body)) {
-                if (name === "attachments") {
-                  for (const attachment of body.attachments) {
-                    formData.append(
-                      name,
-                      attachment,
-                    );
-                  }
-                }
-                else {
-                  formData.append(
-                    name,
-                    body[name as keyof typeof body] as string,
-                  );
-                }
-              }
-
-              return formData;
-            },
+            bodySerializer: serializeContactMessageFormData,
           },
           {
             onSuccess: (data) => {

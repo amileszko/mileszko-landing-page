@@ -5,11 +5,18 @@ import { motion } from "motion/react";
 import { DialogOverlay } from "./DialogOverlay";
 import { DialogPortal } from "./DialogPortal";
 
+interface DialogContentProps extends React.ComponentProps<typeof Content> {
+  position?: "bottom-sheet" | "center"
+}
+
 const DialogContent = ({
   children,
   className,
+  position = "center",
   ...props
-}: React.ComponentProps<typeof Content>) => {
+}: DialogContentProps) => {
+  const isBottomSheet = position === "bottom-sheet";
+
   return (
     <DialogPortal forceMount>
       <DialogOverlay key="dialog-overlay" />
@@ -21,11 +28,15 @@ const DialogContent = ({
           }
         }
         className={
-          `
-            fixed inset-0 z-50 flex flex-col
-            items-center justify-center p-4
-            md:p-6
-          `
+          cn(
+            "fixed inset-0 z-50 flex flex-col",
+            isBottomSheet ?
+              "items-stretch justify-end p-0" :
+              `
+                items-center justify-center p-4
+                md:p-6
+              `,
+          )
         }
         exit={
           {
@@ -56,11 +67,20 @@ const DialogContent = ({
           className={
             cn(
               `
-                relative flex w-full max-w-3xl flex-col
-                gap-6 overflow-y-auto rounded-sm border border-border
-                bg-surface p-4 text-ink shadow-xl outline-none
-                md:p-6
+                relative flex w-full flex-col gap-6
+                overflow-y-auto shadow-xl outline-none
               `,
+              isBottomSheet ?
+                `
+                  max-h-[88dvh] max-w-none rounded-t-sm rounded-b-none border-0
+                  border-t border-cockpit-border bg-cockpit p-0 pb-[env(safe-area-inset-bottom)]
+                  text-cockpit-ink
+                ` :
+                `
+                  max-w-3xl rounded-sm border border-border bg-surface
+                  p-4 text-ink
+                  md:p-6
+                `,
               className,
             )
           }
@@ -73,4 +93,4 @@ const DialogContent = ({
   );
 };
 
-export { DialogContent };
+export { DialogContent, type DialogContentProps };

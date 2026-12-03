@@ -6,6 +6,7 @@ import {
   servicesCatalog,
 } from "../constants/servicesCatalog";
 import aboutMe from "../i18n/pl/aboutMe.json";
+import configurator from "../i18n/pl/configurator.json";
 import contact from "../i18n/pl/contact.json";
 import navigation from "../i18n/pl/navigation.json";
 import paths from "../i18n/pl/paths.json";
@@ -38,6 +39,7 @@ const articles: LlmsSourceData["articles"] = Object.fromEntries(
 const source: LlmsSourceData = {
   aboutMe,
   articles,
+  configurator,
   contact,
   navigation,
   paths,
@@ -65,6 +67,14 @@ describe(
             `${hostName}${getServicePublicPath(service)}`));
         expect(content.services.every(service => !service.url.includes("/uslugi/")))
           .toBe(true);
+      },
+    );
+
+    it(
+      "lists the live configurator page",
+      () => {
+        expect(content.pages.map(page => page.url))
+          .toContain(`${hostName}${paths.pricingConfigurator}`);
       },
     );
 
@@ -149,7 +159,7 @@ describe(
         const llmsFullTxt = buildLlmsFullTxt(content);
 
         expect(llmsFullTxt.match(/^### /gm))
-          .toHaveLength(31);
+          .toHaveLength(32);
         expect(llmsFullTxt)
           .toContain("**Cena:** od 35 000 zł netto");
         expect(llmsFullTxt)

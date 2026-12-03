@@ -17,6 +17,7 @@ interface FileUploadProps {
   maxSize?: number
   onFilesChange: (files: File[]) => void
   placeholder: string
+  surface?: "cockpit" | "default"
   value: File[]
 }
 
@@ -28,6 +29,7 @@ const FileUpload = ({
   maxSize = MAX_ATTACHMENT_SIZE,
   onFilesChange,
   placeholder,
+  surface = "default",
   value,
 }: FileUploadProps) => {
   const [
@@ -212,7 +214,9 @@ const FileUpload = ({
 
   const getFileIcon = useCallback(
     (file: File): React.JSX.Element => {
-      const iconClassName = "size-4 shrink-0 text-ink-muted";
+      const iconClassName = surface === "cockpit" ?
+        "size-4 shrink-0 text-cockpit-muted" :
+        "size-4 shrink-0 text-ink-muted";
 
       if (file.type.startsWith("image/")) {
         return (
@@ -247,7 +251,7 @@ const FileUpload = ({
         />
       );
     },
-    [],
+    [surface],
   );
 
   return (
@@ -256,15 +260,26 @@ const FileUpload = ({
         className={
           cn(
             `
-              relative flex min-h-36 w-full items-center
-              justify-center rounded-sm border border-dashed border-border-input
-              bg-surface p-4 text-ink-muted transition-all duration-200
+              relative flex w-full items-center justify-center
+              rounded-sm border border-dashed transition-all duration-200
               ease-in-out
-              md:p-6
             `,
-            isDragActive && "border-brand bg-brand-soft text-brand",
-            isUploadDisabled &&
-            "cursor-not-allowed border-border bg-surface-muted text-ink-muted",
+            surface === "cockpit" ?
+              "min-h-28 border-cockpit-border bg-cockpit-card p-3.5 text-cockpit-muted" :
+              `
+                min-h-36 border-border-input bg-surface p-4 text-ink-muted
+                md:p-6
+              `,
+            isDragActive && (
+              surface === "cockpit" ?
+                "border-brand-bright bg-cockpit-border/50 text-cockpit-ink" :
+                "border-brand bg-brand-soft text-brand"
+            ),
+            isUploadDisabled && (
+              surface === "cockpit" ?
+                "cursor-not-allowed border-cockpit-border bg-cockpit text-cockpit-muted" :
+                "cursor-not-allowed border-border bg-surface-muted text-ink-muted"
+            ),
           )
         }
         onDragLeave={handleDragLeave}
@@ -292,7 +307,11 @@ const FileUpload = ({
                 onClick={handleClick}
                 size="sm"
                 type="button"
-                variant="cta-secondary"
+                variant={
+                  surface === "cockpit" ?
+                    "cta-cockpit-secondary" :
+                    "cta-secondary"
+                }
               >
                 <Upload
                   aria-hidden="true"
@@ -309,19 +328,35 @@ const FileUpload = ({
       {
         value.length > 0 && (
           <SmallBlock>
-            <H4 className="text-sm font-normal">
+            <H4
+              className={
+                surface === "cockpit" ?
+                  "text-sm font-normal text-cockpit-ink" :
+                  "text-sm font-normal"
+              }
+            >
               {`${t("common:fileUpload.selectedFiles")} (${value.length}/${maxFiles})`}
             </H4>
             {
               value.map((file, index) => (
                 <div
                   className={
-                    `
-                      flex w-full items-center justify-between gap-4
-                      rounded-sm border border-border bg-surface px-3.5
-                      py-2.5 transition-colors duration-200 ease-in-out
-                      hover:border-border-strong
-                    `
+                    cn(
+                      `
+                        flex w-full items-center justify-between gap-4
+                        rounded-sm border px-3.5 py-2.5 transition-colors
+                        duration-200 ease-in-out
+                      `,
+                      surface === "cockpit" ?
+                        `
+                          border-cockpit-border bg-cockpit-card text-cockpit-ink
+                          hover:border-cockpit-muted
+                        ` :
+                        `
+                          border-border bg-surface
+                          hover:border-border-strong
+                        `,
+                    )
                   }
                   key={file.name}
                 >
@@ -329,11 +364,26 @@ const FileUpload = ({
                     {getFileIcon(file)}
                     <div className="flex flex-col gap-0.5">
                       <p className="text-sm font-medium">{file.name}</p>
-                      <p className="font-mono text-xs text-ink-muted">{formatFileSize(file.size)}</p>
+                      <p
+                        className={
+                          surface === "cockpit" ?
+                            "font-mono text-xs text-cockpit-muted" :
+                            "font-mono text-xs text-ink-muted"
+                        }
+                      >
+                        {formatFileSize(file.size)}
+                      </p>
                     </div>
                   </div>
                   <Button
-                    className="text-xs"
+                    className={
+                      surface === "cockpit" ?
+                        `
+                          font-mono text-xs text-brand-bright
+                          hover:underline
+                        ` :
+                        "text-xs"
+                    }
                     disabled={disabled}
                     onClick={
                       () => {
@@ -341,7 +391,7 @@ const FileUpload = ({
                       }
                     }
                     type="button"
-                    variant="cta-link"
+                    variant={surface === "cockpit" ? "brand-link" : "cta-link"}
                   >
                     {t("common:fileUpload.removeFile")}
                   </Button>

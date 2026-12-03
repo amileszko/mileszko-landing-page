@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     "./types": "./dist/api.types.ts",
-    "./api.json": "./dist/api.json"
+    "./api.json": "./dist/api.json",
+    "./configurator": "./src/configurator/index.ts"
   },
   "scripts": {
     "build": "pnpm build:contact-message-handler && pnpm build:contact-message-delivered-email-handler && pnpm build:contact-message-notification-email-handler && pnpm build:inbound-email-processor && pnpm build:admin-inbox-handler && pnpm build:templates && pnpm build:api-definition",

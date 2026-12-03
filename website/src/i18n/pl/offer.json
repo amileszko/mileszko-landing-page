@@ -13,8 +13,8 @@
         "NDA, RODO/DPA i 30 dni gwarancji"
       ],
       "primaryCta": {
-        "label": "Wyślij zapytanie o wycenę →",
-        "description": "Opisz projekt w krótkim formularzu — w ciągu 24 godzin w dni robocze prześlę wstępne widełki i harmonogram."
+        "label": "Skonfiguruj zakres i sprawdź wycenę →",
+        "description": "Określ zakres w konfiguratorze, aby od razu poznać orientacyjne widełki cenowe, czas realizacji i koszt utrzymania. Dokładną ofertę potwierdzam w ciągu 24 godzin w dni robocze."
       },
       "secondaryCta": {
         "label": "Umów bezpłatną rozmowę 1:1 (30 min)",
@@ -28,7 +28,7 @@
       "catalogName": "Usługi IT",
       "entryLabel": "Bezpieczny start",
       "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
-      "quoteLabel": "Zapytaj o wycenę →"
+      "quoteLabel": "Wyceń projekt →"
     },
     "comparison": {
       "eyebrow": "02 // PORÓWNANIE MODELI",
@@ -99,8 +99,8 @@
       "steps": [
         {
           "number": "01",
-          "title": "Krótki formularz lub 30-min rozmowa",
-          "description": "Opisujesz projekt w krótkim formularzu albo umawiasz 30-minutową rozmowę bez zobowiązań. Odpowiadam w ciągu 24 godzin w dni robocze — ustalam z Tobą cel biznesowy, kluczowe ograniczenia i sprawdzam dopasowanie."
+          "title": "Konfigurator wyceny lub 30-minutowa rozmowa",
+          "description": "Określasz zakres w konfiguratorze, by od razu zobaczyć orientacyjne widełki cenowe, albo umawiasz 30-minutową rozmowę bez zobowiązań. Odpowiadam w ciągu 24 godzin w dni robocze — ustalam z Tobą cel biznesowy, kluczowe ograniczenia i oceniam, czy projekt odpowiada moim kompetencjom."
         },
         {
           "number": "02",
@@ -173,7 +173,7 @@
       "items": [
         {
           "question": "Jak szybko mogę rozpocząć współpracę?",
-          "answer": "Na zgłoszenie z formularza kontaktowego odpowiadam w ciągu 24 godzin w dni robocze; możesz też od razu zarezerwować rozmowę. Start prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwy w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
+          "answer": "Na zgłoszenie z konfiguratora lub formularza kontaktowego odpowiadam w ciągu 24 godzin w dni robocze — w tym czasie potwierdzam też dokładną ofertę. Możesz również od razu zarezerwować rozmowę. Rozpoczęcie prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwe w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
         },
         {
           "question": "Co jeśli specyfikacja projektu jest jeszcze niekompletna?",
@@ -203,9 +203,9 @@
     },
     "closing": {
       "eyebrow": "06 // NASTĘPNY KROK",
-      "title": "Poznaj szacunkowy koszt albo porozmawiaj ze mną o projekcie",
-      "description": "Wybierz najwygodniejszą ścieżkę. Możesz wysłać krótki opis projektu przez formularz i otrzymać wstępne widełki w ciągu 24 godzin w dni robocze albo zarezerwować 30-minutową rozmowę techniczną.",
-      "primaryLabel": "Opisz projekt do wyceny",
+      "title": "Sprawdź wycenę w konfiguratorze albo porozmawiaj ze mną o projekcie",
+      "description": "Określ zakres prac, aby od razu poznać orientacyjne widełki cenowe, czas realizacji i koszt utrzymania — dokładną ofertę potwierdzam w ciągu 24 godzin w dni robocze. Jeśli wolisz rozmowę, zarezerwuj 30 minut.",
+      "primaryLabel": "Otwórz konfigurator wyceny",
       "secondaryLabel": "Umów 30-min rozmowę w Cal.com"
     }
   }

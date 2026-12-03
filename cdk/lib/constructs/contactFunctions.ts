@@ -38,6 +38,7 @@ const createContactFunctions = (
     notificationRecipientEmail: string
     notificationSenderEmail: string
     notificationSenderName: string
+    websiteDomainName: string
   },
 ) => {
   const contactMessageLogGroup = new LogGroup(
@@ -80,6 +81,7 @@ const createContactFunctions = (
         INBOUND_EMAIL_TABLE_NAME: props.inboundEmailsTable.tableName,
         S3_BUCKET_NAME: props.contactMessagesAttachmentsBucket.bucketName,
         SNS_TOPIC_ARN: props.contactMessagesTopic.topicArn,
+        WEBSITE_URL: `https://${props.websiteDomainName}`,
       },
       handler: "index.handler",
       logGroup: contactMessageLogGroup,
@@ -99,6 +101,7 @@ const createContactFunctions = (
         SES_CONFIGURATION_SET_NAME:
           props.contactEmailConfigurationSet.configurationSetName,
         SES_SENDER_EMAIL: `"${props.contactName}" <${props.contactEmail}>`,
+        WEBSITE_URL: `https://${props.websiteDomainName}`,
       },
       handler: "index.handler",
       logGroup: contactMessageDeliveredEmailLogGroup,

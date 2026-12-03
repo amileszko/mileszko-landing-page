@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { DEFAULT_CONFIGURATOR_STATES } from "../configurator";
 import {
   MAX_ATTACHMENTS,
+  MAX_CONFIGURATION_LENGTH,
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
   MAX_TOPIC_LENGTH,
@@ -11,21 +13,70 @@ import { ContactMessageRequestSchema } from "./contactMessage";
 
 const validRequest = {
   attachments: [],
-  cooperation: "MVP",
+  cooperation: "MVP_APP",
   description: "Krótki opis projektu.",
   email: "test@example.com",
   nda: "",
   topic: "Nowy projekt",
 };
 
+const validConfiguration = JSON.stringify(DEFAULT_CONFIGURATOR_STATES.mvp);
+
+const configuratorRequest = {
+  attachments: [],
+  configuration: validConfiguration,
+  cooperation: "MVP_APP",
+  email: "test@example.com",
+};
+
 describe(
   "ContactMessageRequestSchema",
   () => {
     it(
-      "accepts a valid request",
+      "accepts a valid standard request",
       () => {
         expect(ContactMessageRequestSchema.safeParse(validRequest).success)
           .toBe(true);
+      },
+    );
+
+    it(
+      "accepts a configurator request without topic or description",
+      () => {
+        const parsed = ContactMessageRequestSchema.safeParse(
+          configuratorRequest,
+        );
+
+        expect(parsed.success)
+          .toBe(true);
+
+        if (parsed.success) {
+          expect(parsed.data.configuration)
+            .toEqual(DEFAULT_CONFIGURATOR_STATES.mvp);
+        }
+      },
+    );
+
+    it(
+      "accepts a configuration together with a custom topic and description",
+      () => {
+        const parsed = ContactMessageRequestSchema.safeParse({
+          ...configuratorRequest,
+          description: "Dodatkowy kontekst do konfiguracji.",
+          topic: "Wycena portalu B2B",
+        });
+
+        expect(parsed.success)
+          .toBe(true);
+
+        if (parsed.success) {
+          expect(parsed.data.configuration)
+            .toEqual(DEFAULT_CONFIGURATOR_STATES.mvp);
+          expect(parsed.data.topic)
+            .toBe("Wycena portalu B2B");
+          expect(parsed.data.description)
+            .toBe("Dodatkowy kontekst do konfiguracji.");
+        }
       },
     );
 
@@ -34,7 +85,7 @@ describe(
       () => {
         const requestWithoutNda = {
           attachments: [],
-          cooperation: "MVP",
+          cooperation: "MVP_APP",
           description: "Krótki opis projektu.",
           email: "test@example.com",
           topic: "Nowy projekt",
@@ -59,21 +110,62 @@ describe(
     );
 
     it(
-      "rejects a missing description",
+      "requires topic and description for the standard brief mode",
       () => {
-        const requestWithoutDescription = {
-          attachments: [],
-          cooperation: "MVP",
-          email: "test@example.com",
-          nda: "",
-          topic: "Nowy projekt",
-        };
+        for (const request of [
+          {
+            ...validRequest,
+            topic: "",
+          },
+          {
+            ...validRequest,
+            topic: " ".repeat(3),
+          },
+          {
+            ...validRequest,
+            description: "",
+          },
+          {
+            ...validRequest,
+            description: " ".repeat(3),
+          },
+        ]) {
+          expect(ContactMessageRequestSchema.safeParse(request).success)
+            .toBe(false);
+        }
+      },
+    );
 
-        const parseResult = ContactMessageRequestSchema.safeParse(
-          requestWithoutDescription,
-        );
+    it(
+      "rejects malformed, unknown-key or out-of-set configurations",
+      () => {
+        for (const configuration of [
+          "{not-json",
+          JSON.stringify({
+            ...DEFAULT_CONFIGURATOR_STATES.mvp,
+            extra: true,
+          }),
+          JSON.stringify({
+            ...DEFAULT_CONFIGURATOR_STATES.mvp,
+            scale: "enterprise",
+          }),
+        ]) {
+          expect(ContactMessageRequestSchema.safeParse({
+            ...configuratorRequest,
+            configuration,
+          }).success)
+            .toBe(false);
+        }
+      },
+    );
 
-        expect(parseResult.success)
+    it(
+      `rejects a configuration longer than ${MAX_CONFIGURATION_LENGTH} characters`,
+      () => {
+        expect(ContactMessageRequestSchema.safeParse({
+          ...configuratorRequest,
+          configuration: "a".repeat(MAX_CONFIGURATION_LENGTH + 1),
+        }).success)
           .toBe(false);
       },
     );
@@ -169,11 +261,13 @@ describe(
           .toBe(false);
       },
     );
+
     it(
       "defines a known public error code for every field",
       () => {
         const fields = [
           ContactMessageRequestSchema.shape.attachments,
+          ContactMessageRequestSchema.shape.configuration,
           ContactMessageRequestSchema.shape.cooperation,
           ContactMessageRequestSchema.shape.description,
           ContactMessageRequestSchema.shape.email,

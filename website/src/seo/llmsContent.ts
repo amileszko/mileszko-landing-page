@@ -32,15 +32,18 @@ interface LlmsProjectSource {
 interface LlmsSourceData {
   aboutMe: { description: string }
   articles: Record<string, LlmsArticleSource>
+  configurator: { description: string }
   contact: { description: string }
   navigation: {
     aboutMe: string
     contact: string
+    quote: string
   }
   paths: {
     aboutMe: string
     articles: Record<string, string>
     contact: string
+    pricingConfigurator: string
     projects: string
   }
   projects: { sections: { projects: { projects: LlmsProjectSource[] } } }
@@ -141,6 +144,14 @@ const buildLlmsContent = (
       url: buildSiteUrl(
         hostName,
         source.paths.contact,
+      ),
+    },
+    {
+      description: cleanText(source.configurator.description),
+      title: capitalize(source.navigation.quote),
+      url: buildSiteUrl(
+        hostName,
+        source.paths.pricingConfigurator,
       ),
     },
   ];

@@ -224,7 +224,7 @@ const Page = (): JSX.Element => {
               [
                 {
                   description: hero.primaryCta.description,
-                  href: t("paths:contactForm"),
+                  href: t("paths:pricingConfigurator"),
                   label: hero.primaryCta.label,
                   variant: "primary",
                 },
@@ -283,7 +283,7 @@ const Page = (): JSX.Element => {
                         <span>{service.priceFromLabel}</span>
                         <Link
                           className="text-xs"
-                          href={t("paths:contactForm")}
+                          href={`${t("paths:pricingConfigurator")}?t=${service.id}`}
                           variant="cta-link"
                         >
                           {packages.quoteLabel}
@@ -554,7 +554,7 @@ const Page = (): JSX.Element => {
                   w-full
                   sm:w-auto
                 "
-                href={t("paths:contactForm")}
+                href={t("paths:pricingConfigurator")}
                 size="lg"
                 variant="cta-primary"
               >

@@ -34,6 +34,7 @@ const ignoresConfig = {
     "**/pnpm-lock.yaml",
     "**/.turbo/**",
     "**/env/**",
+    "**/tmp/**",
     "**/*.css",
   ],
 };

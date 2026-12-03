@@ -1,7 +1,12 @@
 import * as z from "zod";
 
 import {
+  type ConfiguratorState,
+  ConfiguratorStateSchema,
+} from "../configurator";
+import {
   MAX_ATTACHMENTS,
+  MAX_CONFIGURATION_LENGTH,
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
   MAX_NDA_LENGTH,
@@ -9,12 +14,60 @@ import {
 } from "../constants/contact";
 
 enum CooperationType {
-  AUDIT = "AUDIT",
-  MENTORING = "MENTORING",
-  MVP = "MVP",
+  AI_AUTOMATION = "AI_AUTOMATION",
+  APP_COST_AUDIT = "APP_COST_AUDIT",
+  APP_RESCUE = "APP_RESCUE",
+  MVP_APP = "MVP_APP",
   OTHER = "OTHER",
-  REFACTORING = "REFACTORING",
+  TECH_ADVISORY = "TECH_ADVISORY",
 }
+
+const tryParseConfiguration = (
+  value: string,
+): ConfiguratorState | undefined => {
+  try {
+    const parsed = ConfiguratorStateSchema.safeParse(JSON.parse(value));
+
+    return parsed.success ?
+      (parsed.data as unknown as ConfiguratorState) :
+      undefined;
+  }
+  catch {
+    return undefined;
+  }
+};
+
+const ConfigurationFieldSchema = z
+  .string()
+  .max(
+    MAX_CONFIGURATION_LENGTH,
+    "Configuration is too long.",
+  )
+  .optional()
+  .transform(
+    (value, context): ConfiguratorState | undefined => {
+      if (value === undefined) {
+        return undefined;
+      }
+
+      const configuration = tryParseConfiguration(value);
+
+      if (configuration) {
+        return configuration;
+      }
+
+      context.addIssue({
+        code: "custom",
+        message: "Invalid configuration.",
+      });
+
+      return z.NEVER;
+    },
+  )
+  .meta({
+    details: { maxLength: MAX_CONFIGURATION_LENGTH },
+    errorCode: "INVALID_CONFIGURATION",
+  });
 
 const ContactMessageRequestSchema = z.object({
   attachments: z.array(z.instanceof(File)
@@ -30,6 +83,7 @@ const ContactMessageRequestSchema = z.object({
       details: { maxAttachments: MAX_ATTACHMENTS },
       errorCode: "INVALID_ATTACHMENTS",
     }),
+  configuration: ConfigurationFieldSchema,
   cooperation: z.enum(
     CooperationType,
     "Cooperation type is required.",
@@ -40,11 +94,11 @@ const ContactMessageRequestSchema = z.object({
     }),
   description: z
     .string()
-    .nonempty("Description is required.")
     .max(
       MAX_DESCRIPTION_LENGTH,
       "Description is too long.",
     )
+    .optional()
     .meta({
       details: { maxLength: MAX_DESCRIPTION_LENGTH },
       errorCode: "INVALID_DESCRIPTION",
@@ -72,16 +126,39 @@ const ContactMessageRequestSchema = z.object({
     }),
   topic: z
     .string()
-    .nonempty("Topic is required.")
     .max(
       MAX_TOPIC_LENGTH,
       "Topic is too long.",
     )
+    .optional()
     .meta({
       details: { maxLength: MAX_TOPIC_LENGTH },
       errorCode: "INVALID_TOPIC",
     }),
-});
+})
+  .superRefine(
+    (value, context) => {
+      if (value.configuration) {
+        return;
+      }
+
+      if (!value.topic?.trim()) {
+        context.addIssue({
+          code: "custom",
+          message: "Topic is required.",
+          path: ["topic"],
+        });
+      }
+
+      if (!value.description?.trim()) {
+        context.addIssue({
+          code: "custom",
+          message: "Description is required.",
+          path: ["description"],
+        });
+      }
+    },
+  );
 
 type ContactMessageRequest = z.infer<typeof ContactMessageRequestSchema>;
 
@@ -90,6 +167,7 @@ const ContactMessageResponseSchema = z
 
 interface ContactMessagePayload {
   attachmentsKeys: string[]
+  configuration?: ConfiguratorState
   cooperation: string
   description: string
   email: string

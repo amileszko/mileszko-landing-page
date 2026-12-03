@@ -1,3 +1,4 @@
+import { type ComputedConfigurationSummary } from "../configurator";
 import {
   type CONTACT_FORM_SOURCE,
   type INBOX_MAILBOX,
@@ -12,6 +13,7 @@ interface InboundEmailAttachment {
 }
 
 interface InboundEmailMetadata {
+  configuration?: ComputedConfigurationSummary
   cooperation?: string
   nda?: string
 }

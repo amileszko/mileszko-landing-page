@@ -5,7 +5,7 @@ import { EmailLayout, Spacer } from "../components/EmailLayout";
 import { EmailLegalFooter } from "../components/EmailLegalFooter";
 
 const linkClassName =
-  "inline cursor-pointer text-brand-500 no-underline duration-200 ease-in-out hover:text-brand-600 hover:underline";
+  "inline cursor-pointer text-brand-500 underline";
 
 const ContactMessageNotificationEmail = () => {
   const { t } = useTranslation();
@@ -15,12 +15,12 @@ const ContactMessageNotificationEmail = () => {
       footer={
         (
           <>
-            <Text className="m-0 text-sm text-neutral-50">
+            <Text className="m-0 text-sm text-footer-text">
               {t("notification.footerMessage")}
             </Text>
             <Spacer className="h-6" />
             <Hr
-              className="m-0 h-px border-0 bg-neutral-800"
+              className="m-0 h-px border-0 bg-footer-line"
               data-skip-in-text="true"
             />
             <Spacer className="h-6" />
@@ -31,22 +31,22 @@ const ContactMessageNotificationEmail = () => {
       preview={t("notification.preview")}
       title={t("notification.subject")}
     >
-      <Text className="m-0 text-xs uppercase tracking-wide text-neutral-800">
+      <Text className="m-0 font-mono text-xs uppercase tracking-[0.16em] text-brand-500">
         {t("notification.kicker")}
       </Text>
-      <Spacer className="h-8" />
+      <Spacer className="h-6" />
       <Heading
         as="h1"
-        className="m-0 font-heading text-h2 font-semibold text-neutral-800"
+        className="m-0 font-heading text-h1 font-semibold text-ink"
       >
         {t("notification.heading")}
       </Heading>
       <Spacer className="h-6" />
-      <Text className="m-0 text-base text-neutral-800">
+      <Text className="m-0 text-base text-muted">
         {t("notification.body")}
       </Text>
       <Spacer className="h-6" />
-      <Text className="m-0 text-base text-neutral-800">
+      <Text className="m-0 text-base text-ink">
         <Link
           className={linkClassName}
           href={t("paths.adminInbox")}

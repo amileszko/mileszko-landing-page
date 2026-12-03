@@ -1,0 +1,86 @@
+{
+  "title": "Kalkulator Wyceny Aplikacji Webowej, AI i Audytu IT Online | Amadeusz Mileszko",
+  "description": "Skonfiguruj zakres aplikacji webowej, wdrożenia prywatnego AI (RODO), naprawy prototypu po AI lub audytu chmury. Sprawdź widełki cenowe, czas i koszt utrzymania bez dzwonienia.",
+  "hero": {
+    "badge": "BEZ ZOBOWIĄZAŃ",
+    "eyebrow": "SPECYFIKACJA ONLINE // WYCENA B2B",
+    "title": "Skonfiguruj usługę i sprawdź orientacyjną wycenę online",
+    "lead": "Wybierz obszar, określ zakres i od razu sprawdź orientacyjne widełki cenowe, czas realizacji oraz koszt utrzymania. Bez podawania adresu e-mail na początku."
+  },
+  "trackSelector": {
+    "label": "Wybierz rodzaj usługi"
+  },
+  "step": {
+    "kicker": "Krok {{number}}",
+    "singleHint": "Wybierz jedną opcję.",
+    "multiHint": "Możesz wybrać kilka opcji."
+  },
+  "option": {
+    "explainer": "Wyjaśnienie",
+    "explainerLabel": "Wyjaśnienie opcji: {{label}}"
+  },
+  "receipt": {
+    "title": "Twoja konfiguracja",
+    "investment": "Orientacyjna inwestycja",
+    "timeline": "Szacowany czas realizacji",
+    "opex": "Szacowany koszt utrzymania (OPEX)",
+    "safeStart": "Bezpieczny start",
+    "copyLink": "Kopiuj link do wyceny",
+    "copied": "Skopiowano link",
+    "copyError": "Nie udało się skopiować linku.",
+    "close": "Zamknij",
+    "remove": "Usuń",
+    "context": "Kontekst",
+    "mobileSummary": "Podsumowanie",
+    "emailLabel": "Twój e-mail",
+    "emailPlaceholder": "Wpisz adres e-mail",
+    "noteLabel": "Komentarz (opcjonalnie)",
+    "notePlaceholder": "Dopisz szczegóły, link lub pytanie.",
+    "ndaLabel": "Chcę omówić NDA",
+    "attachmentsToggle": "Dodaj pliki lub szkic (opcjonalnie)",
+    "attachmentsDescription": "PDF, DOC, DOCX, TXT, MD lub obrazy. Do {{maxFiles}} plików, maksymalnie {{maxSizeMb}} MB każdy.",
+    "attachmentsPlaceholder": "Przeciągnij tutaj pliki lub wybierz je z dysku.",
+    "submit": "Wyślij konfigurację",
+    "submitting": "Wysyłanie…",
+    "disclaimer": "Wycena jest orientacyjna i nie stanowi oferty handlowej."
+  },
+  "form": {
+    "emailRequired": "Podaj adres e-mail.",
+    "emailInvalid": "Podaj poprawny adres e-mail.",
+    "submitError": "Nie udało się wysłać konfiguracji. Spróbuj ponownie.",
+    "success": "Konfiguracja została wysłana. Sprawdź skrzynkę e-mail."
+  },
+  "trust": {
+    "title": "Co warto wiedzieć",
+    "items": [
+      "Wycena ma charakter orientacyjny — dokładną ofertę potwierdzam osobiście w 24h.",
+      "Wysłanie konfiguracji do niczego nie zobowiązuje.",
+      "Kod i chmura od pierwszego dnia pozostają na Twoim koncie."
+    ]
+  },
+  "faq": {
+    "title": "Najczęstsze pytania o wycenę",
+    "items": [
+      {
+        "question": "Na jakiej podstawie liczona jest wycena?",
+        "answer": "Widełki wynikają z zakresu, liczby modułów, integracji, wymagań RODO i planowanego terminu. Każdą pozycję widzisz w podsumowaniu."
+      },
+      {
+        "question": "Dlaczego podajesz widełki, a nie jedną cenę?",
+        "answer": "Na etapie konfiguracji nie znam jeszcze wszystkich szczegółów. Widełki pokazują realny poziom kosztów, a dokładną ofertę potwierdzam po krótkiej weryfikacji zakresu."
+      },
+      {
+        "question": "Czy konfiguracja jest wiążąca?",
+        "answer": "Nie. Wysłanie konfiguracji służy do rozmowy i do niczego Cię nie zobowiązuje."
+      },
+      {
+        "question": "Jak wyceniane jest wdrożenie AI z RODO?",
+        "answer": "Na wycenę wpływają źródła danych, poziom poufności, sposób anonimizacji i skala zapytań. Osobno pokazuję koszt wdrożenia i utrzymania."
+      },
+      {
+        "question": "Co się dzieje po wysłaniu konfiguracji?",
+        "answer": "Otrzymujesz kopię specyfikacji na e-mail. W ciągu 24 godzin odpisuję z osobistą weryfikacją zakresu i wskazuję kolejny krok."
+      }
+    ]
+  }
+}

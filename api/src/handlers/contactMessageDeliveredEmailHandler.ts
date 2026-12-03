@@ -8,7 +8,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { type ContactMessagePayload } from "../definitions/contactMessage";
-import { emailTemplatesService } from "../utils/emailTemplatesService";
+import {
+  buildDeliveredEmailContent,
+  type DeliveredEmailTemplates,
+} from "../emails/deliveredEmail";
 
 const region =
   process.env.AWS_REGION ??
@@ -33,28 +36,30 @@ const templatesDir = path.join(
   "templates",
 );
 
-const contactMessageDeliveredHtmlTemplate = fs.readFileSync(
-  path.join(
-    templatesDir,
-    "contact-message-delivered.html",
-  ),
-  "utf8",
-);
+const readTemplate = (filename: string): string =>
+  fs.readFileSync(
+    path.join(
+      templatesDir,
+      filename,
+    ),
+    "utf8",
+  );
 
-const contactMessageDeliveredTextTemplate = fs.readFileSync(
-  path.join(
-    templatesDir,
-    "contact-message-delivered.txt",
-  ),
-  "utf8",
-);
+const deliveredEmailTemplates: DeliveredEmailTemplates = {
+  configuratorHtml: readTemplate("contact-message-delivered-configurator.html"),
+  configuratorText: readTemplate("contact-message-delivered-configurator.txt"),
+  standardHtml: readTemplate("contact-message-delivered.html"),
+  standardText: readTemplate("contact-message-delivered.txt"),
+};
 
 export const handler: SNSHandler = async (event: SNSEvent): Promise<void> => {
   for (const record of event.Records) {
     const message = JSON.parse(record.Sns.Message) as ContactMessagePayload;
-
-    const emailSubject = emailTemplatesService
-      .getSubjectFromTemplate(contactMessageDeliveredHtmlTemplate);
+    const emailContent = buildDeliveredEmailContent(
+      message,
+      deliveredEmailTemplates,
+      process.env.WEBSITE_URL,
+    );
 
     const emailParams: SendEmailRequest = {
       ConfigurationSetName: sesConfigurationSetName,
@@ -63,16 +68,16 @@ export const handler: SNSHandler = async (event: SNSEvent): Promise<void> => {
           Body: {
             Html: {
               Charset: "UTF-8",
-              Data: contactMessageDeliveredHtmlTemplate,
+              Data: emailContent.html,
             },
             Text: {
               Charset: "UTF-8",
-              Data: contactMessageDeliveredTextTemplate,
+              Data: emailContent.text,
             },
           },
           Subject: {
             Charset: "UTF-8",
-            Data: emailSubject,
+            Data: emailContent.subject,
           },
         },
       },

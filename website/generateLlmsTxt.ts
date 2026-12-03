@@ -44,6 +44,7 @@ const content = buildLlmsContent(
   {
     aboutMe: readNamespace("aboutMe") as LlmsSourceData["aboutMe"],
     articles,
+    configurator: readNamespace("configurator") as LlmsSourceData["configurator"],
     contact: readNamespace("contact") as LlmsSourceData["contact"],
     navigation: readNamespace("navigation") as LlmsSourceData["navigation"],
     paths: readNamespace("paths") as LlmsSourceData["paths"],

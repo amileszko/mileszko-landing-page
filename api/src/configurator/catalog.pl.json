@@ -1,0 +1,964 @@
+{
+  "tracks": {
+    "mvp": {
+      "fields": {
+        "addons": {
+          "id": "addons",
+          "label": "Dodatkowe funkcje i integracje",
+          "options": [
+            {
+              "id": "payments",
+              "kind": "addon",
+              "label": "Płatności online, subskrypcje i e-faktury (BLIK, karty, Stripe)",
+              "opex": {
+                "max": 50,
+                "min": 0
+              },
+              "price": {
+                "max": 6500,
+                "min": 4000
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Dodaję obsługę płatności, subskrypcji i e-faktur. Zakres obejmuje połączenie z operatorem płatności oraz podstawowe scenariusze rozliczeń."
+            },
+            {
+              "id": "ai_feature",
+              "kind": "addon",
+              "label": "Moduł AI (głos lub tekst na dokumenty, analiza PDF, asystent)",
+              "opex": {
+                "max": 350,
+                "min": 100
+              },
+              "price": {
+                "max": 12000,
+                "min": 6000
+              },
+              "timeline": {
+                "max": 1,
+                "min": 1
+              },
+              "explainer": "Moduł AI przetwarza tekst, głos lub dokumenty. Jakość wyników zależy od dostarczonych danych oraz wymaganej kontroli nad odpowiedziami."
+            },
+            {
+              "id": "integrations",
+              "kind": "addon",
+              "label": "Integracja z systemami firmy (ERP, CRM, KSeF, kurierzy; 1–2 systemy)",
+              "opex": {
+                "max": 100,
+                "min": 0
+              },
+              "price": {
+                "max": 10000,
+                "min": 5000
+              },
+              "timeline": {
+                "max": 1,
+                "min": 1
+              },
+              "explainer": "Łączę aplikację z jednym lub dwoma systemami Twojej firmy. Do wdrożenia potrzebuję dokumentacji technicznej (API) albo środowiska testowego."
+            },
+            {
+              "id": "i18n",
+              "kind": "addon",
+              "label": "Wersja wielojęzyczna (np. PL, EN, DE)",
+              "price": {
+                "max": 4000,
+                "min": 2500
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              }
+            },
+            {
+              "id": "sms_push",
+              "kind": "addon",
+              "label": "Powiadomienia SMS, WhatsApp i push (e-mail w cenie)",
+              "opex": {
+                "max": 200,
+                "min": 50
+              },
+              "price": {
+                "max": 3500,
+                "min": 2000
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              }
+            }
+          ],
+          "type": "multi",
+          "urlKey": "a"
+        },
+        "care": {
+          "id": "care",
+          "label": "Opieka po wdrożeniu",
+          "options": [
+            {
+              "id": "warranty_30",
+              "kind": "included",
+              "label": "30 dni gwarancji po wdrożeniu",
+              "price": {
+                "max": 0,
+                "min": 0
+              },
+              "explainer": "Przez 30 dni po wdrożeniu naprawiam błędy w dostarczonym zakresie. Opcja nie obejmuje stałego rozwoju aplikacji."
+            },
+            {
+              "id": "sla_care",
+              "kind": "care",
+              "label": "Stała opieka SLA, aktualizacje i dalszy rozwój",
+              "note": "Opcjonalna opieka SLA: 1 500 – 3 000 zł / mies.",
+              "explainer": "Stała opieka obejmuje aktualizacje, monitorowanie działania systemu i pakiet prac rozwojowych. Zakres oraz czas reakcji ustalam z Tobą w umowie SLA."
+            }
+          ],
+          "type": "single",
+          "urlKey": "c"
+        },
+        "hosting": {
+          "id": "hosting",
+          "label": "Dane, RODO i hosting",
+          "options": [
+            {
+              "id": "cloud_eu",
+              "kind": "included",
+              "label": "Chmura w UE — standard RODO",
+              "price": {
+                "max": 0,
+                "min": 0
+              }
+            },
+            {
+              "id": "cloud_dpa",
+              "kind": "addon",
+              "label": "Podwyższona poufność (umowa DPA, dziennik audytowy, bez trenowania AI)",
+              "opex": {
+                "max": 150,
+                "min": 50
+              },
+              "price": {
+                "max": 5500,
+                "min": 3500
+              },
+              "explainer": "Otrzymujesz umowę powierzenia danych (DPA), rejestr zdarzeń i pisemną gwarancję, że dane nie służą do uczenia modeli."
+            },
+            {
+              "id": "private_vps",
+              "kind": "addon",
+              "label": "Izolowany serwer (VPS, VPN lub infrastruktura klienta w PL)",
+              "opex": {
+                "max": 500,
+                "min": 200
+              },
+              "price": {
+                "max": 10000,
+                "min": 6000
+              },
+              "timeline": {
+                "max": 1,
+                "min": 1
+              },
+              "explainer": "Aplikacja działa na wydzielonym serwerze lub w infrastrukturze Twojej firmy. To opcja dla firm z własnymi wymaganiami bezpieczeństwa."
+            }
+          ],
+          "type": "single",
+          "urlKey": "h"
+        },
+        "readiness": {
+          "id": "readiness",
+          "label": "Materiały wyjściowe",
+          "options": [
+            {
+              "id": "idea",
+              "kind": "addon",
+              "label": "Opis pomysłu lub procesu biznesowego",
+              "price": {
+                "max": 4500,
+                "min": 4500
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Na warsztacie startowym przekładam Twój pomysł na konkretne ekrany, kroki użytkownika i zasady działania. Otrzymujesz szczegółowy plan aplikacji, który ogranicza liczbę zmian w trakcie budowy."
+            },
+            {
+              "id": "ready_spec",
+              "kind": "included",
+              "label": "Gotowe makiety (np. Figma) lub szczegółowa specyfikacja",
+              "price": {
+                "max": 0,
+                "min": 0
+              },
+              "explainer": "Masz gotowe makiety lub dokładny opis, więc pomijam warsztat projektowy. Mogę od razu przejść do zaplanowania architektury i programowania."
+            }
+          ],
+          "type": "single",
+          "urlKey": "r"
+        },
+        "scale": {
+          "id": "scale",
+          "label": "Skala aplikacji i role użytkowników",
+          "options": [
+            {
+              "id": "poc",
+              "kind": "base",
+              "label": "Prototyp PoC — weryfikacja koncepcji (1–2 procesy, 1 rola)",
+              "opex": {
+                "max": 180,
+                "min": 80
+              },
+              "price": {
+                "max": 18000,
+                "min": 12000
+              },
+              "timeline": {
+                "max": 2,
+                "min": 1
+              },
+              "explainer": "PoC pozwala sprawdzić jeden kluczowy proces lub pomysł w praktyce. Nie obejmuje jeszcze pełnych uprawnień, raportów ani docelowych integracji."
+            },
+            {
+              "id": "mvp",
+              "kind": "base",
+              "label": "Produkcyjne MVP lub portal klienta (3–5 modułów, klient, administrator, czysty interfejs B2B w cenie)",
+              "opex": {
+                "max": 350,
+                "min": 150
+              },
+              "price": {
+                "max": 48000,
+                "min": 35000
+              },
+              "timeline": {
+                "max": 5,
+                "min": 4
+              },
+              "explainer": "Interfejs w cenie buduję z gotowych, sprawdzonych komponentów B2B. Jeśli dostarczasz makiety w Figma, wdrażam je w ramach zakresu, a niestandardowe elementy wyceniam osobno."
+            },
+            {
+              "id": "platform",
+              "kind": "base",
+              "label": "Rozbudowana platforma B2B dla wielu firm (6+ modułów, role, raporty)",
+              "opex": {
+                "max": 800,
+                "min": 350
+              },
+              "price": {
+                "max": 78000,
+                "min": 55000
+              },
+              "timeline": {
+                "max": 9,
+                "min": 6
+              },
+              "explainer": "Platforma obsługuje wiele firm lub zespołów, rozbudowane uprawnienia oraz raporty. Taki zakres wymaga podziału prac na etapy i osobnego planu architektury."
+            }
+          ],
+          "type": "single",
+          "urlKey": "s"
+        },
+        "safeStart": {
+          "id": "safeStart",
+          "label": "Bezpieczny start",
+          "type": "boolean",
+          "urlKey": "g"
+        }
+      },
+      "moduleCode": "MOD. 01",
+      "moduleTitle": "Budowa aplikacji webowych i SaaS MVP",
+      "steps": [
+        {
+          "fields": [
+            "readiness"
+          ],
+          "id": "1.1",
+          "title": "Materiały wyjściowe"
+        },
+        {
+          "fields": [
+            "scale"
+          ],
+          "id": "1.2",
+          "title": "Skala aplikacji i role użytkowników"
+        },
+        {
+          "fields": [
+            "addons"
+          ],
+          "id": "1.3",
+          "title": "Dodatkowe funkcje i integracje"
+        },
+        {
+          "fields": [
+            "hosting",
+            "care"
+          ],
+          "id": "1.4",
+          "title": "Dane, RODO, hosting i opieka po wdrożeniu"
+        }
+      ],
+      "timelineUnit": "weeks",
+      "shortTitle": "Aplikacja i MVP"
+    },
+    "ai": {
+      "fields": {
+        "dataSources": {
+          "id": "dataSources",
+          "label": "Źródła danych i interfejs",
+          "options": [
+            {
+              "id": "files_base",
+              "kind": "included",
+              "label": "Pliki PDF, Word, Excel, nagrania lub e-maile",
+              "price": {
+                "max": 0,
+                "min": 0
+              }
+            },
+            {
+              "id": "erp_crm",
+              "kind": "addon",
+              "label": "Integracja z CRM, ERP, magazynem lub KSeF",
+              "opex": {
+                "max": 100,
+                "min": 0
+              },
+              "price": {
+                "max": 9000,
+                "min": 4500
+              },
+              "timeline": {
+                "max": 1,
+                "min": 1
+              },
+              "explainer": "Podłączam systemy CRM, ERP, magazyn lub KSeF. Do wdrożenia potrzebuję dokumentacji technicznej (API) albo dostępu testowego."
+            },
+            {
+              "id": "custom_portal",
+              "kind": "addon",
+              "label": "Indywidualny panel WWW z uprawnieniami pracowników",
+              "opex": {
+                "max": 150,
+                "min": 50
+              },
+              "price": {
+                "max": 9000,
+                "min": 5000
+              },
+              "timeline": {
+                "max": 1,
+                "min": 1
+              }
+            }
+          ],
+          "type": "multi",
+          "urlKey": "d"
+        },
+        "process": {
+          "id": "process",
+          "label": "Zakres zastosowania AI",
+          "options": [
+            {
+              "id": "voice_doc",
+              "kind": "base",
+              "label": "Automatyzacja dokumentów i wycen (np. notatka głosowa na kosztorys)",
+              "opex": {
+                "max": 300,
+                "min": 100
+              },
+              "price": {
+                "max": 15000,
+                "min": 9000
+              },
+              "timeline": {
+                "max": 2,
+                "min": 1
+              },
+              "explainer": "Automatyzuję jeden powtarzalny proces, na przykład pracę z notatkami głosowymi albo dokumentami. Otrzymujesz jeden schemat działania i prosty panel obsługi."
+            },
+            {
+              "id": "rag_kb",
+              "kind": "base",
+              "label": "Prywatny asystent wiedzy firmowej (RAG ze wskazaniem źródeł)",
+              "opex": {
+                "max": 500,
+                "min": 200
+              },
+              "price": {
+                "max": 28000,
+                "min": 20000
+              },
+              "timeline": {
+                "max": 4,
+                "min": 3
+              },
+              "explainer": "Asystent odpowiada na pytania na podstawie dokumentów Twojej firmy i wskazuje źródła. Model nie uczy się na Twoich danych."
+            },
+            {
+              "id": "multi_workflow",
+              "kind": "base",
+              "label": "Wieloetapowy agent AI łączący działy i systemy",
+              "opex": {
+                "max": 900,
+                "min": 350
+              },
+              "price": {
+                "max": 45000,
+                "min": 28000
+              },
+              "timeline": {
+                "max": 6,
+                "min": 4
+              },
+              "explainer": "Agent łączy kilka etapów pracy i systemów. Wymaga dokładnego opisania zasad działania oraz przeprowadzenia testów bezpieczeństwa."
+            }
+          ],
+          "type": "single",
+          "urlKey": "p"
+        },
+        "privacy": {
+          "id": "privacy",
+          "label": "Poziom poufności i RODO",
+          "options": [
+            {
+              "id": "eu_dpa",
+              "kind": "included",
+              "label": "Modele chmurowe w UE z umową DPA (bez trenowania na danych firmy)",
+              "price": {
+                "max": 0,
+                "min": 0
+              }
+            },
+            {
+              "id": "pii_masking",
+              "kind": "addon",
+              "label": "Chmura w UE i automatyczna anonimizacja danych osobowych i kwot",
+              "opex": {
+                "max": 150,
+                "min": 50
+              },
+              "price": {
+                "max": 6500,
+                "min": 4000
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Przed wysłaniem informacji do modelu automatycznie maskuję dane osobowe i kwoty. Zmniejsza to ryzyko ich przypadkowego ujawnienia."
+            },
+            {
+              "id": "on_prem_llm",
+              "kind": "addon",
+              "label": "Lokalny model na prywatnym serwerze GPU (np. Bielik, Mistral)",
+              "opex": {
+                "max": 1800,
+                "min": 600
+              },
+              "price": {
+                "max": 16000,
+                "min": 9000
+              },
+              "timeline": {
+                "max": 1.5,
+                "min": 1.5
+              },
+              "explainer": "Model działa na prywatnym serwerze GPU, więc dane nie opuszczają infrastruktury Twojej firmy. Wiąże się to jednak z wyższym kosztem utrzymania."
+            }
+          ],
+          "type": "single",
+          "urlKey": "s"
+        },
+        "teamScale": {
+          "id": "teamScale",
+          "label": "Skala zespołu i zapytań",
+          "options": [
+            {
+              "id": "team_s",
+              "kind": "included",
+              "label": "Do 10 osób, poniżej 1 000 dokumentów miesięcznie",
+              "price": {
+                "max": 0,
+                "min": 0
+              }
+            },
+            {
+              "id": "team_m",
+              "kind": "addon",
+              "label": "10–50 osób, do 10 000 zapytań miesięcznie",
+              "opex": {
+                "max": 400,
+                "min": 150
+              },
+              "price": {
+                "max": 0,
+                "min": 0
+              }
+            },
+            {
+              "id": "public_247",
+              "kind": "addon",
+              "label": "Powyżej 50 osób lub publiczny asystent 24/7 z ochroną antyspamową",
+              "opex": {
+                "max": 1200,
+                "min": 400
+              },
+              "price": {
+                "max": 4000,
+                "min": 2500
+              }
+            }
+          ],
+          "type": "single",
+          "urlKey": "z"
+        }
+      },
+      "moduleCode": "MOD. 02",
+      "moduleTitle": "Bezpieczne wdrożenia AI i automatyzacje w firmie",
+      "steps": [
+        {
+          "fields": [
+            "process"
+          ],
+          "id": "2.1",
+          "title": "Zakres zastosowania AI"
+        },
+        {
+          "fields": [
+            "dataSources"
+          ],
+          "id": "2.2",
+          "title": "Źródła danych i interfejs"
+        },
+        {
+          "fields": [
+            "privacy"
+          ],
+          "id": "2.3",
+          "title": "Poziom poufności i RODO"
+        },
+        {
+          "fields": [
+            "teamScale"
+          ],
+          "id": "2.4",
+          "title": "Skala zespołu i zapytań"
+        }
+      ],
+      "timelineUnit": "weeks",
+      "shortTitle": "Wdrożenie AI"
+    },
+    "rescue": {
+      "fields": {
+        "blockers": {
+          "id": "blockers",
+          "label": "Blokady przed wdrożeniem produkcyjnym",
+          "options": [
+            {
+              "id": "security_rls",
+              "kind": "included",
+              "label": "Zabezpieczenie bazy danych, kluczy API i zgodność z RODO",
+              "price": {
+                "max": 0,
+                "min": 0
+              },
+              "explainer": "Sprawdzam i naprawiam dostęp do bazy danych, klucze dostępowe (API) oraz podstawowe wymogi RODO. To warunek bezpiecznego wdrożenia."
+            },
+            {
+              "id": "auth_payments",
+              "kind": "addon",
+              "label": "Naprawa logowania, ról użytkowników lub płatności (Stripe, BLIK)",
+              "price": {
+                "max": 5000,
+                "min": 2500
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              }
+            },
+            {
+              "id": "bugs_perf",
+              "kind": "addon",
+              "label": "Usunięcie błędów, optymalizacja wydajności i uporządkowanie kodu",
+              "price": {
+                "max": 6500,
+                "min": 3000
+              },
+              "timeline": {
+                "max": 1,
+                "min": 0.5
+              }
+            },
+            {
+              "id": "prod_deploy",
+              "kind": "addon",
+              "label": "Wdrożenie produkcyjne z kopiami zapasowymi i monitoringiem",
+              "opex": {
+                "max": 300,
+                "min": 120
+              },
+              "price": {
+                "max": 4000,
+                "min": 2000
+              }
+            }
+          ],
+          "type": "multi",
+          "urlKey": "b"
+        },
+        "origin": {
+          "id": "origin",
+          "label": "Pochodzenie kodu",
+          "options": [
+            {
+              "id": "vibe_ai",
+              "kind": "base",
+              "label": "Prototyp z narzędzi AI (Lovable, Bolt, Cursor, Replit, v0)",
+              "price": {
+                "max": 11000,
+                "min": 6500
+              },
+              "timeline": {
+                "max": 2,
+                "min": 1
+              },
+              "explainer": "Kod powstał w narzędziu AI i wymaga uporządkowania przed wdrożeniem. Zaczynam od przeglądu kodu i najpoważniejszych błędów."
+            },
+            {
+              "id": "freelancer_sh",
+              "kind": "base",
+              "label": "Niedokończony projekt po zewnętrznym wykonawcy lub agencji IT",
+              "price": {
+                "max": 18000,
+                "min": 10000
+              },
+              "timeline": {
+                "max": 3,
+                "min": 2
+              }
+            },
+            {
+              "id": "legacy_app",
+              "kind": "base",
+              "label": "Istniejący system wymagający naprawy lub przyspieszenia",
+              "price": {
+                "max": 32000,
+                "min": 16000
+              },
+              "timeline": {
+                "max": 5,
+                "min": 3
+              },
+              "explainer": "System już działa, ale wymaga naprawy lub przyspieszenia. Pracuję etapami, aby nie zatrzymywać bieżącej działalności firmy."
+            }
+          ],
+          "type": "single",
+          "urlKey": "o"
+        },
+        "startMode": {
+          "id": "startMode",
+          "label": "Sposób rozpoczęcia",
+          "options": [
+            {
+              "id": "diag_first",
+              "kind": "context",
+              "label": "Najpierw diagnoza repozytorium w 48 h",
+              "note": "Diagnoza 48 h: 2 500 zł netto — 100% odliczane przy naprawie w ciągu 30 dni.",
+              "explainer": "Najpierw otrzymujesz diagnozę kodu w 48 godzin. Jej koszt odliczam od późniejszej naprawy."
+            },
+            {
+              "id": "full_scope",
+              "kind": "context",
+              "label": "Bezpośrednia wycena pełnego wdrożenia produkcyjnego"
+            }
+          ],
+          "type": "single",
+          "urlKey": "start"
+        }
+      },
+      "moduleCode": "MOD. 03",
+      "moduleTitle": "Dokończenie aplikacji po AI i modernizacja systemów",
+      "steps": [
+        {
+          "fields": [
+            "origin"
+          ],
+          "id": "3.1",
+          "title": "Pochodzenie kodu"
+        },
+        {
+          "fields": [
+            "blockers"
+          ],
+          "id": "3.2",
+          "title": "Blokady przed wdrożeniem produkcyjnym"
+        },
+        {
+          "fields": [
+            "startMode"
+          ],
+          "id": "3.3",
+          "title": "Sposób rozpoczęcia"
+        }
+      ],
+      "timelineUnit": "weeks",
+      "shortTitle": "Ratunek po AI"
+    },
+    "audit": {
+      "fields": {
+        "purpose": {
+          "id": "purpose",
+          "label": "Główny cel audytu",
+          "options": [
+            {
+              "id": "cost_opt",
+              "kind": "base",
+              "label": "Obniżenie kosztów chmury, serwerów, bazy danych i modeli AI",
+              "price": {
+                "max": 7000,
+                "min": 4500
+              },
+              "timeline": {
+                "max": 4,
+                "min": 2
+              }
+            },
+            {
+              "id": "vendor_verify",
+              "kind": "base",
+              "label": "Niezależna weryfikacja jakości kodu i pracy obecnego wykonawcy IT",
+              "price": {
+                "max": 10000,
+                "min": 6500
+              },
+              "timeline": {
+                "max": 5,
+                "min": 3
+              },
+              "explainer": "Sprawdzam jakość kodu oraz sposób pracy obecnego wykonawcy. Po analizie otrzymujesz listę ryzyk i rekomendacje."
+            },
+            {
+              "id": "audit_360",
+              "kind": "base",
+              "label": "Kompleksowy audyt 360° (kod, architektura, bezpieczeństwo, koszty)",
+              "price": {
+                "max": 15000,
+                "min": 9500
+              },
+              "timeline": {
+                "max": 8,
+                "min": 5
+              },
+              "explainer": "Audyt obejmuje kod, architekturę, bezpieczeństwo i koszty utrzymania systemu. To najszerszy zakres przed decyzją o dalszym rozwoju."
+            }
+          ],
+          "type": "single",
+          "urlKey": "p"
+        },
+        "scale": {
+          "id": "scale",
+          "label": "Skala systemu i miesięczne koszty",
+          "options": [
+            {
+              "id": "scale_s",
+              "kind": "included",
+              "label": "Mniejszy system, koszty poniżej 3 000 zł miesięcznie",
+              "price": {
+                "max": 0,
+                "min": 0
+              }
+            },
+            {
+              "id": "scale_m",
+              "kind": "addon",
+              "label": "Średni system SaaS/B2B, koszty 3 000 – 15 000 zł miesięcznie",
+              "price": {
+                "max": 3000,
+                "min": 1500
+              },
+              "note": "Szacowane oszczędności: ok. 15 000 – 95 000 zł rocznie."
+            },
+            {
+              "id": "scale_l",
+              "kind": "addon",
+              "label": "Rozbudowana platforma, koszty powyżej 15 000 zł miesięcznie",
+              "price": {
+                "max": 8000,
+                "min": 4000
+              },
+              "note": "Szacowane oszczędności: ok. 70 000 – 240 000+ zł rocznie.",
+              "explainer": "Opcja dla platform o miesięcznych kosztach powyżej 15 000 zł. Audyt pozwala wskazać oszczędności rzędu 70 000–240 000 zł rocznie."
+            }
+          ],
+          "type": "single",
+          "urlKey": "s"
+        }
+      },
+      "moduleCode": "MOD. 04",
+      "moduleTitle": "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
+      "steps": [
+        {
+          "fields": [
+            "purpose"
+          ],
+          "id": "4.1",
+          "title": "Główny cel audytu"
+        },
+        {
+          "fields": [
+            "scale"
+          ],
+          "id": "4.2",
+          "title": "Skala systemu i miesięczne koszty"
+        }
+      ],
+      "timelineUnit": "days",
+      "shortTitle": "Audyt i koszty"
+    },
+    "advisory": {
+      "fields": {
+        "challenges": {
+          "id": "challenges",
+          "label": "Główne wyzwania",
+          "options": [
+            {
+              "id": "supervision",
+              "kind": "context",
+              "label": "Nadzór nad wykonawcą IT"
+            },
+            {
+              "id": "architecture",
+              "kind": "context",
+              "label": "Architektura nowego produktu"
+            },
+            {
+              "id": "ai_rodo",
+              "kind": "context",
+              "label": "Wdrożenie AI i zgodność z RODO"
+            },
+            {
+              "id": "tech_debt",
+              "kind": "context",
+              "label": "Dług techniczny i awaryjność"
+            },
+            {
+              "id": "team_support",
+              "kind": "context",
+              "label": "Wsparcie zespołu programistów"
+            }
+          ],
+          "type": "multi",
+          "urlKey": "c"
+        },
+        "engagement": {
+          "id": "engagement",
+          "label": "Poziom zaangażowania",
+          "options": [
+            {
+              "id": "consult_90m",
+              "kind": "base",
+              "label": "Jednorazowa konsultacja decyzyjna 1:1 (90 min i pisemna rekomendacja)",
+              "price": {
+                "max": 1200,
+                "min": 1200
+              },
+              "explainer": "Jednorazowa konsultacja z pisemną rekomendacją. Po rozmowie otrzymujesz konkretny plan dalszych decyzji."
+            },
+            {
+              "id": "advisor_10h",
+              "kind": "base",
+              "label": "Stały partner technologiczny (ok. 10–12 h/mies.)",
+              "price": {
+                "max": 6500,
+                "min": 5000
+              }
+            },
+            {
+              "id": "architect_30h",
+              "kind": "base",
+              "label": "Bieżące wsparcie architekta dla zespołu (ok. 25–40 h/mies.)",
+              "price": {
+                "max": 16000,
+                "min": 10000
+              },
+              "explainer": "Bieżące wsparcie architekta dla Twojego zespołu. Obejmuje przegląd decyzji, projekty techniczne oraz pomoc przy krytycznych zmianach."
+            },
+            {
+              "id": "b2b_dedicated",
+              "kind": "base",
+              "label": "Stały kontrakt B2B — główny architekt (80–160 h/mies.)",
+              "explainer": "Stała współpraca B2B ze mną jako głównym architektem. Zakres prac i dostępność ustalam indywidualnie."
+            }
+          ],
+          "type": "single",
+          "urlKey": "e"
+        }
+      },
+      "moduleCode": "MOD. 05",
+      "moduleTitle": "Doradztwo technologiczne i wsparcie architekta",
+      "steps": [
+        {
+          "fields": [
+            "engagement"
+          ],
+          "id": "5.1",
+          "title": "Poziom zaangażowania"
+        },
+        {
+          "fields": [
+            "challenges"
+          ],
+          "id": "5.2",
+          "title": "Główne wyzwania"
+        }
+      ],
+      "timelineUnit": "none",
+      "shortTitle": "Doradztwo"
+    }
+  },
+  "defaults": {
+    "mvp": {
+      "readiness": "idea",
+      "scale": "mvp",
+      "addons": [],
+      "hosting": "cloud_eu",
+      "care": "warranty_30",
+      "safeStart": false
+    },
+    "ai": {
+      "process": "rag_kb",
+      "dataSources": [
+        "files_base"
+      ],
+      "privacy": "eu_dpa",
+      "teamScale": "team_s"
+    },
+    "rescue": {
+      "origin": "vibe_ai",
+      "blockers": [
+        "security_rls"
+      ],
+      "startMode": "diag_first"
+    },
+    "audit": {
+      "purpose": "cost_opt",
+      "scale": "scale_m"
+    },
+    "advisory": {
+      "engagement": "advisor_10h",
+      "challenges": []
+    }
+  },
+  "safeStartLabels": {
+    "mvp": "Start od Etapu 1 (Blueprint): 4 500 zł netto — 100% odliczane przy budowie w ciągu 30 dni.",
+    "rescue": "Start od diagnozy w 48 h: 2 500 zł netto — 100% odliczane przy naprawie w ciągu 30 dni."
+  },
+  "enterpriseGuardrailLabel": "od 90 000 zł netto (zakres złożony — dokładna wycena etapowa po weryfikacji)",
+  "trackUrlKey": "t"
+}

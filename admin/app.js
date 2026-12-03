@@ -1,3 +1,5 @@
+import { renderConfiguration } from "./dossier.js";
+
 const RUNTIME_CONFIG = globalThis.ADMIN_CONFIG;
 
 if (!RUNTIME_CONFIG) {
@@ -36,6 +38,7 @@ const actionStatus = document.querySelector("#action-status");
 const messageList = document.querySelector("#message-list");
 const messageDetail = document.querySelector("#message-detail");
 const messageMetadata = document.querySelector("#message-metadata");
+const messageConfiguration = document.querySelector("#message-configuration");
 const messageBody = document.querySelector("#message-body");
 const messageAttachments = document.querySelector("#message-attachments");
 const replyForm = document.querySelector("#reply-form");
@@ -293,6 +296,11 @@ const openMessage = async (messageId) => {
     const result = await apiFetch(messagePath(messageId));
 
     renderMetadata(result.message);
+    renderConfiguration(
+      messageConfiguration,
+      result.message.Metadata?.configuration,
+      adminCopy,
+    );
     messageBody.textContent = result.message.Text || adminCopy.noText;
     renderAttachments(result.attachments);
     replyForm.hidden = result.message.Direction === "outbound";
