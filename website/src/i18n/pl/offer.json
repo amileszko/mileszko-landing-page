@@ -28,7 +28,8 @@
       "catalogName": "Usługi IT",
       "entryLabel": "Bezpieczny start",
       "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
-      "quoteLabel": "Wyceń projekt →"
+      "quoteLabel": "Wyceń projekt →",
+      "detailsLabel": "Szczegóły usługi →"
     },
     "comparison": {
       "eyebrow": "02 // PORÓWNANIE MODELI",

@@ -49,16 +49,6 @@ const pageRoutes: RouteDefinition[] = [
     paths: { pl: plPaths.contact },
   },
   {
-    logicalPath: "/for-cto",
-    namespaces: ["forCto"],
-    paths: { pl: plPaths.forCto },
-  },
-  {
-    logicalPath: "/for-founders",
-    namespaces: ["forFounders"],
-    paths: { pl: plPaths.forFounders },
-  },
-  {
     logicalPath: "/for-recruiters",
     namespaces: ["forRecruiters"],
     paths: { pl: plPaths.forRecruiters },
@@ -75,6 +65,31 @@ const pageRoutes: RouteDefinition[] = [
       "contact",
     ],
     paths: { pl: plPaths.pricingConfigurator },
+  },
+  {
+    logicalPath: "/services/mvp-app",
+    namespaces: ["serviceMvp"],
+    paths: { pl: plPaths.serviceMvp },
+  },
+  {
+    logicalPath: "/services/ai-automation",
+    namespaces: ["serviceAi"],
+    paths: { pl: plPaths.serviceAi },
+  },
+  {
+    logicalPath: "/services/app-rescue",
+    namespaces: ["serviceRescue"],
+    paths: { pl: plPaths.serviceRescue },
+  },
+  {
+    logicalPath: "/services/app-cost-audit",
+    namespaces: ["serviceAudit"],
+    paths: { pl: plPaths.serviceAudit },
+  },
+  {
+    logicalPath: "/services/tech-advisory",
+    namespaces: ["serviceAdvisory"],
+    paths: { pl: plPaths.serviceAdvisory },
   },
   {
     logicalPath: "/policies/cookies-policy",
@@ -131,7 +146,9 @@ const getLocalizedPath = (
 ) => route.paths[locale];
 
 const getPageNamespaces = (logicalPath: string): string[] => {
-  return getRouteByLogicalPath(logicalPath)?.namespaces ?? ["error"];
+  const [logicalPathname = "/"] = logicalPath.split(/[?#]/);
+
+  return getRouteByLogicalPath(logicalPathname)?.namespaces ?? ["error"];
 };
 
 const getAllNamespaces = (): string[] => {

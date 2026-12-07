@@ -250,6 +250,38 @@ describe(
     );
 
     it(
+      "redirects the retired /dla-foundera route to the MVP service page",
+      () => {
+        const response = handler(urlEvent({
+          host: "www.mileszko.pl",
+          querystring: { utm_source: { value: "linkedin" } },
+          uri: "/Dla-Foundera/",
+        }));
+
+        expect(response.statusCode)
+          .toBe(301);
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/uslugi/budowa-aplikacji-mvp?utm_source=linkedin");
+      },
+    );
+
+    it(
+      "redirects the retired /dla-cto route to the audit service page",
+      () => {
+        const response = handler(urlEvent({
+          host: "www.mileszko.pl",
+          querystring: { utm_source: { value: "newsletter" } },
+          uri: "/Dla-CTO/",
+        }));
+
+        expect(response.statusCode)
+          .toBe(301);
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/uslugi/audyt-aplikacji-i-kosztow?utm_source=newsletter");
+      },
+    );
+
+    it(
       "rewrites extensionless routes to index.html",
       () => {
         expect(handler(urlEvent({ uri: "/kontakt" })).uri)

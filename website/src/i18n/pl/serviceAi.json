@@ -1,0 +1,257 @@
+{
+  "title": "Wdrożenia AI dla Firm: Prywatny RAG (RODO) i Automatyzacja | Mileszko",
+  "description": "Wdrażam prywatne AI (RAG z przypisami do źródeł) i automatyzacje dokumentów zgodne z RODO. Bez trenowania modeli na danych firmy. Wycena online w 60 s.",
+  "hero": {
+    "kicker": "MOD. 02 // WDROŻENIA AI W FIRMIE",
+    "title": "Bezpieczne wdrożenia AI w firmie — prywatna baza wiedzy i automatyzacja procesów zgodna z RODO",
+    "lead": "Pomagam firmom zastąpić chaotyczne wklejanie plików do publicznych czatów prywatnym asystentem AI, który pracuje wyłącznie na wskazanych dokumentach. Projektuję rozwiązania podające dokładne źródła odpowiedzi i działające pod ścisłą kontrolą uprawnień. Ograniczasz ryzyko wycieku danych oraz skracasz czas poświęcany na powtarzalną pracę z dokumentami.",
+    "primaryCta": {
+      "label": "Skonfiguruj wdrożenie AI →",
+      "description": "Wybierz proces, źródła danych i poziom poufności, a otrzymasz orientacyjny budżet oraz czas wdrożenia."
+    },
+    "secondaryCta": {
+      "label": "Umów bezpłatną rozmowę (20 min)",
+      "description": "Podczas rozmowy wskażę proces o największym sensie na start oraz ustalę, jakie dane wymagają zabezpieczenia."
+    },
+    "ledgerTitle": "Widełki startowe",
+    "ledgerRows": [
+      {
+        "label": "Pilotaż 1 procesu / dokumentów",
+        "value": "od 9 000 zł netto",
+        "badge": "1–2 tyg."
+      },
+      {
+        "label": "Firmowa baza wiedzy RAG / agent AI + integracje",
+        "value": "od 20 000 zł netto",
+        "badge": "3–5 tyg."
+      },
+      {
+        "label": "Koszt tokenów API po starcie",
+        "value": "zwykle 100–500 zł / mies."
+      }
+    ],
+    "ledgerFootnote": "Podane kwoty mają charakter orientacyjny — dokładny zakres oraz stały budżet etapu potwierdzam po krótkiej weryfikacji procesu i danych.",
+    "ledgerCtaLabel": "Skonfiguruj wdrożenie AI"
+  },
+  "useCases": {
+    "title": "Trzy zastosowania, które zwracają się najszybciej",
+    "lead": "Zaczynam od procesu, który pochłania najwięcej ręcznej pracy, a nie od oderwanych eksperymentów z modelami.",
+    "items": [
+      {
+        "title": "Kosztorysy, oferty i dane z dokumentów",
+        "description": "Wdrażam ekstrakcję danych z plików PDF, wiadomości e-mail oraz nagrań głosowych bezpośrednio do uporządkowanych kosztorysów i ofert. Rozwiązanie ogranicza ręczne przepisywanie powtarzalnych informacji. Każdą ofertę przed wysłaniem do klienta zatwierdza pracownik."
+      },
+      {
+        "title": "Prywatny asystent wiedzy firmowej",
+        "description": "Buduję asystentów w architekturze RAG na umowach, regulaminach, dokumentacji technicznej oraz cennikach firmy. System odpowiada wyłącznie na podstawie udostępnionych źródeł i każdorazowo podaje cytat z nazwą pliku oraz numerem strony. Zespół szybko weryfikuje zapisy bez ryzyka zmyślania kwot przez model."
+      },
+      {
+        "title": "Agenci AI połączeni z systemami firmy",
+        "description": "Projektuję wieloetapowych agentów AI zintegrowanych z ERP, CRM, KSeF oraz firmową skrzynką mailową. Dostęp do informacji opieram na ścisłej kontroli uprawnień dopasowanej do ról w firmie. Handlowiec nie widzi dokumentów kadr ani zarządu, a działania systemu podlegają nadzorowi."
+      }
+    ]
+  },
+  "matrix": {
+    "title": "Trzy poziomy poufności danych",
+    "lead": "Poziom zabezpieczeń dobierasz do rodzaju dokumentów i wymogów prawnych, a nie rynkowej mody. Każdy wariant oznacza inne zasady przepływu danych oraz inny koszt wdrożenia i utrzymania.",
+    "diagramTitle": "Droga danych w prywatnym wdrożeniu AI",
+    "diagramDescription": "Dokumenty i dane z systemów firmowych trafiają do bramki uprawnień oraz opcjonalnej anonimizacji, następnie do wybranego modelu, a odpowiedź wraca z cytatem źródła i wpisem w dzienniku audytowym.",
+    "nodes": [
+      {
+        "label": "ŹRÓDŁA",
+        "title": "Dokumenty i systemy",
+        "description": "PDF, Word, Excel, e-maile, nagrania głosowe oraz systemy ERP, CRM i KSeF."
+      },
+      {
+        "label": "BRAMKA",
+        "title": "Uprawnienia i anonimizacja",
+        "description": "Sprawdzenie roli użytkownika oraz opcjonalne maskowanie danych osobowych i kwot."
+      },
+      {
+        "label": "MODEL",
+        "title": "Chmura UE lub serwer GPU",
+        "description": "Model komercyjny w chmurze UE z umową DPA albo model lokalny w infrastrukturze firmy."
+      },
+      {
+        "label": "ODPOWIEDŹ",
+        "title": "Cytat źródła i dziennik",
+        "description": "Odpowiedź z odniesieniem do pliku i strony oraz wpisem w dzienniku audytowym."
+      }
+    ],
+    "tiers": [
+      {
+        "level": "POZIOM 1",
+        "name": "Chmura UE z umową DPA",
+        "subtitle": "Standard dla większości wdrożeń B2B",
+        "description": "Korzystam z modeli komercyjnych uruchamianych w regionach UE, takich jak AWS Bedrock Frankfurt, Azure EU lub Enterprise API. Przetwarzanie zabezpiecza umowa powierzenia danych (DPA) oraz brak trenowania modeli na dokumentach firmy.",
+        "guarantee": "DPA i brak trenowania na danych firmy",
+        "bestFor": "Firmy, które chcą sprawnie wdrożyć asystenta na własnych dokumentach i nie mają wymogu pełnej izolacji infrastruktury.",
+        "cost": "W cenie wdrożenia",
+        "features": [
+          "Model komercyjny w regionie UE (np. AWS Bedrock Frankfurt, Azure EU lub Enterprise API).",
+          "Umowa powierzenia danych (DPA) i brak trenowania modeli na danych firmy.",
+          "Odpowiedzi z cytatem źródła oraz kontrola uprawnień użytkowników."
+        ]
+      },
+      {
+        "level": "POZIOM 2",
+        "name": "Chmura UE z anonimizacją",
+        "subtitle": "Dla dokumentów wrażliwych",
+        "description": "Przed wysłaniem zapytania do modelu w chmurze UE system automatycznie maskuje dane osobowe oraz kwoty. Każde użycie asystenta i dostęp do dokumentu trafiają do pełnego dziennika audytowego.",
+        "guarantee": "Maskowanie danych osobowych i pełny dziennik audytowy",
+        "bestFor": "Działy kadr, finansów oraz obsługi prawnej pracujące z danymi osobowymi, umowami lub poufnymi stawkami.",
+        "cost": "Dodatek od 4 000 zł netto + zwykle 50–150 zł / mies.",
+        "features": [
+          "Automatyczne maskowanie danych osobowych i kwot przed wysłaniem zapytania.",
+          "Pełny dziennik audytowy dostępu do dokumentów oraz odpowiedzi.",
+          "Praca na dokumentach wrażliwych bez rezygnacji z chmury UE."
+        ]
+      },
+      {
+        "level": "POZIOM 3",
+        "name": "Model lokalny na serwerze GPU",
+        "subtitle": "Pełna izolacja infrastruktury",
+        "description": "Wdrażam otwarty model językowy (np. Bielik, Mistral lub Llama) na prywatnym serwerze GPU klienta w architekturze on-prem. Żadne dane nie opuszczają infrastruktury firmy, jednak rosną koszty uruchomienia i utrzymania sprzętu.",
+        "guarantee": "Dane nie opuszczają infrastruktury firmy",
+        "bestFor": "Organizacje objęte restrykcyjnymi wymaganiami bezpieczeństwa lub regulacjami wykluczającymi wysyłanie dokumentów do chmury.",
+        "cost": "Dodatek od 9 000 zł netto + zwykle 600–1 800 zł / mies.",
+        "features": [
+          "Otwarty model (np. Bielik, Mistral lub Llama) na prywatnym serwerze GPU klienta.",
+          "Brak transmisji dokumentów do zewnętrznego dostawcy modelu.",
+          "Pełna kontrola nad wersją modelu oraz harmonogramem aktualizacji."
+        ]
+      }
+    ],
+    "bestForLabel": "Kiedy wybierasz",
+    "footnote": "Kwoty dla poziomów 2 i 3 stanowią orientacyjny dodatek do ceny wdrożenia, a nie pełny koszt usługi — ostateczna wycena zależy od liczby dokumentów, zapytań oraz wybranego modelu."
+  },
+  "economics": {
+    "title": "Koszty tokenów kontra oszczędność czasu",
+    "lead": "Zamiast stałego abonamentu za każde stanowisko płacisz za rzeczywiste użycie modelu przez API. Bez limitów i monitoringu koszt zapytań potrafi jednak rosnąć szybciej niż oszczędności.",
+    "comparisonTitle": "Co porównujesz",
+    "comparisonRows": [
+      {
+        "label": "Asystent wiedzy dla zespołu",
+        "value": "orientacyjnie 100–500 zł / mies. za tokeny API"
+      },
+      {
+        "label": "Rozbudowany agent wieloetapowy",
+        "value": "orientacyjnie 350–900 zł / mies. za tokeny API"
+      },
+      {
+        "label": "Abonament za każde stanowisko",
+        "value": "koszt rośnie z każdym użytkownikiem, niezależnie od użycia"
+      }
+    ],
+    "guardrailsTitle": "Jak trzymam koszty pod kontrolą",
+    "guardrails": [
+      "Ustawiam twarde limity wydatków oraz alerty po przekroczeniu progu.",
+      "Buforuję powtarzalne zapytania i kieruję prostsze zadania do tańszych modeli.",
+      "Monitoruję zużycie tokenów oraz koszt obsługi pojedynczego procesu.",
+      "Wdrażam system etapami — najpierw jeden proces, a kolejne po potwierdzeniu wyników."
+    ],
+    "note": "Podane kwoty miesięczne są orientacyjne i zależą od liczby zapytań, długości dokumentów oraz wybranego modelu."
+  },
+  "cases": {
+    "title": "Przykłady wdrożeń AI",
+    "lead": "Dwa systemy zbudowane do codziennej pracy operacyjnej, nie na prezentację.",
+    "items": [
+      {
+        "title": "Retrivis",
+        "category": "SaaS AI / chatbot wiedzy",
+        "problem": "Produkt potrzebował wiarygodnych odpowiedzi opartych na źródłach, bez ryzyka wymyślania faktów i bez długiego czasu wdrożenia.",
+        "solution": "Zbudowałem produkt SaaS z chatbotem AI w architekturze RAG, wyposażony w przypisy do źródeł oraz zabezpieczenia odpowiedzi.",
+        "effect": "Produkt został uruchomiony w 6 tygodni i wygenerował pierwsze 50+ leadów w 30 dni."
+      },
+      {
+        "title": "Quick Quote",
+        "category": "SaaS B2B / wyceny głosowe z AI",
+        "problem": "Ręczne przygotowywanie kosztorysów budowlanych zajmowało wieczory i zwiększało ryzyko pomyłek przy przepisywaniu danych.",
+        "solution": "Wdrożyłem system tworzący uporządkowane kosztorysy budowlane z notatek głosowych z pomocą AI, przy zachowaniu kontroli człowieka.",
+        "effect": "Rozwiązanie przełożyło się na szybszą odpowiedź dla klientów oraz mniej ręcznego przepisywania danych."
+      }
+    ],
+    "linkLabel": "Zobacz opis wdrożenia",
+    "problemLabel": "Problem",
+    "solutionLabel": "Rozwiązanie",
+    "effectLabel": "Efekt"
+  },
+  "faq": {
+    "title": "Najczęstsze pytania o wdrożenia AI",
+    "items": [
+      {
+        "question": "Czy OpenAI lub inny dostawca będzie trenował modele na naszych plikach?",
+        "answer": "Nie. W wariancie chmurowym używam modeli komercyjnych w regionie UE z umową powierzenia DPA oraz zapisami wykluczającymi trenowanie na danych klienta. Dla dokumentów objętych najwyższą poufnością wdrażam model lokalny na serwerze GPU, z którego żadne dane nie wychodzą poza infrastrukturę firmy."
+      },
+      {
+        "question": "Jak zabezpieczasz system przed wymyślaniem kwot lub faktów przez AI?",
+        "answer": "Asystent w architekturze RAG odpowiada wyłącznie na podstawie wskazanych dokumentów i podaje cytat z nazwą pliku oraz numerem strony. Krytyczne operacje przechodzą przez reguły kontroli i wymagają akceptacji człowieka przed wysłaniem. Jakość odpowiedzi testuję na rzeczywistych dokumentach firmy przed uruchomieniem produkcyjnym."
+      },
+      {
+        "question": "Czy różni pracownicy mogą mieć dostęp tylko do wybranych dokumentów?",
+        "answer": "Tak. Uprawnienia definiuję według ról, działów lub konkretnych zbiorów dokumentów. Handlowiec nie widzi dokumentów kadr ani zarządu, a każde zapytanie i dostęp można zapisać w dzienniku audytowym."
+      },
+      {
+        "question": "Chmura z umową DPA czy lokalny serwer GPU — co wybrać?",
+        "answer": "Dla większości firm chmura UE z umową DPA jest szybsza we wdrożeniu i tańsza w utrzymaniu. Przy bardziej wrażliwych plikach można dodać automatyczną anonimizację danych osobowych i kwot przed zapytaniem. Lokalny serwer GPU wybierają firmy, które nie mogą wysyłać dokumentów poza własną infrastrukturę — oznacza to jednak wyższy koszt startowy i miesięczny."
+      },
+      {
+        "question": "Czy wdrożenie jest zgodne z RODO i AI Act?",
+        "answer": "Projektuję rozwiązania z myślą o minimalizacji danych, umowie powierzenia DPA, kontroli dostępu, rejestrowaniu zdarzeń oraz nadzorze człowieka. Przygotowuję dokumentację techniczną potrzebną do oceny ryzyka i wymogów AI Act. Ostateczna ocena prawna oraz procedury wewnętrzne pozostają po stronie firmy lub jej działu prawnego."
+      },
+      {
+        "question": "Czy muszę zaczynać od pełnego wdrożenia?",
+        "answer": "Nie — najbezpieczniejszy start to pilotaż jednego procesu od 9 000 zł netto realizowany w 1–2 tygodnie. Pilotaż jest niezależnym etapem i nie podlega odliczeniu od późniejszego wdrożenia firmowej bazy wiedzy RAG ani agenta AI. Na podstawie realnych wyników i kosztów tokenów decydujesz o rozbudowie systemu. Po wdrożeniu zapewniam 30 dni gwarancji na błędy w dostarczonym zakresie, bez nowych funkcji."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "NASTĘPNY KROK",
+    "title": "Wybierz proces i sprawdź budżet wdrożenia AI",
+    "actions": [
+      {
+        "eyebrow": "01 / PILOTAŻ",
+        "title": "Zacznij od jednego procesu",
+        "description": "Wybierz automatyzację dokumentów, wycen lub inny powtarzalny proces w firmie. Sprawdzisz orientacyjny budżet oraz czas potrzebny na uruchomienie pilotażu.",
+        "ctaLabel": "Wybierz pilotaż →",
+        "target": "pilot"
+      },
+      {
+        "eyebrow": "02 / BAZA WIEDZY",
+        "title": "Zbuduj prywatną bazę wiedzy RAG",
+        "description": "Wskaż dokumenty, potrzebne integracje oraz wymagany poziom poufności. Zobaczysz orientacyjne widełki dla firmowego asystenta z cytatami źródeł.",
+        "ctaLabel": "Skonfiguruj bazę wiedzy →",
+        "target": "rag"
+      },
+      {
+        "eyebrow": "03 / ROZMOWA POD NDA",
+        "title": "Omów wdrożenie poufnie",
+        "description": "Opisz proces oraz rodzaj dokumentów, z którymi pracuje zespół. Rozmowę i przekazanie próbek danych obejmuję umową o poufności (NDA).",
+        "ctaLabel": "Omów wdrożenie pod NDA →",
+        "target": "contact"
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Przewodniki o wdrożeniach AI i kontroli kosztów",
+    "lead": "Praktyczne opracowania o doborze funkcji AI, kosztach utrzymania modeli i wymogach zgodności. Pomogą oddzielić realną wartość biznesową od nieopłacalnych eksperymentów.",
+    "linkLabel": "Czytaj przewodnik",
+    "items": [
+      {
+        "articleId": "9-06-09-2025",
+        "title": "AI w SaaS w 2025: co wdrożyć, a co omijać",
+        "description": "Podział funkcji AI na trzy poziomy: niezbędne, opcjonalne oraz przepalające budżet. Praktyczny model decyzyjny dla CTO i założycieli spółek SaaS."
+      },
+      {
+        "articleId": "14-27-10-2025",
+        "title": "5 pytań przed wdrożeniem kolejnej funkcji LLM",
+        "description": "Dowiedz się, jak kontrolować rachunki za modele LLM, by nie obniżały MRR. Materiał omawia buforowanie, limity zapytań oraz liczenie kosztu na użytkownika przed kolejnym etapem prac."
+      },
+      {
+        "articleId": "12-06-10-2025",
+        "title": "Jak przygotować SaaS na SOC 2, ISO 27001 i RODO",
+        "description": "Pięć fundamentów przygotowania produktu SaaS do audytu bezpieczeństwa i prywatności. Zobacz, jak ułożyć realistyczny plan zgodności bez wstrzymywania prac rozwojowych."
+      }
+    ]
+  }
+}

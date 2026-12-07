@@ -1,0 +1,218 @@
+{
+  "title": "Tworzenie Aplikacji Webowych, Systemów B2B i Budowa MVP | Amadeusz Mileszko",
+  "description": "Projektuję i buduję aplikacje webowe, portale klienta B2B i SaaS MVP w 4–6 tygodni. Stały budżet etapu, kod i chmura od 1. dnia Twoje. Sprawdź wycenę online.",
+  "hero": {
+    "kicker": "MOD. 01 // BUDOWA APLIKACJI I MVP",
+    "title": "Budowa aplikacji webowych, portali B2B i SaaS MVP — od pomysłu do produkcji w 4–6 tygodni",
+    "lead": "Pomagam właścicielom firm zamienić codzienne procesy w działający portal dla klientów, a założycielom startupów zweryfikować produkt SaaS bez przepalania budżetu. Osobiście projektuję architekturę, piszę kod i uruchamiam gotowy system.",
+    "primaryCta": {
+      "label": "Skonfiguruj zakres swojej aplikacji →",
+      "description": "Wybierz zakres i sprawdź orientacyjne widełki cenowe, czas realizacji oraz koszt utrzymania."
+    },
+    "secondaryCta": {
+      "label": "Umów bezpłatną rozmowę (20 min)",
+      "description": "Omówimy cel biznesowy, główne ryzyka i najkrótszą drogę do pierwszej działającej wersji."
+    },
+    "ledgerTitle": "Widełki startowe",
+    "ledgerRows": [
+      {
+        "label": "Blueprint (architektura i makiety)",
+        "value": "4 500 zł netto",
+        "badge": "100% odliczane"
+      },
+      {
+        "label": "Prototyp (PoC) kluczowego procesu",
+        "value": "od 12 000 zł netto"
+      },
+      {
+        "label": "Produkcyjne MVP / portal B2B",
+        "value": "od 35 000 zł netto"
+      },
+      {
+        "label": "Utrzymanie po starcie (OPEX)",
+        "value": "zwykle 80–350 zł / mies."
+      }
+    ],
+    "ledgerFootnote": "Podane kwoty są orientacyjne. Dokładny zakres i stały budżet etapu potwierdzam po krótkiej weryfikacji.",
+    "ledgerCtaLabel": "Skonfiguruj zakres aplikacji"
+  },
+  "archetypes": {
+    "title": "Co konkretnie buduję",
+    "lead": "Cztery typy systemów, które najczęściej rozwiązują konkretne problemy operacyjne lub sprzedażowe w firmie.",
+    "items": [
+      {
+        "title": "Portale klienta i hurtownie B2B",
+        "description": "Zamówienia, cenniki, dokumenty i statusy w jednym miejscu — z osobnymi rolami dla klientów i handlowców."
+      },
+      {
+        "title": "Wewnętrzne systemy operacyjne",
+        "description": "Ofertowanie, obieg dokumentów i praca zespołu w jednym systemie zamiast dwudziestu arkuszy Excela."
+      },
+      {
+        "title": "Produkty komercyjne SaaS MVP",
+        "description": "Rejestracja, płatności Stripe lub BLIK, panel klienta i pierwsza wersja gotowa do sprzedaży."
+      },
+      {
+        "title": "Systemy z modułem AI",
+        "description": "Na przykład zamiana notatki głosowej lub pliku PDF w uporządkowany kosztorys, zawsze pod kontrolą człowieka."
+      }
+    ]
+  },
+  "blueprint": {
+    "title": "Jak wygląda droga od pomysłu do produkcji",
+    "lead": "Stały rytm pracy: najpierw plan i makiety, a potem krótkie etapy z pokazem działającej wersji co tydzień.",
+    "stages": [
+      {
+        "shortTitle": "Blueprint",
+        "title": "Etap 0: Blueprint i makiety",
+        "timeline": "3–5 dni",
+        "description": "Ustalam z Tobą cel, architekturę i zakres pierwszej wersji. Dostajesz makiety kluczowych ekranów oraz plan wdrożenia."
+      },
+      {
+        "shortTitle": "Fundament",
+        "title": "Tydzień 1–2: Fundament",
+        "timeline": "1–2 tyg.",
+        "description": "Stawiam logowanie, role użytkowników i bazę danych na Twoim koncie. Repozytorium kodu i chmura od początku należą do Ciebie."
+      },
+      {
+        "shortTitle": "Procesy",
+        "title": "Tydzień 3–4: Kluczowe procesy",
+        "timeline": "2 tyg.",
+        "description": "Buduję najważniejsze procesy biznesowe oraz integracje z ERP, KSeF lub płatnościami i co tydzień pokazuję działającą wersję."
+      },
+      {
+        "shortTitle": "Produkcja",
+        "title": "Tydzień 5–6: Produkcja",
+        "timeline": "2 tyg.",
+        "description": "Przeprowadzam testy end-to-end, wdrażam system na produkcję, przekazuję dokumentację i daję 30 dni gwarancji rozruchowej w cenie."
+      }
+    ]
+  },
+  "costs": {
+    "title": "Co podnosi koszt, a co pozwala go obniżyć",
+    "lead": "Budżet zależy od złożoności procesów, integracji i jakości danych wejściowych. Mówię o tym wprost, bez ukrytych pozycji.",
+    "driversTitle": "Koszt podnoszą przede wszystkim:",
+    "drivers": [
+      {
+        "title": "Role i uprawnienia",
+        "description": "Wiele typów użytkowników, różne widoki i reguły dostępu wymagają osobnego zaprojektowania oraz przetestowania."
+      },
+      {
+        "title": "Integracje zewnętrzne",
+        "description": "Połączenia z ERP, KSeF, płatnościami czy systemami kurierskimi wymagają pracy z dokumentacją, środowiska testowego i obsługi błędów."
+      },
+      {
+        "title": "Migracja danych z Excela",
+        "description": "Stare arkusze trzeba oczyścić, uporządkować i przenieść bez utraty historii oraz bez powielania danych."
+      }
+    ],
+    "leanTitle": "Budżet trzymam pod kontrolą dzięki:",
+    "leanItems": [
+      "Gotowym, sprawdzonym komponentom interfejsu B2B zamiast wielotygodniowego projektu graficznego.",
+      "Etapowaniu prac: najpierw wdrażam proces, który przynosi efekt, a dopiero potem kolejne moduły.",
+      "Testom end-to-end i wdrażaniu od pierwszego dnia na Twojej infrastrukturze."
+    ]
+  },
+  "cases": {
+    "title": "Przykłady wdrożeń",
+    "lead": "Dwa systemy zbudowane do codziennej pracy, nie na prezentację.",
+    "items": [
+      {
+        "title": "Quick Quote",
+        "category": "SaaS B2B / wyceny głosowe z AI",
+        "problem": "Ręczne przygotowywanie kosztorysów budowlanych zabierało wieczory i zwiększało ryzyko pomyłek.",
+        "solution": "System tworzący kosztorysy z notatek głosowych przy wsparciu AI.",
+        "effect": "Szybsza odpowiedź dla klientów i mniej pracy przy przepisywaniu danych."
+      },
+      {
+        "title": "apetit.io",
+        "category": "SaaS dla gastronomii / QR i NFC",
+        "problem": "Lokale potrzebowały prostego sposobu zamawiania i płacenia przy stoliku.",
+        "solution": "System zamówień stolikowych i płatności QR/NFC.",
+        "effect": "Pilotaż w ponad 10 lokalach gastronomicznych."
+      }
+    ],
+    "linkLabel": "Zobacz opis wdrożenia",
+    "problemLabel": "Problem",
+    "solutionLabel": "Rozwiązanie",
+    "effectLabel": "Efekt"
+  },
+  "faq": {
+    "title": "Najczęstsze pytania o budowę aplikacji",
+    "items": [
+      {
+        "question": "Czy mogę zacząć bez gotowej specyfikacji lub projektu w Figmie?",
+        "answer": "Tak. Zaczynam od Blueprintu: warsztatu, projektu architektury i makiet kluczowych ekranów. Ten etap kosztuje 4 500 zł netto i w całości odliczam go od późniejszego wdrożenia w ciągu 30 dni."
+      },
+      {
+        "question": "Kto jest właścicielem kodu, repozytorium i konta chmurowego?",
+        "answer": "Repozytorium, bazę danych i konta chmurowe zakładam na Twoją firmę od pierwszego dnia. Pracuję na nadanym dostępie, a Ty zachowujesz pełną kontrolę nad kodem i infrastrukturą."
+      },
+      {
+        "question": "Co się dzieje, gdy zmieniają się priorytety w trakcie budowy?",
+        "answer": "Każdy tydzień kończę pokazem działającej wersji i krótką rozmową o priorytetach. Zadania o podobnej pracochłonności zamieniamy miejscami, a większe zmiany wyceniam osobno przed włączeniem do prac."
+      },
+      {
+        "question": "Ile wynosi miesięczny koszt utrzymania aplikacji?",
+        "answer": "Dla aplikacji B2B to zwykle 80–350 zł miesięcznie za chmurę i bazę danych — zależnie od ruchu, wykorzystania modeli AI i wymaganego monitoringu. Osobno podaję koszt opieki SLA, jeśli zdecydujesz się na stałe wsparcie."
+      },
+      {
+        "question": "Czy będę mógł przejąć projekt i rozwijać go wewnętrznie?",
+        "answer": "Tak. Kod, dokumentację i infrastrukturę przygotowuję tak, aby łatwo je przekazać. Możesz rozwijać system z własnym zespołem albo wrócić do mnie po kolejne etapy."
+      },
+      {
+        "question": "Co obejmuje 30 dni gwarancji po wdrożeniu?",
+        "answer": "Przez 30 dni bezpłatnie usuwam błędy w zakresie, który został wdrożony. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu — te wyceniam osobno."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "NASTĘPNY KROK",
+    "title": "Sprawdź zakres i widełki swojej aplikacji",
+    "actions": [
+      {
+        "eyebrow": "01 / KONFIGURATOR",
+        "title": "Określ zakres i sprawdź orientacyjną wycenę",
+        "description": "Wybierz skalę, integracje i hosting. Od razu zobaczysz widełki cenowe, czas realizacji i koszt utrzymania (OPEX).",
+        "ctaLabel": "Otwórz konfigurator →",
+        "target": "configurator"
+      },
+      {
+        "eyebrow": "02 / BEZPIECZNY START",
+        "title": "Zacznij od samego Blueprintu",
+        "description": "4 500 zł netto za projekt architektury i makiety — kwotę w całości odliczam od budowy w ciągu 30 dni.",
+        "ctaLabel": "Wybierz Blueprint →",
+        "target": "safeStart"
+      },
+      {
+        "eyebrow": "03 / ROZMOWA 1:1",
+        "title": "Omów projekt na 20-minutowej rozmowie",
+        "description": "Sprawdzimy wykonalność, ryzyka i najkrótszą drogę do pierwszej działającej wersji.",
+        "ctaLabel": "Wybierz termin w kalendarzu ↗",
+        "target": "calendar"
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Przewodniki przed startem budowy MVP",
+    "lead": "Konkretne materiały o przygotowaniu zakresu, doborze technologii i wyborze wykonawcy. Pomogą uniknąć kosztownych błędów przed napisaniem pierwszej linii kodu.",
+    "linkLabel": "Czytaj przewodnik",
+    "items": [
+      {
+        "articleId": "15-08-11-2025",
+        "title": "Pierwsze 3 kroki, zanim wydasz 100 000 zł na aplikację",
+        "description": "Sprawdź, jak przeprowadzić analizę założeń i przygotować projekt produktu przed wyborem wykonawcy. Poznasz sposób na uporządkowanie wymagań, zanim rozpocznie się pisanie kodu."
+      },
+      {
+        "articleId": "3-01-08-2025",
+        "title": "MVP SaaS w 6 tygodni: proces, technologie i plan prac",
+        "description": "Opis sprawdzonego procesu, doboru technologii i harmonogramu pozwalającego zbudować MVP SaaS w 6 tygodni. Zobacz, jak dowieźć pierwszą wersję produktu i nie zaciągnąć zbędnego długu technicznego."
+      },
+      {
+        "articleId": "4-05-08-2025",
+        "title": "Freelancer, software house czy agencja? Jak wybrać partnera IT",
+        "description": "Zestaw kryteriów wyboru partnera IT oraz ryzyk, które warto zweryfikować przed podpisaniem umowy. Zawiera listę pytań do zadania wykonawcy przed zleceniem MVP lub refaktoryzacji."
+      }
+    ]
+  }
+}

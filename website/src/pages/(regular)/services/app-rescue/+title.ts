@@ -1,9 +1,9 @@
 import { type PageContext } from "vike/types";
 
-import i18next from "../../../i18n/config";
+import i18next from "../../../../i18n/config";
 
 export default (pageContext: PageContext) =>
   i18next.t(
-    "forFounders:description",
+    "serviceRescue:title",
     { lng: pageContext.locale },
   );

@@ -158,10 +158,22 @@ const trackEvent = (
   });
 };
 
+const trackBookCallClick = (placement: string): void => {
+  if (!isGtmLoaded()) {
+    return;
+  }
+
+  trackEvent(
+    "book_call_click",
+    { placement },
+  );
+};
+
 export {
   clearTrackingCookies,
   isGtmLoaded,
   loadGoogleTagManager,
+  trackBookCallClick,
   trackEvent,
   updateGtagConsent,
 };

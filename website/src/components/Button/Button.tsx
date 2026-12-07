@@ -29,7 +29,7 @@ const buttonVariants = cva(
   {
     compoundVariants: [
       {
-        class: "h-9 px-3.5 text-xs",
+        class: "min-h-9 px-3.5 py-1.5 text-center text-xs",
         size: "sm",
         variant: [
           "cta-cockpit-secondary",
@@ -38,7 +38,7 @@ const buttonVariants = cva(
         ],
       },
       {
-        class: "h-11 px-5 text-sm",
+        class: "min-h-11 px-5 py-2 text-center text-sm",
         size: "md",
         variant: [
           "cta-cockpit-secondary",
@@ -47,7 +47,7 @@ const buttonVariants = cva(
         ],
       },
       {
-        class: "h-12 px-6 text-sm",
+        class: "min-h-12 px-6 py-2.5 text-center text-sm",
         size: "lg",
         variant: [
           "cta-cockpit-secondary",

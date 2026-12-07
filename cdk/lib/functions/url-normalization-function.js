@@ -2,6 +2,8 @@
 // Legacy -> canonical 301 entries. Activate an entry only in the change that
 // ships its replacement route and deletes the legacy route.
 var REDIRECT_MAP = {
+  "/dla-cto": "/uslugi/audyt-aplikacji-i-kosztow",
+  "/dla-foundera": "/uslugi/budowa-aplikacji-mvp",
   "/proces": "/oferta",
 };
 

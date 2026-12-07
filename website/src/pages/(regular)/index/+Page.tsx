@@ -1,33 +1,272 @@
 import {
-  AvatarImage,
-  Callout,
-  Card,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Badge,
+  CockpitPanel,
   Content,
   CtaGroup,
-  Grid,
+  H1,
+  H2,
+  H3,
+  H4,
+  HeroCockpitCard,
+  LedgerCard,
   Link,
+  MonoLabel,
+  PrimaryParagraph,
+  SecondaryParagraph,
   Section,
-  SectionHint,
-  Separator,
-  Status,
-  TextBox,
+  VerifiedRecommendationsStrip,
   VideoTeaser,
 } from "@components";
-import { LargeBlock, MediumBlock, SmallBlock } from "@components/Block";
-import {
-  BlogCard,
-  CtaCard,
-  FeatureCard,
-  NumbersCard,
-  PackageCard,
-  ProjectCard,
-  StatusCard,
-} from "@components/Card";
-import { H1, H2, H3, H4 } from "@components/Header";
-import { PrimaryParagraph } from "@components/Paragraph";
-import { type JSX, useMemo } from "react";
+import { Tabs } from "@components/Tabs/Tabs";
+import { TabsContent } from "@components/Tabs/TabsContent";
+import { TabsList } from "@components/Tabs/TabsList";
+import { TabsTrigger } from "@components/Tabs/TabsTrigger";
+import { ChevronDown } from "lucide-react";
+import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
+
+import {
+  getServicePublicPath,
+  type ServiceDefinition,
+  type ServiceId,
+  servicesCatalog,
+} from "../../../constants/servicesCatalog";
+import { trackBookCallClick } from "../../../utils/gtmUtils";
+
+interface CaseItem {
+  category: string
+  effect: string
+  problem: string
+  role: string
+  solution: string
+  title: string
+}
+
+interface CasesContent {
+  effectLabel: string
+  industries: string[]
+  industriesTitle: string
+  items: CaseItem[]
+  lead: string
+  linkLabel: string
+  portfolioLabel: string
+  problemLabel: string
+  solutionLabel: string
+  title: string
+}
+
+interface ClosingContent {
+  actions: {
+    ctaLabel: string
+    description: string
+    eyebrow: string
+    target: "calendar" | "configurator" | "contact"
+    title: string
+  }[]
+  eyebrow: string
+  title: string
+}
+
+interface DirectContent {
+  comparisonLinkLabel: string
+  guarantees: { description: string, title: string }[]
+  lead: string
+  recommendations: React.ComponentProps<typeof VerifiedRecommendationsStrip> & {
+    linkedinLabel: string
+  }
+  title: string
+  videoDescription: string
+  videoLinkLabel: string
+  videoTitle: string
+}
+
+interface FaqContent {
+  items: { answer: string, question: string }[]
+  title: string
+}
+
+interface GuidesContent {
+  allLabel: string
+  items: { description: string, title: string }[]
+  lead: string
+  linkLabel: string
+  title: string
+}
+
+interface HeroContent {
+  cockpit: React.ComponentProps<typeof HeroCockpitCard>["copy"]
+  kicker: string
+  lead: string
+  metrics: { label: string, value: string }[]
+  primaryCta: { description: string, label: string }
+  secondaryCta: { description: string, label: string }
+  title: string
+}
+
+interface HomeContent {
+  cases: CasesContent
+  closing: ClosingContent
+  direct: DirectContent
+  faq: FaqContent
+  guides: GuidesContent
+  hero: HeroContent
+  pillars: PillarContent
+}
+
+interface PillarContent {
+  configureLabel: string
+  detailsLabel: string
+  lead: string
+  tabs: { id: string, label: string }[]
+  title: string
+}
+
+const PILLAR_FILTERS: Record<string, ServiceId[]> = {
+  ai: ["ai", "advisory"],
+  all: servicesCatalog.map(service => service.id),
+  build: ["mvp", "ai"],
+  cost: ["audit", "advisory"],
+  rescue: ["rescue", "audit"],
+};
+
+const CASE_PATHS: Record<string, string> = {
+  "apetit.io": "/projekty#apetitio",
+  "mileszko.pl": "/projekty",
+  "Quick Quote": "/projekty",
+  "Retrivis": "/projekty#retrivis",
+};
+
+const GUIDE_ARTICLE_IDS = [
+  "15-08-11-2025",
+  "9-06-09-2025",
+  "5-11-08-2025",
+] as const;
+
+const getClosingHref = (
+  target: ClosingContent["actions"][number]["target"],
+  calendar: string,
+): string => {
+  if (target === "configurator") {
+    return "/wycena";
+  }
+
+  if (target === "contact") {
+    return "/kontakt";
+  }
+
+  return calendar;
+};
+
+const SectionIntro = ({
+  lead,
+  title,
+}: {
+  lead?: string
+  title: string
+}) => (
+  <div className="flex max-w-3xl flex-col gap-3">
+    <H2>{title}</H2>
+    {
+      lead && (
+        <PrimaryParagraph className="text-ink-secondary">
+          {lead}
+        </PrimaryParagraph>
+      )
+    }
+  </div>
+);
+
+const getFilteredServices = (filterId: string): ServiceDefinition[] => {
+  const ids = PILLAR_FILTERS[filterId] ?? PILLAR_FILTERS.all;
+
+  return servicesCatalog.filter(service => ids.includes(service.id));
+};
+
+const PillarCard = ({
+  accreditedLabel,
+  configureLabel,
+  detailsLabel,
+  floorLabel,
+  safeStartLabel,
+  service,
+}: {
+  accreditedLabel: string
+  configureLabel: string
+  detailsLabel: string
+  floorLabel: string
+  safeStartLabel: string
+  service: ServiceDefinition
+}) => (
+  <LedgerCard
+    className="h-full"
+    meta={`${service.module} // ${service.primaryTimeline}`}
+  >
+    <div className="flex h-full flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <H3 className="text-h4">{service.name}</H3>
+        <SecondaryParagraph>{service.description}</SecondaryParagraph>
+      </div>
+
+      <div className="
+        mt-auto flex flex-col gap-3 border-t
+        border-dashed border-border pt-4
+      "
+      >
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-xs text-ink-muted">{floorLabel}</span>
+          <span className="
+            text-right font-mono text-xs font-semibold whitespace-nowrap
+            text-ink
+          "
+          >
+            {service.priceFromLabel}
+          </span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="text-xs text-ink-muted">{safeStartLabel}</span>
+          <span className="text-sm text-ink">
+            {service.entryTier.name}
+            {" — "}
+            <span className="font-mono text-xs whitespace-nowrap text-ink-secondary">
+              {service.entryTier.priceLabel}
+            </span>
+          </span>
+          {
+            service.entryTier.creditedOnProceed && (
+              <Badge
+                className="mt-1"
+                tone="signal"
+              >
+                {accreditedLabel}
+              </Badge>
+            )
+          }
+        </div>
+        <div className="flex flex-wrap gap-4">
+          <Link
+            href={getServicePublicPath(service)}
+            variant="cta-link"
+          >
+            {detailsLabel}
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            href={`/wycena?t=${service.id}`}
+            variant="cta-link"
+          >
+            {configureLabel}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  </LedgerCard>
+);
 
 const Page = (): JSX.Element => {
   const { locale } = usePageContext();
@@ -35,541 +274,477 @@ const Page = (): JSX.Element => {
     undefined,
     { lng: locale },
   );
-
-  const articles = useMemo(
-    () => {
-      return Object.values(t(
-        "articles:articles",
-        { returnObjects: true },
-      ) as Record<string, { article:
-        {
-          category: string
-          date: string
-          description: string
-          link: string
-          linkLabel: string
-          readingTime: string
-          title: string
-        } }>)
-        .map(article => article.article)
-        .sort((a, b) => new Date(a.date)
-          .getTime() - new Date(b.date)
-          .getTime())
-        .reverse()
-        .slice(
-          0,
-          3,
-        );
-    },
-    [t],
-  );
+  const { cases, closing, direct, faq, guides, hero, pillars } = t(
+    "home:sections",
+    { returnObjects: true },
+  ) as HomeContent;
 
   return (
     <Content>
-      <Section>
-        <MediumBlock
-          className={
-            `
-              items-start justify-between
-              md:flex-row
-            `
-          }
+      <Section density="hero">
+        <div className="
+          grid w-full gap-8
+          lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start
+        "
         >
-          <LargeBlock>
-            <Status>{t("home:sections.hero.badge")}</Status>
+          <div className="flex min-w-0 flex-col gap-5">
+            <p className="
+              w-fit rounded-sm border border-border bg-surface
+              px-3 py-1.5 font-mono text-xs font-semibold
+              tracking-wider text-ink-secondary uppercase
+            "
+            >
+              [
+              {" "}
+              {hero.kicker}
+              {" "}
+              ]
+            </p>
+            <H1>{hero.title}</H1>
+            <PrimaryParagraph className="max-w-2xl text-ink-secondary">
+              {hero.lead}
+            </PrimaryParagraph>
+            <CtaGroup
+              className="xl:flex-nowrap"
+              links={
+                [
+                  {
+                    description: hero.primaryCta.description,
+                    href: "/wycena",
+                    label: hero.primaryCta.label,
+                    variant: "primary",
+                  },
+                  {
+                    description: hero.secondaryCta.description,
+                    external: true,
+                    href: t("paths:calendar"),
+                    label: hero.secondaryCta.label,
+                    variant: "secondary",
+                  },
+                ]
+              }
+              size="md"
+            />
+            <dl className="
+              grid grid-cols-2 gap-3 border-t border-border
+              pt-5
+              sm:grid-cols-4
+            "
+            >
+              {
+                hero.metrics.map(metric => (
+                  <div key={metric.label}>
+                    <dt className="font-mono text-h4 font-semibold text-brand">
+                      {metric.value}
+                    </dt>
+                    <dd className="mt-1 text-xs leading-5 text-ink-muted">
+                      {metric.label}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
 
-            <MediumBlock>
-              <H1>{t("home:sections.hero.title")}</H1>
+          <HeroCockpitCard copy={hero.cockpit} />
+        </div>
+      </Section>
 
-              <H2 className="relative text-neutral-600">
-                {t("home:sections.hero.subtitle")}
-              </H2>
-
-              <Callout>{t("home:sections.hero.callout")}</Callout>
-
-              <CtaGroup
-                links={
-                  [
-                    {
-                      description: t("home:sections.hero.cta.0.description"),
-                      external: true,
-                      href: t("paths:calendar"),
-                      label: t("home:sections.hero.cta.0.title"),
-                      variant: "primary",
-                    },
-                    {
-                      description: t("home:sections.hero.cta.1.description"),
-                      href: t("paths:offer"),
-                      label: t("home:sections.hero.cta.1.title"),
-                      variant: "secondary",
-                    },
-                  ]
-                }
-              />
-            </MediumBlock>
-
-            <SmallBlock>
-              <H3>{t("home:sections.hero.bio.title")}</H3>
-              <H4>{t("home:sections.hero.bio.subtitle")}</H4>
-              <PrimaryParagraph>
-                {t("home:sections.hero.bio.description")}
-              </PrimaryParagraph>
-            </SmallBlock>
-          </LargeBlock>
-
-          <AvatarImage
-            alt={t("home:sections.hero.avatarAlt")}
-            src="/avatar.webp"
+      <Section
+        density="compact"
+        id="uslugi"
+        surface="alt"
+      >
+        <div className="flex w-full flex-col gap-6">
+          <SectionIntro
+            lead={pillars.lead}
+            title={pillars.title}
           />
-        </MediumBlock>
+          <Tabs defaultValue="all">
+            <TabsList
+              aria-label={pillars.title}
+              variant="pills"
+            >
+              {
+                pillars.tabs.map(tab => (
+                  <TabsTrigger
+                    key={tab.id}
+                    value={tab.id}
+                    variant="pills"
+                  >
+                    {tab.label}
+                  </TabsTrigger>
+                ))
+              }
+            </TabsList>
+            {
+              pillars.tabs.map((tab) => {
+                const filteredServices = getFilteredServices(tab.id);
 
-        <Card>
-          <MediumBlock>
-            <H3>{t("home:sections.hero.howIWork.title")}</H3>
+                return (
+                  <TabsContent
+                    className="mt-6 outline-none"
+                    key={tab.id}
+                    value={tab.id}
+                  >
+                    <div className={
+                      `
+                        grid gap-4
+                        md:grid-cols-2
+                        ${filteredServices.length === 2 ? "" : "xl:grid-cols-3"}
+                      `
+                    }
+                    >
+                      {
+                        filteredServices.map(service => (
+                          <PillarCard
+                            accreditedLabel={hero.cockpit.creditedLabel}
+                            configureLabel={pillars.configureLabel}
+                            detailsLabel={pillars.detailsLabel}
+                            floorLabel={hero.cockpit.floorLabel}
+                            key={service.id}
+                            safeStartLabel={hero.cockpit.safeStartLabel}
+                            service={service}
+                          />
+                        ))
+                      }
+                    </div>
+                  </TabsContent>
+                );
+              })
+            }
+          </Tabs>
+        </div>
+      </Section>
 
-            <VideoTeaser />
+      <Section density="compact">
+        <div className="flex w-full flex-col gap-6">
+          <SectionIntro
+            lead={cases.lead}
+            title={cases.title}
+          />
+          <div className="
+            grid gap-4
+            md:grid-cols-2
+          "
+          >
+            {
+              cases.items.map(item => (
+                <LedgerCard
+                  className="h-full"
+                  key={item.title}
+                  meta={`${item.category} // ${item.role}`}
+                >
+                  <div className="flex h-full flex-col gap-4">
+                    <H3 className="text-h4">{item.title}</H3>
+                    <div className="flex flex-col gap-3">
+                      {
+                        [
+                          [cases.problemLabel, item.problem],
+                          [cases.solutionLabel, item.solution],
+                          [cases.effectLabel, item.effect],
+                        ].map(([label, value]) => (
+                          <div key={label}>
+                            <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                              {label}
+                            </p>
+                            <p className="mt-1 text-sm leading-6 text-ink-secondary">
+                              {value}
+                            </p>
+                          </div>
+                        ))
+                      }
+                    </div>
+                    <Link
+                      className="mt-auto w-fit"
+                      href={CASE_PATHS[item.title] ?? "/projekty"}
+                      variant="cta-link"
+                    >
+                      {cases.linkLabel}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </LedgerCard>
+              ))
+            }
+          </div>
 
+          <div className="
+            flex flex-col gap-4 border-t border-border
+            pt-5
+            lg:flex-row lg:items-end lg:justify-between
+          "
+          >
+            <div className="flex flex-col gap-2">
+              <p className="
+                font-mono text-xs font-semibold tracking-wider text-ink
+                uppercase
+              "
+              >
+                {cases.industriesTitle}
+              </p>
+              <ul className="
+                flex flex-wrap gap-x-4 gap-y-1 text-sm
+                text-ink-secondary
+              "
+              >
+                {
+                  cases.industries.map(industry => (
+                    <li key={industry}>{industry}</li>
+                  ))
+                }
+              </ul>
+            </div>
             <Link
-              href="/intro.mp4"
+              className="w-fit"
+              href="/projekty"
               variant="cta-link"
             >
-              {t("home:sections.hero.howIWork.linkTitle")}
+              {cases.portfolioLabel}
+              <span aria-hidden="true">→</span>
             </Link>
-          </MediumBlock>
-        </Card>
-
-        <SectionHint>
-          {t("home:sections.hero.hint.title")}
-        </SectionHint>
-
-        <Separator />
+          </div>
+        </div>
       </Section>
 
-      <Section>
-        <MediumBlock>
-          <H2>{t("home:sections.numbers.title")}</H2>
-
-          <Grid columns={2}>
-            {
-              (
-                t(
-                  "home:sections.numbers.numbers",
-                  { returnObjects: true },
-                ) as {
-                  number: string
-                  subtitle: string
-                  title: string
-                }[]
-              ).map(number => (
-                <NumbersCard
-                  key={number.number}
-                  number={number.number}
-                  subtitle={number.subtitle}
-                  title={number.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <MediumBlock>
-          <SmallBlock>
-            <H3>{t("home:sections.numbers.industries.title")}</H3>
-
-            <PrimaryParagraph>
-              {t("home:sections.numbers.industries.description")}
-            </PrimaryParagraph>
-          </SmallBlock>
-
-          <Grid columns={1}>
-            {
-              (
-                t(
-                  "home:sections.numbers.industries.industries",
-                  { returnObjects: true },
-                ) as {
-                  icon: string
-                  subtitle: string
-                  title: string
-                }[]
-              ).map(industry => (
-                <TextBox
-                  icon={industry.icon}
-                  key={industry.title}
-                  subtitle={industry.subtitle}
-                  title={industry.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <CtaCard
-          description={t("home:sections.numbers.cta.description")}
-          links={
-            [
-              {
-                description: t("home:sections.numbers.cta.link.description"),
-                href: t("paths:projects"),
-                label: t("home:sections.numbers.cta.link.title"),
-                variant: "secondary",
-              },
-            ]
-          }
-          title={t("home:sections.numbers.cta.title")}
-          variant="secondary"
-        />
-
-        <MediumBlock>
-          <H3>{t("home:sections.numbers.now.title")}</H3>
-
-          <Grid columns={1}>
-            {
-              (
-                t(
-                  "home:sections.numbers.now.statuses",
-                  { returnObjects: true },
-                ) as {
-                  description: string
-                  icon: string
-                  title: string
-                }[]
-              ).map(status => (
-                <StatusCard
-                  description={status.description}
-                  icon={status.icon}
-                  key={status.title}
-                  title={status.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("home:sections.projects.title")}</H2>
-
-          <PrimaryParagraph>
-            {t("home:sections.projects.description")}
-          </PrimaryParagraph>
-
-          <Grid columns={2}>
-            {
-              (
-                t(
-                  "home:sections.projects.projects",
-                  { returnObjects: true },
-                ) as {
-                  category: string
-                  link: string
-                  linkLabel: string
-                  subtitle: string
-                  title: string
-                }[]
-              ).map(project => (
-                <ProjectCard
-                  category={project.category}
-                  key={project.title}
-                  link={project.link}
-                  linkLabel={project.linkLabel}
-                  subtitle={project.subtitle}
-                  title={project.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <CtaCard
-          description={t("home:sections.projects.cta.description")}
-          links={
-            [
-              {
-                description: t("home:sections.projects.cta.link.description"),
-                href: t("paths:projects"),
-                label: t("home:sections.projects.cta.link.title"),
-                variant: "secondary",
-              },
-            ]
-          }
-          title={t("home:sections.projects.cta.title")}
-          variant="secondary"
-        />
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("home:sections.packages.title")}</H2>
-
-          <Callout>{t("home:sections.packages.description")}</Callout>
-        </MediumBlock>
-
-        <MediumBlock>
-          <H3>{t("home:sections.packages.packages.title")}</H3>
-
-          <Grid columns={3}>
-            {
-              (
-                t(
-                  "home:sections.packages.packages.packages",
-                  { returnObjects: true },
-                ) as {
-                  description: string
-                  link: string
-                  linkLabel: string
-                  price: string
-                  tag: string
-                  title: string
-                }[]
-              ).map(pkg => (
-                <PackageCard
-                  description={pkg.description}
-                  key={pkg.title}
-                  link={pkg.link}
-                  linkLabel={pkg.linkLabel}
-                  price={pkg.price}
-                  tag={pkg.tag}
-                  title={pkg.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <CtaCard
-          description={t("home:sections.packages.cta.description")}
-          links={
-            [
-              {
-                description: t("home:sections.packages.cta.links.0.description"),
-                external: true,
-                href: t("paths:calendar"),
-                label: t("home:sections.packages.cta.links.0.title"),
-                variant: "primary",
-              },
-              {
-                description: t("home:sections.packages.cta.links.1.description"),
-                href: t("paths:offer"),
-                label: t("home:sections.packages.cta.links.1.title"),
-                variant: "secondary",
-              },
-            ]
-          }
-          title={t("home:sections.packages.cta.title")}
-          variant="secondary"
-        />
-
-        <SectionHint>
-          {t("home:sections.packages.hint.title")}
-          {" "}
-          <Link
-            className={
-              `
-                inline-block
-                md:text-base
-              `
-            }
-            href={t("paths:offerProcess")}
-            variant="cta-link"
+      <Section
+        density="compact"
+        surface="alt"
+      >
+        <div className="flex w-full flex-col gap-6">
+          <SectionIntro
+            lead={direct.lead}
+            title={direct.title}
+          />
+          <div className="
+            grid gap-4
+            lg:grid-cols-2
+          "
           >
-            {t("home:sections.packages.hint.link1Title")}
-          </Link>
-          {" "}
-          {t("home:sections.packages.hint.or")}
-          {" "}
-          <Link
-            className={
-              `
-                inline-block
-                md:text-base
-              `
-            }
-            href={t("paths:stack")}
-            variant="cta-link"
-          >
-            {t("home:sections.packages.hint.link2Title")}
-          </Link>
-        </SectionHint>
+            <LedgerCard>
+              <div className="flex h-full flex-col gap-4">
+                {
+                  direct.guarantees.map((guarantee, index) => (
+                    <div
+                      className="
+                        flex gap-3 border-b border-border pb-4
+                        last:border-b-0 last:pb-0
+                      "
+                      key={guarantee.title}
+                    >
+                      <span className="font-mono text-xs text-brand">
+                        {
+                          String(index + 1)
+                            .padStart(2, "0")
+                        }
+                      </span>
+                      <div>
+                        <H4>{guarantee.title}</H4>
+                        <SecondaryParagraph className="mt-1">
+                          {guarantee.description}
+                        </SecondaryParagraph>
+                      </div>
+                    </div>
+                  ))
+                }
+                <Link
+                  className="mt-auto w-fit"
+                  href="/oferta#porownanie"
+                  variant="cta-link"
+                >
+                  {direct.comparisonLinkLabel}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </LedgerCard>
 
-        <Separator />
-      </Section>
+            <LedgerCard>
+              <div className="flex h-full flex-col gap-4">
+                <H3 className="text-h4">{direct.videoTitle}</H3>
+                <SecondaryParagraph>
+                  {direct.videoDescription}
+                </SecondaryParagraph>
+                <div className="mt-2 overflow-hidden rounded-sm border border-border">
+                  <VideoTeaser className="aspect-video" />
+                </div>
+                <Link
+                  className="mt-auto w-fit"
+                  href={t("paths:aboutMe")}
+                  variant="cta-link"
+                >
+                  {direct.videoLinkLabel}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </LedgerCard>
+          </div>
 
-      <Section>
-        <MediumBlock>
-          <H2>{t("home:sections.aboutMe.title")}</H2>
-
-          <Callout>{t("home:sections.aboutMe.description")}</Callout>
-        </MediumBlock>
-
-        <MediumBlock>
-          <H3>{t("home:sections.aboutMe.personas.title")}</H3>
-
-          <Grid columns={1}>
-            {
-              (
-                t(
-                  "home:sections.aboutMe.personas.personas",
-                  { returnObjects: true },
-                ) as {
-                  icon: string
-                  link: string
-                  linkLabel: string
-                  subtitle: string
-                  title: string
-                }[]
-              ).map(persona => (
-                <TextBox
-                  icon={persona.icon}
-                  key={persona.title}
-                  link={persona.link}
-                  linkLabel={persona.linkLabel}
-                  subtitle={persona.subtitle}
-                  title={persona.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <MediumBlock>
-          <H3>{t("home:sections.aboutMe.howIWork.title")}</H3>
-
-          <Grid columns={2}>
-            {
-              (
-                t(
-                  "home:sections.aboutMe.howIWork.process",
-                  { returnObjects: true },
-                ) as {
-                  description: string
-                  icon: string
-                  number: string
-                  title: string
-                }[]
-              ).map(process => (
-                <FeatureCard
-                  description={process.description}
-                  icon={process.icon}
-                  key={process.title}
-                  number={process.number}
-                  title={process.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <SectionHint>
-          {t("home:sections.aboutMe.hint.title")}
-          {" "}
-          <Link
-            className={
-              `
-                inline-block
-                md:text-base
-              `
-            }
-            href={t("paths:aboutMe")}
-            variant="cta-link"
-          >
-            {t("home:sections.aboutMe.hint.linkTitle")}
-          </Link>
-        </SectionHint>
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("home:sections.blog.title")}</H2>
-
-          <Grid columns={1}>
-            {
-              articles.map(post => (
-                <BlogCard
-                  category={post.category}
-                  date={post.date}
-                  description={post.description}
-                  key={post.title}
-                  link={post.link}
-                  linkLabel={post.linkLabel}
-                  readingTime={post.readingTime}
-                  title={post.title}
-                />
-              ))
-            }
-          </Grid>
-        </MediumBlock>
-
-        <CtaCard
-          description={t("home:sections.blog.cta.description")}
-          links={
-            [
-              {
-                description: t("home:sections.blog.cta.links.0.description"),
-                href: t("paths:blog"),
-                label: t("home:sections.blog.cta.links.0.title"),
-                variant: "secondary",
-              },
-            ]
-          }
-          title={t("home:sections.blog.cta.title")}
-          variant="secondary"
-        />
-
-        <Separator />
-      </Section>
-
-      <Section>
-        <MediumBlock>
-          <H2>{t("home:sections.contact.title")}</H2>
-
-          <Callout>{t("home:sections.contact.callout")}</Callout>
-        </MediumBlock>
-
-        <Grid columns={2}>
-          <CtaCard
-            description={t("home:sections.contact.cta.0.description")}
-            icon={t("home:sections.contact.cta.0.icon")}
+          <VerifiedRecommendationsStrip
+            badges={direct.recommendations.badges}
+            heading={direct.recommendations.heading}
+            items={direct.recommendations.items}
             links={
               [
                 {
-                  description: t("home:sections.contact.cta.0.info"),
                   external: true,
-                  href: t("paths:calendar"),
-                  label: t("home:sections.contact.cta.0.linkTitle"),
-                  variant: "primary",
+                  href: t("paths:linkedin"),
+                  label: direct.recommendations.linkedinLabel,
                 },
               ]
             }
-            title={t("home:sections.contact.cta.0.title")}
-            variant="primary"
+            verifiedLabel={direct.recommendations.verifiedLabel}
           />
-          <CtaCard
-            description={t("home:sections.contact.cta.1.description")}
-            icon={t("home:sections.contact.cta.1.icon")}
-            links={
-              [
-                {
-                  description: t("home:sections.contact.cta.1.info"),
-                  href: t("paths:contactForm"),
-                  label: t("home:sections.contact.cta.1.linkTitle"),
-                  variant: "secondary",
-                },
-              ]
-            }
-            title={t("home:sections.contact.cta.1.title")}
-            variant="primary"
-          />
-        </Grid>
+        </div>
       </Section>
 
+      <Section density="compact">
+        <div className="flex w-full flex-col gap-6">
+          <SectionIntro
+            lead={guides.lead}
+            title={guides.title}
+          />
+          <div className="
+            grid gap-4
+            md:grid-cols-3
+          "
+          >
+            {
+              guides.items.map((guide, index) => (
+                <LedgerCard
+                  className="h-full"
+                  key={guide.title}
+                >
+                  <div className="flex h-full flex-col gap-2">
+                    <H4>{guide.title}</H4>
+                    <SecondaryParagraph>
+                      {guide.description}
+                    </SecondaryParagraph>
+                    <Link
+                      className="mt-auto w-fit"
+                      href={t(`paths:articles.${GUIDE_ARTICLE_IDS[index]}`)}
+                      variant="cta-link"
+                    >
+                      {guides.linkLabel}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </LedgerCard>
+              ))
+            }
+          </div>
+          <Link
+            className="w-fit"
+            href="/blog"
+            variant="cta-link"
+          >
+            {guides.allLabel}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </Section>
+
+      <Section
+        density="compact"
+        id="faq"
+        surface="alt"
+      >
+        <div className="flex w-full flex-col gap-6">
+          <H2>{faq.title}</H2>
+          <Accordion>
+            {
+              faq.items.map((item, index) => (
+                <AccordionItem
+                  className="border-b border-border"
+                  key={item.question}
+                  value={`home-faq-${index}`}
+                >
+                  <AccordionTrigger className="
+                    group flex w-full items-center justify-between
+                    gap-4 py-4 text-left font-heading text-h4
+                    font-semibold text-ink transition-colors
+                    hover:text-brand
+                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+                  "
+                  >
+                    <span>{item.question}</span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="
+                        size-4 shrink-0 text-ink-muted transition-transform
+                        group-data-[state=open]:rotate-180
+                      "
+                      strokeWidth={2}
+                    />
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4 text-sm leading-6 text-ink-secondary">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))
+            }
+          </Accordion>
+        </div>
+      </Section>
+
+      <Section density="compact">
+        <CockpitPanel tab={closing.eyebrow}>
+          <H2 className="max-w-3xl text-cockpit-ink">{closing.title}</H2>
+          <div className="
+            mt-6 grid gap-4
+            lg:grid-cols-3
+          "
+          >
+            {
+              closing.actions.map((action) => {
+                const href = getClosingHref(
+                  action.target,
+                  t("paths:calendar"),
+                );
+                const isExternal = action.target === "calendar";
+
+                return (
+                  <div
+                    className="
+                      flex h-full flex-col gap-3 rounded-sm
+                      border border-cockpit-border bg-cockpit-card p-5
+                    "
+                    key={action.eyebrow}
+                  >
+                    <MonoLabel className="text-brand-bright">
+                      {action.eyebrow}
+                    </MonoLabel>
+                    <H3 className="text-cockpit-ink">{action.title}</H3>
+                    <p className="text-sm leading-6 text-cockpit-muted">
+                      {action.description}
+                    </p>
+                    <Link
+                      className="mt-auto w-full"
+                      href={href}
+                      onClick={
+                        isExternal ?
+                          () => {
+                            trackBookCallClick("home-closing");
+                          } :
+                          undefined
+                      }
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      size="sm"
+                      target={isExternal ? "_blank" : undefined}
+                      variant={
+                        action.target === "configurator" ?
+                          "cta-primary" :
+                          "cta-cockpit-secondary"
+                      }
+                    >
+                      {action.ctaLabel}
+                    </Link>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </CockpitPanel>
+      </Section>
     </Content>
   );
 };

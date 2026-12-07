@@ -1,0 +1,232 @@
+{
+  "title": "Dokończenie Aplikacji po AI i Przejęcie Projektu IT | Amadeusz Mileszko",
+  "description": "Utknąłeś na „ścianie produkcyjnej” z prototypem z Lovable, Bolt, Cursor lub kodem po wykonawcy? Diagnoza w 48 h (2 500 zł) i bezpieczne wdrożenie.",
+  "hero": {
+    "kicker": "MOD. 03 // RATUNEK PO AI I PRZEJĘCIE PROJEKTU",
+    "title": "Dokończenie aplikacji po AI, przejęcie porzuconego kodu i bezpieczne wyjście na produkcję",
+    "lead": "Prototyp zbudowany w Lovable, Bolt lub Cursor pozwala szybko sprawdzić pomysł i oszczędza tygodnie pracy. Ostatnie 20% przed prawdziwymi klientami oraz płatnościami wymaga jednak solidnego zabezpieczenia danych, logowania i infrastruktury. Wchodzę w istniejący kod bez oceniania wcześniejszych decyzji, naprawiam krytyczne ścieżki i doprowadzam aplikację do bezpiecznej produkcji.",
+    "primaryCta": {
+      "label": "Wyceń naprawę i dokończenie →",
+      "description": "Wskaż pochodzenie kodu oraz blokady, a zobaczysz orientacyjny budżet i czas naprawy."
+    },
+    "secondaryCta": {
+      "label": "Umów bezpłatną rozmowę (20 min)",
+      "description": "Sprawdzę stan Twojego projektu i wskażę najkrótszą drogę do bezpiecznego wdrożenia."
+    },
+    "ledgerTitle": "Widełki startowe",
+    "ledgerRows": [
+      {
+        "label": "Diagnoza repozytorium 48 h",
+        "value": "2 500 zł netto",
+        "badge": "100% odliczane"
+      },
+      {
+        "label": "Pakiet uszczelnienia i wdrożenia po AI",
+        "value": "od 6 500 zł netto",
+        "badge": "1–2 tyg."
+      },
+      {
+        "label": "Przejęcie po freelancerze / software house",
+        "value": "od 10 000 zł netto"
+      },
+      {
+        "label": "Modernizacja legacy",
+        "value": "wycena etapowa"
+      }
+    ],
+    "ledgerFootnote": "Kwoty są orientacyjne, a dokładny zakres i stałą cenę etapu potwierdzam po diagnozie repozytorium.",
+    "ledgerCtaLabel": "Wyceń naprawę"
+  },
+  "scenarios": {
+    "title": "Trzy sytuacje, w których pomagam",
+    "lead": "Każda z nich ma inny punkt startu, ale ten sam cel — działająca aplikacja bez ryzyka dla danych i płatności.",
+    "items": [
+      {
+        "label": "Scenariusz A",
+        "title": "Prototyp z narzędzia AI",
+        "description": "Aplikacja z Lovable, Bolt, Cursor, Replit lub v0 działa w podglądzie, ale gubi sesje, a kolejne poprawki psują wcześniejsze funkcje. Baza danych i płatności nie są jeszcze zabezpieczone przed ruchem prawdziwych klientów. Porządkuję kod i uszczelniam krytyczne ścieżki bez wyrzucania działającego interfejsu."
+      },
+      {
+        "label": "Scenariusz B",
+        "title": "Niedokończony projekt po wykonawcy",
+        "description": "Projekt zatrzymał się bez dokumentacji, z niejasnym repozytorium i kontami założonymi na prywatny adres poprzedniej osoby. Przejmuję dostępy na Twoją firmę i porządkuję projekt spokojnie, bez oceniania wcześniejszych decyzji. Doprowadzam system do stabilnego wdrożenia i pełnej kontroli po Twojej stronie."
+      },
+      {
+        "label": "Scenariusz C",
+        "title": "Działający system legacy",
+        "description": "System utrzymuje bieżącą pracę firmy, ale działa wolno, psuje się przy wdrożeniach i trudno wprowadzać w nim zmiany. Modernizuję go etapami, z jasną wyceną każdego kroku. Prace prowadzę tak, aby nie zatrzymywać bieżącej działalności."
+      }
+    ]
+  },
+  "checklist": {
+    "title": "Sześć luk, które zatrzymują projekt przed produkcją",
+    "lead": "To najczęstsze problemy, na które trafiam w prototypach po AI i projektach przejmowanych po wykonawcach. Każdą lukę naprawiam w kolejności wynikającej z ryzyka dla firmy.",
+    "tableCaption": "Luki blokujące wdrożenie produkcyjne, ryzyko z nimi związane i sposób naprawy",
+    "scrollHint": "Przewiń tabelę w bok →",
+    "headers": [
+      "Luka",
+      "Ryzyko",
+      "Co naprawiam"
+    ],
+    "items": [
+      {
+        "gap": "Otwarta baza danych bez reguł RLS w Supabase lub Firebase",
+        "risk": "Każdy zalogowany użytkownik może podejrzeć cudze dane, konta i faktury.",
+        "fix": "Wdrażam reguły RLS, izolację ról oraz zasady dostępu zgodne z RODO."
+      },
+      {
+        "gap": "Klucze API Stripe, OpenAI lub SMTP w kodzie przeglądarki",
+        "risk": "Osoba z zewnątrz może przejąć klucze, środki lub wygenerować niekontrolowane koszty.",
+        "fix": "Przenoszę klucze na stronę serwera do zmiennych środowiskowych, a stare klucze unieważniam."
+      },
+      {
+        "gap": "Niedziałające webhooki płatności i subskrypcje",
+        "risk": "Klient płaci bez otrzymania dostępu, a rozliczenia i księgowość tracą spójność.",
+        "fix": "Wdrażam odporną na powtórzenia obsługę webhooków płatności, subskrypcji i e-faktur."
+      },
+      {
+        "gap": "Brak jednego źródła prawdy w GitHubie i kopii zapasowych",
+        "risk": "Jedna awaria lub utrata komputera może cofnąć albo zatrzymać cały projekt.",
+        "fix": "Przenoszę kod do firmowego GitHuba, konfiguruję CI/CD oraz automatyczne kopie zapasowe."
+      },
+      {
+        "gap": "Pętle błędów i zduplikowany kod generowany przez AI",
+        "risk": "Każda poprawka psuje inną funkcję, a czas i koszt zmian szybko rosną.",
+        "fix": "Porządkuję krytyczne ścieżki i dodaję testy automatyczne bez wyrzucania działającego interfejsu."
+      },
+      {
+        "gap": "Domeny i serwery zależne od byłego wykonawcy",
+        "risk": "Brak uprawnień administracyjnych może zablokować wdrożenie i odciąć firmę od systemu.",
+        "fix": "Migruję domeny, serwery i konta chmurowe w całości na dane Twojej firmy."
+      }
+    ],
+    "note": "Kolejność napraw ustalam po diagnozie, zaczynając od luk, które mogą ujawnić dane albo blokują przyjmowanie płatności."
+  },
+  "diagnosis": {
+    "title": "Jak działa diagnoza repozytorium w 48 godzin",
+    "lead": "Zamiast zgadywać, otrzymujesz pisemną odpowiedź, co dokładnie blokuje produkcję. W 48 godzin wiesz, ile potrwa i kosztuje naprawa oraz czy cokolwiek trzeba przepisać.",
+    "steps": [
+      {
+        "title": "NDA i dostęp tylko do odczytu",
+        "description": "Podpisuję umowę o poufności przed wglądem w projekt. Otrzymuję dostęp do repozytorium, bazy i chmury wyłącznie w trybie odczytu."
+      },
+      {
+        "title": "Przegląd kodu i infrastruktury",
+        "description": "Sprawdzam reguły RLS, klucze API, logowanie, płatności, kopie zapasowe oraz zależność projektu od zewnętrznych kont."
+      },
+      {
+        "title": "Raport w 48 godzin",
+        "description": "Przekazuję pisemny raport z podziałem na kolor czerwony, żółty i zielony: co blokuje produkcję, ile potrwa naprawa i czy cokolwiek wymaga przepisania."
+      },
+      {
+        "title": "Stała wycena naprawy",
+        "description": "Podaję zakres, termin i stałą cenę kolejnego etapu. Koszt diagnozy odliczam w 100% od naprawy zleconej w ciągu 30 dni."
+      }
+    ],
+    "price": "2 500 zł netto",
+    "priceBadge": "100% odliczane przy naprawie w 30 dni",
+    "ctaLabel": "Zamów diagnozę 48 h →",
+    "ctaNote": "Diagnoza nie zobowiązuje Cię do zlecenia naprawy, a gotowy raport pozostaje Twoją własnością."
+  },
+  "readiness": {
+    "title": "Zanim przekażesz projekt: sprawdź cztery dostępy",
+    "lead": "Te cztery obszary najczęściej opóźniają sprawne przejęcie projektu. Warto sprawdzić je jeszcze przed rozmową.",
+    "items": [
+      {
+        "title": "Repozytorium GitHub",
+        "description": "Sprawdź, czy firma ma prawa właściciela organizacji lub repozytorium, a nie tylko zaproszenie do prywatnego projektu wykonawcy."
+      },
+      {
+        "title": "Baza danych i chmura",
+        "description": "Upewnij się, że konto Supabase, Firebase lub AWS należy do Twojej firmy oraz że masz aktualną kopię zapasową."
+      },
+      {
+        "title": "Domena i DNS",
+        "description": "Zweryfikuj, czy dostęp do rejestratora domeny i strefy DNS jest po stronie Twojej firmy, a nie byłego wykonawcy."
+      },
+      {
+        "title": "Płatności i klucze API",
+        "description": "Sprawdź, czy konta Stripe, Przelewy24 lub BLIK oraz klucze API działają na firmowych danych i można je bezpiecznie wymienić."
+      }
+    ],
+    "note": "Jeśli któregoś dostępu brakuje, pomagam go odzyskać albo odtworzyć w bezpiecznej kolejności."
+  },
+  "faq": {
+    "title": "Najczęstsze pytania o ratunek projektu",
+    "items": [
+      {
+        "question": "Czy powiesz, że trzeba przepisać wszystko od zera?",
+        "answer": "Nie. Domyślnie naprawiam i utwardzam to, co działa, zamiast przepisywać aplikację od zera. Przepisanie rekomenduję tylko wtedy, gdy koszt i ryzyko naprawy są wyższe niż przebudowa. Taką decyzję zawsze opisuję z uzasadnieniem w raporcie z diagnozy."
+      },
+      {
+        "question": "Czy mogę nadal używać Cursor lub Lovable do drobnych zmian?",
+        "answer": "Tak. Po uszczelnieniu aplikacji i wdrożeniu CI/CD możesz nadal używać Cursor lub Lovable do drobnych zmian interfejsu, najlepiej na osobnej gałęzi w GitHubie. Zmiany w płatnościach, logowaniu i regułach RLS wymagają jednak przeglądu przed wdrożeniem."
+      },
+      {
+        "question": "Co jeśli poprzedni wykonawca nie chce współpracować?",
+        "answer": "W większości przypadków wystarczy dostęp do repozytorium i domeny po stronie firmy. Jeśli go brakuje, pomagam odzyskać kontrolę przez rejestratora domeny, dostawcę chmury lub kopie zapasowe. Dopiero gdy odzyskanie kodu jest niemożliwe, przygotowuję plan odtworzenia aplikacji z dostępnych materiałów."
+      },
+      {
+        "question": "Jak szybko możesz zacząć pilny ratunek?",
+        "answer": "Diagnozę rozpoczynam po podpisaniu NDA i otrzymaniu dostępów tylko do odczytu, a raport przekazuję w ciągu 48 godzin. Przy blokadzie płatności lub ryzyku ujawnienia danych mogę zacząć zabezpieczanie priorytetowo po ustaleniu zakresu i terminu."
+      },
+      {
+        "question": "Czy mogę pokazać kod dopiero po podpisaniu NDA?",
+        "answer": "Tak. Umowę o poufności podpisuję przed przekazaniem jakichkolwiek dostępów. Podczas diagnozy pracuję wyłącznie w trybie odczytu, a kod oraz wszystkie ustalenia pozostają poufne."
+      },
+      {
+        "question": "Co obejmuje 30 dni gwarancji po naprawie?",
+        "answer": "Przez 30 dni od wdrożenia usuwam błędy wykryte w dostarczonym i naprawionym zakresie. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu. Stałą opiekę techniczną, monitoring i gwarantowany czas reakcji ustalam osobno w umowie serwisowej."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "NASTĘPNY KROK",
+    "title": "Wybierz sposób rozpoczęcia ratunku",
+    "actions": [
+      {
+        "eyebrow": "01 / DIAGNOZA 48 H",
+        "title": "Zacznij od diagnozy repozytorium",
+        "description": "2 500 zł netto za pisemny raport w 48 godzin. Koszt odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
+        "ctaLabel": "Zamów diagnozę →",
+        "target": "diag"
+      },
+      {
+        "eyebrow": "02 / PRZEJĘCIE PROJEKTU",
+        "title": "Przejmij projekt po wykonawcy",
+        "description": "Wskaż pochodzenie kodu i blokady, a zobaczysz orientacyjny budżet oraz czas uporządkowania projektu.",
+        "ctaLabel": "Wyceń przejęcie →",
+        "target": "takeover"
+      },
+      {
+        "eyebrow": "03 / ROZMOWA POD NDA",
+        "title": "Pokaż kod poufnie",
+        "description": "Opisz sytuację i rodzaj projektu. Rozmowę oraz przekazanie repozytorium obejmuję umową o poufności.",
+        "ctaLabel": "Omów projekt pod NDA →",
+        "target": "contact"
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Przewodniki o stabilizacji i bezpieczeństwie systemu",
+    "lead": "Materiały o szybkim zamykaniu luk, opanowaniu długu technicznego i ograniczaniu awarii. Wskazują konkretne działania porządkujące system bez przestojów.",
+    "linkLabel": "Czytaj przewodnik",
+    "items": [
+      {
+        "articleId": "5-11-08-2025",
+        "title": "Audyt bezpieczeństwa SaaS w 7 dni: plan działania",
+        "description": "Praktyczny, siedmiodniowy harmonogram zamykania krytycznych luk w aplikacji SaaS. Obejmuje kontrolę uprawnień IAM, skany podatności, kopie zapasowe oraz procedury reakcji na incydenty."
+      },
+      {
+        "articleId": "7-25-08-2025",
+        "title": "Dług techniczny jako koszt: jak nim zarządzać",
+        "description": "Zobacz, jak mierzyć dług techniczny, planować budżet na jego spłatę i świadomie decydować o jego zaciąganiu. Przewodnik pomaga przełożyć problemy kodu na język kosztów biznesowych."
+      },
+      {
+        "articleId": "1-25-07-2025",
+        "title": "O 50% mniej incydentów IT w 3 tygodnie: 5 kroków",
+        "description": "Pięć kroków poprawy stabilności systemu bez kosztownej refaktoryzacji. Przewodnik omawia flagi funkcji, testy E2E, stopniowe wdrożenia oraz stałe nawyki operacyjne zespołu."
+      }
+    ]
+  }
+}

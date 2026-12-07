@@ -39,14 +39,14 @@
           "title": "CTO / Head of Engineering",
           "description": "Architektura bez długu, FinOps, refaktoryzacja legacy, wdrożenia cloud/AI. Priorytetyzuję liczby, szybkość delivery i unikanie chaosu.",
           "linkLabel": "Dla CTO →",
-          "link": "$t(paths:forCto)"
+          "link": "$t(paths:serviceAudit)"
         },
         {
           "icon": "🚀",
           "title": "Founder / CEO",
           "description": "Dowożę MVP SaaS/AI, kontroluję runway – od pomysłu, przez demo, po rollout i transfer zespołu.",
           "linkLabel": "Dla Foundera →",
-          "link": "$t(paths:forFounders)"
+          "link": "$t(paths:serviceMvp)"
         },
         {
           "icon": "📋",

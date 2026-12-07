@@ -127,9 +127,19 @@ const servicesById = Object.fromEntries(
 
 const getServiceById = (id: ServiceId): ServiceDefinition => servicesById[id];
 
+// Flip each id when its /uslugi/* page ships so navigation never points at a 404.
+const PUBLISHED_SERVICE_PAGE_IDS = new Set<ServiceId>([
+  "advisory",
+  "ai",
+  "audit",
+  "mvp",
+  "rescue",
+]);
+
 const getServicePublicPath = (
   service: Pick<ServiceDefinition, "id" | "path">,
 ): string =>
+  PUBLISHED_SERVICE_PAGE_IDS.has(service.id) &&
   getRouteByPathname(service.path) ?
     service.path :
     `${plPaths.offer}#mod-${service.id}`;

@@ -1,3 +1,4 @@
+import { trackBookCallClick } from "@utils/gtmUtils";
 import { AnimatePresence } from "motion/react";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -209,6 +210,7 @@ const MobileNavigationMenu = ({
                   href={t("paths:calendar")}
                   onClick={
                     () => {
+                      trackBookCallClick("mobile-menu");
                       onCloseHandler();
                     }
                   }

@@ -25,6 +25,16 @@ export default defineConfig({
         },
       },
     },
+    {
+      name: "mobile-360",
+      testMatch: /accessibility\.spec\.ts/,
+      use: {
+        viewport: {
+          height: 800,
+          width: 360,
+        },
+      },
+    },
   ],
   reporter: [["list"]],
   snapshotPathTemplate:

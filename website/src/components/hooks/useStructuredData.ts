@@ -80,6 +80,7 @@ const useStructuredData = () => {
 
   if (logicalPath !== "/" && hasKnownRoute && isIndexablePath(urlOriginal)) {
     const isArticle = logicalPath.startsWith("/blog/");
+    const isService = logicalPath.startsWith("/services/");
 
     breadcrumbItems.push({
       name: capitalize(t("navigation:logo.label")),
@@ -90,6 +91,13 @@ const useStructuredData = () => {
       breadcrumbItems.push({
         name: capitalize(t("navigation:blog")),
         url: `${baseUrl}${t("paths:blog")}`,
+      });
+    }
+
+    if (isService) {
+      breadcrumbItems.push({
+        name: capitalize(t("navigation:offer")),
+        url: `${baseUrl}${t("paths:offer")}`,
       });
     }
 

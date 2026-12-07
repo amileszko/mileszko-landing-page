@@ -65,8 +65,8 @@ describe(
         expect(content.services.map(service => service.url))
           .toEqual(servicesCatalog.map(service =>
             `${hostName}${getServicePublicPath(service)}`));
-        expect(content.services.every(service => !service.url.includes("/uslugi/")))
-          .toBe(true);
+        expect(content.services[0]?.url)
+          .toContain("/uslugi/budowa-aplikacji-mvp");
       },
     );
 

@@ -1,0 +1,219 @@
+{
+  "title": "Audyt Kodu Aplikacji, Bezpieczeństwa i Kosztów Chmury | Amadeusz Mileszko",
+  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP/RODO), pracy software house'u oraz optymalizacja kosztów chmury (AWS, GCP, Azure, AI) w 2–8 dni. Sprawdź wycenę.",
+  "hero": {
+    "kicker": "MOD. 04 // AUDYT KODU, BEZPIECZEŃSTWA I KOSZTÓW",
+    "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów utrzymania systemu — konkrety na liczbach w kilka dni",
+    "lead": "Zanim zapłacisz kolejną fakturę wykonawcy, przejmiesz projekt lub zaakceptujesz rosnące rachunki za serwery, sprawdź twarde fakty. Audyt pokazuje, gdzie leżą realne ryzyka techniczne oraz ile możesz zaoszczędzić w skali roku. Oceniam kod, bezpieczeństwo, architekturę i koszty utrzymania bez konfliktu interesów. Otrzymujesz niezależny raport z priorytetami, który może wdrożyć obecny zespół.",
+    "primaryCta": {
+      "label": "Skonfiguruj zakres audytu online →",
+      "description": "Wybierz cel oraz skalę systemu, a zobaczysz orientacyjny budżet i czas realizacji audytu."
+    },
+    "secondaryCta": {
+      "label": "Umów bezpłatną rozmowę (20 min)",
+      "description": "Podczas krótkiej rozmowy dobiorę właściwy zakres: audyt kosztów, weryfikację wykonawcy albo pełne due diligence."
+    },
+    "ledgerTitle": "Widełki startowe",
+    "ledgerRows": [
+      {
+        "label": "Szybki audyt kosztów chmury / AI",
+        "value": "od 4 500 zł netto",
+        "badge": "2–4 dni"
+      },
+      {
+        "label": "Niezależna weryfikacja wykonawcy / kodu",
+        "value": "od 6 500 zł netto",
+        "badge": "3–5 dni"
+      },
+      {
+        "label": "Kompleksowy audyt 360° / due diligence",
+        "value": "od 9 500 zł netto",
+        "badge": "5–8 dni"
+      },
+      {
+        "label": "Typowy zwrot z optymalizacji chmury",
+        "value": "1–3 miesiące"
+      }
+    ],
+    "ledgerFootnote": "Kwoty są orientacyjne — dokładny zakres i stałą cenę potwierdzam po krótkiej weryfikacji systemu oraz celu audytu.",
+    "ledgerCtaLabel": "Skonfiguruj audyt"
+  },
+  "situations": {
+    "title": "Kiedy niezależny audyt zwraca się od razu",
+    "lead": "Audyt ma sens wtedy, gdy jedna decyzja lub jedna faktura może kosztować więcej niż całe jego wykonanie.",
+    "items": [
+      {
+        "label": "Sytuacja 01",
+        "title": "Rosnące rachunki za chmurę i AI",
+        "description": "Sprawdzam konfigurację AWS, Azure, GCP, Vercel, Supabase oraz zużycie API modeli AI. Wykrywam przewymiarowane instancje, puste zasoby, kosztowny transfer NAT i niekontrolowane zapytania do modeli LLM. Wskazuję zmiany FinOps, które obniżają rachunki bez pogorszenia wydajności."
+      },
+      {
+        "label": "Sytuacja 02",
+        "title": "Weryfikacja pracy obecnego wykonawcy",
+        "description": "Przeprowadzam niezależną ocenę przed odbiorem końcowym lub zmianą dostawcy. Weryfikuję testy, dokumentację, uprawnienia, bezpieczeństwo oraz zasadność wycen kolejnych zmian. Nie oceniam ludzi — dostarczam wyłącznie mierzalne fakty o kodzie i procesie."
+      },
+      {
+        "label": "Sytuacja 03",
+        "title": "Due diligence i bezpieczeństwo przed decyzją",
+        "description": "Realizuję audyt OWASP, RODO oraz licencji oprogramowania przed wejściem inwestora, zakupem spółki lub odbiorem przez klienta korporacyjnego. Wskazuję krytyczne ryzyka techniczne i formalne, które mogą zatrzymać transakcję albo wdrożenie. Dostajesz jasny obraz stanu systemu przed podjęciem decyzji."
+      }
+    ]
+  },
+  "dossier": {
+    "title": "Co dokładnie dostajesz po audycie",
+    "lead": "Raport przygotowuję tak, aby był od razu użyteczny dla zarządu, obecnego zespołu oraz przyszłego wykonawcy. Łączy podsumowanie biznesowe z konkretnymi plikami, wyliczeniem oszczędności i realistycznym czasem napraw.",
+    "badge": "RAPORT AUDYTOWY // PRÓBKA",
+    "items": [
+      {
+        "number": "01 / EXECUTIVE SUMMARY",
+        "meta": "2 STRONY",
+        "title": "Podsumowanie dla zarządu",
+        "description": "Dwustronicowa ocena systemu w skali czerwony, bursztynowy i zielony, główne ryzyka biznesowe oraz lista rekomendacji w kolejności wpływu bez technicznego żargonu."
+      },
+      {
+        "number": "02 / REJESTR LUK",
+        "meta": "PLIKI I LINIE",
+        "title": "Bezpieczeństwo i jakość kodu",
+        "description": "Priorytetowy rejestr luk bezpieczeństwa i jakości kodu: autoryzacja, RODO, wycieki sekretów oraz wąskie gardła PostgreSQL i API ze wskazaniem konkretnych plików."
+      },
+      {
+        "number": "03 / OSZCZĘDNOŚCI",
+        "meta": "PLN / ROK",
+        "title": "Koszty infrastruktury i AI",
+        "description": "Tabela zmian konfiguracyjnych i architektonicznych dla chmury oraz tokenów AI, które obniżają miesięczny OPEX. Każdą pozycję wyliczam w złotych rocznie wraz z założeniami."
+      },
+      {
+        "number": "04 / WYCENA NAPRAW",
+        "meta": "DNI ROBOCZE",
+        "title": "Realistyczny plan napraw",
+        "description": "Niezależna wycena czasu usunięcia usterek w dniach roboczych oraz 60-minutowe spotkanie omówieniowe z zarządem lub zespołem technicznym."
+      }
+    ],
+    "footnote": "Raport pozostaje Twoją własnością i możesz przekazać go obecnemu zespołowi, inwestorowi albo nowemu wykonawcy."
+  },
+  "proof": {
+    "title": "Kosztowa strona audytu — na moim własnym systemie",
+    "lead": "Sam utrzymuję produkcyjną platformę w AWS, więc wiem z praktyki, gdzie powstają zbędne opłaty. Poniższe liczby to przykłady z moich wdrożeń, a nie gwarancja identycznego wyniku w każdym projekcie.",
+    "metrics": [
+      {
+        "value": "< 20 zł",
+        "label": "miesięczny koszt utrzymania mileszko.pl w AWS"
+      },
+      {
+        "value": "do 80%",
+        "label": "obniżka OPEX chmury w moich optymalizacjach"
+      },
+      {
+        "value": "2×",
+        "label": "szybsze wdrożenia produkcyjne bez przestoju"
+      }
+    ],
+    "caseTitle": "mileszko.pl — architektura bezserwerowa AWS",
+    "caseDescription": "Strona z konfiguratorem wycen, panelem administracyjnym oraz automatyczną wysyłką e-maili działa produkcyjnie w AWS. Wykorzystuje usługi CloudFront, Lambda ARM64, DynamoDB, S3, Cognito i SES. Jej miesięczne utrzymanie kosztuje mniej niż 20 zł.",
+    "stackTitle": "Elementy infrastruktury",
+    "stack": [
+      "CloudFront",
+      "Lambda ARM64",
+      "DynamoDB",
+      "S3",
+      "Cognito",
+      "SES"
+    ],
+    "note": "Potencjał oszczędności zawsze liczę na Twoich rzeczywistych danych i fakturach, z podziałem na pozycje oraz jawne założenia."
+  },
+  "independence": {
+    "title": "Niezależny audyt bez konfliktu interesów",
+    "lead": "Nie zakładam z góry przejęcia Twojego projektu ani nie namawiam na przepisywanie systemu od zera. Otrzymujesz obiektywny raport z priorytetami, z którym obecny zespół może pracować od razu.",
+    "points": [
+      "Raport jest Twoją własnością i możesz przekazać go obecnemu wykonawcy, inwestorowi lub nowemu zespołowi.",
+      "Na życzenie pomagam wdrożyć poprawki, ale wyłącznie jako osobny zakres wyceniany po Twojej decyzji.",
+      "Pracuję wyłącznie w trybie odczytu, po podpisaniu NDA i bez zatrzymywania środowiska produkcyjnego.",
+      "Nie oceniam ludzi ani intencji — weryfikuję wyłącznie kod, konfigurację, proces i koszty."
+    ]
+  },
+  "faq": {
+    "title": "Najczęstsze pytania o audyt",
+    "items": [
+      {
+        "question": "Czy audyt wymaga dostępu do kodu i chmury?",
+        "answer": "Tak, po podpisaniu NDA proszę o dostęp wyłącznie w trybie odczytu do repozytorium, bazy danych i wybranych zasobów chmury. Nie potrzebuję uprawnień do zapisu ani ingerencji w produkcję. Dokładny zakres dostępów określam przed startem, a wszystkie dane pozostają poufne."
+      },
+      {
+        "question": "Czy audyt zakłóci działanie produkcji?",
+        "answer": "Nie. Całą analizę prowadzę w trybie odczytu, bez wdrażania zmian i bez obciążania produkcji testami wydajnościowymi. Jeśli potrzebne są dodatkowe pomiary, uzgadniam je osobno i wykonuję poza godzinami szczytu."
+      },
+      {
+        "question": "Czy audytujesz tylko AWS?",
+        "answer": "Nie. Audytuję środowiska na AWS, Azure, GCP, Vercel, Supabase oraz własnych serwerach VPS. Analizuję również koszty API modeli AI i zużycia tokenów, między innymi w OpenAI. Zakres techniczny dobieram do Twojego systemu, a nie do jednego dostawcy."
+      },
+      {
+        "question": "Jak zareaguje mój obecny software house?",
+        "answer": "Raport opisuje fakty i priorytety, a nie ocenia ludzi ani nie zakłada z góry, czy wykonawca jest dobry albo zły. Podczas spotkania omówieniowego mogę przejść przez wnioski razem z obecnym zespołem, aby mógł od razu wdrażać poprawki. Jeśli zdecydujesz się na zmianę wykonawcy, dokumentacja porządkuje i ułatwia przekazanie projektu."
+      },
+      {
+        "question": "Czy możesz wdrożyć optymalizacje po audycie?",
+        "answer": "Tak, na Twoje życzenie pomagam wdrożyć poprawki, ale zawsze w osobnym zakresie i po oddzielnej wycenie. Audyt nie zobowiązuje do dalszej współpracy, więc możesz zrealizować zalecenia z obecnym zespołem lub innym wykonawcą. W razie potrzeby wspieram też priorytetyzację prac i odbiór zmian."
+      },
+      {
+        "question": "Jak szybko otrzymam raport?",
+        "answer": "Szybki audyt kosztów chmury, AI lub wybranego modułu trwa zwykle 2–4 dni. Niezależna weryfikacja wykonawcy albo kodu zajmuje 3–5 dni, a kompleksowy audyt 360° 5–8 dni. Dokładny termin potwierdzam po otrzymaniu dostępów, a przy pilnych projektach inwestorskich uzgadniam priorytet startu osobno."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "NASTĘPNY KROK",
+    "title": "Wybierz zakres audytu i sprawdź budżet",
+    "actions": [
+      {
+        "eyebrow": "01 / KOSZTY CHMURY",
+        "title": "Sprawdź, gdzie przepłacasz",
+        "description": "Audyt kosztów AWS, Azure, GCP, Vercel, Supabase lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
+        "ctaLabel": "Wyceń audyt kosztów →",
+        "target": "cost"
+      },
+      {
+        "eyebrow": "02 / WERYFIKACJA",
+        "title": "Zweryfikuj wykonawcę i kod",
+        "description": "Niezależna ocena jakości kodu, testów, dokumentacji, uprawnień oraz zasadności wycen przed odbiorem lub zmianą dostawcy.",
+        "ctaLabel": "Wyceń weryfikację →",
+        "target": "vendor"
+      },
+      {
+        "eyebrow": "03 / AUDYT 360°",
+        "title": "Zamów pełne due diligence",
+        "description": "Kod, architektura, bezpieczeństwo i koszty w jednym raporcie. Pełny zakres dla inwestora, zakupu spółki lub klienta korporacyjnego.",
+        "ctaLabel": "Wyceń audyt 360° →",
+        "target": "audit360"
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Przewodniki o audycie kosztów, zgodności i ROI IT",
+    "lead": "Opracowania o ograniczaniu wydatków chmurowych, wymogach audytowych i mierzeniu efektywności IT. Pomagają przełożyć stan techniczny na liczby zrozumiałe dla zarządu.",
+    "linkLabel": "Czytaj przewodnik",
+    "items": [
+      {
+        "articleId": "2-28-07-2025",
+        "title": "OPEX w dół o 80% w 3 dni: jak ciąć koszty chmury",
+        "description": "Trzystopniowy audyt FinOps pozwalający ograniczyć wydatki na infrastrukturę bez przepisywania aplikacji. Omawia pięć źródeł zbędnych kosztów w chmurze oraz przy korzystaniu z modeli AI."
+      },
+      {
+        "articleId": "12-06-10-2025",
+        "title": "Jak przygotować SaaS na SOC 2, ISO 27001 i RODO",
+        "description": "Przegląd pięciu fundamentów audytu zgodności dla aplikacji SaaS. Pokazuje, jak zaplanować wdrożenie wymogów SOC 2, ISO 27001 i RODO bez wstrzymywania rozwoju produktu."
+      },
+      {
+        "articleId": "11-24-09-2025",
+        "title": "Jak mierzyć ROI zespołu IT: 5 metryk dla zarządu",
+        "description": "Zestaw pięciu wskaźników użytecznych w rozmowach z zarządem i inwestorami. Zamiast wewnętrznych miar zespołu znajdziesz tu czas dostarczenia na rynek, koszt opóźnienia oraz MTTR."
+      }
+    ]
+  },
+  "crossLink": {
+    "eyebrow": "MOD. 05 // STAŁE WSPARCIE",
+    "title": "Stały nadzór architekta po zakończeniu audytu",
+    "description": "Audyt daje punktowy obraz stanu kodu i kosztów w konkretnym momencie. Stałe doradztwo technologiczne zapewnia bieżący nadzór nad wykonawcą, podejmowanie decyzji architektonicznych oraz regularne wsparcie CTO.",
+    "advisoryLabel": "Zobacz doradztwo technologiczne →",
+    "contactLabel": "Omów audyt pod NDA →"
+  }
+}

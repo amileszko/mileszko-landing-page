@@ -28,7 +28,11 @@ import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
-import { servicesCatalog } from "../../../constants/servicesCatalog";
+import {
+  getServicePublicPath,
+  servicesCatalog,
+} from "../../../constants/servicesCatalog";
+import { trackBookCallClick } from "../../../utils/gtmUtils";
 
 interface ClosingContent {
   description: string
@@ -98,6 +102,7 @@ interface HeroContent {
 interface PackagesContent {
   catalogName: string
   creditedBadge: string
+  detailsLabel: string
   entryLabel: string
   eyebrow: string
   lead: string
@@ -370,6 +375,14 @@ const Page = (): JSX.Element => {
                         variant="secondary"
                       />
                     </div>
+
+                    <Link
+                      className="w-fit"
+                      href={getServicePublicPath(service)}
+                      variant="cta-link"
+                    >
+                      {packages.detailsLabel}
+                    </Link>
                   </div>
                 </LedgerCard>
               ))
@@ -566,6 +579,11 @@ const Page = (): JSX.Element => {
                   sm:w-auto
                 "
                 href={t("paths:calendar")}
+                onClick={
+                  () => {
+                    trackBookCallClick("offer-closing");
+                  }
+                }
                 rel="noopener noreferrer"
                 size="lg"
                 target="_blank"

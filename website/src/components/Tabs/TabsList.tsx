@@ -1,17 +1,29 @@
 import { List } from "@radix-ui/react-tabs";
 import { cn } from "@utils/classNameUtils";
 
+interface TabsListProps extends React.ComponentProps<typeof List> {
+  variant?: TabsListVariant
+}
+
+type TabsListVariant = "pills" | "underline";
+
 const TabsList = ({
   className,
+  variant = "underline",
   ...props
-}: React.ComponentProps<typeof List>) => (
+}: TabsListProps) => (
   <List
     className={
       cn(
-        `
-          flex w-full items-center gap-6 overflow-x-auto
-          border-b border-border
-        `,
+        variant === "pills" ?
+          `
+            flex w-full flex-wrap items-stretch gap-2
+            overflow-visible
+          ` :
+          `
+            flex w-full items-center gap-6 overflow-x-auto
+            border-b border-border
+          `,
         className,
       )
     }
@@ -19,4 +31,4 @@ const TabsList = ({
   />
 );
 
-export { TabsList };
+export { TabsList, type TabsListProps, type TabsListVariant };

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { servicesCatalog } from "./constants/servicesCatalog";
 import plPaths from "./i18n/pl/paths.json";
 import {
   getAllNamespaces,
@@ -67,6 +68,11 @@ describe(
           ]);
         expect(getPageNamespaces("/missing"))
           .toEqual(["error"]);
+        expect(getPageNamespaces("/pricing-configurator?t=ai&p=voice_doc"))
+          .toEqual([
+            "configurator",
+            "contact",
+          ]);
       },
     );
 
@@ -92,6 +98,24 @@ describe(
       () => {
         expect(getRouteByLogicalPath("/projects")?.paths.pl)
           .toBe(plPaths.projects);
+      },
+    );
+
+    it(
+      "registers every service pillar path and namespace",
+      () => {
+        for (const service of servicesCatalog) {
+          const route = getRouteByPathname(service.path);
+
+          expect(route)
+            .toBeDefined();
+          expect(getPageNamespaces(route?.logicalPath ?? ""))
+            .toHaveLength(1);
+        }
+
+        expect(routes.filter(route =>
+          route.logicalPath.startsWith("/services/")))
+          .toHaveLength(servicesCatalog.length);
       },
     );
 

@@ -1,4 +1,5 @@
 {
+  "404": "/404",
   "home": "/",
   "aboutMe": "/o-mnie",
   "projects": "/projekty",
@@ -13,8 +14,6 @@
   "mvpSprint": "/oferta#mvp-sprint",
   "audit": "/oferta#audyt",
   "mentoring": "/oferta#mentoring",
-  "forCto": "/dla-cto",
-  "forFounders": "/dla-foundera",
   "forRecruiters": "/dla-rekrutera",
   "blog": "/blog",
   "articles": {
@@ -53,5 +52,9 @@
   "microsoftEdge": "https://support.microsoft.com/pl-pl/windows/zarządzanie-plikami-cookie-w-przeglądarce-microsoft-edge-wyświetlanie-zezwalanie-blokowanie-usuwanie-i-używanie-168dab11-0753-043d-7c16-ede5947fc64d",
   "appleSafari": "https://support.apple.com/pl-pl/guide/safari/sfri11471/mac",
   "withdrawal": "https://uokik.gov.pl/downloadId/1216",
-  "404": "/404"
+  "serviceMvp": "/uslugi/budowa-aplikacji-mvp",
+  "serviceAi": "/uslugi/wdrozenia-ai-dla-firm",
+  "serviceRescue": "/uslugi/dokonczenie-i-naprawa-aplikacji",
+  "serviceAudit": "/uslugi/audyt-aplikacji-i-kosztow",
+  "serviceAdvisory": "/uslugi/doradztwo-technologiczne"
 }
