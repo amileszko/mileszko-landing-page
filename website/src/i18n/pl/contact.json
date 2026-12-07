@@ -1,49 +1,44 @@
 {
-  "title": "Kontakt — szybka analiza problemu i jasna decyzja | Amadeusz Mileszko",
-  "description": "Masz projekt, problem lub cel w IT? Wyślij brief lub umów rozmowę 1:1. Otrzymasz konkretną analizę, plan działania i jasną decyzję, czy mogę realnie pomóc. Odpowiedź w 24h — bez ogólników.",
+  "title": "Kontakt i konsultacja IT (Poznań / online) | Amadeusz Mileszko",
+  "description": "Opisz projekt, udostępnij repozytorium po podpisaniu NDA lub umów krótką rozmowę online. W ciągu 24 godzin odpowiem z konkretną oceną i planem działania.",
   "sections": {
     "hero": {
-      "id": "hero",
-      "badge": "Kontakt",
-      "title": "🤝 Masz temat? Sprawdzę, czy warto działać razem.",
-      "subtitle": "Opisz problem lub cel — przeanalizuję konkrety, wyliczę efekt i podejmę decyzję czy mogę realnie pomóc.",
-      "callout": "Jeśli potrzebujesz roadmapy, cięcia OPEX albo MVP na produkcji — wyślij brief lub umów rozmowę. Dostaniesz analizę, jasny plan lub od razu powiem, gdy temat nie jest dla mnie.",
-      "whatNext": {
-        "title": "💡 Co dalej?",
-        "bullets": [
-          "Umów rozmowę 1:1 (30 min) – wspólna analiza problemu i szybki plan działania.",
-          "Wyślij brief/projekt/problem – odpowiedź w 24h: liczby, plan, propozycja lub jasna odmowa.",
-          "Wolisz NDA albo kontakt bezpośredni? – napisz na e-mail."
-        ]
+      "eyebrow": "Kontakt // odpowiedź w 24 h",
+      "title": "Skonsultuj swój system — odpowiem z planem działania w 24 h",
+      "lead": "Masz specyfikację, repozytorium do przeglądu, zapytanie ofertowe albo chcesz najpierw podpisać NDA? Wyślij zgłoszenie lub zarezerwuj krótką rozmowę. Każde zapytanie analizuję osobiście w dni robocze.",
+      "triage": {
+        "label": "Wycena bez rozmowy",
+        "description": "Chcesz najpierw samodzielnie policzyć orientacyjne widełki cenowe i czas realizacji? Konfigurator przeprowadzi Cię przez pytania i od razu pokaże wynik.",
+        "ctaLabel": "Otwórz konfigurator wyceny (60 s)"
       }
     },
     "brief": {
-      "id": "brief",
-      "title": "📬 Brief/projekt/problem — formularz",
-      "description": "Opisz, czego dotyczy projekt, jaki efekt jest do osiągnięcia i co teraz blokuje zespół. Odpowiedź w 24h bez ogólników.",
+      "eyebrow": "Formularz // opis projektu",
+      "title": "Opisz projekt, problem lub cel",
+      "description": "Jedno zgłoszenie wystarczy, żebym ocenił temat. Im konkretniej opiszesz cel, ograniczenia i obecny stan systemu, tym dokładniej odpowiem już w pierwszej wiadomości.",
       "fields": {
         "email": {
-          "label": "Twój e-mail",
-          "placeholder": "Podaj swój e-mail.",
+          "label": "Twój adres e-mail",
+          "placeholder": "Podaj adres, na który mam odpowiedzieć.",
           "validation": {
-            "required": "E-mail jest wymagany.",
-            "maxLength": "E-mail może mieć maksymalnie {{max}} znaków.",
-            "email": "Nieprawidłowy format e-mail."
+            "required": "Podaj adres e-mail.",
+            "maxLength": "Adres e-mail może mieć maksymalnie {{max}} znaków.",
+            "email": "Wpisz poprawny adres e-mail."
           }
         },
         "topic": {
-          "label": "Temat/case",
-          "placeholder": "W 1–2 zdaniach: co chcesz osiągnąć?",
+          "label": "Temat zgłoszenia",
+          "placeholder": "W jednym lub dwóch zdaniach: co chcesz osiągnąć?",
           "validation": {
-            "required": "Temat jest wymagany.",
+            "required": "Podaj temat zgłoszenia.",
             "maxLength": "Temat może mieć maksymalnie {{max}} znaków."
           }
         },
         "description": {
-          "label": "Opis problemu / celu",
-          "placeholder": "Co się blokuje? Jaki efekt jest kluczowy? Stack, liczby, bottlenecki – im konkretniej, tym lepiej.",
+          "label": "Opis problemu lub celu",
+          "placeholder": "Co blokuje projekt i jaki efekt chcesz osiągnąć? Podaj technologie, skalę i ograniczenia — im konkretniej, tym lepiej.",
           "validation": {
-            "required": "Opis jest wymagany.",
+            "required": "Opisz krótko projekt lub problem.",
             "maxLength": "Opis może mieć maksymalnie {{max}} znaków."
           }
         },
@@ -51,128 +46,118 @@
           "label": "Preferowany model współpracy",
           "placeholder": "Wybierz model współpracy",
           "options": [
-            "Budowa aplikacji internetowej, portalu B2B lub MVP",
+            "Budowa aplikacji, portalu B2B lub MVP",
             "Bezpieczne wdrożenie AI i automatyzacja procesów",
-            "Dokończenie aplikacji wygenerowanej przez AI i modernizacja",
+            "Dokończenie aplikacji po AI lub modernizacja systemu",
             "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
-            "Doradztwo technologiczne i wsparcie architekta",
-            "Inny temat lub konsultacja ogólna"
+            "Doradztwo technologiczne lub wsparcie architekta",
+            "Inny temat — chcę najpierw ustalić zakres"
           ],
           "validation": {
-            "required": "Wybór jest wymagany."
+            "required": "Wybierz jeden z modeli współpracy."
           }
         },
         "attachments": {
           "label": "Załączniki (opcjonalnie)",
-          "placeholder": "Dodaj pliki: specyfikacja, diagram, kod, dokumenty.",
+          "placeholder": "Dodaj specyfikację, schemat architektury, fragment kodu lub dokumenty.",
           "description": "Maksymalnie {{maxFiles}} pliki, każdy do {{maxSizeMb}} MB (PDF, DOC, DOCX, TXT, MD, obrazy). Nie załączaj plików zawierających rzeczywiste bazy danych osobowych klientów lub dane szczególnych kategorii (np. medyczne) — użyj danych testowych lub zanonimizowanych."
         },
         "nda": {
           "label": "Dane do NDA (opcjonalnie)",
-          "placeholder": "Potrzebujesz NDA? Podaj dane lub napisz – podpiszę przed wejściem w szczegóły.",
+          "placeholder": "Potrzebujesz NDA? Podaj dane firmy lub zaznacz to tutaj — podpiszę umowę przed zapoznaniem się ze szczegółami.",
           "validation": {
             "maxLength": "Dane do NDA mogą mieć maksymalnie {{max}} znaków."
           }
         }
       },
       "status": {
-        "success": "Dzięki! Otrzymasz odpowiedź w 24 godziny – roadmapa, konkret lub jasna decyzja.",
-        "error": "Coś poszło nie tak. Spróbuj ponownie lub skontaktuj się ze mną bezpośrednio, jeśli problem będzie się powtarzał."
+        "success": "Dziękuję za zgłoszenie. Odpowiem w ciągu 24 godzin w dni robocze z konkretną oceną i propozycją dalszych kroków.",
+        "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz bezpośrednio na mój adres e-mail."
       },
       "submit": {
-        "title": "✉️ Wyślij",
-        "description": "Otrzymasz odpowiedź w 24h."
+        "title": "Wyślij zgłoszenie",
+        "description": "Odpowiadam w ciągu 24 godzin w dni robocze."
       },
-      "privacyNotice": "Administratorem Twoich danych osobowych jest <strong>Amadeusz Mileszko</strong> (Poznań, NIP: 2810095737). Dane z formularza i załączników przetwarzam w celu analizy zgłoszenia, udzielenia odpowiedzi, przygotowania wyceny lub zawarcia umowy NDA lub umowy współpracy (art. 6 ust. 1 lit. b lub lit. f RODO). Kopia techniczna zgłoszenia w chmurze AWS jest usuwana po 365 dniach. Szczegóły dotyczące odbiorców danych, przekazywania danych poza EOG oraz przysługujących Ci praw znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>."
+      "privacyNotice": "Administratorem Twoich danych osobowych jest <strong>Amadeusz Mileszko</strong> (Poznań, NIP: 2810095737). Dane z formularza i załączników przetwarzam w celu analizy zgłoszenia, udzielenia odpowiedzi, przygotowania wyceny lub zawarcia umowy NDA albo umowy współpracy (art. 6 ust. 1 lit. b lub lit. f RODO). Kopia techniczna zgłoszenia w chmurze AWS jest usuwana po 365 dniach. Szczegóły dotyczące odbiorców danych, przekazywania danych poza EOG oraz przysługujących Ci praw znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>."
     },
-    "calendar": {
-      "id": "kalendarz",
-      "title": "📅 Umów rozmowę 1:1",
-      "description": "30 minut online (Google Meet / Teams). Szybko przechodzimy przez problem, estymuję czas i koszt, proponuję możliwe kolejne kroki. Termin wybierasz sam:",
-      "privacyNotice": "Kliknięcie przycisku otworzy zewnętrzny kalendarz rezerwacji obsługiwany przez <strong>Cal.com, Inc.</strong> Zasady przetwarzania danych przy rezerwacji rozmowy opisuje <privacyPolicyLink>Polityka prywatności</privacyPolicyLink>.",
+    "booking": {
+      "eyebrow": "Rozmowa 1:1 // 20–30 min",
+      "title": "Zarezerwuj termin rozmowy",
+      "description": "Krótka rozmowa online przez Google Meet lub Teams. Zbiorę kontekst techniczny, pomogę doprecyzować zakres i zaproponuję konkretne kolejne kroki.",
+      "details": [
+        {
+          "label": "Czas",
+          "value": "20–30 minut"
+        },
+        {
+          "label": "Komunikator",
+          "value": "Google Meet lub Teams"
+        },
+        {
+          "label": "Warunki",
+          "value": "Bez zobowiązań"
+        }
+      ],
       "link": {
-        "title": "📅 Wybierz termin rozmowy",
-        "description": "Zarezerwujesz slot w kalendarzu."
-      }
+        "title": "Wybierz termin rozmowy",
+        "description": "Otworzy się kalendarz rezerwacji."
+      },
+      "privacyNotice": "Kliknięcie przycisku otworzy zewnętrzny kalendarz rezerwacji obsługiwany przez <strong>Cal.com, Inc.</strong> Zasady przetwarzania danych przy rezerwacji rozmowy opisuje <privacyPolicyLink>Polityka prywatności</privacyPolicyLink>."
     },
-    "directInfo": {
-      "id": "kontakt-bezposredni",
-      "title": "✉️ Kontakt bezpośredni",
-      "items": [
-        {
-          "label": "E-mail",
-          "value": "Najkrótsza droga – najczęściej odpowiadam w kilka godzin.",
-          "icon": "✉️",
-          "href": "mailto:$t(paths:email)",
-          "linkLabel": "$t(paths:email) →"
-        },
-        {
-          "label": "LinkedIn",
-          "value": "Preferujesz kontakt przez sieć? Napisz na LinkedIn – odpowiem równie szybko.",
-          "icon": "🔗",
-          "href": "$t(paths:linkedin)",
-          "external": true,
-          "linkLabel": "linkedin.com →"
-        }
-      ]
-    },
-    "faq": {
-      "id": "faq",
-      "title": "🤔 Najczęstsze pytania",
-      "faqs": [
-        {
-          "question": "Jak szybko odpowiadam?",
-          "answer": "Brief/problem – zawsze w 24h. Rozmowę możesz zazwyczaj umówić na kolejny dzień roboczy."
-        },
-        {
-          "question": "Czy podpisuję NDA przed wymianą szczegółów?",
-          "answer": "Tak – podaj dane lub prześlij własny wzór przed konkretnymi informacjami technicznymi."
-        },
-        {
-          "question": "Czy zobaczę realne projekty lub fragment kodu?",
-          "answer": "Po NDA udostępniam wybrane repozytoria lub fragmenty kodu oraz opis procesu."
-        },
-        {
-          "question": "Jak wygląda start współpracy?",
-          "answer": "Na początek roadmapa lub audyt – decyzję i wycenę dostajesz po rozmowie lub analizie briefu. Dalej decydujesz: działać razem, czy nie."
-        },
-        {
-          "question": "Co jeśli temat nie pasuje do mojego profilu?",
-          "answer": "Odpowiadam wprost — jeśli nie jestem dobrym wyborem, dostaniesz diagnozę i rekomendację do kogo warto pójść."
-        }
-      ]
-    },
-    "links": {
-      "id": "linki",
-      "title": "🔗 Zobacz też",
+    "company": {
+      "eyebrow": "Dane rejestrowe // kontakt bezpośredni",
+      "title": "Faktury, NDA i kontakt bezpośredni",
+      "lead": "Potrzebujesz danych do faktury, umowy lub NDA? Znajdziesz je poniżej. Jeśli wolisz pominąć formularz, napisz do mnie bezpośrednio.",
+      "linksLabel": "Kontakt bezpośredni",
+      "recordsLabel": "Dane do faktury i umowy",
       "links": [
         {
-          "icon": "📂",
-          "title": "Zobacz projekty i efekty",
-          "subtitle": "MVP, FinOps, AI — wdrożone, policzone, dowiezione na produkcji.",
-          "linkLabel": "Case studies →",
-          "link": "$t(paths:projects)"
+          "id": "email",
+          "label": "E-mail",
+          "value": "kontakt@b2b.mileszko.pl"
         },
         {
-          "icon": "🛠️",
-          "title": "Oferta i modele współpracy",
-          "subtitle": "Pakiety, zasady, rozliczenia – zero lock-inu.",
-          "linkLabel": "Modele współpracy →",
-          "link": "$t(paths:offer)"
+          "id": "linkedin",
+          "label": "LinkedIn",
+          "value": "linkedin.com/in/amadeusz-mileszko"
         },
         {
-          "icon": "🧪",
-          "title": "Proces krok po kroku",
-          "subtitle": "Jak wyglądają wdrożenia i na jakim etapie masz wpływ na decyzje.",
-          "linkLabel": "Proces współpracy →",
-          "link": "$t(paths:offerProcess)"
+          "id": "github",
+          "label": "GitHub",
+          "value": "github.com/amileszko"
+        }
+      ],
+      "companyName": "Amadeusz Mileszko",
+      "addressLines": [
+        "ul. Augustyna Szamarzewskiego 21/lok. 2",
+        "60-514 Poznań"
+      ],
+      "nipLabel": "NIP",
+      "nip": "2810095737"
+    },
+    "faq": {
+      "eyebrow": "Pytania // pierwszy kontakt",
+      "title": "Najczęstsze pytania przed pierwszym kontaktem",
+      "items": [
+        {
+          "question": "Jak szybko odpowiadasz?",
+          "answer": "Na zgłoszenia z formularza i wiadomości e-mail odpowiadam w ciągu 24 godzin w dni robocze. Rozmowę zwykle da się umówić już na kolejny dzień roboczy."
         },
         {
-          "icon": "👤",
-          "title": "O mnie i podejście",
-          "subtitle": "Bezpośrednio: doświadczenie, efekty, decyzje na liczbach.",
-          "linkLabel": "O mnie →",
-          "link": "$t(paths:aboutMe)"
+          "question": "Czy podpisujesz NDA przed dostępem do kodu?",
+          "answer": "Tak. Podpisuję wzajemną umowę NDA, zanim udostępnisz mi repozytorium lub szczegóły techniczne. Możesz przesłać własny wzór albo poprosić o mój."
+        },
+        {
+          "question": "Czy wystawiasz faktury B2B i unijne?",
+          "answer": "Tak. Wystawiam faktury VAT dla firm z Polski i Unii Europejskiej, w tym z mechanizmem odwrotnego obciążenia. Komplet danych rejestrowych znajdziesz w sekcji z danymi do faktury."
+        },
+        {
+          "question": "Czy spotykasz się stacjonarnie w Poznaniu?",
+          "answer": "Tak, spotkania stacjonarne w Poznaniu umawiam indywidualnie. Na co dzień pracuję zdalnie i łączę się przez Google Meet lub Teams."
+        },
+        {
+          "question": "Co, jeśli nie wiem jeszcze, jakiej usługi potrzebuję?",
+          "answer": "Opisz sytuację własnymi słowami albo skorzystaj z konfiguratora wyceny. Na tej podstawie zaproponuję odpowiedni zakres prac lub powiem wprost, że nie jest to temat dla mnie."
         }
       ]
     }

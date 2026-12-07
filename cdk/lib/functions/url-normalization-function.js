@@ -4,6 +4,7 @@
 var REDIRECT_MAP = {
   "/dla-cto": "/uslugi/audyt-aplikacji-i-kosztow",
   "/dla-foundera": "/uslugi/budowa-aplikacji-mvp",
+  "/dla-rekrutera": "/profil",
   "/proces": "/oferta",
   "/stack": "/o-mnie",
 };

@@ -40,6 +40,7 @@
     "attachmentsToggle": "Dodaj pliki lub szkic (opcjonalnie)",
     "attachmentsDescription": "PDF, DOC, DOCX, TXT, MD lub obrazy. Do {{maxFiles}} plików, maksymalnie {{maxSizeMb}} MB każdy.",
     "attachmentsPlaceholder": "Przeciągnij tutaj pliki lub wybierz je z dysku.",
+    "attachmentsWarning": "Nie załączaj plików zawierających rzeczywiste bazy danych osobowych klientów lub dane szczególnych kategorii (np. medyczne) — użyj danych testowych lub zanonimizowanych.",
     "submit": "Wyślij konfigurację",
     "submitting": "Wysyłanie…",
     "disclaimer": "Wycena jest orientacyjna i nie stanowi oferty handlowej."

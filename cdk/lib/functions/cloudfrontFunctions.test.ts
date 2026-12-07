@@ -298,6 +298,22 @@ describe(
     );
 
     it(
+      "redirects the retired /dla-rekrutera route to the unlisted profile",
+      () => {
+        const response = handler(urlEvent({
+          host: "www.mileszko.pl",
+          querystring: { utm_source: { value: "linkedin" } },
+          uri: "/Dla-Rekrutera/",
+        }));
+
+        expect(response.statusCode)
+          .toBe(301);
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/profil?utm_source=linkedin");
+      },
+    );
+
+    it(
       "rewrites extensionless routes to index.html",
       () => {
         expect(handler(urlEvent({ uri: "/kontakt" })).uri)

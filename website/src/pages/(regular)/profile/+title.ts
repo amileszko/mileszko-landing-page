@@ -4,6 +4,6 @@ import i18next from "../../../i18n/config";
 
 export default (pageContext: PageContext) =>
   i18next.t(
-    "forRecruiters:title",
+    "profile:title",
     { lng: pageContext.locale },
   );

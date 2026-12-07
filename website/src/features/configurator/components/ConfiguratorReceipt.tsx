@@ -474,6 +474,9 @@ const ConfiguratorReceipt = ({
                 surface="cockpit"
                 value={files}
               />
+              <p className="mt-3 text-xs leading-5 text-cockpit-muted">
+                {t("configurator:receipt.attachmentsWarning")}
+              </p>
             </div>
           )
         }

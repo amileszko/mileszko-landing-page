@@ -49,9 +49,9 @@ const pageRoutes: RouteDefinition[] = [
     paths: { pl: plPaths.contact },
   },
   {
-    logicalPath: "/for-recruiters",
-    namespaces: ["forRecruiters"],
-    paths: { pl: plPaths.forRecruiters },
+    logicalPath: "/profile",
+    namespaces: ["profile"],
+    paths: { pl: plPaths.profile },
   },
   {
     logicalPath: "/offer",

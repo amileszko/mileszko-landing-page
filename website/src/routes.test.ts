@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { servicesCatalog } from "./constants/servicesCatalog";
+import footer from "./i18n/pl/footer.json";
+import navigation from "./i18n/pl/navigation.json";
 import plPaths from "./i18n/pl/paths.json";
 import {
   getAllNamespaces,
@@ -11,6 +13,7 @@ import {
   routes,
   SHARED_NAMESPACES,
 } from "./routes";
+import { isIndexablePath } from "./seo/sitemap";
 
 describe(
   "route configuration",
@@ -39,6 +42,22 @@ describe(
           .toBe("/about-me");
         expect(getRouteByPathname(plPaths.articles["7-25-08-2025"])?.logicalPath)
           .toBe("/blog/7-25-08-2025");
+      },
+    );
+
+    it(
+      "keeps the unlisted profile out of navigation, footer and indexing",
+      () => {
+        expect(getRouteByPathname("/profil")?.logicalPath)
+          .toBe("/profile");
+        expect(getRouteByPathname("/dla-rekrutera"))
+          .toBeUndefined();
+        expect(JSON.stringify(navigation))
+          .not.toContain("/profil");
+        expect(JSON.stringify(footer))
+          .not.toContain("/profil");
+        expect(isIndexablePath("/profil"))
+          .toBe(false);
       },
     );
 

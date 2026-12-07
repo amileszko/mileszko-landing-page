@@ -63,6 +63,7 @@ const useStructuredData = () => {
 
   const business = buildBusinessSchema({
     baseUrl,
+    email: t("paths:email"),
     ownerId: owner["@id"],
   });
 

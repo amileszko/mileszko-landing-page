@@ -1,57 +1,145 @@
 import {
-  Badge,
   Content,
-  LargeBlock,
-  Link,
+  H1,
+  H2,
+  H3,
+  LedgerCard,
   MediumBlock,
+  MonoLabel,
+  PrimaryParagraph,
+  SecondaryParagraph,
   Section,
 } from "@components";
-import { H1, H2 } from "@components/Header";
-import { PrimaryParagraph } from "@components/Paragraph";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+interface ErrorContent {
+  code: string
+  eyebrow: string
+  info: string
+  title: string
+}
+
+interface RecoveryContent {
+  eyebrow: string
+  items: RecoveryItem[]
+  lead: string
+  linkLabel: string
+  title: string
+}
+
+interface RecoveryItem {
+  description: string
+  target: "configurator" | "guides" | "home" | "offer"
+  title: string
+}
+
 const Page = (): JSX.Element => {
-  const { locale } = usePageContext();
+  const { is404, locale } = usePageContext();
   const { t } = useTranslation(
     undefined,
     { lng: locale },
   );
-  const { is404 } = usePageContext();
+  const content = (
+    is404 ?
+      t(
+        "error:404",
+        { returnObjects: true },
+      ) :
+      t(
+        "error:500",
+        { returnObjects: true },
+      )
+  ) as ErrorContent;
+  const recovery = t(
+    "error:recovery",
+    { returnObjects: true },
+  ) as RecoveryContent;
+
+  const recoveryHrefs: Record<RecoveryItem["target"], string> = {
+    configurator: t("paths:pricingConfigurator"),
+    guides: t("paths:blog"),
+    home: t("paths:home"),
+    offer: t("paths:offer"),
+  };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-neutral-50">
-      <div>
-        <Content>
-          <Section>
-            <LargeBlock>
-              <Badge>
-                {
-                  is404 ?
-                    t("error:404:icon") + " 404" :
-                    t("error:500:icon") + " 500"
-                }
-              </Badge>
+    <Content>
+      <Section density="hero">
+        <div className="flex w-full flex-col gap-10">
+          <div className="flex max-w-3xl flex-col gap-4">
+            <MonoLabel>{content.eyebrow}</MonoLabel>
+            <p className="
+              font-mono text-xs font-semibold tracking-[0.08em] text-brand
+              uppercase
+            "
+            >
+              {content.code}
+            </p>
+            <H1>{content.title}</H1>
+            <PrimaryParagraph className="text-ink-secondary">
+              {content.info}
+            </PrimaryParagraph>
+          </div>
 
-              <MediumBlock>
-                <H1>{is404 ? t("error:404:title") : t("error:500:title")}</H1>
+          <MediumBlock>
+            <div className="flex max-w-3xl flex-col gap-2">
+              <MonoLabel>{recovery.eyebrow}</MonoLabel>
+              <H2>{recovery.title}</H2>
+              <SecondaryParagraph>{recovery.lead}</SecondaryParagraph>
+            </div>
 
-                <H2 className="text-neutral-600">
-                  {is404 ? t("error:404:info") : t("error:500:info")}
-                </H2>
-
-                <PrimaryParagraph>{t("error:callout")}</PrimaryParagraph>
-
-                <Link href={t("paths:home")} variant="cta-primary">
-                  {t("error:back")}
-                </Link>
-              </MediumBlock>
-            </LargeBlock>
-          </Section>
-        </Content>
-      </div>
-    </div>
+            <div className="
+              grid w-full gap-4
+              sm:grid-cols-2
+              lg:grid-cols-4
+            "
+            >
+              {
+                recovery.items.map((item, index) => (
+                  <LedgerCard
+                    asChild
+                    className="h-full"
+                    key={item.target}
+                  >
+                    <a
+                      className="
+                        group flex h-full flex-col gap-3
+                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+                      "
+                      href={recoveryHrefs[item.target]}
+                    >
+                      <span className="font-mono text-xs text-brand">
+                        {
+                          `${String(index + 1)
+                            .padStart(
+                              2,
+                              "0",
+                            )} //`
+                        }
+                      </span>
+                      <H3 className="text-base">{item.title}</H3>
+                      <SecondaryParagraph>
+                        {item.description}
+                      </SecondaryParagraph>
+                      <span className="
+                        mt-auto font-mono text-xs font-semibold text-brand
+                        group-hover:underline
+                      "
+                      >
+                        {recovery.linkLabel}
+                        <span aria-hidden="true"> →</span>
+                      </span>
+                    </a>
+                  </LedgerCard>
+                ))
+              }
+            </div>
+          </MediumBlock>
+        </div>
+      </Section>
+    </Content>
   );
 };
 

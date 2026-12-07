@@ -147,6 +147,8 @@ describe(
         expect(llmsTxt)
           .not.toContain("undefined");
         expect(llmsTxt)
+          .not.toContain("/profil");
+        expect(llmsTxt)
           .not.toMatch(EMOJI_PATTERN);
         expect(llmsTxt.endsWith("\n"))
           .toBe(true);

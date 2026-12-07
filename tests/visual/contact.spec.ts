@@ -37,11 +37,11 @@ test(
       await page.waitForTimeout(400);
     }
 
-    await page.getByLabel("Twój e-mail")
+    await page.getByLabel("Twój adres e-mail")
       .fill("test@example.com");
-    await page.getByLabel("Temat/case")
+    await page.getByLabel("Temat zgłoszenia")
       .fill("Testowy temat");
-    await page.getByLabel("Opis problemu / celu")
+    await page.getByLabel("Opis problemu lub celu")
       .fill("Testowy opis problemu.");
     await page.getByRole(
       "combobox",
@@ -50,7 +50,7 @@ test(
       .click();
     await page.getByRole(
       "option",
-      { name: "MVP Sprint" },
+      { name: "Budowa aplikacji, portalu B2B lub MVP" },
     )
       .click();
     await page.getByRole(
@@ -59,7 +59,7 @@ test(
     )
       .click();
 
-    await expect(page.getByText("Dzięki! Otrzymasz odpowiedź w 24 godziny"))
+    await expect(page.getByText("Dziękuję za zgłoszenie. Odpowiem w ciągu 24 godzin"))
       .toBeVisible();
 
     const hasLeadEvent = await page.evaluate(() => {

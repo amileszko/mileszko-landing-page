@@ -28,6 +28,7 @@ const owner = buildOwnerSchema({
 
 const business = buildBusinessSchema({
   baseUrl,
+  email: "kontakt@b2b.mileszko.pl",
   ownerId: owner["@id"],
 });
 
@@ -64,6 +65,7 @@ describe(
           .toMatchObject({
             "@id": "https://mileszko.pl/#business",
             "@type": "ProfessionalService",
+            "email": "kontakt@b2b.mileszko.pl",
             "founder": { "@id": owner["@id"] },
             "priceRange": "4500 PLN - 100000 PLN",
             "taxID": "PL2810095737",

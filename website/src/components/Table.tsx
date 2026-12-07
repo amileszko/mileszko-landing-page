@@ -1,7 +1,9 @@
 import { cn } from "@utils/classNameUtils";
 
 interface TableProps extends React.ComponentProps<"div"> {
+  alwaysShowScrollHint?: boolean
   caption?: string
+  compactColumns?: number[]
   headers: string[]
   highlightLastColumn?: boolean
   rows: string[][]
@@ -9,8 +11,10 @@ interface TableProps extends React.ComponentProps<"div"> {
 }
 
 const Table = ({
+  alwaysShowScrollHint = false,
   caption,
   className,
+  compactColumns,
   headers,
   highlightLastColumn = false,
   rows,
@@ -18,6 +22,8 @@ const Table = ({
   ...props
 }: TableProps) => {
   const lastColumnIndex = headers.length - 1;
+  const isCompactColumn = (index: number) =>
+    compactColumns?.includes(index) ?? false;
 
   return (
     <div
@@ -26,10 +32,12 @@ const Table = ({
     >
       {
         scrollHint && (
-          <p className="
-            mb-2 font-mono text-xs text-ink-muted
-            md:hidden
-          "
+          <p className={
+            cn(
+              "mb-2 font-mono text-xs text-ink-muted",
+              !alwaysShowScrollHint && "md:hidden",
+            )
+          }
           >
             {scrollHint}
           </p>
@@ -136,6 +144,9 @@ const Table = ({
                                     max-w-52 min-w-52 text-ink-secondary
                                     md:max-w-none md:min-w-56
                                   `),
+                              isCompactColumn(cellIndex) &&
+                              !isHighlighted &&
+                              "md:max-w-40 md:min-w-36",
                             )
                           }
                           key={headers[cellIndex] ?? cell}

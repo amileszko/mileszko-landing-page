@@ -1,15 +1,43 @@
 {
-  "title": "Błąd — coś poszło nie tak | Amadeusz Mileszko",
-  "500": {
-    "title": "Błąd serwera",
-    "info": "Coś poszło nie tak po mojej stronie. Spróbuj ponownie lub skontaktuj się ze mną bezpośrednio, jeśli problem będzie się powtarzał.",
-    "icon": "🛠️"
-  },
+  "title": "Błąd strony | Amadeusz Mileszko",
   "404": {
-    "title": "Nie znaleziono strony",
-    "info": "Nie udało się znaleźć strony, której szukasz. Upewnij się, że adres jest poprawny lub skontaktuj się ze mną bezpośrednio, jeśli problem będzie się powtarzał.",
-    "icon": "🔍"
+    "eyebrow": "Brak strony",
+    "code": "STATUS 404 // STRONA NIE ISTNIEJE LUB ZOSTAŁA PRZENIESIONA",
+    "title": "Nie znalazłem strony pod tym adresem",
+    "info": "Adres może zawierać literówkę albo przeniosłem tę podstronę podczas aktualizacji serwisu. Poniżej zebrałem główne sekcje, które pozwolą Ci przejść bezpośrednio do wyceny, oferty lub materiałów technicznych."
   },
-  "back": "🏠 Wróć do strony głównej",
-  "callout": "Nie martw się — to się zdarza! Spróbuj wrócić do strony głównej lub skontaktuj się ze mną bezpośrednio."
+  "500": {
+    "eyebrow": "Błąd techniczny",
+    "code": "STATUS 500 // BŁĄD SERWERA",
+    "title": "Wystąpił błąd po stronie serwera",
+    "info": "Serwer nie obsłużył tego żądania poprawnie po mojej stronie. Odśwież stronę za chwilę lub przejdź do jednej z poniższych sekcji; jeśli problem się powtarza, daj mi znać przez formularz kontaktowy."
+  },
+  "recovery": {
+    "eyebrow": "Dalsze kroki",
+    "title": "Gdzie chcesz przejść dalej",
+    "lead": "Zebrałem poniżej kluczowe sekcje serwisu — od konfiguratora wyceny po ofertę i poradniki techniczne.",
+    "linkLabel": "Przejdź",
+    "items": [
+      {
+        "target": "configurator",
+        "title": "Skonfiguruj usługę i wycenę online",
+        "description": "Określ zakres projektu i poznaj orientacyjne widełki cenowe oraz czas realizacji bez wcześniejszej rozmowy."
+      },
+      {
+        "target": "offer",
+        "title": "Sprawdź zakres usług i cennik",
+        "description": "Zobacz, jak buduję aplikacje webowe, wdrażam prywatne AI, naprawiam systemy i rozliczam współpracę."
+      },
+      {
+        "target": "guides",
+        "title": "Przeczytaj przewodniki kosztowe i techniczne",
+        "description": "W artykułach omawiam koszty budowy systemów, architekturę chmurową, audyty kodu i bezpieczne wdrożenia AI."
+      },
+      {
+        "target": "home",
+        "title": "Wróć na stronę główną",
+        "description": "Zacznij od przeglądu mojego doświadczenia, zrealizowanych wdrożeń i dostępnych modeli współpracy."
+      }
+    ]
+  }
 }

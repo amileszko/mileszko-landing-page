@@ -1,0 +1,223 @@
+{
+  "title": "Amadeusz Mileszko — Profil techniczny (Principal / Staff / B2B)",
+  "description": "Nieindeksowany profil techniczny Amadeusza Mileszko: 9 lat doświadczenia (2017–2026) w architekturze full-stack, chmurze AWS i produkcyjnych wdrożeniach AI/RAG.",
+  "sections": {
+    "hero": {
+      "eyebrow": "PROFIL TECHNICZNY // B2B",
+      "title": "Amadeusz Mileszko — architekt oprogramowania, Senior Full-Stack i specjalista AI/AWS",
+      "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową AWS oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie — zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
+      "unlistedNote": "Strona nieindeksowana w wyszukiwarkach — przygotowana bezpośrednio dla rekruterów ról Principal/Staff oraz liderów technicznych B2B.",
+      "primaryCta": {
+        "label": "Pobierz CV (PDF)",
+        "description": "Zwięzłe zestawienie doświadczenia, technologii i kwalifikacji gotowe do przekazania zespołowi."
+      },
+      "secondaryCta": {
+        "label": "Umów rozmowę techniczną",
+        "description": "Krótka rozmowa o roli, architekturze projektu, zakresie odpowiedzialności i dostępności."
+      },
+      "emailCta": {
+        "label": "Napisz bezpośrednio"
+      }
+    },
+    "summary": {
+      "eyebrow": "PODSUMOWANIE",
+      "title": "Najważniejsze informacje w skrócie",
+      "lead": "Pracuję na styku architektury systemów, rozwoju aplikacji webowych, chmury AWS oraz produkcyjnych wdrożeń AI. Działam samodzielnie i zespołowo, przejmując odpowiedzialność za decyzje projektowe oraz jakość kodu.",
+      "facts": [
+        {
+          "label": "Doświadczenie",
+          "value": "9 lat (2017–2026)"
+        },
+        {
+          "label": "Specjalizacja",
+          "value": "Architektura systemów, Full-Stack (.NET, TypeScript, Python), AWS, AI i agenci MCP"
+        },
+        {
+          "label": "Edukacja",
+          "value": "Mgr inż. i inż. informatyki, Politechnika Poznańska (2014–2019)"
+        },
+        {
+          "label": "Certyfikat",
+          "value": "AWS Certified Solutions Architect – Associate (09.2025 – 09.2028)"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Poznań — zdalnie (Polska, UE, rynki międzynarodowe)"
+        },
+        {
+          "label": "Współpraca",
+          "value": "Kontrakt B2B, faktura VAT / VAT UE, NDA, role Principal/Staff i doradztwo architektoniczne"
+        }
+      ]
+    },
+    "experience": {
+      "eyebrow": "DOŚWIADCZENIE",
+      "title": "Przebieg kariery i zrealizowane systemy",
+      "lead": "Poniżej zestawiam pięć głównych ról z lat 2017–2026 — od systemów enterprise i modernizacji w dużej skali po własne produkty SaaS i niezależną praktykę architektoniczną.",
+      "items": [
+        {
+          "organization": "PwC",
+          "role": "Senior Full-Stack Engineer & AI Specialist",
+          "period": "10.2025 – obecnie",
+          "location": "Zdalnie (rynek USA)",
+          "description": "W zespole liczącym około 25 osób rozwijam platformę klasy enterprise do analizy i przetwarzania dokumentów (document intelligence) dla sektora farmaceutycznego na rynku USA. Współtworzę skalowanie systemu z jednego klienta do wielodostępnego modelu SaaS oraz integrację agentów AI i protokołu MCP.",
+          "highlights": [
+            "Współtworzę architekturę multi-tenant: panel administracyjny, izolację tenantów i onboarding nowych organizacji.",
+            "Współtworzę warstwę agentów AI oraz integracje oparte na protokole MCP wspierające przetwarzanie dokumentów w środowisku regulowanym."
+          ],
+          "tech": [
+            "Python",
+            "LangGraph",
+            "RAG",
+            "React",
+            "AWS / Azure",
+            "Azure OpenAI"
+          ]
+        },
+        {
+          "organization": "mileszko.pl",
+          "role": "Founder & Independent Software Architect",
+          "period": "06.2025 – obecnie",
+          "location": "Poznań / zdalnie",
+          "description": "Prowadzę niezależną praktykę architektoniczną i konsultingową B2B. Projektuję aplikacje webowe, integracje i infrastrukturę w AWS, realizuję audyty kosztów chmury oraz utrzymuję własną bezserwerową platformę z konfiguratorem wycen.",
+          "highlights": [
+            "Prowadzę audyty kosztów chmury, które typowo przynoszą 40–80% oszczędności na infrastrukturze bez spadku wydajności.",
+            "Zaprojektowałem i utrzymuję własną platformę z konfiguratorem wycen w architekturze bezserwerowej AWS za poniżej 20 zł miesięcznie.",
+            "Realizuję dedykowane wdrożenia MVP, modernizacje systemów oraz doradztwo architektoniczne w bezpośredniej współpracy B2B."
+          ],
+          "tech": [
+            "AWS CDK",
+            "Lambda",
+            "DynamoDB",
+            "TypeScript",
+            "React",
+            "Node.js"
+          ]
+        },
+        {
+          "organization": "Retrivis",
+          "role": "Founder & Full-Stack Architect",
+          "period": "02.2024 – 06.2025",
+          "location": "Poznań / zdalnie",
+          "description": "Zaprojektowałem, zbudowałem i uruchomiłem w AWS wielodostępną platformę SaaS z asystentem AI, obsługą kont, subskrypcjami oraz automatycznym indeksowaniem stron internetowych.",
+          "highlights": [
+            "Uruchomiłem produkcyjną architekturę wielodostępną w AWS (ECS Fargate, Step Functions, Aurora PostgreSQL, Cognito, Stripe) z cyklicznym pobieraniem i indeksowaniem treści stron.",
+            "Zebrałem ponad 50 zgłoszeń na listę oczekujących podczas rynkowej walidacji produktu.",
+            "Poza produkcją rozwijałem osobny moduł RAG — moduł ten nie został wdrożony produkcyjnie."
+          ],
+          "tech": [
+            "AWS CDK",
+            "ECS Fargate",
+            "Aurora PostgreSQL",
+            "Step Functions",
+            "React",
+            "Stripe"
+          ]
+        },
+        {
+          "organization": "aveneo",
+          "role": "Junior → Senior .NET Developer & Software Architect",
+          "period": "05.2017 – 02.2024 (6 lat 10 miesięcy)",
+          "location": "Poznań / hybrydowo",
+          "description": "Przez 6 lat i 10 miesięcy przeszedłem drogę od młodszego programisty do starszego inżyniera .NET i architekta. Odpowiadałem za projektowanie systemów rozproszonych, migracje architektury oraz podnoszenie niezawodności i tempa pracy zespołów.",
+          "highlights": [
+            "Projektowałem systemy w oparciu o DDD, CQRS i event sourcing oraz prowadziłem migrację monolitycznych modułów do architektury mikroserwisowej.",
+            "Uporządkowałem architekturę i potoki CI/CD, co przyspieszyło buildy 3× oraz obniżyło liczbę incydentów produkcyjnych o 50%.",
+            "Prowadziłem mentoring 6 osób, przeglądy kodu oraz standaryzację praktyk inżynierskich w zespołach."
+          ],
+          "tech": [
+            ".NET / C#",
+            "DDD / CQRS",
+            "Event Sourcing",
+            "PostgreSQL",
+            "React",
+            "Docker"
+          ]
+        },
+        {
+          "organization": "apetit.io",
+          "role": "Co-founder & Tech Lead",
+          "period": "08.2020 – 12.2022",
+          "location": "Poznań / zdalnie",
+          "description": "Współtworzyłem wielodostępną platformę SaaS dla gastronomii umożliwiającą przeglądanie menu, składanie zamówień do stolika i rozliczanie rachunków przez kody QR oraz znaczniki NFC — bezpośrednio w przeglądarce telefonu, bez instalowania aplikacji.",
+          "highlights": [
+            "Zaprojektowałem architekturę platformy i poprowadziłem pilotaż produkcyjny w ponad 10 lokalach gastronomicznych.",
+            "Uprościłem ścieżkę składania zamówienia w przeglądarce, co obniżyło współczynnik odrzuceń (bounce rate) o 30%."
+          ],
+          "tech": [
+            ".NET",
+            "React",
+            "REST API",
+            "QR / NFC"
+          ]
+        }
+      ]
+    },
+    "credentials": {
+      "eyebrow": "KWALIFIKACJE",
+      "title": "Wykształcenie, certyfikaty i wyróżnienia",
+      "education": {
+        "label": "Wykształcenie",
+        "school": "Politechnika Poznańska",
+        "degree": "Mgr inż. i inż. informatyki",
+        "period": "2014–2019",
+        "detail": "Studia inżynierskie i magisterskie na kierunku informatyka ze specjalizacją Technologie Inżynierii Oprogramowania."
+      },
+      "itemsLabel": "Certyfikaty i wyróżnienia",
+      "items": [
+        {
+          "type": "certification",
+          "title": "AWS Certified Solutions Architect – Associate",
+          "issuer": "Amazon Web Services",
+          "period": "09.2025 – 09.2028",
+          "credentialId": "8ff6f92eba7d4866aad229182b158fcd",
+          "detail": "Certyfikat potwierdzający kompetencje w projektowaniu odpornych, bezpiecznych i kosztowo zoptymalizowanych architektur w chmurze AWS."
+        },
+        {
+          "type": "award",
+          "title": "Data Ninja — 3. miejsce",
+          "issuer": "Data Ninja Machine Learning Competition",
+          "period": "",
+          "credentialId": "",
+          "detail": "Trzecie miejsce w konkursie uczenia maszynowego, potwierdzające praktyczne umiejętności w analizie danych i budowie modeli predykcyjnych."
+        },
+        {
+          "type": "certification",
+          "title": "Devstyle Legacy Fighter",
+          "issuer": "Devstyle",
+          "period": "06.2022",
+          "credentialId": "",
+          "detail": "Program szkoleniowy poświęcony bezpiecznej refaktoryzacji, ograniczaniu długu technicznego i etapowej modernizacji systemów produkcyjnych."
+        },
+        {
+          "type": "certification",
+          "title": "Devstyle DNA — Droga Nowoczesnego Architekta",
+          "issuer": "Devstyle",
+          "period": "12.2020",
+          "credentialId": "",
+          "detail": "Program architektoniczny skupiony na podejmowaniu decyzji technicznych, analizie kompromisów projektowych oraz dopasowaniu architektury do wymagań biznesowych."
+        }
+      ],
+      "credentialIdLabel": "ID certyfikatu"
+    },
+    "closing": {
+      "eyebrow": "KONTAKT",
+      "title": "Porozmawiajmy o roli lub projekcie",
+      "lead": "Jeśli szukasz inżyniera na stanowisko Principal/Staff albo niezależnego architekta do projektu B2B, pobierz moje CV, wybierz termin krótkiej rozmowy lub napisz bezpośrednio.",
+      "actions": [
+        {
+          "target": "cv",
+          "label": "Pobierz CV (PDF)"
+        },
+        {
+          "target": "calendar",
+          "label": "Umów rozmowę w kalendarzu"
+        },
+        {
+          "target": "email",
+          "label": "Napisz e-mail"
+        }
+      ]
+    }
+  }
+}

@@ -41,6 +41,7 @@ interface BreadcrumbItem {
 
 interface BusinessInput {
   baseUrl: string
+  email: string
   ownerId: string
 }
 
@@ -135,6 +136,7 @@ const buildBusinessSchema = (
     "@type": area.type,
     "name": area.name,
   })),
+  "email": input.email,
   "founder": { "@id": input.ownerId },
   "name": BUSINESS_NAME,
   "priceRange": PRICE_RANGE,
