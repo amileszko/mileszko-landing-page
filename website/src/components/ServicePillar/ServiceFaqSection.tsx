@@ -17,18 +17,20 @@ interface ServiceFaqItem {
 interface ServiceFaqSectionProps {
   id?: string
   items: ServiceFaqItem[]
+  surface?: "alt" | "default"
   title: string
 }
 
 const ServiceFaqSection = ({
   id = "faq",
   items,
+  surface = "alt",
   title,
 }: ServiceFaqSectionProps) => (
   <Section
     density="compact"
     id={id}
-    surface="alt"
+    surface={surface}
   >
     <div className="flex w-full flex-col gap-6">
       <H2>{title}</H2>

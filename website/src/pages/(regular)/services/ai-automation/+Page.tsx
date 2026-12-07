@@ -124,7 +124,7 @@ const Page = (): JSX.Element => {
   const closing = t("closing", { returnObjects: true }) as ClosingContent;
 
   const caseLinks: Record<string, string> = {
-    "Quick Quote": t("paths:projects"),
+    "Quick Quote": t("paths:quickQuoteProject"),
     "Retrivis": t("paths:retrivisProject"),
   };
 

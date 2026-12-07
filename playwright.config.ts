@@ -26,6 +26,16 @@ export default defineConfig({
       },
     },
     {
+      name: "tablet",
+      testMatch: /accessibility\.spec\.ts/,
+      use: {
+        viewport: {
+          height: 1024,
+          width: 768,
+        },
+      },
+    },
+    {
       name: "mobile-360",
       testMatch: /accessibility\.spec\.ts/,
       use: {

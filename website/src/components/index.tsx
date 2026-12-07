@@ -26,6 +26,7 @@ export * from "./MarkdownArticle";
 export * from "./Navigation/Navigation";
 export * from "./Paragraph";
 export * from "./Point";
+export * from "./ProjectSchematics";
 export * from "./Section";
 export * from "./SectionHint";
 export * from "./Select/Select";

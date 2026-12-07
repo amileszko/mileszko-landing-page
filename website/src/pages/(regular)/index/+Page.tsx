@@ -134,13 +134,6 @@ const PILLAR_FILTERS: Record<string, ServiceId[]> = {
   rescue: ["rescue", "audit"],
 };
 
-const CASE_PATHS: Record<string, string> = {
-  "apetit.io": "/projekty#apetitio",
-  "mileszko.pl": "/projekty",
-  "Quick Quote": "/projekty",
-  "Retrivis": "/projekty#retrivis",
-};
-
 const GUIDE_ARTICLE_IDS = [
   "15-08-11-2025",
   "9-06-09-2025",
@@ -278,6 +271,13 @@ const Page = (): JSX.Element => {
     "home:sections",
     { returnObjects: true },
   ) as HomeContent;
+
+  const casePaths: Record<string, string> = {
+    "apetit.io": t("paths:apetitioProject"),
+    "mileszko.pl": t("paths:mileszkoProject"),
+    "Quick Quote": t("paths:quickQuoteProject"),
+    "Retrivis": t("paths:retrivisProject"),
+  };
 
   return (
     <Content>
@@ -457,7 +457,7 @@ const Page = (): JSX.Element => {
                     </div>
                     <Link
                       className="mt-auto w-fit"
-                      href={CASE_PATHS[item.title] ?? "/projekty"}
+                      href={casePaths[item.title] ?? t("paths:projects")}
                       variant="cta-link"
                     >
                       {cases.linkLabel}

@@ -159,9 +159,9 @@
       {
         "title": "Retrivis",
         "category": "SaaS AI / chatbot wiedzy",
-        "problem": "Produkt potrzebował wiarygodnych odpowiedzi opartych na źródłach, bez ryzyka wymyślania faktów i bez długiego czasu wdrożenia.",
-        "solution": "Zbudowałem produkt SaaS z chatbotem AI w architekturze RAG, wyposażony w przypisy do źródeł oraz zabezpieczenia odpowiedzi.",
-        "effect": "Produkt został uruchomiony w 6 tygodni i wygenerował pierwsze 50+ leadów w 30 dni."
+        "problem": "Produkt wymagał wielodostępnej platformy SaaS z asystentem AI, cyklicznym pobieraniem i indeksowaniem treści stron internetowych oraz pełną obsługą kont klientów i subskrypcji.",
+        "solution": "Wdrożyłem wielodostępny SaaS w AWS z asystentem AI, indeksowaniem stron (ECS Fargate ze Scrapy/Playwright, Step Functions, S3, SQS), Aurora PostgreSQL, Cognito i Stripe. Moduł RAG (Python, LangChain, Qdrant, Temporal) powstał w osobnym repozytorium.",
+        "effect": "Wdrożona platforma SaaS w AWS zebrała ponad 50 zgłoszeń na listę oczekujących. Osobny moduł RAG nie został wdrożony produkcyjnie i nie jest częścią działającej platformy."
       },
       {
         "title": "Quick Quote",

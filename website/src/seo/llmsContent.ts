@@ -22,11 +22,12 @@ interface LlmsArticleSource {
 }
 
 interface LlmsProjectSource {
-  effects: { effects: { title: string }[] }
+  architecture: string
   id: string
-  problem: { description: string }
-  title: string
-  whatIDid: { description: string }
+  name: string
+  problem: string
+  result: string
+  tagline: string
 }
 
 interface LlmsSourceData {
@@ -46,13 +47,13 @@ interface LlmsSourceData {
     pricingConfigurator: string
     projects: string
   }
-  projects: { sections: { projects: { projects: LlmsProjectSource[] } } }
+  projects: { sections: { projects: { items: LlmsProjectSource[] } } }
 }
 
 const FEATURED_CASE_STUDY_IDS = new Set([
-  "apetitio",
-  "cashback",
-  "produkcja",
+  "apetit-io",
+  "mileszko-pl",
+  "quick-quote",
   "retrivis",
 ]);
 
@@ -77,18 +78,18 @@ const buildLlmsContent = (
   hostName: string,
 ): LlmsContent => {
   const toCaseStudy = (project: LlmsProjectSource): LlmsCaseStudy => ({
-    description: cleanText(project.problem.description),
-    effects: project.effects.effects.map(effect => cleanText(effect.title)),
-    problem: cleanText(project.problem.description),
-    title: cleanText(project.title),
+    description: cleanText(project.tagline),
+    effects: [cleanText(project.result)],
+    problem: cleanText(project.problem),
+    title: cleanText(project.name),
     url: buildSiteUrl(
       hostName,
       `${source.paths.projects}#${project.id}`,
     ),
-    whatIDid: cleanText(project.whatIDid.description),
+    whatIDid: cleanText(project.architecture),
   });
 
-  const projectSources = source.projects.sections.projects.projects;
+  const projectSources = source.projects.sections.projects.items;
 
   const caseStudies = projectSources.map(project => toCaseStudy(project));
 

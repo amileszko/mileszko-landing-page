@@ -79,17 +79,17 @@ describe(
     );
 
     it(
-      "features four named cases while keeping all nine in the full document",
+      "features all four named flagship cases",
       () => {
         expect(content.featuredCaseStudies.map(caseStudy => caseStudy.title))
           .toEqual([
-            "Retrivis – SaaS Chatbot AI",
-            "apetit.io – SaaS QR Ordering",
-            "Refaktoryzacja systemu produkcyjnego (NDA)",
-            "Platforma cashback dla B2B/retail (NDA)",
+            "Quick Quote",
+            "Retrivis",
+            "apetit.io",
+            "mileszko.pl",
           ]);
         expect(content.caseStudies)
-          .toHaveLength(9);
+          .toHaveLength(4);
       },
     );
 
@@ -159,7 +159,7 @@ describe(
         const llmsFullTxt = buildLlmsFullTxt(content);
 
         expect(llmsFullTxt.match(/^### /gm))
-          .toHaveLength(32);
+          .toHaveLength(27);
         expect(llmsFullTxt)
           .toContain("**Cena:** od 35 000 zł netto");
         expect(llmsFullTxt)

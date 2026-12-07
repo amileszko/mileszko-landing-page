@@ -1,226 +1,256 @@
 {
-  "title": "O mnie — MVP SaaS, FinOps, refaktoryzacje | Amadeusz Mileszko",
-  "description": "Buduję MVP SaaS w 6 tygodni, obniżam OPEX do 80%, bezpiecznie refaktoryzuję. Architekt IT, który dowozi efekt na produkcji — szybko, konkretnie, bez teorii.",
+  "title": "O Mnie — Senior Full-Stack & Cloud Architect (Poznań) | Amadeusz Mileszko",
+  "description": "Poznaj zasady współpracy 1:1 z Senior Architektem IT (8+ lat w produkcji, AWS Solutions Architect Associate). Standardy technologiczne, RODO i własność kodu.",
   "sections": {
     "hero": {
-      "id": "hero",
-      "badge": "O mnie",
-      "title": "⚡ Amadeusz Mileszko",
-      "subtitle": "MVP SaaS w 6 tygodni. OPEX ↓ 80%. Architektury bez długu.",
-      "callout": "Buduję, co ma sens – nie to, co wygląda efektownie w prezentacji. Liczy się efekt na produkcji i zespół, który nie gasi pożarów. Od 8 lat dowożę to, co działa: MVP, refaktoryzacje, architektury cloud/AI. Szybko, konkretnie, z efektem w tygodniach, nie miesiącach.",
-      "avatarAlt": "Amadeusz Mileszko",
-      "hint": "⬇️ Przewiń niżej: podejście, filozofia, styl pracy, konkretne efekty i dla kogo realnie dowożę."
-    },
-    "whoAmI": {
-      "id": "kim-jestem",
-      "title": "🧭 Kim jestem",
-      "description": "Jestem architektem, który mierzy się z kodem i efektem – nie teorią. Jeśli nie mogę pokazać realnej zmiany w produkcji lub pracy zespołu – odmawiam projektu. Lubię proste, szybkie i skalowalne rozwiązania. Motywuje mnie moment, w którym zespół przestaje gasić pożary, a faktyczne wyniki rosną z tygodnia na tydzień. Nie handluję buzzwordami – dowożę to, co działa dla biznesu."
-    },
-    "techPhilosophy": {
-      "id": "filozofia-techniczna",
-      "title": "🧱 Filozofia Techniczna",
-      "description": "Stack wybieram pod runtime, TCO i możliwość skalowania — nie pod modne buzzwordy. Każdy commit ma być gotowy na produkcję, a architektura zawsze wspiera biznes, nie odwrotnie.",
-      "principles": [
-        "Technologie z produkcji, nie z tutoriali.",
-        "End-to-end: od roadmapy do metryk – bez łańcuszka pośredników.",
-        "MVP = produkt gotowy do testów i sprzedaży, nie demko.",
-        "Wartość > velocity > bajery stacku.",
-        "Automatyzuję co się da — CI/CD, monitoringi, rollbacki.",
-        "Nie raportuję dla raportowania – liczą się liczby, nie tickety."
-      ]
-    },
-    "workWith": {
-      "id": "dla-kogo-pracuje",
-      "title": "👥 Dla kogo pracuję?",
-      "description": "Wchodzę tam, gdzie trzeba dowieźć – nie tłumaczyć. Pracuję dla osób technicznych i decyzyjnych, które potrzebują efektu, a nie teorii.",
-      "personas": [
-        {
-          "icon": "🏗️",
-          "title": "CTO / Head of Engineering",
-          "description": "Architektura bez długu, FinOps, refaktoryzacja legacy, wdrożenia cloud/AI. Priorytetyzuję liczby, szybkość delivery i unikanie chaosu.",
-          "linkLabel": "Dla CTO →",
-          "link": "$t(paths:serviceAudit)"
-        },
-        {
-          "icon": "🚀",
-          "title": "Founder / CEO",
-          "description": "Dowożę MVP SaaS/AI, kontroluję runway – od pomysłu, przez demo, po rollout i transfer zespołu.",
-          "linkLabel": "Dla Foundera →",
-          "link": "$t(paths:serviceMvp)"
-        },
-        {
-          "icon": "📋",
-          "title": "Rekruter / Talent Partner",
-          "description": "Szukasz samodzielnego seniora? Wchodzę bez wdrożenia, biorę ownership, dowożę od pierwszego dnia. Stack, certyfikaty i CV.",
-          "linkLabel": "Dla Rekrutera →",
-          "link": "$t(paths:forRecruiters)"
-        }
-      ],
-      "fitCheck": {
-        "title": "✅ Fit quick-check",
-        "checks": [
-          {
-            "title": "👍 Jestem dla Ciebie, jeśli:",
-            "description": "Liczy się efekt (MVP, FinOps, refaktoryzacja), możesz podejmować decyzje, projekt to SaaS/AI/Cloud, stawiasz na liczby i szybkie iteracje."
-          },
-          {
-            "title": "❌ Nie działam, jeśli:",
-            "description": "Chodzi wyłącznie o support, drobny maintenance, zadania bez realnego wpływu, projekt bez określonego decydenta."
-          }
-        ]
+      "eyebrow": "O MNIE // ARCHITEKT SYSTEMÓW",
+      "title": "Amadeusz Mileszko — architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
+      "lead": "Od ponad 8 lat projektuję i wdrażam produkcyjne systemy informatyczne dla firm — mam na koncie ponad 12 uruchomionych wdrożeń oraz doświadczenie zdobyte między innymi w PwC i aveneo. Łączę kompetencje inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: ta sama osoba analizuje wymagania, podejmuje decyzje projektowe, pisze kod i odpowiada za uruchomienie systemu. Repozytorium kodu oraz konto chmurowe należą do Ciebie od pierwszego dnia współpracy.",
+      "location": "Poznań • Polska i UE zdalnie",
+      "credential": {
+        "label": "Potwierdzony certyfikat",
+        "value": "AWS Certified Solutions Architect – Associate",
+        "detail": "Wydany w 2025, ważny do 2028"
+      },
+      "primaryCta": {
+        "label": "Skonfiguruj zakres i wycenę →",
+        "description": "Uporządkuj zakres projektu i sprawdź wstępne widełki budżetowe przed pierwszą rozmową."
+      },
+      "video": {
+        "triggerLabel": "Obejrzyj 60 s nagranie",
+        "title": "Jak pracuję w modelu 1:1 — krótkie wprowadzenie",
+        "description": "W minutę opowiadam o moim podejściu do architektury, komunikacji w projekcie oraz o tym, jak zabezpieczam własność kodu i infrastrukturę klienta.",
+        "closeLabel": "Zamknij nagranie"
+      },
+      "avatarAlt": "Portret Amadeusza Mileszko, architekta systemów IT",
+      "identity": {
+        "role": "Senior Full-Stack & Cloud Architect",
+        "linksLabel": "Profile zawodowe",
+        "githubLabel": "GitHub",
+        "linkedinLabel": "LinkedIn"
       }
     },
-    "styleOfWork": {
-      "id": "jak-wyglada-wspolpraca",
-      "title": "💡 Jak wygląda współpraca ze mną?",
-      "principles": [
+    "principles": {
+      "title": "Jak myślę o architekturze i współpracy",
+      "lead": "Pięć zasad, według których realizuję każdy projekt — od aplikacji webowych i integracji B2B po architekturę chmurową i rozwiązania AI.",
+      "items": [
         {
-          "icon": "📅",
-          "title": "Cotygodniowe demo",
-          "description": "Pokazuję działający kod, nie slajdy. Progres mierzalny co tydzień.",
-          "number": "1"
+          "title": "1. Rozmawiasz z osobą, która naprawdę pisze Twój kod",
+          "description": "Nie przekazuję prac młodszym programistom i nie korzystam z pośredników, dzięki czemu kontekst biznesowy nie ginie między ustaleniami a implementacją. Od pierwszej analizy po wdrożenie produkcyjne pracujesz bezpośrednio ze mną."
         },
         {
-          "icon": "💬",
-          "title": "Kontakt bezpośredni",
-          "description": "Slack, Discord, mail – szybkie odpowiedzi, jasny feedback, zero managementu.",
-          "number": "2"
+          "title": "2. Najprostsza architektura, która dowozi wynik i niskie rachunki",
+          "description": "Dobieram rozwiązania proporcjonalne do skali problemu, unikając zbędnej złożoności, która podnosi koszty rozwoju i utrzymania. Już na etapie projektu uwzględniam przewidywalne rachunki za chmurę i prostotę przyszłych zmian."
         },
         {
-          "icon": "📋",
-          "title": "Pełna transparentność",
-          "description": "Repo, roadmapa, decyzje projektowe – zawsze dostępne dla klienta.",
-          "number": "3"
+          "title": "3. Zero uzależnienia od wykonawcy",
+          "description": "Od pierwszego dnia pracuję w Twoim repozytorium kodu i na Twoim koncie chmurowym, zapewniając pełną własność wytworzonego oprogramowania. Stosuję standardowe technologie oraz czytelną dokumentację, aby system mógł w przyszłości przejąć dowolny doświadczony zespół."
         },
         {
-          "icon": "⚡",
-          "title": "Efekt > formalności",
-          "description": "Możliwie mało biurokracji, maksimum efektu – liczą się liczby, nie tickety.",
-          "number": "4"
+          "title": "4. Bezpieczeństwo danych i RODO od pierwszego dnia",
+          "description": "Każdą współpracę opieram na umowie o poufności (NDA) oraz zgodności z RODO i umowie powierzenia przetwarzania danych (DPA). W projektach AI i integracjach dbam o kontrolę dostępu, izolację środowisk oraz przetwarzanie danych w kontrolowanych środowiskach chmurowych lub lokalnych."
+        },
+        {
+          "title": "5. Uczciwe „nie”, jeśli czegoś nie warto budować",
+          "description": "Jeśli prostsza integracja, gotowe narzędzie lub rezygnacja z kosztownego modułu lepiej realizują cel firmy, mówię o tym wprost przed startem prac. Wolę zaoszczędzić Twój budżet na etapie decyzji, niż budować rozbudowany system bez uzasadnienia biznesowego."
         }
       ],
-      "hint": {
-        "title": "🤝 Szczegóły procesu współpracy i efekty?",
-        "linkTitle": "Zobacz jak pracuję →"
-      }
+      "videoTitle": "Zasady współpracy 1:1 w 60 sekund",
+      "videoDescription": "Krótkie podsumowanie tego, jak prowadzę komunikację, podejmuję decyzje architektoniczne i dbam o bezpieczne przekazanie projektu."
     },
-    "timeline": {
-      "id": "moja-droga",
-      "title": "🗺 Moja droga w pigułce",
-      "bullets": [
-        "2017–2024: Architekt w SaaS (12 projektów, MVP, refaktoryzacje, FinOps, release ↑ 2×, OPEX ↓ 80%).",
-        "2020–2022: Co-founder / Tech Lead (apetit.io, offline ordering, AI, rollout do 10+ lokali).",
-        "2024–2025: Founder (Retrivis — AI RAG chatbot, 50+ leadów w 30 dni, MVP < 6 mies.)."
-      ],
-      "hint": {
-        "title": "🔎 Szczegółowa ścieżka kariery i certyfikaty?",
-        "ctaTitle": "Zobacz profil dla rekrutera →"
-      }
-    },
-    "proofs": {
-      "id": "skuteczne-efekty",
-      "title": "🎯 Skuteczne efekty – kilka dowodów",
-      "description": "Dowozę tam, gdzie trzeba zrobić różnicę w liczbach i w działaniu. Zobacz kilka moich case’ów:",
-      "projects": [
+    "standards": {
+      "title": "Standard technologiczny, który chroni koszt i przekazanie projektu",
+      "lead": "Wybieram wyłącznie dojrzałe, powszechnie znane technologie zamiast krótkotrwałych trendów. Dzięki temu ograniczasz całkowity koszt utrzymania i łatwo przekażesz dalszy rozwój wewnętrznemu zespołowi lub innemu specjaliście.",
+      "pillars": [
         {
-          "icon": "⚡",
-          "title": "Retrivis – MVP SaaS w 6 tygodni",
-          "description": "Chatboty AI: MVP od zera, 50+ leadów, produkcja i testy z klientami w 6 tygodni."
+          "title": "Warstwa web i interfejs",
+          "description": "Buduję szybkie, dostępne interfejsy oparte na rynkowym standardzie, co obniża koszt utrzymania i przyspiesza wdrożenie kolejnych programistów. Przewidywalna struktura warstwy wizualnej przekłada się na stabilną codzienną pracę użytkowników.",
+          "items": [
+            "TypeScript",
+            "React 19",
+            "Next.js / Vike",
+            "Tailwind CSS",
+            "WCAG 2.2 AA"
+          ]
         },
         {
-          "icon": "💰",
-          "title": "Legacy FinOps (NDA) – OPEX ↓ 80%",
-          "description": "Optymalizacja kosztów: tagging, audyt, monitoring – oszczędności w 3 tygodnie."
+          "title": "Backend, API i integracje B2B",
+          "description": "Projektuję odporną logikę biznesową oraz udokumentowane interfejsy programistyczne do bezpiecznej wymiany danych z systemami płatności, fakturowania i klasy ERP. Jasne kontrakty między usługami zmniejszają ryzyko błędów i koszt kolejnych integracji.",
+          "items": [
+            "Node.js",
+            ".NET / C#",
+            "Python (FastAPI)",
+            "REST / OpenAPI / WebSockets",
+            "Stripe / ERP / KSeF"
+          ]
         },
         {
-          "icon": "🍽️",
-          "title": "apetit.io – MVP i rollout 10+ lokali",
-          "description": "System QR/NFC, wdrożenie w wielu lokalach, szybkie iteracje i feedback od użytkowników."
+          "title": "Dane, wyszukiwanie i bezpieczne AI",
+          "description": "Architekturę danych i wyszukiwania opartego na AI projektuję z myślą o ochronie wiedzy firmowej, zgodności z regulacjami i kontroli kosztów zapytań. System pozostaje w pełni pod kontrolą Twojej organizacji, bez utraty nadzoru nad wrażliwymi dokumentami.",
+          "items": [
+            "PostgreSQL",
+            "Redis",
+            "RAG i bazy wektorowe",
+            "AWS Bedrock UE / Azure OpenAI / modele lokalne"
+          ]
         },
         {
-          "icon": "🔧",
-          "title": "Refaktoryzacja (NDA) – bez downtime",
-          "description": "Legacy → mikroserwisy, CQRS, automatyzacje. Release speed ↑ 2×, błędy ↓ 60%."
-        }
-      ],
-      "cta": {
-        "title": "Chcesz więcej dowodów?",
-        "description": "Przejdź do case studies, gdzie pokazuję stack, efekty i decyzje krok po kroku.",
-        "link": {
-          "title": "📂 Zobacz wszystkie projekty",
-          "description": "Poznasz efekty, decyzje i stack."
-        }
-      }
-    },
-    "faq": {
-      "id": "faq",
-      "title": "🤔 Często pytacie mnie...",
-      "cards": [
-        {
-          "question": "Co musiałby mieć projekt, żebym go odrzucił?",
-          "answer": "Zero realnego wpływu – maintenance bez celu, projekty „dla zajęcia”, kopiowanie starych schematów. Interesuje mnie tylko efekt na rynku lub w zespole."
-        },
-        {
-          "question": "Jak reaguję, gdy projekt zaczyna „płonąć”?",
-          "answer": "Diagnozuję problem, czyszczę priorytety, dostarczam plan. Nie potrzebuję 10 calli – liczy się czas do naprawy."
-        },
-        {
-          "question": "Jaki jest mój ulubiony kawałek procesu delivery?",
-          "answer": "Pierwszy moment, kiedy demo działa u klienta – i od razu widać, jak to wpływa na ludzi lub biznes. Wtedy kod staje się realnym efektem."
-        },
-        {
-          "question": "Stack, którego unikałbym jak ognia?",
-          "answer": "Legacy, który wszyscy boją się dotknąć, bez testów, bez jasnej roadmapy. Lubię ryzyko, ale tylko, gdy można je kontrolować liczbami."
+          "title": "Chmura, FinOps i jakość",
+          "description": "Infrastrukturę zapisuję jako kod i łączę z automatycznymi testami oraz monitoringiem, dzięki czemu środowiska są powtarzalne i łatwe do przekazania. Bieżąca kontrola zasobów ogranicza ryzyko nieplanowanych kosztów chmury i skraca czas diagnozy usterek.",
+          "items": [
+            "AWS (CDK, Lambda, ECS, S3, CloudFront)",
+            "Docker",
+            "GitHub Actions CI/CD",
+            "Playwright E2E",
+            "Sentry / OpenTelemetry"
+          ]
         }
       ]
     },
-    "nextSteps": {
-      "id": "co-dalej",
-      "title": "➡️ Co dalej?",
-      "links": [
+    "credentials": {
+      "title": "Wykształcenie, certyfikaty i ścieżka zawodowa",
+      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz ponad 8 lat praktyki przy ponad 12 produkcyjnych systemach — od własnych produktów po projekty dla dużych organizacji.",
+      "education": {
+        "title": "Politechnika Poznańska",
+        "degree": "Mgr inż. informatyki — Technologie Inżynierii Oprogramowania",
+        "period": "2014–2019",
+        "description": "Kierunkowe studia inżynierskie i magisterskie ze specjalizacją w technologiach inżynierii oprogramowania, dające solidne podstawy projektowania i wytwarzania systemów informatycznych."
+      },
+      "items": [
         {
-          "title": "Zobacz projekty",
-          "subtitle": "MVP, refaktoryzacje, AI – dowiezione do produkcji.",
-          "icon": "📂",
-          "linkLabel": "Zobacz efekty →",
-          "link": "$t(paths:projects)"
+          "title": "AWS Certified Solutions Architect – Associate",
+          "issuer": "Amazon Web Services",
+          "date": "wrzesień 2025",
+          "detail": "Certyfikat ważny do września 2028.",
+          "credentialId": "8ff6f92eba7d4866aad229182b158fcd",
+          "type": "certification"
         },
         {
-          "title": "Poznaj proces",
-          "subtitle": "Jak pracuję: od roadmapy do wdrożenia.",
-          "icon": "📋",
-          "linkLabel": "Zobacz krok po kroku →",
-          "link": "$t(paths:offerProcess)"
+          "title": "Data Ninja — 3. miejsce",
+          "issuer": "Konkurs uczenia maszynowego",
+          "date": "wyróżnienie",
+          "detail": "Trzecie miejsce w konkursie Data Ninja Machine Learning Competition, potwierdzające praktyczne umiejętności w pracy z danymi i modelami uczenia maszynowego.",
+          "type": "award"
         },
         {
-          "title": "Sprawdź stack",
-          "subtitle": "Technologie, których używam w produkcji.",
-          "icon": "🧰",
-          "linkLabel": "Sprawdź stack →",
-          "link": "$t(paths:stack)"
+          "title": "Legacy Fighter",
+          "issuer": "Devstyle",
+          "date": "czerwiec 2022",
+          "detail": "Program szkoleniowy skupiony na bezpiecznej modernizacji, porządkowaniu i rozwijaniu istniejących systemów produkcyjnych o dużym długu technicznym.",
+          "type": "certification"
         },
         {
-          "title": "Wybierz ścieżkę współpracy",
-          "subtitle": "Pakiety, warunki, dostępność.",
-          "icon": "📦",
-          "linkLabel": "Sprawdź ofertę →",
-          "link": "$t(paths:offer)"
+          "title": "DNA — Droga Nowoczesnego Architekta",
+          "issuer": "Devstyle",
+          "date": "grudzień 2020",
+          "detail": "Program architektoniczny poświęcony projektowaniu systemów informatycznych, analizie kompromisów technologicznych oraz dopasowaniu architektury do potrzeb biznesu.",
+          "type": "certification"
         }
       ],
-      "cta": {
-        "title": "Zaczynamy współpracę?",
-        "description": "Widzisz tu realny case dla siebie: MVP, FinOps, refaktoryzacja albo projekt „do ratowania”? Umów rozmowę — konkret, plan działania i decyzje w 30 min.",
-        "links": [
-          {
-            "title": "📅 Umów Strategy Call",
-            "description": "Otrzymasz roadmapę i plan działania w 30 min."
-          },
-          {
-            "title": "📬 Wyślij brief",
-            "description": "Odpowiem w 24h z konkretem."
-          }
-        ]
-      }
+      "career": [
+        {
+          "period": "2025–obecnie",
+          "title": "Founder i niezależny architekt oprogramowania",
+          "organization": "mileszko.pl + PwC",
+          "description": "Prowadzę własną praktykę architektoniczną pod marką mileszko.pl oraz pracuję przy projektach w PwC, realizując rozwiązania AI i RAG klasy korporacyjnej dla sektora farmaceutycznego w USA."
+        },
+        {
+          "period": "2024–2025",
+          "title": "Founder i architekt platformy",
+          "organization": "Retrivis",
+          "description": "Zaprojektowałem i wdrożyłem wielodostępny SaaS w AWS z asystentem AI, indeksowaniem stron, Cognito i Stripe, zbierając ponad 50 zgłoszeń na listę oczekujących. Równolegle rozwijałem moduł RAG w osobnym repozytorium roboczym — nie został on wdrożony produkcyjnie."
+        },
+        {
+          "period": "2020–2022",
+          "title": "Co-founder i Tech Lead",
+          "organization": "apetit.io",
+          "description": "Współtworzyłem rozwiązanie QR i NFC dla branży HoReCa wdrożone w ponad 10 lokalach, odpowiadając za kierunek techniczny, architekturę i wdrożenia produkcyjne."
+        },
+        {
+          "period": "2017–2024",
+          "title": "Junior → Senior .NET Developer i architekt",
+          "organization": "aveneo",
+          "description": "Przez 6 lat i 10 miesięcy przeszedłem pełną ścieżkę od młodszego programisty do starszego inżyniera .NET i architekta, realizując architekturę rozproszoną, migracje mikroserwisowe oraz mentoring."
+        }
+      ],
+      "educationLabel": "Wykształcenie",
+      "credentialsLabel": "Certyfikaty i wyróżnienia",
+      "careerTitle": "Ścieżka zawodowa"
+    },
+    "fit": {
+      "title": "Dopasowanie, ryzyko i zasady współpracy",
+      "lead": "Jasne oczekiwania przed startem chronią budżet i harmonogram. Poniżej opisuję sytuacje, w których mój model pracy sprawdza się najlepiej, przypadki wymagające innego podejścia oraz sposób, w jaki ograniczam ryzyko pracy w pojedynkę.",
+      "fitTitle": "Dobrze pasuje, gdy:",
+      "fitItems": [
+        "Potrzebujesz bezpośredniej współpracy z jednym doświadczonym architektem, który odpowiada zarówno za projekt systemu, jak i za kod produkcyjny.",
+        "Zależy Ci na pełnej własności kodu i konta chmurowego od pierwszego dnia, zgodności z RODO oraz przewidywalnych kosztach utrzymania.",
+        "Planujesz aplikację B2B, integrację systemową lub bezpieczne wdrożenie AI/RAG i oczekujesz rzeczowej weryfikacji zakresu przed rozpoczęciem prac."
+      ],
+      "declineTitle": "Nie pasuje, gdy:",
+      "declineItems": [
+        "Potrzebujesz całodobowego wsparcia 24/7, dyżurów w weekendy albo wieloosobowego zespołu utrzymaniowego.",
+        "Szukasz agencji, która natychmiast przydzieli duży zespół programistów, albo jedynym kryterium wyboru jest najniższa stawka.",
+        "Po Twojej stronie nie ma osoby decyzyjnej dostępnej do regularnego omawiania priorytetów i wymagań biznesowych."
+      ],
+      "busFactorTitle": "Uczciwie o ryzyku jednej osoby",
+      "busFactorDescription": "Pracuję samodzielnie — nie mam zespołu zastępczego i nie obiecuję wsparcia 24/7. Ryzyko ciągłości projektu ograniczam w sposób techniczny: wybieram standardowe, szeroko znane technologie, prowadzę czytelną dokumentację, zapisuję infrastrukturę jako kod (IaC) i od pierwszego dnia pracuję w Twoim repozytorium oraz na Twoim koncie chmurowym. Dzięki temu w dowolnym momencie projekt może płynnie przejąć inny doświadczony inżynier lub Twój wewnętrzny dział IT.",
+      "faqTitle": "Najczęstsze pytania o współpracę",
+      "faqs": [
+        {
+          "question": "Co się stanie, jeśli zachorujesz albo nie będziesz mógł kontynuować projektu?",
+          "answer": "Mówię o tym wprost: pracuję w modelu solo i nie utrzymuję zespołu zastępczego. Ryzyko ograniczam konstrukcją projektu — cały kod, historia zmian, infrastruktura jako kod (IaC) oraz dokumentacja od pierwszego dnia znajdują się w Twoim repozytorium i na Twojej chmurze. Ponieważ korzystam ze standardowych technologii, inny doświadczony programista może przejąć system bez blokad dostępu i bez odtwarzania wiedzy od zera."
+        },
+        {
+          "question": "Czy pracujesz z wewnętrznym zespołem IT lub innymi dostawcami?",
+          "answer": "Tak, łączę niezależne realizacje ze współpracą w ramach szerszych organizacji, co praktykowałem zarówno w aveneo, jak i w projektach przy PwC. Mogę zaprojektować architekturę, wdrożyć wydzielony moduł lub przygotować stabilny fundament wraz z dokumentacją, który następnie przejmie i rozwinie Twój wewnętrzny zespół."
+        },
+        {
+          "question": "Jak zabezpieczasz poufność danych (NDA, RODO) i własność kodu?",
+          "answer": "Przed wymianą wrażliwych informacji podpisuję umowę o poufności (NDA), a przy przetwarzaniu danych osobowych pracuję zgodnie z wymogami RODO oraz umową powierzenia przetwarzania danych (DPA). Kod źródłowy i zasoby chmurowe powstają bezpośrednio w Twoim środowisku, dzięki czemu masz do nich pełne prawa od pierwszego dnia, a po wdrożeniu obejmuję dostarczony zakres 30-dniową gwarancją."
+        },
+        {
+          "question": "Jak zacząć współpracę i ile trwa pierwszy etap?",
+          "answer": "Najprościej wypełnić konfigurator wyceny lub wysłać krótki opis problemu biznesowego przez formularz kontaktowy. Pierwszym krokiem jest rozmowa wstępna oraz uporządkowanie wymagań i założeń architektonicznych tak, aby przed rozpoczęciem kodowania znać zakres, ryzyka i budżet. Czas trwania tego etapu zależy od złożoności systemu i określam go wspólnie z Tobą przed podjęciem dalszych zobowiązań."
+        }
+      ]
+    },
+    "closing": {
+      "eyebrow": "NASTĘPNY KROK",
+      "title": "Wybierz najwygodniejszy sposób, aby przejść do konkretów",
+      "actions": [
+        {
+          "eyebrow": "01 / WYCENA",
+          "title": "Skonfiguruj zakres i budżet",
+          "description": "Przejdź przez konfigurator wyceny, aby doprecyzować założenia projektu i otrzymać wstępne widełki kosztowe.",
+          "ctaLabel": "Przejdź do wyceny →",
+          "target": "configurator"
+        },
+        {
+          "eyebrow": "02 / OFERTA",
+          "title": "Sprawdź szczegółowy zakres usług",
+          "description": "Zobacz, w jakich obszarach realizuję projekty: od aplikacji webowych i integracji B2B po chmurę AWS i bezpieczne AI.",
+          "ctaLabel": "Zobacz ofertę →",
+          "target": "offer"
+        },
+        {
+          "eyebrow": "03 / KONTAKT",
+          "title": "Porozmawiaj bezpośrednio o projekcie",
+          "description": "Opisz krótko wyzwanie biznesowe lub zadaj pytanie techniczne — odpowiem osobiście i zaproponuję konkretny kolejny krok.",
+          "ctaLabel": "Przejdź do kontaktu →",
+          "target": "contact"
+        }
+      ]
+    },
+    "recommendations": {
+      "heading": "Rekomendacje i potwierdzone kwalifikacje",
+      "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
+      "linkedinLabel": "Zobacz rekomendacje na LinkedIn",
+      "badges": [
+        "AWS Certified Solutions Architect – Associate (2025)",
+        "Mgr inż. informatyki — Politechnika Poznańska",
+        "Współpraca B2B / NDA / faktury VAT"
+      ],
+      "items": []
     }
   }
 }

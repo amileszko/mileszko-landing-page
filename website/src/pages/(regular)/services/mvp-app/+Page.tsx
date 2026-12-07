@@ -83,11 +83,6 @@ interface FaqContent {
   title: string
 }
 
-const CASE_PATHS: Record<string, string> = {
-  "apetit.io": "/projekty#apetitio",
-  "Quick Quote": "/projekty",
-};
-
 const SectionIntro = ({
   lead,
   title,
@@ -118,6 +113,10 @@ const Page = (): JSX.Element => {
   const relatedGuides = t("relatedGuides", { returnObjects: true }) as ServiceRelatedGuidesContent;
   const closing = t("closing", { returnObjects: true }) as ClosingContent;
   const calendarHref = t("paths:calendar");
+  const casePaths: Record<string, string> = {
+    "apetit.io": t("paths:apetitioProject"),
+    "Quick Quote": t("paths:quickQuoteProject"),
+  };
 
   return (
     <Content>
@@ -279,7 +278,7 @@ const Page = (): JSX.Element => {
                     </div>
                     <Link
                       className="mt-auto w-fit"
-                      href={CASE_PATHS[item.title] ?? "/projekty"}
+                      href={casePaths[item.title] ?? t("paths:projects")}
                       variant="cta-link"
                     >
                       {cases.linkLabel}

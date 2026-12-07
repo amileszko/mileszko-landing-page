@@ -96,11 +96,11 @@
         },
         {
           "title": "Retrivis",
-          "category": "SaaS B2B / prywatne AI (RAG)",
+          "category": "SaaS w AWS / asystent AI i indeksowanie",
           "role": "Produkt własny",
-          "problem": "Firmy potrzebowały odpowiedzi na podstawie własnych dokumentów bez wysyłania danych do publicznych modeli.",
-          "solution": "Wielodostępowa platforma asystentów AI z cytowaniem źródeł i izolacją danych.",
-          "effect": "Prywatny system RAG z ochroną przed halucynacjami i kontrolą dostępu."
+          "problem": "Firmy potrzebowały asystenta AI opartego na aktualnych treściach stron bez ręcznego uzupełniania danych oraz wielodostępnej platformy z kontami i rozliczeniami.",
+          "solution": "Wielodostępny SaaS w AWS (Cognito, Stripe, Aurora PostgreSQL, Step Functions, ECS Fargate ze Scrapy/Playwright, S3, SQS) z asystentem AI i indeksowaniem stron. Osobny moduł RAG powstał w repozytorium roboczym poza produkcją.",
+          "effect": "Działająca platforma SaaS w AWS zebrała ponad 50 zgłoszeń na listę oczekujących, a osobny moduł RAG pozostał poza produkcją."
         },
         {
           "title": "apetit.io",

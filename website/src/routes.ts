@@ -106,11 +106,6 @@ const pageRoutes: RouteDefinition[] = [
     namespaces: ["projects"],
     paths: { pl: plPaths.projects },
   },
-  {
-    logicalPath: "/stack",
-    namespaces: ["stack"],
-    paths: { pl: plPaths.stack },
-  },
 ];
 
 const articleRoutes: RouteDefinition[] = Object.entries(plPaths.articles)

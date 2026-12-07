@@ -14,16 +14,20 @@ interface VideoIntroModalProps {
   className?: string
   closeLabel: string
   description?: string
+  size?: "lg" | "md" | "sm"
   title: string
   triggerLabel: string
+  variant?: "cta-cockpit-secondary" | "cta-secondary"
 }
 
 const VideoIntroModal = ({
   className,
   closeLabel,
   description,
+  size = "sm",
   title,
   triggerLabel,
+  variant = "cta-cockpit-secondary",
 }: VideoIntroModalProps) => {
   const [open, setOpen] = useState(false);
 
@@ -35,9 +39,9 @@ const VideoIntroModal = ({
       <DialogTrigger asChild>
         <Button
           className={className}
-          size="sm"
+          size={size}
           type="button"
-          variant="cta-cockpit-secondary"
+          variant={variant}
         >
           <Play aria-hidden="true" className="size-3.5" strokeWidth={2} />
           {triggerLabel}

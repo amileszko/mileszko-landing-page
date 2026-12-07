@@ -94,37 +94,76 @@
           "title": "Fullstack produkcyjny",
           "description": "Samodzielny delivery od MVP do skalowalnych wdrożeń. Gotowy działać solo, dołączyć do zespołu lub prowadzić tech pair-review.",
           "technologies": [
-            { "icon": "⚛️", "title": "React/Next.js/TypeScript" },
-            { "icon": "🟦", "title": "Node.js / .NET 8" },
-            { "icon": "🐘", "title": "PostgreSQL/MongoDB" }
+            {
+              "icon": "⚛️",
+              "title": "React/Next.js/TypeScript"
+            },
+            {
+              "icon": "🟦",
+              "title": "Node.js / .NET 8"
+            },
+            {
+              "icon": "🐘",
+              "title": "PostgreSQL/MongoDB"
+            }
           ]
         },
         {
           "title": "AI, automatyzacja, integracje",
           "description": "Wdrażam nowoczesne rozwiązania bez eksperymentów – AI (chatboty, integracje RAG), płatności, onboarding, automaty.",
           "technologies": [
-            { "icon": "🧠", "title": "OpenAI/GPT-4" },
-            { "icon": "🔗", "title": "LangChain" },
-            { "icon": "💳", "title": "Stripe / Supabase / Notion API" },
-            { "icon": "⚡", "title": "Zapier/Make" }
+            {
+              "icon": "🧠",
+              "title": "OpenAI/GPT-4"
+            },
+            {
+              "icon": "🔗",
+              "title": "LangChain"
+            },
+            {
+              "icon": "💳",
+              "title": "Stripe / Supabase / Notion API"
+            },
+            {
+              "icon": "⚡",
+              "title": "Zapier/Make"
+            }
           ]
         },
         {
           "title": "Cloud & DevOps produkcyjnie",
           "description": "Chmura to nie buzzword – wdrażam od podstaw do cięcia kosztów, nie potrzebuję oddzielnego DevOps.",
           "technologies": [
-            { "icon": "☁️", "title": "AWS (ECS, S3, Lambda)" },
-            { "icon": "🐳", "title": "Docker / CI/CD (GitHub Actions)" },
-            { "icon": "📈", "title": "Grafana / Sentry (monitoring live)" }
+            {
+              "icon": "☁️",
+              "title": "AWS (ECS, S3, Lambda)"
+            },
+            {
+              "icon": "🐳",
+              "title": "Docker / CI/CD (GitHub Actions)"
+            },
+            {
+              "icon": "📈",
+              "title": "Grafana / Sentry (monitoring live)"
+            }
           ]
         },
         {
           "title": "Mentoring & onboarding",
           "description": "Doświadczony w wdrażaniu juniorów i teamów – transfer wiedzy, dokumentacja, audyty i standaryzacja pracy.",
           "technologies": [
-            { "icon": "👥", "title": "Mentor / Team onboarding" },
-            { "icon": "🔁", "title": "Code review / best practices" },
-            { "icon": "📄", "title": "Dokumentacja/checklisty" }
+            {
+              "icon": "👥",
+              "title": "Mentor / Team onboarding"
+            },
+            {
+              "icon": "🔁",
+              "title": "Code review / best practices"
+            },
+            {
+              "icon": "📄",
+              "title": "Dokumentacja/checklisty"
+            }
           ]
         }
       ],
@@ -193,7 +232,7 @@
         },
         {
           "title": "Founder / Full-stack Architect @ Retrivis",
-          "subtitle": "AI RAG chatbot. MVP < 6 mies., 50+ leadów w 30 dni.",
+          "subtitle": "Wielodostępny SaaS w AWS: asystent AI, indeksowanie stron. Ponad 50 zgłoszeń na listę oczekujących.",
           "icon": "🚀",
           "date": "2024–2025"
         },

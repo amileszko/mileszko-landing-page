@@ -1,0 +1,185 @@
+{
+  "quickQuote": {
+    "title": "Schemat tworzenia wycen z nagrań głosowych",
+    "description": "Po zalogowaniu nagranie głosowe trafia do chmury, gdzie zamieniane jest na tekst, analizowane i składane w gotową wycenę PDF. System obsługuje też płatności abonamentowe i automatyczny obieg zdarzeń.",
+    "nodes": {
+      "panel": {
+        "title": "Aplikacja Vike/React",
+        "subtitle": "Strona główna i panel klienta"
+      },
+      "api": {
+        "title": "API Gateway i Cognito",
+        "subtitle": "Interfejs REST i autoryzacja JWT"
+      },
+      "storage": {
+        "title": "Magazyn S3",
+        "subtitle": "Nagrania, transkrypcje i pliki PDF"
+      },
+      "speech": {
+        "title": "Transkrypcja ElevenLabs",
+        "subtitle": "Zamiana nagrania głosu na tekst"
+      },
+      "openai": {
+        "title": "Analiza OpenAI",
+        "subtitle": "Wyodrębnianie danych z transkrypcji"
+      },
+      "aggregate": {
+        "title": "Agregacja wyceny",
+        "subtitle": "Stanowiska, materiały i stawki"
+      },
+      "pdf": {
+        "title": "Generator PDFKit",
+        "subtitle": "Generowanie gotowej oferty PDF"
+      },
+      "stripe": {
+        "title": "Płatności Stripe",
+        "subtitle": "Obsługa subskrypcji i płatności"
+      },
+      "events": {
+        "title": "Zdarzenia EventBridge",
+        "subtitle": "Saga, zdarzenia i ponowienia"
+      }
+    },
+    "screenshot": "/projects/quick-quote.webp",
+    "scrollHint": "Przewiń schemat w bok →"
+  },
+  "retrivis": {
+    "title": "Schemat automatycznego pobierania danych ze stron",
+    "description": "Wdrożona platforma łączy panel z logowaniem, płatności Stripe oraz automatyczne pobieranie treści ze stron w AWS. Osobno w repozytorium roboczym powstał moduł RAG w Pythonie (LangChain, Qdrant), jeszcze poza wdrożeniem produkcyjnym.",
+    "nodes": {
+      "front": {
+        "title": "Aplikacja Vike/React",
+        "subtitle": "Strona główna i panel użytkownika"
+      },
+      "cdn": {
+        "title": "CloudFront i S3",
+        "subtitle": "Dystrybucja statycznej aplikacji"
+      },
+      "api": {
+        "title": "API Gateway i Express",
+        "subtitle": "Interfejs API i autoryzacja JWT"
+      },
+      "auth": {
+        "title": "Dostęp Cognito",
+        "subtitle": "Logowanie użytkowników i role"
+      },
+      "db": {
+        "title": "Aurora PostgreSQL",
+        "subtitle": "Drizzle oraz RDS Data API"
+      },
+      "orchestration": {
+        "title": "Step Functions",
+        "subtitle": "Orkiestracja zadań i przepływów"
+      },
+      "scraper": {
+        "title": "ECS Fargate",
+        "subtitle": "Indeksowanie w Scrapy i Playwright"
+      },
+      "content": {
+        "title": "Magazyn S3",
+        "subtitle": "Zapisana treść stron i pliki"
+      },
+      "queue": {
+        "title": "Kolejka SQS",
+        "subtitle": "Kolejka wyników pobierania stron"
+      },
+      "payments": {
+        "title": "Płatności Stripe",
+        "subtitle": "Zarządzanie subskrypcjami"
+      },
+      "rag": {
+        "title": "Moduł RAG (roboczy)",
+        "subtitle": "Planowana integracja: Python i Qdrant"
+      }
+    },
+    "screenshot": "/projects/retrivis.webp",
+    "sourceUrl": "https://retrivis.com",
+    "scrollHint": "Przewiń schemat w bok →"
+  },
+  "apetit": {
+    "title": "Schemat składania zamówień przez kod QR i NFC",
+    "description": "Gość skanuje kod QR lub zbliża telefon (NFC), otwiera kartę dań w przeglądarce i zamawia do stolika, na wynos lub z dostawą. Może domawiać bez wzywania kelnera, a obsługa od razu widzi zamówienie w lokalu.",
+    "nodes": {
+      "guest": {
+        "title": "Gość z telefonem",
+        "subtitle": "Dostęp bez instalowania aplikacji"
+      },
+      "tag": {
+        "title": "Kod QR lub znacznik NFC",
+        "subtitle": "Bezpośrednie wejście do menu"
+      },
+      "menu": {
+        "title": "Menu w przeglądarce",
+        "subtitle": "Zawsze aktualna karta dań"
+      },
+      "order": {
+        "title": "Zamówienie",
+        "subtitle": "Do stolika, na wynos lub z dostawą"
+      },
+      "reorder": {
+        "title": "Kolejne zamówienie",
+        "subtitle": "Domówienie bez wzywania kelnera"
+      },
+      "staff": {
+        "title": "Panel obsługi",
+        "subtitle": "Widok dla kelnera i kuchni"
+      },
+      "venue": {
+        "title": "Lokal",
+        "subtitle": "Restauracja, hotel lub foodtruck"
+      },
+      "call": {
+        "title": "Wezwanie kelnera",
+        "subtitle": "Gość przywołuje obsługę z telefonu"
+      },
+      "bill": {
+        "title": "Podział rachunku",
+        "subtitle": "Goście zamawiają razem i dzielą kwotę"
+      }
+    },
+    "screenshot": "/projects/apetit-io.webp",
+    "sourceUrl": "https://apetitio.pl",
+    "scrollHint": "Przewiń schemat w bok →"
+  },
+  "mileszko": {
+    "title": "Schemat strony internetowej i panelu administracyjnego",
+    "description": "Przeglądarka szybko pobiera stronę i pliki z chmury, a zapytania trafiają do usług zapisujących dane w bazie i wysyłających wiadomości e-mail. Dostęp do panelu administracyjnego chroni bezpieczne logowanie.",
+    "nodes": {
+      "browser": {
+        "title": "Przeglądarka",
+        "subtitle": "Renderowanie SSR i hydracja"
+      },
+      "cdn": {
+        "title": "CloudFront",
+        "subtitle": "Sieć CDN i szyfrowanie HTTPS"
+      },
+      "static": {
+        "title": "Pliki statyczne S3",
+        "subtitle": "Zbudowana wersja statyczna strony"
+      },
+      "api": {
+        "title": "API Gateway",
+        "subtitle": "Obsługa zapytań wyceny i kontaktu"
+      },
+      "compute": {
+        "title": "Lambda ARM64",
+        "subtitle": "Logika zapytań i wysyłka e-maili"
+      },
+      "database": {
+        "title": "Baza DynamoDB",
+        "subtitle": "Zapis zgłoszeń i ich stanów"
+      },
+      "email": {
+        "title": "Poczta SES",
+        "subtitle": "Wysyłka e-maili transakcyjnych"
+      },
+      "admin": {
+        "title": "Dostęp Cognito",
+        "subtitle": "Logowanie do panelu administratora"
+      }
+    },
+    "screenshot": "/projects/mileszko-pl.webp",
+    "sourceUrl": "https://mileszko.pl/wycena",
+    "scrollHint": "Przewiń schemat w bok →"
+  }
+}

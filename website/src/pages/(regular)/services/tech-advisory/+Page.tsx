@@ -119,7 +119,7 @@ const Page = (): JSX.Element => {
 
   const caseLinks: Record<string, string> = {
     "apetit.io": t("paths:apetitioProject"),
-    "Quick Quote": t("paths:projects"),
+    "Quick Quote": t("paths:quickQuoteProject"),
     "Retrivis": t("paths:retrivisProject"),
   };
 

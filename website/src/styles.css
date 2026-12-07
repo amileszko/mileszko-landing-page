@@ -157,6 +157,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   body {
     @apply bg-canvas font-body text-ink antialiased;
   }

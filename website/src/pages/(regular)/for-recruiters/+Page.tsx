@@ -214,7 +214,7 @@ const Page = (): JSX.Element => {
                 md:text-base
               `
             }
-            href={t("paths:stack")}
+            href={t("paths:aboutMeStandards")}
             variant="cta-link"
           >
             {t("forRecruiters:sections.stack.hint.linkTitle")}

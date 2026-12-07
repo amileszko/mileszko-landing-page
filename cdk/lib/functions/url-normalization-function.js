@@ -5,6 +5,7 @@ var REDIRECT_MAP = {
   "/dla-cto": "/uslugi/audyt-aplikacji-i-kosztow",
   "/dla-foundera": "/uslugi/budowa-aplikacji-mvp",
   "/proces": "/oferta",
+  "/stack": "/o-mnie",
 };
 
 // eslint-disable-next-line no-unused-vars

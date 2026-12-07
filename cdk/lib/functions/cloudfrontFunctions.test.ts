@@ -282,6 +282,22 @@ describe(
     );
 
     it(
+      "redirects the retired /stack route to the about page",
+      () => {
+        const response = handler(urlEvent({
+          host: "www.mileszko.pl",
+          querystring: { utm_source: { value: "github" } },
+          uri: "/Stack/",
+        }));
+
+        expect(response.statusCode)
+          .toBe(301);
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/o-mnie?utm_source=github");
+      },
+    );
+
+    it(
       "rewrites extensionless routes to index.html",
       () => {
         expect(handler(urlEvent({ uri: "/kontakt" })).uri)

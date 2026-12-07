@@ -1,611 +1,284 @@
 {
-  "title": "Projekty — produkcyjne efekty: SaaS, AI, fintech, refaktoryzacje | Amadeusz Mileszko",
-  "description": "Zobacz wdrożone projekty: MVP SaaS, AI, migracje legacy, automatyzacje FinOps. Każdy case to mierzalny rezultat i stack gotowy na produkcję – zero buzzwordów, same efekty.",
+  "title": "Case Studies IT: Aplikacje Webowe, Wdrożenia AI i Chmura | A. Mileszko",
+  "description": "Zobacz realne wdrożenia produkcyjne: wyceny głosowe AI (Quick Quote), platforma SaaS AI (Retrivis), SaaS dla gastronomii (apetit.io) i architektura AWS.",
   "sections": {
     "hero": {
-      "id": "hero",
-      "badge": "Projekty",
-      "title": "⚡ Efekty dowiezione produkcyjnie",
-      "subtitle": "Każdy projekt to mierzalny rezultat na działającej produkcji.",
-      "callout": "Nie znajdziesz tu katalogu demo ani teoretycznych wdrożeń. Tylko realne case’y: AI, SaaS, fintech, e-commerce, produkcja i B2B – wszystko uruchomione z sukcesem.",
-      "highlights": [
+      "eyebrow": "CASE STUDIES // PRODUKCJA",
+      "title": "Wdrożenia produkcyjne i case studies — problem biznesowy, architektura i mierzalny efekt",
+      "lead": "Pokazuję cztery systemy, które działają produkcyjnie lub zostały wdrożone w realnym środowisku, bo dopiero produkcja oddziela działające narzędzie od prezentacyjnego demo. Każdy opis rozbijam na trzy konkrety: problem biznesowy, decyzje architektoniczne i zweryfikowany efekt. Bez marketingowych obietnic i bez pomijania ograniczeń.",
+      "metrics": [
         {
-          "icon": "⚡",
-          "title": "9 wdrożeń SaaS i produkcyjnych MVP",
-          "description": "Od AI chatbotów po platformy fintech – faktyczne użycie, nie „proof of concept”.",
-          "number": "1"
+          "value": "8+",
+          "label": "lat przy systemach produkcyjnych"
         },
         {
-          "icon": "📈",
-          "title": "OPEX ↓ nawet 80%",
-          "description": "Koszty chmury i obsługi pod kontrolą – efekty widoczne w 6‑12 tygodni.",
-          "number": "2"
+          "value": "4",
+          "label": "nazwane systemy referencyjne"
         },
         {
-          "icon": "🚀",
-          "title": "MVP od briefu do produkcji – w 6–8 tygodni",
-          "description": "Gotowe do onboardingu klientów lub pokazu dla inwestora – live, nie demo.",
-          "number": "3"
+          "value": "↓ do 80%",
+          "label": "kosztów chmury w moich optymalizacjach"
         },
         {
-          "icon": "🛠️",
-          "title": "Legacy rescue & skalowanie",
-          "description": "Refaktoryzacje i automatyzacje bez przestojów produkcji, SLA nawet 99,95%.",
-          "number": "4"
+          "value": "99,95%",
+          "label": "SLA w systemach fintech"
         }
       ],
-      "cta": {
-        "title": "🚀 Chcesz podobny efekt w swoim projekcie?",
-        "description": "W 24h wracam z analizą: gdzie możesz wygrać najwięcej, jak szybko dostaniesz efekt (nie „ofertą handlową”, tylko rekomendacją wykonawcy).",
-        "links": [
-          {
-            "title": "🎯 Umów rozmowę",
-            "description": "Przygotuję plan działania w 30 min."
-          },
-          {
-            "title": "📋 Opisz swój projekt",
-            "description": "W 24h wracam z analizą i ofertą."
-          }
-        ]
-      }
+      "filtersLabel": "Filtruj projekty według typu",
+      "filters": [
+        {
+          "id": "all",
+          "label": "Wszystkie"
+        },
+        {
+          "id": "b2b",
+          "label": "Aplikacje B2B i MVP"
+        },
+        {
+          "id": "ai",
+          "label": "Prywatne AI i Automatyzacja"
+        },
+        {
+          "id": "architecture",
+          "label": "Architektura i Koszty Chmury"
+        }
+      ]
     },
     "projects": {
-      "id": "projects",
-      "title": "🔍 Wybrane case studies",
-      "projects": [
+      "title": "Wybrane wdrożenia i systemy referencyjne",
+      "lead": "Poniżej opisuję cztery projekty z mojego portfolio — od systemów głosowych AI po architekturę chmurową o minimalnym koszcie utrzymania. Przy każdym możesz przełączyć widok między interfejsem a schematem architektury.",
+      "caseLabel": "CASE",
+      "viewLabels": {
+        "ui": "Widok aplikacji (UI)",
+        "architecture": "Schemat architektury"
+      },
+      "liveLabel": "Zobacz produkt",
+      "ctaLabel": "Wyceń podobny system →",
+      "outcomeLabels": {
+        "problem": "Problem klienta",
+        "architecture": "Architektura i wdrożenie",
+        "result": "Wynik i koszt utrzymania"
+      },
+      "items": [
+        {
+          "id": "quick-quote",
+          "caseNumber": "01",
+          "name": "Quick Quote",
+          "role": "Architekt i główny programista",
+          "industry": "SaaS B2B / wyceny głosowe",
+          "tagline": "System B2B zamieniający notatkę głosową z oględzin w ustrukturyzowaną wycenę i gotową ofertę PDF.",
+          "problem": "W firmach usługowych i wykonawczych ręczne przygotowywanie kosztorysów zajmuje wieczory po powrocie z realizacji. Przepisywanie notatek do arkuszy zwiększa ryzyko pomyłek w stawkach, materiałach i ilościach. Brakowało narzędzia, które przekłada opis głosowy bezpośrednio na spójną ofertę.",
+          "architecture": "Zbudowałem aplikację w Vike/React na infrastrukturze AWS CDK z API Gateway, Cognito, Lambda, DynamoDB, S3 i EventBridge. Przepływ przetwarza nagranie przez transkrypcję ElevenLabs i ekstrakcję stanowisk, materiałów oraz stawek w OpenAI do agregacji kosztorysu. Ofertę PDF generuje PDFKit, a subskrypcjami zarządza Stripe.",
+          "result": "Powstał działający produkt SaaS z panelem użytkownika, subskrypcjami Stripe i generowaniem ofert PDF z nagrań głosowych. Architektura bezserwerowa AWS sprawia, że koszty chmury oraz API rosną wyłącznie wraz z realnym użyciem. System był rozwijany od listopada 2025 do marca 2026.",
+          "tech": [
+            "Vike/React",
+            "AWS CDK",
+            "API Gateway",
+            "Cognito",
+            "Lambda",
+            "DynamoDB",
+            "S3",
+            "EventBridge",
+            "ElevenLabs",
+            "OpenAI",
+            "PDFKit",
+            "Stripe"
+          ],
+          "categories": [
+            "b2b",
+            "ai"
+          ],
+          "ctaHref": "/wycena?t=mvp",
+          "liveUrl": "",
+          "imageAlt": "Strona główna Quick Quote z górną nawigacją, nagłówkiem „Twórz wyceny głosem w kilka sekund” oraz przyciskami „Rozpocznij za darmo” i „Dowiedz się więcej”.",
+          "screenshot": "/projects/quick-quote.webp"
+        },
         {
           "id": "retrivis",
-          "title": "🤖 Retrivis – SaaS Chatbot AI",
-          "industry": "AI SaaS",
-          "problem": {
-            "title": "Problem",
-            "description": "Launch AI SaaS: każdy dzień developmentu to spalony runway, nie było jasne czy klienci zobaczą realną przewagę, a klasyczne MVP-owanie AI jest kosztowne i zbyt wolne."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "W 6 tygodni zbudowałem od zera MVP SaaS dla AI-chatbotów: production-ready backend i frontend, płatności Stripe, onboarding i demo online. Od razu live na prawdziwych userach (nie na mockupach czy sandboxie). Onboarding: 5 minut. Stack FinOps – zero długów, gotowy pod scale‑up."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "MVP online w 6 tygodni",
-                "description": "Produkt live dla pierwszych userów – gotowy do pokazania inwestorom.",
-                "number": "1"
-              },
-              {
-                "icon": "📈",
-                "title": "50+ leadów w 30 dni",
-                "description": "Szybki feedback z rynku – founderzy rejestrują się do testów, zero straty na pseudo-demo.",
-                "number": "2"
-              },
-              {
-                "icon": "💸",
-                "title": "OPEX ↓ 80%",
-                "description": "Minimum kosztów chmury, full monitoring, SaaS gotowy do skalowania bez długu technologicznego.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "FastAPI", "icon": "🐍" },
-              { "title": "LangChain", "icon": "🔗" },
-              { "title": "OpenAI", "icon": "🧠" },
-              { "title": "PostgreSQL", "icon": "🐘" },
-              { "title": "Stripe", "icon": "💳" },
-              { "title": "AWS", "icon": "☁️" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "Proof-of-concept działał nie na sandboxie, a od razu na realnych użytkownikach. Zaoszczędzony czas i budżet = błyskawiczny product-market fit."
-          }
+          "caseNumber": "02",
+          "name": "Retrivis",
+          "role": "Founder i architekt platformy",
+          "industry": "AI SaaS / asystent wiedzy",
+          "tagline": "Wielodostępny SaaS w AWS z asystentem AI i automatycznym indeksowaniem stron oraz osobny moduł RAG poza produkcją.",
+          "problem": "Produkt potrzebował asystenta odpowiadającego wyłącznie na podstawie aktualnych treści strony i wskazanych źródeł, bez halucynacji. Wymagało to cyklicznego pobierania stron z renderowaniem w przeglądarce oraz izolacji danych każdego klienta. Całość musiała działać jako wielodostępna platforma z kontami i rozliczeniami.",
+          "architecture": "Wdrożyłem platformę na Vike/React, CloudFront/S3, API Gateway z Express, Cognito, Aurora PostgreSQL (Drizzle, RDS Data API), Step Functions, SQS i Stripe. Pobieranie stron obsługują zadania ECS Fargate ze Scrapy i Playwright. Moduł RAG (Python, LangChain, OpenAI, Qdrant, MongoDB, Redis, Temporal) rozwijałem osobno i pozostaje poza produkcją.",
+          "result": "Uruchomiłem wielodostępną platformę SaaS w AWS z asystentem AI, Cognito, Stripe i automatycznym indeksowaniem stron. Platforma zebrała ponad 50 zgłoszeń na listę oczekujących. Osobny moduł RAG (Python, Qdrant, Temporal) powstał w repozytorium roboczym, nie został wdrożony produkcyjnie i nie jest częścią działającej platformy.",
+          "tech": [
+            "Vike/React",
+            "AWS CDK",
+            "API Gateway",
+            "Cognito",
+            "Aurora PostgreSQL",
+            "Step Functions",
+            "ECS Fargate",
+            "S3",
+            "SQS",
+            "Stripe",
+            "Qdrant (moduł RAG)"
+          ],
+          "categories": [
+            "ai",
+            "architecture"
+          ],
+          "ctaHref": "/wycena?t=ai",
+          "liveUrl": "https://retrivis.com",
+          "imageAlt": "Strona główna retrivis.com z ciemną sekcją hero, nawigacją, przyciskami i nagłówkiem „Odkryj Retrivis Assist – AI działającą na Twoją korzyść!”.",
+          "screenshot": "/projects/retrivis.webp"
         },
         {
-          "id": "apetitio",
-          "title": "🍔 apetit.io – SaaS QR Ordering",
-          "industry": "SaaS/HoReCa",
-          "problem": {
-            "title": "Problem",
-            "description": "Szybki wzrost zamówień blokowany przez offline’ową obsługę: powtarzane błędy, zagubione ticket’y, każda nowa lokalizacja to dublowanie procesu. Zero infra pod skalę."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Zbudowałem od zera MVP systemu zamówień QR/NFC: cloud-ready architektura, Real-time UI, backend .NET 8, frontend React/Next.js. Wdrożyłem CI/CD, E2E testy, monitoring. Automatyzacja: wdrożenie nowego lokalu 15 minut – bez instalowania czegokolwiek lokalnie."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "MVP prod w 8 tygodni",
-                "description": "Od pomysłu do obsługi setek zamówień dziennie — zero downtime w realnym ruchu.",
-                "number": "1"
-              },
-              {
-                "icon": "📍",
-                "title": "Pilotaż: 10+ lokali",
-                "description": "Automatyczny onboarding, szybka walidacja i iteracje pod realny load.",
-                "number": "2"
-              },
-              {
-                "icon": "🧱",
-                "title": "Architektura pod wzrost ×100",
-                "description": "System gotowy do skalowania na 1000+ lokacji bez „przepisywania”.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": ".NET", "icon": "💠" },
-              { "title": "Next.js", "icon": "⚛️" },
-              { "title": "WebSockets", "icon": "🌐" },
-              { "title": "Docker Swarm", "icon": "🐳" },
-              { "title": "SQL Server", "icon": "🗄️" },
-              { "title": "Playwright", "icon": "🏎️" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "MVP od razu cloud-ready: żadnego dublowania kodu, onboarding i rollout kolejnej lokalizacji w kwadrans — bez kosztów i dowozu senior teamu."
-          }
+          "id": "apetit-io",
+          "caseNumber": "03",
+          "name": "apetit.io",
+          "role": "Co-founder i Tech Lead",
+          "industry": "SaaS HoReCa / QR i NFC",
+          "tagline": "System zamówień i obsługi stolika przez QR i NFC dla gastronomii, bez instalowania aplikacji przez gości.",
+          "problem": "Lokale gastronomiczne w godzinach szczytu traciły czas na ręczne zbieranie zamówień, donoszenie kart i dzielenie rachunków, co tworzyło kolejki. Goście nie chcieli instalować dedykowanej aplikacji tylko na jedną wizytę. Restauracje potrzebowały prostego systemu samoobsługi działającego od razu w przeglądarce.",
+          "architecture": "Zaprojektowałem przepływ w modelu SaaS (.NET i React): gość skanuje kod QR lub zbliża telefon do znacznika NFC, otwiera interaktywne menu i składa zamówienie do stolika, na wynos lub z dostawą. System obsługuje ponowne zamówienia, wezwanie kelnera oraz wspólny rachunek z jego podziałem. Zgłoszenia trafiają bezpośrednio do panelu obsługi lokalu.",
+          "result": "W latach 2020–2022 system przeszedł pilotaż w ponad 10 lokalach gastronomicznych. Przeniesienie menu, zamawiania i rozliczeń do telefonu gościa skróciło kolejki i przyspieszyło obsługę stolików. Model wielodostępny pozwolił uruchamiać kolejne restauracje w ramach jednej platformy bez oddzielnych wdrożeń.",
+          "tech": [
+            "QR/NFC",
+            ".NET",
+            "React",
+            "SaaS"
+          ],
+          "categories": [
+            "b2b"
+          ],
+          "ctaHref": "/wycena?t=mvp",
+          "liveUrl": "https://apetitio.pl",
+          "imageAlt": "Polska strona główna apetitio.pl: nawigacja, zakładki dla gastronomii, zdjęcie gości w restauracji, nagłówek „Zatabaczeni?” i przycisk „Zobacz więcej”.",
+          "screenshot": "/projects/apetit-io.webp"
         },
         {
-          "id": "produkcja",
-          "title": "🛠️ Refaktoryzacja systemu produkcyjnego (NDA)",
-          "industry": "Legacy rescue / produkcja",
-          "problem": {
-            "title": "Problem",
-            "description": "System legacy przestał nadążać za wzrostem firmy – każdy release opóźniony nawet o tygodnie, nowe wdrożenie ryzykowało zatrzymaniem produkcji, zespół tylko „gasił pożary”."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Wszedłem jako architekt, z mandatem na zmianę bez przestojów: przebudowałem architekturę (CQRS, mikroserwisy), wdrożyłem pełny monitoring zdarzeń, automatyczne testy E2E i iteracyjne migracje z kontrolą rollbacku. Wszystko zrealizowane bez wyłączania produkcji."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "Release speed ↑ 2×",
-                "description": "Wdrożenia z 2 tygodni do kilku dni – powrót zespołu do sprawnego delivery.",
-                "number": "1"
-              },
-              {
-                "icon": "📉",
-                "title": "Błędy prod ↓ 60%",
-                "description": "Krytyczne incydenty spadły o ponad połowę dzięki monitoringowi i automatycznym testom.",
-                "number": "2"
-              },
-              {
-                "icon": "⏰",
-                "title": "Zero downtime przy migracji",
-                "description": "Transformacja architektury i deploymenty bez przerwy w produkcji – biznes ani przez chwilę nie stanął.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "CQRS", "icon": "🔄" },
-              { "title": "Hexagonal Architecture", "icon": "🏛️" },
-              { "title": "Prometheus", "icon": "📡" },
-              { "title": "Grafana", "icon": "📊" },
-              { "title": "Blue-Green Deployment", "icon": "✨" },
-              { "title": "Neo4j", "icon": "🕸️" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "Refaktoryzacja legacy bez wyłączenia produkcji jest możliwa — warunkiem są architektura event-driven i automatyzacja rolloutów (rollback w minutę)."
-          }
-        },
-        {
-          "id": "cashback",
-          "title": "💸 Platforma cashback dla B2B/retail (NDA)",
-          "industry": "Fintech/SaaS/cashback",
-          "problem": {
-            "title": "Problem",
-            "description": "Platforma miała obsługiwać tysiące transakcji cashback dziennie i integrować się z systemami partnerów (ecommerce, retail). Dotychczasowa architektura blokowała automatyzację rozliczeń i weryfikację transakcji, rosnące koszty cloud i długi czas wydania nowego feature’a, a każda pomyłka to spory ryzyko strat."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Przeprojektowałem core platformy: podzieliłem backend mikroserwisowo (płatności, reporting, obsługa cashback). Wdrożyłem event-driven: Kafka + CQRS, automatyczne settlementy i pełny FinOps (monitoring kosztów). Zintegrowałem real-time alerting: każde odchylenie transakcji było wyłapywane przed final settlementem. Dev / test / prod ready – całość w chmurze, zero ręcznych deployów."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "OPEX ↓ 60% w 4 miesiące",
-                "description": "Optymalizacja środowisk, auto‑skalowanie i ograniczenie kosztów cloud do minimum.",
-                "number": "1"
-              },
-              {
-                "icon": "🔄",
-                "title": "Settlement speed ↑ 5×",
-                "description": "Rozliczanie transakcji oraz korekty z partnerami przyspieszone z dni do godzin – mniej zamrożonej gotówki.",
-                "number": "2"
-              },
-              {
-                "icon": "📉",
-                "title": "Błędy w payout ↓ 90%",
-                "description": "Automatyczne testy i event-driven alerty – większość błędów wychwytywana przed wypłatą.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "Kafka", "icon": "🦄" },
-              { "title": "Elasticsearch", "icon": "🔍" },
-              { "title": "Microservices", "icon": "🔌" },
-              { "title": "FinOps", "icon": "💰" },
-              { "title": "AWS", "icon": "☁️" },
-              { "title": "GitHub Actions", "icon": "🤖" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "Przeskok na event-driven i mikroserwisy umożliwia nie tylko growth, ale i stabilność rozliczeń w trybie 24/7 – cloud dopasowany do loadu, żadnych szemranych payoutów."
-          }
-        },
-        {
-          "id": "crowdfunding",
-          "title": "🌱 Platforma crowdfundingowa (NDA)",
-          "industry": "Fintech/Crowdfunding/SaaS",
-          "problem": {
-            "title": "Problem",
-            "description": "Rosnąca liczba kampanii i użytkowników spowalniała system. Każda aktualizacja ryzykowała downtime (wpłaty, powiadomienia, admin), a obsługa rozliczeń i płatności była ręczna, co generowało koszty i błędy. Licencja compliance wymagała dokładnych ścieżek audytu."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Zaprojektowałem i wdrożyłem skalowalną architekturę: mikroserwisy, event-driven, automatyczne testy compliance. Wpiąłem Stripe i pay-by-link, zautomatyzowałem payouty do organizatorów. Pełny monitoring (SLA, statystyki, alerty) i cięcie OPEX przez FinOps. Deployment zero-downtime."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "SLA 99,95% – zero downtime",
-                "description": "Aktualizacje i release’y bez zatrzymywania wpłat – pełna ciągłość biznesu.",
-                "number": "1"
-              },
-              {
-                "icon": "💸",
-                "title": "Automatyzacja payout & compliance",
-                "description": "100% rozliczeń operator‑organizator bez ręcznych błędów – zgodność z KNF/UE.",
-                "number": "2"
-              },
-              {
-                "icon": "📈",
-                "title": "Growth ready: 10× więcej kampanii",
-                "description": "Architektura i monitoring pozwoliły obsłużyć 10× więcej kampanii i userów bez migracji czy upgrade’ów.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "Microservices", "icon": "🔌" },
-              { "title": "Node.js", "icon": "🟢" },
-              { "title": "Kafka", "icon": "🦄" },
-              { "title": "Stripe", "icon": "💳" },
-              { "title": "OpenAPI", "icon": "📄" },
-              { "title": "Docker", "icon": "🐳" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "Automatyzacja compliance i payout zmniejsza koszty operacji i blokuje ryzyko – nie trzeba dodatkowych adminów, by platforma była zgodna z regulacjami."
-          }
-        },
-        {
-          "id": "smietniki",
-          "title": "🗑️ Platforma do zarządzania inteligentnymi śmietnikami (NDA)",
-          "industry": "AI / IoT / Smart City",
-          "problem": {
-            "title": "Problem",
-            "description": "Pilotaż systemu automatycznego sortowania odpadów: każdy śmietnik produkował dziesiątki GB danych dziennie, błędy klasyfikacji AI generowały reklamacje i podnosiły koszty odbioru. Brak centralnej platformy, zdalnego monitoringu i automatycznych alertów."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Zaprojektowałem i wdrożyłem platformę AI do zdalnego zarządzania śmietnikami: model rozpoznawania frakcji odpadów (edge AI), backend z agregacją i analizą danych, dashboard dla operatorów oraz automatyczne alerty serwisowe. Uczyłem model na realnych danych z sensorów. Monitoring SLA, szybkie rollouty firmware’u. Całość gotowa do wdrożenia masowego."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "🧠",
-                "title": "AI ↑ skuteczność klasyfikacji do 96%",
-                "description": "Liczba błędnych klasyfikacji ↓ 70% – mniej reklamacji, niższe koszty odbioru.",
-                "number": "1"
-              },
-              {
-                "icon": "⚡",
-                "title": "Automatyczne alerty serwisowe",
-                "description": "System sam wykrywał awarie/zatory i powiadamiał operatorów – czasy reakcji ↓ 60%.",
-                "number": "2"
-              },
-              {
-                "icon": "🌍",
-                "title": "Platforma ready-to-scale",
-                "description": "Obsługa kilkuset śmietników, hurtowe rollouty poprawek bez wizyt serwisowych.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "Python", "icon": "🐍" },
-              { "title": "Edge AI", "icon": "🧠" },
-              { "title": "InfluxDB", "icon": "⏱️" },
-              { "title": "Prometheus", "icon": "📡" },
-              { "title": "Grafana", "icon": "📊" },
-              { "title": "Node.js", "icon": "🟢" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "Edge AI i centralna platforma pozwalają rozwiązywać problemy zdalnie – obniżenie kosztów obsługi, szybsza reakcja na awarie i mniej reklamacji klienta końcowego."
-          }
-        },
-        {
-          "id": "konfigurator",
-          "title": "🚪 Konfigurator produktu dla fabryki mebli (NDA)",
-          "industry": "Produkcja / B2B / Internal tools",
-          "problem": {
-            "title": "Problem",
-            "description": "Pracownicy działu sprzedaży tracili godziny na ręczne przygotowywanie i sprawdzanie konfiguracji mebli na zamówienie. Błędy w wycenach i niespójności specyfikacji powodowały reklamacje oraz opóźnienia w produkcji."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Zaprojektowałem i wdrożyłem system konfiguratora mebli dla działu sprzedaży: dynamiczne reguły biznesowe, szybkie UI dla customizacji produktu, generowanie specyfikacji i wyceny na 1 klik. Integracja z ERP produkcyjnym i alerty walidujące błędy/specyfikacje. Automatyzacja procesów zamówień → mniej ręcznych interwencji."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "Czas konfiguracji ↓ 75%",
-                "description": "Z godzin do kilku minut: pracownicy przygotowują wycenę i specyfikację pod klienta w parę kliknięć.",
-                "number": "1"
-              },
-              {
-                "icon": "📉",
-                "title": "Błędy w zamówieniach ↓ 90%",
-                "description": "Automatyczna walidacja konfiguracji eliminuje najczęstsze reklamacje i źle przekazane zamówienia.",
-                "number": "2"
-              },
-              {
-                "icon": "🔗",
-                "title": "Połączenie z produkcją",
-                "description": "Bezpieczny transfer danych do ERP — produkcja bez opóźnień z powodu niejasnych parametrów.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "React", "icon": "⚛️" },
-              { "title": "TypeScript", "icon": "🔷" },
-              { "title": "REST API", "icon": "🔗" },
-              { "title": "Entity Framework", "icon": "📦" },
-              { "title": "ERP Integracja", "icon": "🔄" },
-              { "title": "Tailwind CSS", "icon": "🎨" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "System konfiguracji B2B poprawia nie tylko szybkość procesu, ale i jakość zamówień — a integracja z ERP likwiduje „czarne dziury” między sprzedażą a produkcją."
-          }
-        },
-        {
-          "id": "leasing",
-          "title": "🛒 Platforma leasingowa (NDA)",
-          "industry": "Fintech/Leasing/E-commerce",
-          "problem": {
-            "title": "Problem",
-            "description": "Start-up chciał uruchomić sklep z ofertą leasingu sprzętu online, ale legacy narzędzia finansowe blokowały automatyzację procesu – klienci musieli czekać dni na decyzję, onboarding i weryfikację, a koszty obsługi rosły z każdym nowym klientem."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Zaprojektowałem i wdrożyłem nową platformę leasingową z automatyczną weryfikacją scoringu, sklepem online i ofertowaniem w czasie rzeczywistym. Zintegrowałem leasingi z API partnerów finansowych (banki, scoringi), zaimplementowałem obsługę e‑dokumentów i automatyzację onboardingów. Całość z monitoringiem i zero‑downtime deployment."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "Onboarding klienta ↓ 90%",
-                "description": "Czas wdrożenia klienta skrócony z dni do godzin – weryfikacja i decyzja online.",
-                "number": "1"
-              },
-              {
-                "icon": "📈",
-                "title": "Automatyczne scoringi & oferty",
-                "description": "100% procesów finansowych bez ręcznego udziału doradcy, lepsza konwersja w sklepie.",
-                "number": "2"
-              },
-              {
-                "icon": "💸",
-                "title": "Obsługa 10× więcej klientów",
-                "description": "Skalowalna architektura pozwoliła zrealizować 10× więcej umów bez wzrostu kosztów operacyjnych.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "Next.js", "icon": "⚛️" },
-              { "title": ".NET 8", "icon": "💠" },
-              { "title": "PostgreSQL", "icon": "🐘" },
-              { "title": "Redis", "icon": "🟥" },
-              { "title": "Sentry", "icon": "🛡️" },
-              { "title": "Banking API", "icon": "🏦" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "Automatyzacja scoringu i ofertowania odblokowuje skalę bez powiększania zespołu — zero downtime przekłada się na szybkie zaufanie i onboarding partnerów."
-          }
-        },
-        {
-          "id": "edukacja",
-          "title": "🎓 Platforma edukacyjna z kursami online (NDA)",
-          "industry": "EdTech/SaaS/Video",
-          "problem": {
-            "title": "Problem",
-            "description": "Klient chciał wystartować z platformą do sprzedaży kursów wideo, ale poprzednie rozwiązania nie radziły sobie z dużym ruchem i uploadem plików. Problemy: limity na live-streaming, downtime przy releasach nowych materiałów, brak automatyzacji onboardingu twórców, a płatności działały wyłącznie ręcznie."
-          },
-          "whatIDid": {
-            "title": "Co zrobiłem",
-            "description": "Zaprojektowałem i wdrożyłem platformę kursów online: streaming video (on demand + live), automatyczny processing/upload (chmura), płatności Stripe. Umożliwiłem szybkie onboardowanie kursodawców z automatyczną weryfikacją materiałów i monitoringiem wyrzucania niezgodnych treści. Deploymenty zero-downtime, dashboardy dla analityki sprzedaży i userów."
-          },
-          "effects": {
-            "title": "Efekty",
-            "effects": [
-              {
-                "icon": "⚡",
-                "title": "Obsługa 5× więcej użytkowników",
-                "description": "Architektura chmurowa – płynne skalowanie bez migracji, kursy live nawet dla kilkuset osób naraz.",
-                "number": "1"
-              },
-              {
-                "icon": "📺",
-                "title": "Automatyzacja upload/weryfikacji",
-                "description": "Twórca ma kurs online w < 10 minut, całość procesowana i weryfikowana automatycznie.",
-                "number": "2"
-              },
-              {
-                "icon": "💸",
-                "title": "Płatności / subskrypcje zautomatyzowane",
-                "description": "Wdrożony Stripe: płatności i faktury bez ręcznej obsługi – mniej supportu, większa konwersja.",
-                "number": "3"
-              }
-            ]
-          },
-          "stack": {
-            "title": "Stack",
-            "stack": [
-              { "title": "Next.js", "icon": "⚛️" },
-              { "title": "Node.js", "icon": "🟢" },
-              { "title": "Stripe", "icon": "💳" },
-              { "title": "Docker", "icon": "🐳" },
-              { "title": "Sentry", "icon": "🛡️" },
-              { "title": "PostgreSQL", "icon": "🐘" }
-            ]
-          },
-          "keyLearning": {
-            "title": "Kluczowe wnioski",
-            "description": "Automatyzacja uploadu i weryfikacji materiałów znosi blokady twórców, a pełna chmura umożliwia szybkie wzrosty sprzedaży bez kosztownych przestojów."
-          }
+          "id": "mileszko-pl",
+          "caseNumber": "04",
+          "name": "mileszko.pl",
+          "role": "Architekt i właściciel produktu",
+          "industry": "Platforma własna / AWS Serverless",
+          "tagline": "Własna platforma z konfiguratorem wycen na AWS Serverless, utrzymywana poniżej 20 zł miesięcznie.",
+          "problem": "Potrzebowałem własnej strony, która zbiera kontekst projektu, pokazuje orientacyjny zakres i prowadzi klienta do wyceny bez ręcznego przepisywania zapytań. Zależało mi na pełnej kontroli nad kodem i formularzami, bez abonamentów za zewnętrzne narzędzia i bez drogich serwerów działających na pusto.",
+          "architecture": "Zbudowałem statycznie generowany frontend z warstwą SSR w Vike/React serwowany przez CloudFront i S3, zdefiniowany w AWS CDK. Zapytania z konfiguratora obsługuje API Gateway z funkcjami Lambda ARM64, zapisując zgłoszenia w DynamoDB i wysyłając powiadomienia przez SES. Panel administracyjny zabezpiecza Cognito.",
+          "result": "Miesięczny koszt utrzymania infrastruktury w AWS wynosi poniżej 20 zł. Konfigurator wycen działa produkcyjnie, zapisuje zgłoszenia w bazie i wysyła automatyczne e-maile potwierdzające bez ręcznej obsługi. Platforma służy jednocześnie jako żywy przykład architektury o niskim koszcie stałym.",
+          "tech": [
+            "AWS CDK",
+            "CloudFront",
+            "Lambda ARM64",
+            "DynamoDB",
+            "SES",
+            "Cognito",
+            "Vike/React"
+          ],
+          "categories": [
+            "b2b",
+            "architecture"
+          ],
+          "ctaHref": "/wycena?t=mvp",
+          "liveUrl": "https://mileszko.pl/wycena",
+          "imageAlt": "Strona mileszko.pl/wycena z nagłówkiem „Skonfiguruj usługę i sprawdź orientacyjną wycenę online”, kartami MOD. 01–05 i ciemnym panelem orientacyjnej wyceny.",
+          "screenshot": "/projects/mileszko-pl.webp"
         }
       ]
+    },
+    "experience": {
+      "title": "Przekrój doświadczenia architektonicznego (2017–2026)",
+      "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie, a nie listę klientów agencji czy studia. Obejmuje ono projekty realizowane m.in. podczas pracy w PwC i aveneo.",
+      "headers": [
+        "Obszar",
+        "Doświadczenie",
+        "Technologie / efekt"
+      ],
+      "rows": [
+        [
+          "Enterprise AI, RAG i dokumenty",
+          "Projektowałem i wdrażałem wielodostępne platformy AI oraz RAG z orkiestracją agentów i przetwarzaniem dokumentów. Obejmowało to rozwiązania oparte na LangGraph i MCP, m.in. dla sektora farmaceutycznego w USA w ramach pracy w PwC.",
+          "Python, LangGraph, MCP, Azure OpenAI, AWS"
+        ],
+        [
+          "Fintech i płatności masowe",
+          "Pracowałem przy systemach rozliczeniowych i płatnościach masowych obsługujących miliony transakcji miesięcznie. Kluczowym wymaganiem była wysoka dostępność, spójność danych i przewidywalne działanie pod obciążeniem.",
+          "99,95% SLA, .NET, PostgreSQL"
+        ],
+        [
+          "Konfiguratory B2B i ERP",
+          "Budowałem konfiguratory produktów B2B, silniki wycen oraz integracje z systemami ERP dla firm produkcyjnych. Systemy porządkowały złożone reguły cenowe i zastępowały ręczne kalkulacje w arkuszach.",
+          ".NET, React, REST/API"
+        ],
+        [
+          "Modernizacje legacy zero-downtime",
+          "Prowadziłem refaktoryzacje systemów zastanych i migracje bez przestojów produkcyjnych. Uporządkowanie architektury i procesów wdrażania skróciło czas budowania trzykrotnie oraz obniżyło liczbę incydentów o połowę.",
+          "Buildy 3× szybciej, incydenty ↓ 50%"
+        ],
+        [
+          "Platformy IoT i analityka czasu rzeczywistego",
+          "Tworzyłem rozwiązania dla platform IoT przetwarzających strumienie telemetrii i dane szeregów czasowych. Architektura zdarzeniowa pozwalała na bieżąco monitorować urządzenia i zasilać analitykę w chmurze.",
+          "Event-driven, time-series, cloud"
+        ]
+      ],
+      "note": "Wzmianki o pracy w PwC, aveneo oraz sektorach enterprise opisują moje doświadczenie zawodowe — nie są to klienci mileszko.pl. Szczegóły techniczne, nazwy projektów i dane biznesowe tych wdrożeń pozostają objęte umowami NDA.",
+      "scrollHint": "Przewiń tabelę w bok →"
     },
     "faq": {
-      "id": "faq",
-      "title": "🤔 Często zadawane pytania",
-      "faqs": [
+      "title": "Najczęstsze pytania o projekty i współpracę",
+      "items": [
         {
-          "question": "Czy mogę zobaczyć kod projektu?",
-          "answer": "Większość wdrożeń chroni NDA – mogę pokazać proof-of-concept na demo albo fragmenty architektury pod podobny case."
+          "question": "Czy mogę zobaczyć działający system na żywo?",
+          "answer": "Tak — dla projektów publicznych możesz od razu przejść przez link bezpośrednio na działający produkt. W przypadku systemów wewnętrznych i paneli administracyjnych pokazuję działające środowisko na krótkiej, 20-minutowej rozmowie. Projekty objęte umowami NDA omawiam wyłącznie na poziomie architektury i decyzji technicznych, bez ujawniania danych klienta."
         },
         {
-          "question": "Jak wybrać projekt najbardziej zbliżony do mojego?",
-          "answer": "Wskaż branżę, problem technologiczny lub typ efektu – podpowiem case o zbliżonym przebiegu i rezultatach."
+          "question": "Czy trzeba zaczynać od całego systemu?",
+          "answer": "Nie, rzadko ma to sens na starcie projektu. Zazwyczaj zaczynam od krótkiego etapu Blueprint lub działającego prototypu PoC, który weryfikuje kluczowe ryzyka techniczne i kosztowe w małym zakresie. Dopiero po potwierdzeniu założeń rozbudowuję system o kolejne moduły produkcyjne."
         },
         {
-          "question": "Czy oferujesz PoC przed większym wdrożeniem?",
-          "answer": "Tak, Proof-of-Concept lub audyt wdrożenia mogę przygotować bezpośrednio pod Twoje środowisko lub potrzeby."
+          "question": "Jak chronisz kod i dane?",
+          "answer": "Przed przekazaniem dokumentacji i dostępów podpisuję umowę o poufności (NDA). Pracuję bezpośrednio w repozytorium oraz na kontach chmurowych klienta, stosując zasadę minimalnych uprawnień. Nigdy nie publikuję nazw firm, zrzutów ekranu ani szczegółów wdrożenia bez wyraźnej zgody."
         },
         {
-          "question": "Co jeśli nasz stack jest niestandardowy (np. Azure, inne API)?",
-          "answer": "Nie ograniczam się do jednej chmury czy stacku – pokazuję efekty na stacku klienta, a nowe API czy narzędzia uczę się szybciej niż junior wdraża standardowe."
+          "question": "Czy pracujesz z istniejącym stackiem?",
+          "answer": "Tak, regularnie wchodzę w działające systemy oparte na .NET, Node.js, Pythonie, PostgreSQL oraz chmurach AWS i Azure. Współpracę zaczynam wtedy od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia."
         },
         {
-          "question": "Jak wygląda kwestia NDA i poufności?",
-          "answer": "98% case’ów to projekty pod NDA – pokazuję tylko efekty lub publicznie potwierdzone fragmenty. Indywidualne demo zawsze 1:1."
-        },
-        {
-          "question": "Ile trwa wdrożenie MVP lub rescue legacy?",
-          "answer": "Pełne MVP dowożę w 6–8 tygodni, refaktoryzacja legacy zależy od zakresu (często pierwsze efekty już w 2–3 tygodnie)."
-        },
-        {
-          "question": "Czy można pracować w modelu abonamentowym/interim?",
-          "answer": "Tak – współpraca w formie miesięcznej, projektowej lub interwencyjnej, zależnie od celu i modelu biznesowego."
-        },
-        {
-          "question": "Co jeśli rezultat nie spełni zakładanych efektów?",
-          "answer": "Nie chowam się za SLAs – przy pierwszych roadmapach/PoC uruchamiam feedback-loop i weryfikację efektu. Ryzyko leży po stronie dowożenia – nie „obietnic”."
+          "question": "Do kogo należy kod po wdrożeniu?",
+          "answer": "Kod źródłowy, infrastruktura w chmurze i dokumentacja należą do klienta od pierwszego dnia współpracy. Nie stosuję zamkniętych komponentów ani licencji uzależniających dalszy rozwój ode mnie. Po zakończeniu etapu przekazuję kompletne repozytorium oraz opis uruchomienia, tak aby Twój zespół mógł samodzielnie rozwijać system."
         }
       ]
     },
-    "contact": {
-      "id": "kontakt",
-      "title": "🤝 Portfolio obejrzane – co dalej?",
-      "callout": "Efekty nie biorą się z demo. Jeśli chcesz roadmapę pod własny projekt, audyt wdrożenia lub szybki proof-of-concept: wybierz co dalej. Tu rozmawiasz z człowiekiem, który dowozi – nie zdzwania się dla follow-upu.",
-      "cta": [
+    "closing": {
+      "eyebrow": "NASTĘPNY KROK",
+      "title": "Chcesz sprawdzić, jak podobna architektura zadziała u Ciebie?",
+      "actions": [
         {
-          "title": "Strategy Call (30 min)",
-          "description": "Przejrzę Twój projekt: bottlenecki, architektura, delivery. Wspólnie narysujemy kierunek działań w konkretnej technologii – bez żadnych ogólników.",
-          "icon": "🧭",
-          "info": "Jestem dostępny: Pon–Pt 9–17.",
-          "linkLabel": "📅 Umów rozmowę"
+          "eyebrow": "01 / KONFIGURATOR",
+          "title": "Wypełnij konfigurator wyceny",
+          "description": "Zaznacz typ systemu, kluczowe integracje i oczekiwany termin w konfiguratorze wyceny. Otrzymasz wstępne widełki kosztów oraz propozycję pierwszego etapu wdrożenia.",
+          "ctaLabel": "Przejdź do wyceny",
+          "target": "configurator"
         },
         {
-          "title": "Wyślij swój case/problem",
-          "description": "W 24h wracam z analizą: gdzie możesz wygrać najwięcej, jak szybko dostaniesz efekt (nie „ofertą handlową”, tylko rekomendacją wykonawcy).",
-          "icon": "🚀",
-          "info": "Odpowiadam w ciągu 24h.",
-          "linkLabel": "📬 Opisz projekt"
+          "eyebrow": "02 / ROZMOWA 1:1",
+          "title": "Umów 20-minutową rozmowę",
+          "description": "Wybierz dogodny termin w kalendarzu, aby omówić Twój problem biznesowy lub zobaczyć wybrane wdrożenie na żywo. W 20 minut wskażę główne ryzyka architektoniczne i realny kierunek prac.",
+          "ctaLabel": "Zarezerwuj termin",
+          "target": "calendar"
+        },
+        {
+          "eyebrow": "03 / KONTAKT",
+          "title": "Napisz bezpośrednio",
+          "description": "Jeśli masz gotową specyfikację, potrzebujesz podpisać NDA lub chcesz zlecić audyt istniejącego systemu, napisz przez formularz kontaktowy. Odpowiadam osobiście z konkretną propozycją dalszych kroków.",
+          "ctaLabel": "Przejdź do kontaktu",
+          "target": "contact"
         }
       ]
     },
-    "links": {
-      "id": "przydatne-linki",
-      "title": "📄 Przydatne linki",
-      "links": [
-        {
-          "icon": "💻",
-          "title": "Technologie i stack",
-          "subtitle": "Wszystko czego używam na produkcji — bez buzzwordów.",
-          "linkLabel": "Zobacz stack →",
-          "link": "$t(paths:stack)"
-        },
-        {
-          "icon": "📝",
-          "title": "Proces współpracy",
-          "subtitle": "Jak wygląda roadmapa, wdrożenie i feedback w praktyce.",
-          "linkLabel": "Zobacz proces →",
-          "link": "$t(paths:offerProcess)"
-        },
-        {
-          "icon": "💡",
-          "title": "Formy współpracy",
-          "subtitle": "SaaS, MVP, legacy rescue, interim – elastyczne podejście.",
-          "linkLabel": "Sprawdź ofertę →",
-          "link": "$t(paths:offer)"
-        },
-        {
-          "icon": "🎯",
-          "title": "O mnie i efekty",
-          "subtitle": "Bio, doświadczenie, liczby – poznaj kto dowozi te projekty.",
-          "linkLabel": "Dowiedz się więcej →",
-          "link": "$t(paths:aboutMe)"
-        }
-      ]
+    "recommendations": {
+      "heading": "Zweryfikuj mój profil i kwalifikacje",
+      "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
+      "linkedinLabel": "Sprawdź pełny profil na LinkedIn",
+      "badges": [
+        "AWS Certified Solutions Architect – Associate (2025)",
+        "Mgr inż. informatyki, Politechnika Poznańska",
+        "Współpraca B2B, NDA i faktury VAT"
+      ],
+      "items": []
     }
   }
 }

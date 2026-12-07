@@ -72,7 +72,7 @@
           "title": "Sprawdź stack technologiczny",
           "subtitle": "Technologie, które sprawdzają się w produkcji.",
           "linkLabel": "Stack technologiczny →",
-          "link": "$t(paths:stack)"
+          "link": "$t(paths:aboutMeStandards)"
         },
         {
           "icon": "👤",
