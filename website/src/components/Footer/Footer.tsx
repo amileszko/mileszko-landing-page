@@ -52,7 +52,7 @@ const Footer = (): JSX.Element => {
         },
         {
           name: t("navigation:guides"),
-          path: t("paths:blog"),
+          path: t("paths:guides"),
         },
         {
           name: t("navigation:aboutMe"),

@@ -1,0 +1,65 @@
+{
+  "title": "Ile kosztuje aplikacja webowa i MVP w 2026 roku? Przewodnik | Mileszko",
+  "description": "Realny koszt aplikacji webowej i MVP w 2026 roku: widełki od 35 000 zł netto, discovery za 4 500 zł, ukryte wydatki chmurowe i zasady oceny ofert.",
+  "article": {
+    "category": "Koszty i wyceny",
+    "date": "2026-12-07",
+    "description": "Konkretne widełki budowy MVP i aplikacji B2B w 2026 roku: od discovery za 4 500 zł netto po pełny portal, ukryte koszty chmury i porównanie ofert.",
+    "readingTime": "12 min czytania",
+    "title": "Ile naprawdę kosztuje aplikacja webowa i MVP w 2026 roku",
+    "lead": "Kiedy wyceniam aplikacje webowe dla firm B2B, największe zaskoczenie budzi nie sam kod, lecz koszt integracji, zgodności z RODO oraz utrzymania po starcie. W tym przewodniku pokazuję realne widełki na 2026 rok, ukryte pozycje w kosztorysach i konkretne kryteria oceny ofert wykonawców. Dzięki temu zaplanujesz bezpieczny budżet jeszcze przed podpisaniem umowy.",
+    "linkLabel": "Czytaj przewodnik →",
+    "link": "$t(paths:guideArticles.koszt-aplikacji-mvp)",
+    "tldr": {
+      "items": [
+        {
+          "label": "Budżet",
+          "value": "MVP od 35 000 zł netto; rozbudowana aplikacja lub portal B2B zwykle 70 000–140 000 zł netto; utrzymanie MVP 300–1 500 zł netto miesięcznie"
+        },
+        {
+          "label": "Czas",
+          "value": "Etap discovery 3–5 dni, budowa MVP 6–10 tygodni, rozbudowana aplikacja 3–6 miesięcy (diagnoza prototypu po AI w 48 h)"
+        },
+        {
+          "label": "Największe ryzyko",
+          "value": "Wybór najtańszej oferty bez testów, RODO i własności kodu oraz pominięcie kosztów integracji i utrzymania po wdrożeniu"
+        },
+        {
+          "label": "Pierwszy krok",
+          "value": "Etap discovery za 4 500 zł netto (odliczany od wdrożenia w ciągu 30 dni) albo konsultacja decyzyjna za 1 200 zł netto"
+        }
+      ],
+      "takeaways": [
+        "O cenie aplikacji decyduje nie liczba ekranów, lecz złożoność logiki biznesowej, macierz ról, integracje zewnętrzne i wymogi RODO.",
+        "Budżet projektu warto liczyć łącznie z utrzymaniem po starcie — dla MVP to zwykle 300–1 500 zł netto miesięcznie za chmurę, monitoring, domeny, pocztę i drobne aktualizacje.",
+        "Własność repozytorium i kont chmurowych od pierwszego dnia oraz start od etapu discovery chronią budżet skuteczniej niż wybór najtańszej oferty z rynku."
+      ]
+    },
+    "cta": {
+      "href": "/wycena?t=mvp",
+      "title": "Sprawdź orientacyjny budżet i harmonogram swojego MVP w konfiguratorze wyceny"
+    },
+    "faq": [
+      {
+        "question": "Dlaczego wyceny tej samej aplikacji potrafią różnić się kilkukrotnie?",
+        "answer": "Najczęściej porównujesz propozycje o zupełnie innym zakresie odpowiedzialności. Najtańsze oferty pomijają zwykle testy automatyczne, osobne środowisko testowe, zabezpieczenia RODO, obsługę błędów integracji oraz dokumentację. W efekcie niska cena na starcie wraca jako drogie poprawki przed premierą albo konieczność przepisania systemu po kilku miesiącach."
+      },
+      {
+        "question": "Czy przed etapem discovery muszę mieć gotową specyfikację techniczną?",
+        "answer": "Nie potrzebujesz dokumentacji technicznej ani makiet. Wystarczy opis procesu biznesowego, cel projektu i lista problemów, które pierwsza wersja ma usunąć. Podczas etapu discovery za 4 500 zł netto w 3–5 dni zamieniam te założenia w makiety, architekturę, rejestr ryzyk i wiążącą wycenę, a przy starcie wdrożenia w ciągu 30 dni odliczam tę kwotę od budżetu budowy."
+      },
+      {
+        "question": "Ile wynosi miesięczne utrzymanie MVP po wdrożeniu na produkcję?",
+        "answer": "Dla dobrze zaprojektowanego MVP łączny koszt utrzymania wynosi zwykle 300–1 500 zł netto miesięcznie, zależnie od ruchu i liczby integracji. W tej kwocie mieszczą się rachunki za chmurę, monitoring błędów, domeny, poczta transakcyjna oraz drobne aktualizacje bezpieczeństwa. Jeśli obecny system kosztuje znacznie więcej, niezależny audyt od 4 500 zł netto w 2–4 dni pozwala szybko wskazać źródła nadmiarowych opłat."
+      },
+      {
+        "question": "Kiedy wystarczy budowa MVP, a kiedy lepiej od razu planować pełny portal B2B?",
+        "answer": "MVP od 35 000 zł netto w 6–10 tygodni sprawdza się wtedy, gdy chcesz zweryfikować nowy model sprzedaży albo zautomatyzować jeden kluczowy proces w firmie. Rozbudowana aplikacja webowa za 70 000–140 000 zł netto w 3–6 miesięcy ma sens dopiero przy migracji działającego systemu, bez którego zespół nie może pracować. Jeśli masz wątpliwości, który wariant wybrać, 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją pozwala rozstrzygnąć to przed uruchomieniem budżetu."
+      },
+      {
+        "question": "Mam prototyp wygenerowany narzędziami AI — czy obniży to koszt wdrożenia?",
+        "answer": "Taki prototyp świetnie porządkuje wymagania i przyspiesza rozmowę o ekranach, ale rzadko nadaje się bezpośrednio na produkcję. Często brakuje w nim twardej kontroli uprawnień, izolacji danych między firmami, testów i bezpiecznej konfiguracji bazy danych. Diagnoza prototypu po AI za 2 500 zł netto w 48 h pokazuje konkretnie, które elementy można wykorzystać, a co bezpieczniej i taniej napisać od podstaw."
+      }
+    ]
+  }
+}

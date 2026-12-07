@@ -1,0 +1,65 @@
+{
+  "title": "Software house, freelancer czy senior architekt? Porównanie | Mileszko",
+  "description": "Porównuję software house, freelancera i niezależnego senior architekta: koszt całkowity od MVP po portal B2B, własność kodu, ryzyka oraz zasady wyboru.",
+  "article": {
+    "category": "Chmura i wykonawcy",
+    "date": "2026-12-07",
+    "description": "Eksperckie porównanie modeli współpracy IT: widełki od discovery 4 500 zł i MVP od 35 000 zł netto, ukryte koszty, własność kodu i ryzyko bus factor.",
+    "readingTime": "13 min czytania",
+    "title": "Software house, freelancer czy niezależny senior architekt — porównanie kosztów i ryzyk",
+    "lead": "Wybór wykonawcy aplikacji rzadko sprowadza się do samej stawki — o wyniku projektu decydują koszt całkowity, podział odpowiedzialności i pełna kontrola nad kodem. W tym przewodniku porównuję software house, freelancera oraz niezależnego senior architekta na realnych widełkach projektowych i ukrytych ryzykach współpracy. Dostajesz konkretne tabele decyzyjne oraz listę kontroli, które warto przejść przed podpisaniem umowy.",
+    "linkLabel": "Czytaj przewodnik →",
+    "link": "$t(paths:guideArticles.wybor-wykonawcy-it)",
+    "tldr": {
+      "items": [
+        {
+          "label": "Budżet",
+          "value": "Discovery 4 500 zł netto (odliczane w 30 dni), MVP od 35 000 zł netto, portal B2B 70 000–140 000 zł netto, utrzymanie MVP 300–1 500 zł netto miesięcznie"
+        },
+        {
+          "label": "Czas",
+          "value": "Discovery 3–5 dni, audyt 2–4 dni, budowa MVP zwykle 6–10 tygodni, rozbudowana aplikacja 3–6 miesięcy, konsultacja decyzyjna 90 min"
+        },
+        {
+          "label": "Największe ryzyko",
+          "value": "Wybór po samej stawce bez własności repozytorium i chmury, ukryty narzut organizacyjny oraz uzależnienie projektu od jednej osoby (bus factor)"
+        },
+        {
+          "label": "Pierwszy krok",
+          "value": "Płatny etap discovery za 4 500 zł netto albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją przed uruchomieniem pełnego budżetu"
+        }
+      ],
+      "takeaways": [
+        "Porównuj całkowity koszt projektu, a nie samą stawkę — narzut na zarządzanie, brak testów, poprawki architektury i słaba dokumentacja potrafią szybko odwrócić początkowe oszczędności.",
+        "Repozytorium kodu, konta chmurowe, domeny oraz prawa autorskie do kolejnych etapów powinny należeć bezpośrednio do Twojej firmy od pierwszego dnia współpracy.",
+        "Niezależny senior architekt najlepiej sprawdza się przy MVP, braku CTO, audycie i ratowaniu projektu, a software house zyskuje przewagę dopiero przy kilku równoległych zespołach."
+      ]
+    },
+    "cta": {
+      "href": "/wycena?t=advisory",
+      "title": "Porównaj modele współpracy i sprawdź, kto odpowiada za architekturę, kod i wdrożenie"
+    },
+    "faq": [
+      {
+        "question": "Czym w praktyce różni się współpraca z software house'em, freelancerem i niezależnym senior architektem?",
+        "answer": "Software house daje większy zespół i możliwość prowadzenia wielu strumieni prac jednocześnie, ale dolicza koszt zarządzania, sprzedaży i przekazywania kontekstu między rolami. Freelancer bywa najtańszy na wejściu, lecz zazwyczaj skupia się na wycinku kodu bez odpowiedzialności za chmurę, RODO i architekturę całości. Niezależny senior architekt łączy projektowanie systemu z jego wykonaniem, pracując bezpośrednio z osobą decyzyjną po stronie firmy."
+      },
+      {
+        "question": "Dlaczego nie warto wybierać wykonawcy IT wyłącznie na podstawie najniższej wyceny?",
+        "answer": "Najniższa wycena zazwyczaj nie wynika z wyższej wydajności, tylko z pominięcia etapu discovery, testów automatycznych, środowiska testowego, dokumentacji i zabezpieczeń RODO. Taki brak wraca po starcie w postaci kosztownych poprawek architektury albo wysokich rachunków za źle dobraną chmurę. Realny budżet należy oceniać łącznie z utrzymaniem po wdrożeniu, które dla dobrze zaprojektowanego MVP wynosi zwykle 300–1 500 zł netto miesięcznie."
+      },
+      {
+        "question": "Jak zabezpieczyć pełną własność kodu, chmury i uchronić się przed ryzykiem bus factor?",
+        "answer": "Od pierwszego dnia załóż na swoją firmę organizację w repozytorium, konta chmurowe i domeny, a wykonawcy nadawaj wyłącznie robocze uprawnienia. W umowie zapisz przeniesienie majątkowych praw autorskich dla każdego odebranego etapu oraz obowiązek utrzymywania dokumentacji uruchomienia i kopii zapasowych. Dzięki temu firma zachowuje ciągłość działania niezależnie od tego, czy współpracuje z pojedynczym architektem, czy z agencją."
+      },
+      {
+        "question": "Jak bezpiecznie sprawdzić wykonawcę przed zaangażowaniem pełnego budżetu?",
+        "answer": "Zamiast opierać się na prezentacji sprzedażowej, zacznij od małego, płatnego etapu próbnego, takiego jak discovery za 4 500 zł netto w 3–5 dni (odliczane od wdrożenia w ciągu 30 dni). W krótkim czasie zobaczysz, jak wykonawca zadaje pytania biznesowe, identyfikuje ryzyka integracji i przygotowuje makiety oraz architekturę. Jeśli porównujesz już gotowe oferty z rynku, 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją pozwala chłodno zweryfikować założenia przed podpisaniem umowy."
+      },
+      {
+        "question": "Kiedy lepiej wybrać niezależnego senior architekta, a kiedy software house?",
+        "answer": "Niezależny senior architekt to lepszy wybór przy budowie MVP od 35 000 zł netto w 6–10 tygodni, braku wewnętrznego CTO, audycie od 4 500 zł netto w 2–4 dni lub ratowaniu aplikacji po poprzednim wykonawcy. Software house zyskuje przewagę przy dużej, wielowątkowej platformie albo projekcie regulowanym wymagającym kilku równoległych zespołów jednocześnie. Oba modele można też połączyć, zlecając niezależnemu architektowi stałe doradztwo od 5 000 zł netto jako techniczny nadzór nad pracą zewnętrznej agencji."
+      }
+    ]
+  }
+}

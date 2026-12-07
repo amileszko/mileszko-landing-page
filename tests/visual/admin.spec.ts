@@ -197,3 +197,72 @@ test(
       .toBeHidden();
   },
 );
+
+test(
+  "admin renders the configurator dossier from message metadata",
+  async ({ page }) => {
+    await mockAdminApi(
+      page,
+      {
+        detail: {
+          Cooperation: "MVP_APP",
+          Direction: "inbound",
+          From: "jan@example.com",
+          MessageId: "m-config",
+          Metadata: {
+            configuration: {
+              contextItems: ["MOD. 01", "MVP"],
+              extraNoteLabel: "Komentarz klienta",
+              lineItems: [
+                {
+                  label: "Aplikacja i MVP",
+                  priceDeltaLabel: "35 000 – 52 500 zł netto",
+                },
+              ],
+              moduleCode: "MOD. 01",
+              moduleTitle: "Budowa aplikacji webowych i SaaS MVP",
+              opexLabel: "300 – 1 500 zł netto / mies.",
+              resumeUrl: "https://mileszko.pl/wycena?t=mvp",
+              safeStartLabel: "Start od Etapu 1",
+              timelineLabel: "6 – 10 tygodni",
+              totalLabel: "35 000 – 52 500 zł netto",
+            },
+            cooperation: "MVP_APP",
+          },
+          ReceivedAt: "2026-12-07T10:00:00.000Z",
+          ReplyTo: "jan@example.com",
+          Source: "configurator",
+          Subject: "Wycena online",
+          Text: "Komentarz klienta.",
+          To: "kontakt@b2b.mileszko.pl",
+        },
+        messages: [
+          {
+            Direction: "inbound",
+            From: "jan@example.com",
+            MessageId: "m-config",
+            ReceivedAt: "2026-12-07T10:00:00.000Z",
+            Subject: "Wycena online",
+          },
+        ],
+      },
+    );
+
+    await page.goto("http://127.0.0.1:4174/");
+    await page.getByRole("button", { name: /Wycena online/ })
+      .click();
+
+    const dossier = page.locator("#message-configuration");
+
+    await expect(dossier)
+      .toBeVisible();
+    await expect(dossier)
+      .toContainText("MOD. 01");
+    await expect(dossier)
+      .toContainText("35 000 – 52 500 zł netto");
+    await expect(dossier)
+      .toContainText("6 – 10 tygodni");
+    await expect(dossier.getByRole("link", { name: /Otwórz konfigurację/ }))
+      .toHaveAttribute("href", "https://mileszko.pl/wycena?t=mvp");
+  },
+);

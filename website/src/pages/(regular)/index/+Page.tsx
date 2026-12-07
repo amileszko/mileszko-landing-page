@@ -135,9 +135,9 @@ const PILLAR_FILTERS: Record<string, ServiceId[]> = {
 };
 
 const GUIDE_ARTICLE_IDS = [
-  "15-08-11-2025",
-  "9-06-09-2025",
-  "5-11-08-2025",
+  "koszt-aplikacji-mvp",
+  "wdrozenie-ai-rag-rodo",
+  "aplikacja-po-ai-produkcja",
 ] as const;
 
 const getClosingHref = (
@@ -621,7 +621,7 @@ const Page = (): JSX.Element => {
                     </SecondaryParagraph>
                     <Link
                       className="mt-auto w-fit"
-                      href={t(`paths:articles.${GUIDE_ARTICLE_IDS[index]}`)}
+                      href={t(`paths:guideArticles.${GUIDE_ARTICLE_IDS[index]}`)}
                       variant="cta-link"
                     >
                       {guides.linkLabel}
@@ -634,7 +634,7 @@ const Page = (): JSX.Element => {
           </div>
           <Link
             className="w-fit"
-            href="/blog"
+            href={t("paths:guides")}
             variant="cta-link"
           >
             {guides.allLabel}

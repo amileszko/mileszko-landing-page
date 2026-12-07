@@ -8,8 +8,6 @@ import {
 interface ServiceRelatedGuidesContent {
   items: {
     articleId: string
-    description: string
-    title: string
   }[]
   lead: string
   linkLabel: string
@@ -25,10 +23,14 @@ const ServiceRelatedGuides = ({
 }: ServiceRelatedGuidesProps) => {
   const { t } = useTranslation();
   const items: ServiceGuideLink[] = content.items.map(item => ({
-    description: item.description,
-    href: t(`paths:articles.${item.articleId}`),
+    description: t(
+      `guideArticles:guideArticles.${item.articleId}.article.description`,
+    ),
+    href: t(`paths:guideArticles.${item.articleId}`),
     linkLabel: content.linkLabel,
-    title: item.title,
+    title: t(
+      `guideArticles:guideArticles.${item.articleId}.article.title`,
+    ),
   }));
 
   return (

@@ -1,6 +1,5 @@
 export * from "./Accordion";
 export * from "./Alert/Alert";
-export * from "./Articles";
 export * from "./AvatarImage";
 export * from "./Badge/Badge";
 export * from "./Block";
@@ -16,6 +15,8 @@ export * from "./Dialog/Dialog";
 export * from "./Footer/Footer";
 export * from "./Form/Form";
 export * from "./Grid";
+export * from "./GuideAuthorCard";
+export * from "./Guides";
 export * from "./Header";
 export * from "./HeroCockpitCard";
 export * from "./Input";

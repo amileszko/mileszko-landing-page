@@ -40,8 +40,8 @@ describe(
           .toBe("/");
         expect(getRouteByPathname("/o-mnie")?.logicalPath)
           .toBe("/about-me");
-        expect(getRouteByPathname(plPaths.articles["7-25-08-2025"])?.logicalPath)
-          .toBe("/blog/7-25-08-2025");
+        expect(getRouteByPathname(plPaths.guideArticles["koszt-aplikacji-mvp"])?.logicalPath)
+          .toBe("/guides/koszt-aplikacji-mvp");
       },
     );
 
@@ -62,13 +62,13 @@ describe(
     );
 
     it(
-      "resolves all article routes from paths.json",
+      "resolves all guide routes from paths.json",
       () => {
-        const articleRoutes = routes.filter(route =>
-          route.logicalPath.startsWith("/blog/"));
+        const guideRoutes = routes.filter(route =>
+          route.logicalPath.startsWith("/guides/"));
 
-        expect(articleRoutes)
-          .toHaveLength(Object.keys(plPaths.articles).length);
+        expect(guideRoutes)
+          .toHaveLength(Object.keys(plPaths.guideArticles).length);
       },
     );
 
@@ -76,14 +76,11 @@ describe(
       "returns the route-specific namespace set",
       () => {
         expect(getPageNamespaces("/"))
+          .toEqual(["home"]);
+        expect(getPageNamespaces("/guides/koszt-aplikacji-mvp"))
           .toEqual([
-            "home",
-            "articles",
-          ]);
-        expect(getPageNamespaces("/blog/7-25-08-2025"))
-          .toEqual([
-            "blog",
-            "articles",
+            "guides",
+            "guideArticles",
           ]);
         expect(getPageNamespaces("/missing"))
           .toEqual(["error"]);
@@ -105,7 +102,8 @@ describe(
         expect(namespaces)
           .toEqual(expect.arrayContaining([
             "home",
-            "articles",
+            "guides",
+            "guideArticles",
             "contact",
             "error",
           ]));
@@ -129,7 +127,7 @@ describe(
           expect(route)
             .toBeDefined();
           expect(getPageNamespaces(route?.logicalPath ?? ""))
-            .toHaveLength(1);
+            .toContain("guideArticles");
         }
 
         expect(routes.filter(route =>

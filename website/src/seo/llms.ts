@@ -18,6 +18,7 @@ interface LlmsContent {
 interface LlmsLink {
   description: string
   title: string
+  tldr?: string[]
   url: string
 }
 
@@ -109,6 +110,14 @@ const buildLlmsFullTxt = (content: LlmsContent): string => {
       `### [${guide.title}](${guide.url})`,
       "",
       guide.description,
+      ...(guide.tldr && guide.tldr.length > 0 ?
+        [
+          "",
+          "**TL;DR:**",
+          "",
+          buildTextList(guide.tldr),
+        ] :
+        []),
     ].join("\n"))
     .join("\n\n");
 

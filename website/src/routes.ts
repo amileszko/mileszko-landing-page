@@ -19,10 +19,7 @@ const SHARED_NAMESPACES = [
 const pageRoutes: RouteDefinition[] = [
   {
     logicalPath: "/",
-    namespaces: [
-      "home",
-      "articles",
-    ],
+    namespaces: ["home"],
     paths: { pl: plPaths.home },
   },
   {
@@ -36,12 +33,12 @@ const pageRoutes: RouteDefinition[] = [
     paths: { pl: plPaths.aboutMe },
   },
   {
-    logicalPath: "/blog",
+    logicalPath: "/guides",
     namespaces: [
-      "blog",
-      "articles",
+      "guides",
+      "guideArticles",
     ],
-    paths: { pl: plPaths.blog },
+    paths: { pl: plPaths.guides },
   },
   {
     logicalPath: "/contact",
@@ -68,27 +65,27 @@ const pageRoutes: RouteDefinition[] = [
   },
   {
     logicalPath: "/services/mvp-app",
-    namespaces: ["serviceMvp"],
+    namespaces: ["serviceMvp", "guideArticles"],
     paths: { pl: plPaths.serviceMvp },
   },
   {
     logicalPath: "/services/ai-automation",
-    namespaces: ["serviceAi"],
+    namespaces: ["serviceAi", "guideArticles"],
     paths: { pl: plPaths.serviceAi },
   },
   {
     logicalPath: "/services/app-rescue",
-    namespaces: ["serviceRescue"],
+    namespaces: ["serviceRescue", "guideArticles"],
     paths: { pl: plPaths.serviceRescue },
   },
   {
     logicalPath: "/services/app-cost-audit",
-    namespaces: ["serviceAudit"],
+    namespaces: ["serviceAudit", "guideArticles"],
     paths: { pl: plPaths.serviceAudit },
   },
   {
     logicalPath: "/services/tech-advisory",
-    namespaces: ["serviceAdvisory"],
+    namespaces: ["serviceAdvisory", "guideArticles"],
     paths: { pl: plPaths.serviceAdvisory },
   },
   {
@@ -108,22 +105,22 @@ const pageRoutes: RouteDefinition[] = [
   },
 ];
 
-const articleRoutes: RouteDefinition[] = Object.entries(plPaths.articles)
+const guideRoutes: RouteDefinition[] = Object.entries(plPaths.guideArticles)
   .map(([
-    articleId,
+    guideId,
     path,
   ]) => ({
-    logicalPath: `/blog/${articleId}`,
+    logicalPath: `/guides/${guideId}`,
     namespaces: [
-      "blog",
-      "articles",
+      "guides",
+      "guideArticles",
     ],
     paths: { pl: path },
   }));
 
 const routes: RouteDefinition[] = [
   ...pageRoutes,
-  ...articleRoutes,
+  ...guideRoutes,
 ];
 
 const getRouteByPathname = (pathname: string) => {

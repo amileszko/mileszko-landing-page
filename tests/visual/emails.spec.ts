@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const emailRoutes = [
   "/emails/contact-message-delivered",
+  "/emails/contact-message-delivered-configurator",
   "/emails/contact-message-notification",
 ];
 
@@ -22,6 +23,11 @@ test(
         .toContain("lang=\"pl\"");
       expect(html)
         .toContain("21/lok. 2");
+
+      if (route.endsWith("configurator")) {
+        expect(html)
+          .toContain("Twoja konfiguracja dotarła");
+      }
 
       if (route.endsWith("notification")) {
         expect(html)

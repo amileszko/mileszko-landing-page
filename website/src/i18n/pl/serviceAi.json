@@ -238,19 +238,13 @@
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {
-        "articleId": "9-06-09-2025",
-        "title": "AI w SaaS w 2025: co wdrożyć, a co omijać",
-        "description": "Podział funkcji AI na trzy poziomy: niezbędne, opcjonalne oraz przepalające budżet. Praktyczny model decyzyjny dla CTO i założycieli spółek SaaS."
+        "articleId": "wdrozenie-ai-rag-rodo"
       },
       {
-        "articleId": "14-27-10-2025",
-        "title": "5 pytań przed wdrożeniem kolejnej funkcji LLM",
-        "description": "Dowiedz się, jak kontrolować rachunki za modele LLM, by nie obniżały MRR. Materiał omawia buforowanie, limity zapytań oraz liczenie kosztu na użytkownika przed kolejnym etapem prac."
+        "articleId": "aplikacja-po-ai-produkcja"
       },
       {
-        "articleId": "12-06-10-2025",
-        "title": "Jak przygotować SaaS na SOC 2, ISO 27001 i RODO",
-        "description": "Pięć fundamentów przygotowania produktu SaaS do audytu bezpieczeństwa i prywatności. Zobacz, jak ułożyć realistyczny plan zgodności bez wstrzymywania prac rozwojowych."
+        "articleId": "weryfikacja-wykonawcy-roi-sla"
       }
     ]
   }

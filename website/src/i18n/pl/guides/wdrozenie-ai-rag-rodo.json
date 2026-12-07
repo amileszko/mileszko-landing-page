@@ -1,0 +1,65 @@
+{
+  "title": "Prywatne AI i baza wiedzy RAG w firmie — koszt i RODO | Mileszko",
+  "description": "Ile kosztuje prywatne wdrożenie AI i bazy wiedzy RAG? Pilotaż od 9 000 zł netto, pełne wdrożenie od 20 000 zł, lista kontrolna RODO i AI Act oraz koszty.",
+  "article": {
+    "category": "Prywatne AI i RODO",
+    "date": "2026-12-07",
+    "description": "Praktyczny przewodnik po wdrożeniu prywatnego AI i RAG w firmie B2B: widełki od 9 000 zł netto, koszty utrzymania, lista RODO i AI Act oraz plan startu.",
+    "readingTime": "13 min czytania",
+    "title": "Ile kosztuje prywatne wdrożenie AI i bazy wiedzy RAG zgodnie z RODO",
+    "lead": "Kiedy wdrażam prywatne AI i firmowe bazy wiedzy RAG, o powodzeniu projektu rzadko decyduje wybór najdroższego modelu — kluczowe są porządek w dokumentach, izolacja danych w UE oraz rzetelna kontrola uprawnień. W tym przewodniku pokazuję realne widełki pilotażu i pełnego wdrożenia, listę punktów do sprawdzenia pod kątem RODO i AI Act oraz sposoby na ograniczenie kosztów tokenów. Dzięki temu zaplanujesz bezpieczny start bez budowania własnego zespołu uczenia maszynowego.",
+    "linkLabel": "Czytaj przewodnik →",
+    "link": "$t(paths:guideArticles.wdrozenie-ai-rag-rodo)",
+    "tldr": {
+      "items": [
+        {
+          "label": "Budżet",
+          "value": "Pilotaż od 9 000 zł netto, pełne wdrożenie RAG od 20 000 zł netto; utrzymanie infrastruktury 300–2 500 zł netto miesięcznie poza kosztem tokenów"
+        },
+        {
+          "label": "Czas",
+          "value": "Pilotaż jednego procesu 1–2 tygodnie, pełniejsze wdrożenie firmowe 2–6 tygodni (konsultacja decyzyjna 90 min, audyt AI 2–4 dni)"
+        },
+        {
+          "label": "Największe ryzyko",
+          "value": "Brak kontroli uprawnień i rezydencji danych, nieaktualne dokumenty w indeksie, niekontrolowane zużycie tokenów oraz brak weryfikacji prawnej RODO i AI Act"
+        },
+        {
+          "label": "Pierwszy krok",
+          "value": "Konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją) albo pilotaż jednego procesu od 9 000 zł netto po audycie źródeł"
+        }
+      ],
+      "takeaways": [
+        "Prywatna baza wiedzy RAG przetwarza dokumenty w izolowanym środowisku w UE, respektuje uprawnienia pracowników i opiera odpowiedzi na cytowanych źródłach bez trenowania publicznych modeli.",
+        "Zamiast dużego wdrożenia dla całej firmy bezpieczniej zacząć od pilotażu jednego procesu od 9 000 zł netto w 1–2 tygodnie i dopiero po ewaluacji jakości przejść do pełnego wdrożenia od 20 000 zł netto.",
+        "Architektura techniczna ułatwia spełnienie wymogów RODO i AI Act, ale przed startem podstawy przetwarzania, umowy powierzenia i ocenę ryzyka powinien zawsze zweryfikować prawnik lub inspektor ochrony danych."
+      ]
+    },
+    "cta": {
+      "href": "/wycena?t=ai",
+      "title": "Oszacuj budżet i harmonogram prywatnego wdrożenia AI oraz RAG w konfiguratorze"
+    },
+    "faq": [
+      {
+        "question": "Czym prywatne wdrożenie AI i RAG różni się od korzystania z publicznych czatów?",
+        "answer": "W publicznych czatach pracownicy często wklejają umowy, oferty lub dane klientów bez kontroli uprawnień i bez jasnej ścieżki audytu. W prywatnym wdrożeniu RAG dane pozostają w izolowanym środowisku w UE, dostęp do dokumentów wynika z firmowych ról, a interfejs API ma umownie wyłączone trenowanie modeli na danych firmy. Każda odpowiedź wskazuje konkretne dokumenty źródłowe, dzięki czemu zespół może ją szybko zweryfikować."
+      },
+      {
+        "question": "Czy samo techniczne wdrożenie prywatnego RAG zapewnia zgodność z RODO i AI Act?",
+        "answer": "Nie — dobrze zaprojektowana architektura jest warunkiem koniecznym, ale nie zastępuje oceny prawnej. Po stronie technicznej wdrażam izolację danych w UE, kontrolę uprawnień, retencję logów oraz cytowanie źródeł i przygotowuję schemat przepływu danych. Podstawy przetwarzania, umowy powierzenia, ewentualną ocenę skutków (DPIA) oraz obowiązki wynikające z AI Act powinien zawsze zatwierdzić prawnik lub inspektor ochrony danych."
+      },
+      {
+        "question": "Ile wynosi miesięczny koszt utrzymania prywatnego AI i bazy wiedzy RAG po starcie?",
+        "answer": "Stałe utrzymanie infrastruktury AI i RAG — obejmujące serwery, bazę wektorową, kopie zapasowe oraz monitoring — wynosi zwykle 300–2 500 zł netto miesięcznie, zależnie od poziomu izolacji i obciążenia. Poza tą kwotą firma płaci zmienny koszt tokenów i wywołań modeli, który zależy od liczby zapytań oraz długości analizowanych dokumentów. Rozsądne przycinanie kontekstu, pamięć podręczna i dobór modelu do trudności pytania pozwalają utrzymać te rachunki na przewidywalnym poziomie."
+      },
+      {
+        "question": "Kiedy lepiej zacząć od konsultacji lub pilotażu, a kiedy od razu od pełnego wdrożenia?",
+        "answer": "W większości firm najlepiej sprawdza się podejście etapowe: konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją) porządkuje założenia, a pilotaż jednego procesu od 9 000 zł netto w 1–2 tygodnie weryfikuje jakość odpowiedzi na realnych dokumentach. Pełne wdrożenie od 20 000 zł netto w 2–6 tygodni ma sens wtedy, gdy proces jest już sprawdzony i wymaga integracji z firmowym logowaniem, dziedziczenia uprawnień oraz automatycznej synchronizacji źródeł dla kilku działów. Jeśli masz już działający system AI, ale budzi wątpliwości kosztowe lub bezpieczeństwa, lepszym krokiem jest audyt od 4 500 zł netto w 2–4 dni."
+      },
+      {
+        "question": "Czy do prowadzenia i rozwijania firmowej bazy wiedzy RAG potrzebuję własnego zespołu ML?",
+        "answer": "Nie ma takiej potrzeby w zdecydowanej większości firm B2B, ponieważ nowoczesne wdrożenie RAG nie wymaga trenowania własnych modeli od podstaw. Po stronie firmy wystarczy wyznaczony właściciel procesu, który dba o aktualność dokumentów, usuwa nieaktualne procedury i zbiera uwagi użytkowników. Kwestie techniczne, takie jak aktualizacje modeli, monitoring czy rozbudowa integracji, można powierzyć zewnętrznemu architektowi w ramach okresowych przeglądów albo stałego doradztwa od 5 000 zł netto."
+      }
+    ]
+  }
+}

@@ -17,7 +17,8 @@
     "dropFiles": "Upuść pliki tutaj..."
   },
   "markdown": {
-    "table": "Przewijana tabela"
+    "table": "Przewijana tabela",
+    "tableHint": "Przesuń tabelę w poziomie, aby zobaczyć wszystkie kolumny."
   },
   "structuredData": {
     "owner": {

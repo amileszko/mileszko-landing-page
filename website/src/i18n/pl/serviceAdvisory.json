@@ -214,19 +214,13 @@
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {
-        "articleId": "8-29-08-2025",
-        "title": "Monolit czy mikroserwisy: kiedy dzielić system",
-        "description": "Kryteria decyzji architektonicznej o przejściu z monolitu na mikroserwisy. Zobacz, kiedy podział systemu ma uzasadnienie i jak przeprowadzić go bez spadku tempa dostarczania funkcji."
+        "articleId": "wybor-wykonawcy-it"
       },
       {
-        "articleId": "10-18-09-2025",
-        "title": "Pierwsze 5 rekrutacji w startupie IT: kogo zatrudnić",
-        "description": "Mapa pięciu ról technicznych i kolejność ich obsadzania na wczesnym etapie rozwoju firmy. Pomaga zdecydować, które kompetencje budować wewnątrz, a które powierzyć zewnętrznym specjalistom."
+        "articleId": "weryfikacja-wykonawcy-roi-sla"
       },
       {
-        "articleId": "11-24-09-2025",
-        "title": "Jak mierzyć ROI zespołu IT: 5 metryk biznesowych",
-        "description": "Pięć wskaźników przekładających pracę działu IT na język zarządu i inwestorów. Ułatwiają wykazanie zwrotu z inwestycji w technologię oraz uzasadnienie kolejnego budżetu."
+        "articleId": "modernizacja-legacy-dlug"
       }
     ]
   }

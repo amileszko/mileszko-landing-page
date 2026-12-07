@@ -1,0 +1,65 @@
+{
+  "title": "Prototyp z Lovable, Bolt lub Cursor na produkcji — 7 luk | Mileszko",
+  "description": "Jak wdrożyć prototyp z Lovable, Bolt lub Cursor na produkcję? 7 luk bezpieczeństwa, diagnoza w 48 h (2 500 zł netto), naprawa od 6 500 zł i plan startu.",
+  "article": {
+    "category": "Bezpieczeństwo i produkcja",
+    "date": "2026-12-07",
+    "description": "Ekspercki przewodnik wdrożenia aplikacji po AI na produkcję: 7 luk bezpieczeństwa, koszty diagnozy i naprawy oraz decyzja, czy naprawiać, czy przepisać.",
+    "readingTime": "12 min czytania",
+    "title": "Jak wdrożyć prototyp z Lovable, Bolt lub Cursor na produkcję — 7 luk i koszt naprawy",
+    "lead": "Kiedy audytuję prototypy zbudowane w Lovable, Bolt lub Cursor tuż przed otwarciem sprzedaży, niemal zawsze znajduję powtarzalne luki w izolacji danych, kluczach API, uprawnieniach i płatnościach. W tym przewodniku pokazuję siedem krytycznych blokad premiery, realne widełki diagnozy i naprawy oraz jasne kryteria decyzji między ratowaniem kodu a przepisaniem go od zera. Na końcu dostajesz konkretny plan bezpiecznego przejścia z demo na produkcję.",
+    "linkLabel": "Czytaj przewodnik →",
+    "link": "$t(paths:guideArticles.aplikacja-po-ai-produkcja)",
+    "tldr": {
+      "items": [
+        {
+          "label": "Budżet",
+          "value": "Diagnoza 2 500 zł netto (48 h), naprawa od 6 500 zł netto, audyt od 4 500 zł netto; utrzymanie 300–1 500 zł netto miesięcznie"
+        },
+        {
+          "label": "Czas",
+          "value": "Diagnoza 48 h, audyt 2–4 dni, naprawa i wdrożenie produkcyjne zwykle 1–4 tygodnie (konsultacja decyzyjna 90 min)"
+        },
+        {
+          "label": "Największe ryzyko",
+          "value": "Brak reguł RLS i izolacji danych, klucze API w przeglądarce, dziurawe uprawnienia, nieobsłużone webhooki płatności oraz brak RODO i monitoringu"
+        },
+        {
+          "label": "Pierwszy krok",
+          "value": "Zamrożenie demo i diagnoza repozytorium w 48 h za 2 500 zł netto albo konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją"
+        }
+      ],
+      "takeaways": [
+        "Spójnie wyglądający interfejs z Lovable, Bolt lub Cursor nie gwarantuje izolacji danych w bazie, ochrony kluczy API ani poprawnej obsługi płatności po stronie serwera.",
+        "Nie każdy prototyp po AI warto łatać za wszelką cenę — krótka diagnoza repozytorium w 48 h pokazuje, czy szybciej i bezpieczniej naprawić kod, czy przepisać rdzeń od podstaw.",
+        "Bezpieczna premiera wymaga zamrożenia demo, zamknięcia luk bezpieczeństwa według priorytetu, dodania testów, rozdzielenia środowisk oraz uruchomienia monitoringu i kopii zapasowych."
+      ]
+    },
+    "cta": {
+      "href": "/wycena?t=rescue",
+      "title": "Oszacuj budżet i czas naprawy swojej aplikacji po AI w konfiguratorze"
+    },
+    "faq": [
+      {
+        "question": "Czy każdy prototyp wygenerowany w Lovable, Bolt lub Cursor da się uratować?",
+        "answer": "Nie daję takiej gwarancji przed zajrzeniem do repozytorium, ponieważ stan wygenerowanego kodu bywa bardzo różny. W wielu projektach interfejs i główny przepływ ekranów nadają się do zachowania, a praca skupia się na uszczelnieniu bazy danych, uprawnień i płatności. Jeśli jednak schemat bazy i logika są fundamentalnie splątane, uczciwie rekomenduję przepisanie rdzenia od podstaw."
+      },
+      {
+        "question": "Ile kosztuje i jak długo trwa doprowadzenie aplikacji po AI do produkcji?",
+        "answer": "Pracę rozpoczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 500 zł netto, którą dostarczam w 48 h. Sama naprawa albo dokończenie aplikacji zaczyna się od 6 500 zł netto i zajmuje zwykle 1–4 tygodnie w zależności od liczby modułów oraz długu technicznego. Po premierze utrzymanie małej aplikacji kosztuje zazwyczaj 300–1 500 zł netto miesięcznie za chmurę, monitoring, domeny, pocztę i aktualizacje."
+      },
+      {
+        "question": "Kiedy lepiej naprawiać kod po AI, a kiedy przepisać system od zera?",
+        "answer": "Naprawę rekomenduję wtedy, gdy prototyp ma dobrze sprawdzony interfejs albo system już zarabia, a problemy koncentrują się w uprawnieniach, kluczach API i płatnościach. Przepisanie wybranych warstw lub rdzenia ma sens, gdy chaotyczna baza danych blokuje rozwój, a koszt doraźnego łatania przewyższa budowę czystego fundamentu. Konkretną decyzję zawsze opieram na faktach z diagnozy repozytorium."
+      },
+      {
+        "question": "Dlaczego brak reguł RLS i klucze API w kodzie klienta są tak groźne?",
+        "answer": "Klucz zaszyty po stronie przeglądarki może odczytać każdy użytkownik w standardowych narzędziach deweloperskich, co naraża firmę na przejęcie kont zewnętrznych i wysokie rachunki za płatne interfejsy. Brak reguł RLS oraz kontroli uprawnień do zasobów pozwala z kolei zalogowanej osobie podejrzeć lub zmienić dane innych klientów. Obie luki stanowią poważne ryzyko finansowe, wizerunkowe oraz związane z RODO."
+      },
+      {
+        "question": "Czy przed naprawą mogę najpierw skonsultować kierunek albo zlecić sam audyt?",
+        "answer": "Tak, nie trzeba od razu decydować się na pełny pakiet naprawczy. Gdy chcesz omówić architekturę, ryzyka i opcje budżetowe, sprawdzi się konsultacja decyzyjna za 1 200 zł netto za 90 min z pisemną rekomendacją, a przy dłuższej współpracy stałe doradztwo od 5 000 zł netto. Jeżeli potrzebujesz niezależnej weryfikacji kodu, bezpieczeństwa lub kosztów chmury, możesz wybrać audyt od 4 500 zł netto realizowany w 2–4 dni."
+      }
+    ]
+  }
+}

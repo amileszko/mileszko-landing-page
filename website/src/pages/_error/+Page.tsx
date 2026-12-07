@@ -59,7 +59,7 @@ const Page = (): JSX.Element => {
 
   const recoveryHrefs: Record<RecoveryItem["target"], string> = {
     configurator: t("paths:pricingConfigurator"),
-    guides: t("paths:blog"),
+    guides: t("paths:guides"),
     home: t("paths:home"),
     offer: t("paths:offer"),
   };

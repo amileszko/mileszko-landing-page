@@ -314,6 +314,55 @@ describe(
     );
 
     it(
+      "redirects /blog and every legacy blog post to /przewodniki",
+      () => {
+        const redirects: Record<string, string> = {
+          "/blog": "/przewodniki",
+          "/blog/5-pytan-ktore-musisz-zadac-zanim-wdrozysz-kolejna-funkcja-llm": "/przewodniki/wdrozenie-ai-rag-w-firmie-koszty-i-rodo",
+          "/blog/50-procent-mniej-incydentow-w-3-tygodnie-bez-przepisywania-systemu": "/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny",
+          "/blog/ai-w-saas-w-2025-co-naprawde-musisz-wdrozyc-a-co-jest-tylko-strata-czasu-i-pieniedzy": "/przewodniki/wdrozenie-ai-rag-w-firmie-koszty-i-rodo",
+          "/blog/czym-sa-sla-slo-sli-i-error-budget-i-jak-zrownowazyc-szybkosc-z-niezawodnoscia": "/przewodniki/jak-zweryfikowac-software-house-sla-i-roi",
+          "/blog/dlug-techniczny-to-nie-problem-tylko-koszt-jak-nim-zarzadzac-i-kiedy-go-zaciagac": "/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny",
+          "/blog/etapy-wzrostu-saas-od-mvp-do-scale-upu": "/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp",
+          "/blog/freelancer-software-house-czy-agencja": "/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac",
+          "/blog/jak-mierzyc-roi-zespolu-it-5-metryk-ktore-rozumieja-zarzady-i-inwestorzy": "/przewodniki/jak-zweryfikowac-software-house-sla-i-roi",
+          "/blog/masz-pomyls-na-aplikacje-ale-nie-umiesz-kodowac-pierwsze-3-kroki-zanim-wydasz-100-000-zl": "/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp",
+          "/blog/monolit-vs-mikroserwisy-kiedy-i-jak-podzielic-system-zeby-nie-zabic-tempa-rozwoju": "/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny",
+          "/blog/mvp-saas-w-6-tygodni-ambitne-realne": "/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp",
+          "/blog/od-chaosu-do-audytu-jak-przygotowac-saas-na-soc-2-iso-27001-i-rodo": "/przewodniki/jak-wdrozyc-prototyp-ai-lovable-cursor-na-produkcje",
+          "/blog/opex-w-dol-o-procent-80-w-3-dni-gdzie-naprawde-placisz-najwiecej": "/przewodniki/jak-obnizyc-koszty-chmury-aws-i-ai",
+          "/blog/pierwsze-5-rekrutacji-w-startupie-it-kogo-i-w-jakiej-kolejnosci-zatrudnic-by-nie-przepalic-budzetu": "/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac",
+          "/blog/plan-na-7-dni-uszczelnij-saas-i-zamknij-krytyczne-luki": "/przewodniki/jak-wdrozyc-prototyp-ai-lovable-cursor-na-produkcje",
+        };
+
+        for (const [from, to] of Object.entries(redirects)) {
+          const response = handler(urlEvent({ uri: from }));
+
+          expect(response.statusCode)
+            .toBe(301);
+          expect(response.headers?.location?.value)
+            .toBe(`https://mileszko.pl${to}`);
+        }
+      },
+    );
+
+    it(
+      "stays below the 10 KB CloudFront function limit",
+      () => {
+        const source = fs.readFileSync(
+          new URL(
+            "url-normalization-function.js",
+            import.meta.url,
+          ),
+          "utf8",
+        );
+
+        expect(Buffer.byteLength(source, "utf8"))
+          .toBeLessThan(10 * 1024);
+      },
+    );
+
+    it(
       "rewrites extensionless routes to index.html",
       () => {
         expect(handler(urlEvent({ uri: "/kontakt" })).uri)

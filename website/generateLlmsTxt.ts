@@ -5,7 +5,7 @@ import path from "node:path";
 import { buildLlmsFullTxt, buildLlmsTxt } from "./src/seo/llms";
 import { buildLlmsContent, type LlmsSourceData } from "./src/seo/llmsContent";
 
-const ARTICLES_DIRECTORY = path.join("src", "i18n", "pl", "articles");
+const GUIDES_DIRECTORY = path.join("src", "i18n", "pl", "guides");
 const NAMESPACES_DIRECTORY = path.join("src", "i18n", "pl");
 const OUTPUT_DIRECTORY = path.join("dist", "client");
 
@@ -28,24 +28,24 @@ const readNamespace = (namespace: string): unknown => readJson(path.join(
   `${namespace}.json`,
 ));
 
-const articles = Object.fromEntries(
-  fs.readdirSync(ARTICLES_DIRECTORY)
+const guideArticles = Object.fromEntries(
+  fs.readdirSync(GUIDES_DIRECTORY)
     .filter(fileName => fileName.endsWith(".json"))
     .map(fileName => [
       fileName.replace(/\.json$/, ""),
       readJson(path.join(
-        ARTICLES_DIRECTORY,
+        GUIDES_DIRECTORY,
         fileName,
       )),
     ]),
-) as LlmsSourceData["articles"];
+) as LlmsSourceData["guideArticles"];
 
 const content = buildLlmsContent(
   {
     aboutMe: readNamespace("aboutMe") as LlmsSourceData["aboutMe"],
-    articles,
     configurator: readNamespace("configurator") as LlmsSourceData["configurator"],
     contact: readNamespace("contact") as LlmsSourceData["contact"],
+    guideArticles,
     navigation: readNamespace("navigation") as LlmsSourceData["navigation"],
     paths: readNamespace("paths") as LlmsSourceData["paths"],
     projects: readNamespace("projects") as LlmsSourceData["projects"],

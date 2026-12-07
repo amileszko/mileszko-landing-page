@@ -7,7 +7,7 @@ import { getRouteByLogicalPath } from "../routes";
 import noindexPaths from "../seo/noindex.json";
 import { buildSiteUrl } from "../seo/url";
 
-const articlePaths = new Set(Object.values(plPaths.articles));
+const articlePaths = new Set(Object.values(plPaths.guideArticles));
 
 const Head = () => {
   const {

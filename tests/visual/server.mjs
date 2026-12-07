@@ -13,6 +13,13 @@ const emailFiles = new Map([
     ),
   ],
   [
+    "/emails/contact-message-delivered-configurator",
+    path.join(
+      emailRoot,
+      "contactMessageDeliveredEmailHandler/templates/contact-message-delivered-configurator.html",
+    ),
+  ],
+  [
     "/emails/contact-message-notification",
     path.join(
       emailRoot,

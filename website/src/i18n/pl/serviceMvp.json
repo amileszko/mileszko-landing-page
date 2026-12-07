@@ -199,19 +199,13 @@
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {
-        "articleId": "15-08-11-2025",
-        "title": "Pierwsze 3 kroki, zanim wydasz 100 000 zł na aplikację",
-        "description": "Sprawdź, jak przeprowadzić analizę założeń i przygotować projekt produktu przed wyborem wykonawcy. Poznasz sposób na uporządkowanie wymagań, zanim rozpocznie się pisanie kodu."
+        "articleId": "koszt-aplikacji-mvp"
       },
       {
-        "articleId": "3-01-08-2025",
-        "title": "MVP SaaS w 6 tygodni: proces, technologie i plan prac",
-        "description": "Opis sprawdzonego procesu, doboru technologii i harmonogramu pozwalającego zbudować MVP SaaS w 6 tygodni. Zobacz, jak dowieźć pierwszą wersję produktu i nie zaciągnąć zbędnego długu technicznego."
+        "articleId": "wybor-wykonawcy-it"
       },
       {
-        "articleId": "4-05-08-2025",
-        "title": "Freelancer, software house czy agencja? Jak wybrać partnera IT",
-        "description": "Zestaw kryteriów wyboru partnera IT oraz ryzyk, które warto zweryfikować przed podpisaniem umowy. Zawiera listę pytań do zadania wykonawcy przed zleceniem MVP lub refaktoryzacji."
+        "articleId": "aplikacja-po-ai-produkcja"
       }
     ]
   }

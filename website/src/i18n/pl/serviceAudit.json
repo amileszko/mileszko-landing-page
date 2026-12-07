@@ -193,19 +193,13 @@
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {
-        "articleId": "2-28-07-2025",
-        "title": "OPEX w dół o 80% w 3 dni: jak ciąć koszty chmury",
-        "description": "Trzystopniowy audyt FinOps pozwalający ograniczyć wydatki na infrastrukturę bez przepisywania aplikacji. Omawia pięć źródeł zbędnych kosztów w chmurze oraz przy korzystaniu z modeli AI."
+        "articleId": "optymalizacja-kostow-chmury"
       },
       {
-        "articleId": "12-06-10-2025",
-        "title": "Jak przygotować SaaS na SOC 2, ISO 27001 i RODO",
-        "description": "Przegląd pięciu fundamentów audytu zgodności dla aplikacji SaaS. Pokazuje, jak zaplanować wdrożenie wymogów SOC 2, ISO 27001 i RODO bez wstrzymywania rozwoju produktu."
+        "articleId": "weryfikacja-wykonawcy-roi-sla"
       },
       {
-        "articleId": "11-24-09-2025",
-        "title": "Jak mierzyć ROI zespołu IT: 5 metryk dla zarządu",
-        "description": "Zestaw pięciu wskaźników użytecznych w rozmowach z zarządem i inwestorami. Zamiast wewnętrznych miar zespołu znajdziesz tu czas dostarczenia na rynek, koszt opóźnienia oraz MTTR."
+        "articleId": "modernizacja-legacy-dlug"
       }
     ]
   },

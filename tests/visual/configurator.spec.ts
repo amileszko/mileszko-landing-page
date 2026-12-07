@@ -244,3 +244,129 @@ test(
     }
   },
 );
+
+test(
+  "switches across all five configurator tracks",
+  async ({ page }) => {
+    await blockTracking(page);
+    await page.goto("/wycena");
+    await acceptCookies(page);
+
+    const tracks = [
+      { field: "Dodatkowe funkcje i integracje", name: /Aplikacja i MVP/ },
+      { field: "Źródła danych i interfejs", name: /Wdrożenie AI/ },
+      { field: "Blokady przed wdrożeniem produkcyjnym", name: /Ratunek po AI/ },
+      { field: "Główny cel audytu", name: /Audyt i koszty/ },
+      { field: "Główne wyzwania", name: /Doradztwo/ },
+    ];
+
+    for (const track of tracks) {
+      const button = page.getByRole("button", { name: track.name });
+
+      await button.click();
+      await expect(button)
+        .toHaveAttribute("aria-pressed", "true");
+      await expectVisibleText(
+        page,
+        track.field,
+      );
+    }
+  },
+);
+
+test(
+  "restores a deep-linked AI configuration after reload",
+  async ({ page }) => {
+    await blockTracking(page);
+    await page.goto(configuratorUrl);
+    await acceptCookies(page);
+
+    const aiButton = page.getByRole("button", { name: /Wdrożenie AI/ });
+
+    await expect(aiButton)
+      .toHaveAttribute("aria-pressed", "true");
+    await expectVisibleText(
+      page,
+      "Źródła danych i interfejs",
+    );
+
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(500);
+
+    await expect(aiButton)
+      .toHaveAttribute("aria-pressed", "true");
+    await expectVisibleText(
+      page,
+      "Źródła danych i interfejs",
+    );
+  },
+);
+
+test(
+  "toggles an add-on and Safe-Start in the receipt",
+  async ({ page }) => {
+    await blockTracking(page);
+    await page.goto("/wycena");
+    await acceptCookies(page);
+
+    const addon = page.getByRole(
+      "checkbox",
+      { name: /Płatności online/ },
+    );
+
+    await nativeClick(addon);
+    await expect(addon)
+      .toBeChecked();
+
+    const receipt = await openReceipt(page);
+    const safeStart = receipt.getByRole(
+      "checkbox",
+      { name: /Start od Etapu 1/ },
+    );
+
+    await expect(receipt.getByText(/Płatności online/)
+      .first())
+      .toBeVisible();
+    await nativeClick(safeStart);
+    await expect(safeStart)
+      .toBeChecked();
+  },
+);
+
+test(
+  "submits a one-field configurator request",
+  async ({ page }) => {
+    await blockTracking(page);
+
+    let requestBody = "";
+    await page.route(
+      "**/contact/messages",
+      async (route) => {
+        requestBody = route.request()
+          .postData() ?? "";
+        await route.fulfill({
+          body: JSON.stringify({ messageDelivered: true }),
+          contentType: "application/json",
+          status: 200,
+        });
+      },
+    );
+
+    await page.goto(configuratorUrl);
+    await acceptCookies(page);
+
+    const receipt = await openReceipt(page);
+
+    await receipt.getByLabel("Twój e-mail")
+      .fill("klient@example.com");
+    await receipt.getByRole("button", { name: "Wyślij konfigurację" })
+      .click();
+
+    await expect(receipt.getByText("Konfiguracja została wysłana"))
+      .toBeVisible();
+    expect(requestBody)
+      .toContain("configuration");
+    expect(requestBody)
+      .toContain("klient@example.com");
+  },
+);

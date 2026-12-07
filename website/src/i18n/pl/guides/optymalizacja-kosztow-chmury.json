@@ -1,0 +1,65 @@
+{
+  "title": "Optymalizacja kosztów chmury AWS, Azure, GCP i AI — przewodnik | Mileszko",
+  "description": "Jak bezpiecznie obniżyć koszty AWS, Azure, GCP, baz danych i tokenów AI? Mapa marnotrawstwa, 8 kroków audytu od 4 500 zł netto w 2–4 dni i tabela ryzyk.",
+  "article": {
+    "category": "Chmura i wykonawcy",
+    "date": "2026-12-07",
+    "description": "Ekspercki przewodnik optymalizacji chmury i tokenów AI: skąd biorą się koszty, 8 obszarów oszczędności, audyt od 4 500 zł netto w 2–4 dni oraz matryca ryzyk.",
+    "readingTime": "13 min czytania",
+    "title": "Jak obniżyć koszty chmury AWS, Azure, GCP i tokenów AI o 30–80% bez utraty wydajności",
+    "lead": "Rachunek za chmurę i modele językowe potrafi rosnąć z kwartału na kwartał mimo stabilnego ruchu, ponieważ bez regularnej kontroli narastają martwe zasoby, przewymiarowane bazy i nieefektywne wywołania AI. W tym przewodniku pokazuję, skąd naprawdę biorą się koszty w AWS, Azure i GCP, jakie oszczędności widać najczęściej po audycie oraz jak przeprowadzić cięcia bez utraty stabilności systemu. Dostajesz konkretne tabele decyzyjne, ośmioetapowy plan audytu oraz przejrzyste widełki diagnozy i doradztwa.",
+    "linkLabel": "Czytaj przewodnik →",
+    "link": "$t(paths:guideArticles.optymalizacja-kosztow-chmury)",
+    "tldr": {
+      "items": [
+        {
+          "label": "Budżet",
+          "value": "Audyt kosztów chmury i AI od 4 500 zł netto; konsultacja decyzyjna 1 200 zł netto (90 min); stałe doradztwo od 5 000 zł netto; wdrożenie wyceniane indywidualnie"
+        },
+        {
+          "label": "Czas",
+          "value": "Audyt 2–4 dni robocze, konsultacja decyzyjna 90 min z pisemną rekomendacją; czas wdrożenia zależy od zakresu zmian ustalonych po audycie"
+        },
+        {
+          "label": "Największe ryzyko",
+          "value": "Brak mapy kosztów, tagowania i alertów budżetowych oraz cięcie zasobów lub zakup długich rezerwacji bez pomiaru realnego obciążenia"
+        },
+        {
+          "label": "Pierwszy krok",
+          "value": "Mapa kosztów z ostatnich 2–3 faktur i audyt od 4 500 zł netto albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto przed zmianami w infrastrukturze"
+        }
+      ],
+      "takeaways": [
+        "W projektach po audycie typowe oszczędności wynoszą 30–80% w nieużywanych zasobach, instancjach, bazach, logach, sieci i tokenach AI, ale konkretny wynik zawsze wymaga analizy faktur i metryk.",
+        "Najpierw porządkuj martwe zasoby, retencję logów, zapytania bazodanowe i dobór modeli AI, a dopiero potem rozważaj długoterminowe rezerwacje albo zmianę dostawcy chmury.",
+        "Bezpieczna optymalizacja opiera się na danych z co najmniej 30 dni, testach przed wdrożeniem na produkcję, alertach anomalii oraz krótkim comiesięcznym przeglądzie wydatków."
+      ]
+    },
+    "cta": {
+      "href": "/wycena?t=audit&p=cost_opt",
+      "title": "Skonfiguruj zakres audytu kosztów chmury, baz danych i tokenów AI dla swojej infrastruktury"
+    },
+    "faq": [
+      {
+        "question": "Ile kosztuje audyt kosztów chmury i AI oraz co otrzymuję w ramach diagnozy?",
+        "answer": "Audyt kosztów chmury AWS, Azure lub GCP oraz zużycia tokenów AI kosztuje od 4 500 zł netto i trwa 2–4 dni robocze. W ramach prac przygotowuję mapę kosztów z podziałem na usługi i środowiska, wskazuję główne źródła marnotrawstwa oraz układam priorytetowy plan zmian podzielony według ryzyka i zwrotu. Jeśli potrzebujesz najpierw szybkiej weryfikacji konkretnej decyzji, możesz zacząć od 90-minutowej konsultacji decyzyjnej za 1 200 zł netto z pisemną rekomendacją."
+      },
+      {
+        "question": "Jakie oszczędności można uzyskać po optymalizacji i czy dajesz gwarancję konkretnego procentu?",
+        "answer": "W audytowanych środowiskach typowe oszczędności mieszczą się w przedziale 30–80% w takich obszarach jak nieużywane zasoby, dobór instancji, retencja logów, ruch wychodzący, bazy danych i tokeny AI. Nigdy jednak nie obiecuję konkretnego procentu przed obejrzeniem faktur i metryk obciążenia, bo skala możliwych cięć zależy od obecnego stanu infrastruktury. Rzetelny audyt pozwala oszacować realny potencjał w Twoim systemie jeszcze przed rozpoczęciem prac wdrożeniowych."
+      },
+      {
+        "question": "Jak wyceniane jest wdrożenie rekomendacji po audycie kosztów?",
+        "answer": "Wdrożenie rekomendacji wyceniam zawsze indywidualnie po zakończeniu audytu i poznaniu dokładnego zakresu prac. Część szybkich porządków, takich jak usunięcie osieroconych zasobów czy ustawienie retencji logów, zespół może wdrożyć samodzielnie na podstawie raportu w kilka godzin. Bardziej złożone modyfikacje zapytań bazodanowych, pamięci podręcznej czy architektury wywołań AI wyceniam osobno albo nadzoruję w ramach stałego doradztwa od 5 000 zł netto."
+      },
+      {
+        "question": "Czy obniżenie kosztów chmury i modeli AI nie pogorszy wydajności ani stabilności systemu?",
+        "answer": "Prawidłowo przeprowadzona optymalizacja nie polega na cięciu mocy na ślepo, lecz na usuwaniu marnotrawstwa i dopasowaniu zasobów do realnego obciążenia. Każdą zmianę opieram na metrykach z co najmniej 30 dni, testuję ją przed przełączeniem na produkcję i zabezpieczam alertami oraz ścieżką szybkiego cofnięcia. W przypadku modeli AI przełączenie prostszych zadań na tańszy model zawsze poprzedzam testami jakości na rzeczywistych przykładach z firmy."
+      },
+      {
+        "question": "Kiedy lepiej kupić rezerwacje w chmurze lub zmienić dostawcę, a kiedy zacząć od audytu?",
+        "answer": "Długoterminowe rezerwacje i zmiana dostawcy chmury mają sens dopiero po uporządkowaniu architektury, bazy danych, logów i wielkości instancji. Kupowanie zobowiązań na 1–3 lata dla przewymiarowanej infrastruktury zamraża nieefektywny koszt, a pochopna migracja potrafi pochłonąć miesiące pracy zespołu bez oczekiwanego zwrotu. Zaczęcie od 2–4-dniowego audytu pozwala najpierw zebrać bezpieczne oszczędności u obecnego dostawcy i podjąć decyzje o rezerwacjach na podstawie twardych danych."
+      }
+    ]
+  }
+}

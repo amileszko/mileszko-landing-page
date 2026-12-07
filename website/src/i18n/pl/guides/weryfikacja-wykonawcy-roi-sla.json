@@ -1,0 +1,65 @@
+{
+  "title": "Weryfikacja software house'u, SLA i ROI projektu IT | Mileszko",
+  "description": "Jak zweryfikować pracę software house'u, zapisać SLA i mierzyć ROI projektu IT? Niezależny audyt od 4 500 zł netto w 2–4 dni i konsultacja za 1 200 zł netto.",
+  "article": {
+    "category": "Chmura i wykonawcy",
+    "date": "2026-12-07",
+    "description": "Przewodnik dla firm B2B i CTO: SLA, SLO i budżet błędów, metryki ROI, 8 kontroli software house'u i raport z audytu od 4 500 zł netto w 2–4 dni.",
+    "readingTime": "13 min czytania",
+    "title": "Jak zweryfikować pracę software house'u oraz mierzyć SLA i ROI projektu IT",
+    "lead": "Regularne faktury i dopracowane prezentacje ze spotkań nie mówią jeszcze, czy oprogramowanie powstaje w dobrej jakości i realnie pracuje na cele firmy. W tym przewodniku pokazuję, jak bez żargonu ułożyć SLA, SLO i budżet błędów, jakimi metrykami mierzyć ROI oraz co konkretnie sprawdzić w pracy software house'u. Dostajesz tabele kosztów i wskaźników, listę ośmiu kontroli oraz strukturę rzetelnego raportu z audytu.",
+    "linkLabel": "Czytaj przewodnik →",
+    "link": "$t(paths:guideArticles.weryfikacja-wykonawcy-roi-sla)",
+    "tldr": {
+      "items": [
+        {
+          "label": "Budżet",
+          "value": "Audyt kodu, SLA lub kosztów od 4 500 zł netto, konsultacja decyzyjna 1 200 zł netto, stałe doradztwo od 5 000 zł netto, utrzymanie małej aplikacji zwykle 300–1 500 zł netto miesięcznie"
+        },
+        {
+          "label": "Czas",
+          "value": "Audyt wykonawcy i SLA 2–4 dni, konsultacja decyzyjna 90 min z pisemną rekomendacją, wdrożenie poprawek wyceniane i planowane indywidualnie"
+        },
+        {
+          "label": "Największe ryzyko",
+          "value": "Brak własności repozytorium i środowisk, ogólnikowe SLA bez mierzalnych progów oraz ocena opłacalności bez kosztów utrzymania i długu technicznego"
+        },
+        {
+          "label": "Pierwszy krok",
+          "value": "Niezależny audyt repozytorium i zapisów SLA od 4 500 zł netto albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto przed kolejnym etapem umowy"
+        }
+      ],
+      "takeaways": [
+        "SLA to zobowiązanie umowne, SLO to surowszy cel wewnętrzny zespołu, a budżet błędów określa moment, w którym stabilizacja systemu wygrywa z kolejnymi funkcjami.",
+        "ROI projektu IT jest ramą pomiaru obejmującą koszt całkowity, tempo dostarczenia, incydenty, MTTR i utrzymanie, a nie gwarancją wyniku obiecaną na etapie sprzedaży.",
+        "Obiektywna ocena software house'u opiera się na repozytorium, historii commitów, testach, środowiskach, dokumentacji, raportach SLA i planie wyjścia."
+      ]
+    },
+    "cta": {
+      "href": "/wycena?t=audit&p=vendor_verify",
+      "title": "Skonfiguruj zakres i wyceń niezależny audyt pracy software house'u, kodu i SLA"
+    },
+    "faq": [
+      {
+        "question": "Jaka jest różnica między SLA, SLO a budżetem błędów w projekcie IT?",
+        "answer": "SLA to formalna umowa z wykonawcą określająca gwarantowane warunki działania, czas reakcji na awarie oraz konsekwencje ich niedotrzymania. SLO to surowszy cel wewnętrzny zespołu technicznego, który ostrzega o pogorszeniu jakości zanim dojdzie do naruszenia kontraktu. Budżet błędów wyznacza dopuszczalny margines usterek w okresie rozliczeniowym — po jego wyczerpaniu zespół wstrzymuje nowe funkcje i skupia się na stabilizacji systemu."
+      },
+      {
+        "question": "Ile kosztuje niezależna weryfikacja software house'u i jak długo trwa?",
+        "answer": "Niezależny audyt kodu, bezpieczeństwa, zapisów SLA lub kosztów kosztuje od 4 500 zł netto i zajmuje 2–4 dni, bez wstrzymywania bieżącej pracy wykonawcy. Jeśli potrzebujesz szybkiej analizy umowy, raportów albo ryzyk przed ważną rozmową, dostępna jest 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją. Przy potrzebie stałego nadzoru technicznego po stronie firmy sprawdza się doradztwo od 5 000 zł netto, a wdrożenie poprawek po audycie wyceniam zawsze indywidualnie."
+      },
+      {
+        "question": "Jak sprawdzić jakość pracy software house'u, gdy nie mam własnego działu IT?",
+        "answer": "Zamiast polegać na deklaracjach ze spotkań, trzeba zweryfikować twarde dowody: własność repozytorium, historię commitów, pokrycie kluczowych ścieżek testami automatycznymi, podział środowisk i jakość dokumentacji. Ważne jest również porównanie raportów SLA z danymi z monitoringu oraz sprawdzenie, czy istnieje realny plan wyjścia i przekazania systemu. Niezależny audytor przekłada te ustalenia na przejrzyste ryzyka biznesowe, dzięki którym zarząd może prowadzić rzeczową rozmowę z wykonawcą."
+      },
+      {
+        "question": "Jak mierzyć ROI projektu IT i dlaczego nie warto oczekiwać jego gwarancji?",
+        "answer": "ROI jest ramą pomiaru łączącą mierzalny efekt biznesowy z pełnym kosztem posiadania systemu, tempem dostarczania zmian, liczbą incydentów, czasem przywracania usługi MTTR oraz bieżącym utrzymaniem, które dla małej aplikacji wynosi zwykle 300–1 500 zł netto miesięcznie. Żaden uczciwy wykonawca nie zagwarantuje konkretnej stopy zwrotu, ponieważ wpływają na nią także sprzedaż, wdrożenie procesów w firmie i decyzje produktowe. Regularne mierzenie tych wskaźników pozwala jednak szybko wykryć, czy budżet buduje wartość, czy ucieka w poprawki."
+      },
+      {
+        "question": "Co powinien zawierać rzetelny raport z audytu pracy wykonawcy?",
+        "answer": "Dobry raport łączy perspektywę zarządczą i techniczną, opisując jasno zakres przeglądu, zastosowaną metodologię oraz konkretne znaleziska poparte przykładami z kodu, środowisk lub umowy SLA. Powinien przekładać wykryte uchybienia na ryzyka biznesowe, nadawać im priorytety i wskazywać konkretne rekomendacje naprawcze. Kluczowym uzupełnieniem jest szacunek kosztów uporządkowania priorytetowych obszarów oraz uporządkowany plan działań dla zarządu i zespołu technicznego."
+      }
+    ]
+  }
+}

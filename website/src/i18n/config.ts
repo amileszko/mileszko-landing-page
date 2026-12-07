@@ -9,8 +9,8 @@ import {
   SHARED_NAMESPACES,
 } from "../routes";
 
-const articleMetadata = import.meta.glob(
-  "./pl/articles/*.json",
+const guideMetadata = import.meta.glob(
+  "./pl/guides/*.json",
   {
     eager: true,
     import: "default",
@@ -18,25 +18,27 @@ const articleMetadata = import.meta.glob(
   },
 );
 
-const articleContents = import.meta.glob(
-  "./pl/articles/*.md",
+const guideContents = import.meta.glob(
+  "./pl/guides/*.md",
   {
     import: "default",
     query: "?raw",
   },
 );
 
-const getArticles = () => {
-  const articles: Record<string, {
-    article: Record<string, string>
+const getGuides = () => {
+  const guides: Record<string, {
+    article: Record<string, unknown>
+    description: string
+    title: string
   }> = {};
 
   for (const [
     path,
     meta,
-  ] of Object.entries(articleMetadata)) {
+  ] of Object.entries(guideMetadata)) {
     const fileName = path.replace(
-      "./pl/articles/",
+      "./pl/guides/",
       "",
     )
       .replace(
@@ -44,19 +46,21 @@ const getArticles = () => {
         "",
       );
 
-    articles[fileName] = JSON.parse(
+    guides[fileName] = JSON.parse(
       meta,
     ) as {
-      article: Record<string, string>
+      article: Record<string, unknown>
+      description: string
+      title: string
     };
   }
 
-  return articles;
+  return guides;
 };
 
-const getArticleContent = async (articleId: string): Promise<string> => {
-  const contentPath = `./pl/articles/${articleId}.md`;
-  const loader = articleContents[contentPath] as
+const getGuideContent = async (guideId: string): Promise<string> => {
+  const contentPath = `./pl/guides/${guideId}.md`;
+  const loader = guideContents[contentPath] as
     (() => Promise<string>) | undefined;
 
   return loader ? await loader() : "";
@@ -83,8 +87,8 @@ const initI18next = async () => {
               import(`./${language}/${namespace}.json`)),
             resourcesToBackend({
               pl: {
-                articles:
-                  { articles: getArticles() },
+                guideArticles:
+                  { guideArticles: getGuides() },
               },
             }),
           ],
@@ -103,7 +107,7 @@ const initI18next = async () => {
 };
 
 export {
-  getArticleContent,
+  getGuideContent,
   initI18next,
   loadPageNamespaces,
 };

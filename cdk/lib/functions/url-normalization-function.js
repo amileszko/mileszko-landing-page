@@ -2,6 +2,22 @@
 // Legacy -> canonical 301 entries. Activate an entry only in the change that
 // ships its replacement route and deletes the legacy route.
 var REDIRECT_MAP = {
+  "/blog": "/przewodniki",
+  "/blog/5-pytan-ktore-musisz-zadac-zanim-wdrozysz-kolejna-funkcja-llm": "/przewodniki/wdrozenie-ai-rag-w-firmie-koszty-i-rodo",
+  "/blog/50-procent-mniej-incydentow-w-3-tygodnie-bez-przepisywania-systemu": "/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny",
+  "/blog/ai-w-saas-w-2025-co-naprawde-musisz-wdrozyc-a-co-jest-tylko-strata-czasu-i-pieniedzy": "/przewodniki/wdrozenie-ai-rag-w-firmie-koszty-i-rodo",
+  "/blog/czym-sa-sla-slo-sli-i-error-budget-i-jak-zrownowazyc-szybkosc-z-niezawodnoscia": "/przewodniki/jak-zweryfikowac-software-house-sla-i-roi",
+  "/blog/dlug-techniczny-to-nie-problem-tylko-koszt-jak-nim-zarzadzac-i-kiedy-go-zaciagac": "/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny",
+  "/blog/etapy-wzrostu-saas-od-mvp-do-scale-upu": "/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp",
+  "/blog/freelancer-software-house-czy-agencja": "/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac",
+  "/blog/jak-mierzyc-roi-zespolu-it-5-metryk-ktore-rozumieja-zarzady-i-inwestorzy": "/przewodniki/jak-zweryfikowac-software-house-sla-i-roi",
+  "/blog/masz-pomyls-na-aplikacje-ale-nie-umiesz-kodowac-pierwsze-3-kroki-zanim-wydasz-100-000-zl": "/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp",
+  "/blog/monolit-vs-mikroserwisy-kiedy-i-jak-podzielic-system-zeby-nie-zabic-tempa-rozwoju": "/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny",
+  "/blog/mvp-saas-w-6-tygodni-ambitne-realne": "/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp",
+  "/blog/od-chaosu-do-audytu-jak-przygotowac-saas-na-soc-2-iso-27001-i-rodo": "/przewodniki/jak-wdrozyc-prototyp-ai-lovable-cursor-na-produkcje",
+  "/blog/opex-w-dol-o-procent-80-w-3-dni-gdzie-naprawde-placisz-najwiecej": "/przewodniki/jak-obnizyc-koszty-chmury-aws-i-ai",
+  "/blog/pierwsze-5-rekrutacji-w-startupie-it-kogo-i-w-jakiej-kolejnosci-zatrudnic-by-nie-przepalic-budzetu": "/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac",
+  "/blog/plan-na-7-dni-uszczelnij-saas-i-zamknij-krytyczne-luki": "/przewodniki/jak-wdrozyc-prototyp-ai-lovable-cursor-na-produkcje",
   "/dla-cto": "/uslugi/audyt-aplikacji-i-kosztow",
   "/dla-foundera": "/uslugi/budowa-aplikacji-mvp",
   "/dla-rekrutera": "/profil",

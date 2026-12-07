@@ -13,7 +13,7 @@ import {
   buildWebsiteSchema,
 } from "../../seo/schema";
 import { isIndexablePath } from "../../seo/sitemap";
-import { useArticleId } from "./useArticleId";
+import { useGuideId } from "./useGuideId";
 
 const TITLE_SEPARATOR = / [—–|] /u;
 
@@ -39,7 +39,7 @@ const useStructuredData = () => {
     undefined,
     { lng: locale },
   );
-  const articleId = useArticleId();
+  const guideId = useGuideId();
 
   const baseUrl = import.meta.env.VITE_HOST_NAME;
   const pageUrl = `${baseUrl}${urlOriginal}`;
@@ -80,7 +80,7 @@ const useStructuredData = () => {
   const hasKnownRoute = Boolean(getRouteByLogicalPath(logicalPath));
 
   if (logicalPath !== "/" && hasKnownRoute && isIndexablePath(urlOriginal)) {
-    const isArticle = logicalPath.startsWith("/blog/");
+    const isGuide = logicalPath.startsWith("/guides/");
     const isService = logicalPath.startsWith("/services/");
 
     breadcrumbItems.push({
@@ -88,10 +88,10 @@ const useStructuredData = () => {
       url: `${baseUrl}/`,
     });
 
-    if (isArticle) {
+    if (isGuide) {
       breadcrumbItems.push({
-        name: capitalize(t("navigation:blog")),
-        url: `${baseUrl}${t("paths:blog")}`,
+        name: capitalize(t("navigation:guides")),
+        url: `${baseUrl}${t("paths:guides")}`,
       });
     }
 
@@ -103,8 +103,8 @@ const useStructuredData = () => {
     }
 
     const [namespace = "error"] = getPageNamespaces(logicalPath);
-    const currentName = isArticle ?
-      t(`articles:articles.${articleId}.article.title`) :
+    const currentName = isGuide ?
+      t(`guideArticles:guideArticles.${guideId}.article.title`) :
       cutTitle(t(`${namespace}:title`));
 
     breadcrumbItems.push({

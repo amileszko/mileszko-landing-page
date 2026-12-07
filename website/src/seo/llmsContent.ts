@@ -16,6 +16,13 @@ interface LlmsArticleSource {
     date: string
     description: string
     title: string
+    tldr?: {
+      items: {
+        label: string
+        value: string
+      }[]
+      takeaways: string[]
+    }
   }
   description: string
   title: string
@@ -32,9 +39,9 @@ interface LlmsProjectSource {
 
 interface LlmsSourceData {
   aboutMe: { description: string }
-  articles: Record<string, LlmsArticleSource>
   configurator: { description: string }
   contact: { description: string }
+  guideArticles: Record<string, LlmsArticleSource>
   navigation: {
     aboutMe: string
     contact: string
@@ -42,8 +49,8 @@ interface LlmsSourceData {
   }
   paths: {
     aboutMe: string
-    articles: Record<string, string>
     contact: string
+    guideArticles: Record<string, string>
     pricingConfigurator: string
     projects: string
   }
@@ -97,24 +104,33 @@ const buildLlmsContent = (
     .filter(project => FEATURED_CASE_STUDY_IDS.has(project.id))
     .map(project => toCaseStudy(project));
 
-  const guides: LlmsLink[] = Object.entries(source.paths.articles)
+  const guides: LlmsLink[] = Object.entries(source.paths.guideArticles)
     .map(([
-      articleId,
+      guideId,
       path,
     ]) => ({
-      article: source.articles[articleId],
+      article: source.guideArticles[guideId],
       path,
-      publishedAt: source.articles[articleId].article.date,
+      publishedAt: source.guideArticles[guideId].article.date,
     }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .map(entry => ({
-      description: cleanText(entry.article.description),
-      title: cleanText(entry.article.article.title),
-      url: buildSiteUrl(
-        hostName,
-        entry.path,
-      ),
-    }));
+    .map((entry) => {
+      const tldr = entry.article.article.tldr;
+
+      return {
+        description: cleanText(entry.article.description),
+        title: cleanText(entry.article.article.title),
+        tldr: [
+          ...(tldr?.items.map(item =>
+            `${cleanText(item.label)}: ${cleanText(item.value)}`) ?? []),
+          ...(tldr?.takeaways.map(item => cleanText(item)) ?? []),
+        ],
+        url: buildSiteUrl(
+          hostName,
+          entry.path,
+        ),
+      };
+    });
 
   const services: LlmsService[] = servicesCatalog.map(service => ({
     description: cleanText(service.description),

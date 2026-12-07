@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { businessProfile } from "../constants/businessProfile";
+import { buildGuidesHubSchema } from "./guides";
 import {
   buildBreadcrumbSchema,
   buildBusinessSchema,
@@ -283,17 +284,17 @@ describe(
           inLanguage: "pl",
           publisherId: business["@id"],
           type: "BlogPosting",
-          url: "https://mileszko.pl/blog/artykul",
+          url: "https://mileszko.pl/przewodniki/artykul",
         });
 
         expect(guide)
           .toMatchObject({
-            "@id": "https://mileszko.pl/blog/artykul#article",
+            "@id": "https://mileszko.pl/przewodniki/artykul#article",
             "@type": "BlogPosting",
             "dateModified": "2025-08-25T00:00:00.000Z",
             "datePublished": "2025-08-25T00:00:00.000Z",
             "image": `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
-            "mainEntityOfPage": { "@id": "https://mileszko.pl/blog/artykul#webPage" },
+            "mainEntityOfPage": { "@id": "https://mileszko.pl/przewodniki/artykul#webPage" },
             "publisher": { "@id": business["@id"] },
           });
       },
@@ -314,6 +315,50 @@ describe(
           url: "https://mileszko.pl/przewodniki/przewodnik",
         })["@type"])
           .toBe("TechArticle");
+      },
+    );
+
+    it(
+      "builds the guides hub with one ItemList and an FAQPage",
+      () => {
+        const graph = buildGuidesHubSchema({
+          baseUrl,
+          description: "Opis hubu przewodników",
+          faqItems: [
+            {
+              answer: "Odpowiedź",
+              question: "Pytanie",
+            },
+          ],
+          guides: [
+            {
+              description: "Opis pierwszego przewodnika",
+              path: "/przewodniki/pierwszy",
+              title: "Pierwszy przewodnik",
+            },
+            {
+              description: "Opis drugiego przewodnika",
+              path: "/przewodniki/drugi",
+              title: "Drugi przewodnik",
+            },
+          ],
+          path: "/przewodniki",
+          title: "Przewodniki",
+        });
+        const nodes = graph["@graph"] as unknown as Record<string, unknown>[];
+        const collectionPage = nodes.find(node =>
+          node["@type"] === "CollectionPage") as {
+          mainEntity: {
+            itemListElement: unknown[]
+          }
+        };
+
+        expect(collectionPage.mainEntity.itemListElement)
+          .toHaveLength(2);
+        expect(nodes.filter(node => node["@type"] === "ItemList"))
+          .toHaveLength(0);
+        expect(nodes.some(node => node["@type"] === "FAQPage"))
+          .toBe(true);
       },
     );
   },

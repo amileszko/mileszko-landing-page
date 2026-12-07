@@ -213,19 +213,13 @@
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {
-        "articleId": "5-11-08-2025",
-        "title": "Audyt bezpieczeństwa SaaS w 7 dni: plan działania",
-        "description": "Praktyczny, siedmiodniowy harmonogram zamykania krytycznych luk w aplikacji SaaS. Obejmuje kontrolę uprawnień IAM, skany podatności, kopie zapasowe oraz procedury reakcji na incydenty."
+        "articleId": "aplikacja-po-ai-produkcja"
       },
       {
-        "articleId": "7-25-08-2025",
-        "title": "Dług techniczny jako koszt: jak nim zarządzać",
-        "description": "Zobacz, jak mierzyć dług techniczny, planować budżet na jego spłatę i świadomie decydować o jego zaciąganiu. Przewodnik pomaga przełożyć problemy kodu na język kosztów biznesowych."
+        "articleId": "modernizacja-legacy-dlug"
       },
       {
-        "articleId": "1-25-07-2025",
-        "title": "O 50% mniej incydentów IT w 3 tygodnie: 5 kroków",
-        "description": "Pięć kroków poprawy stabilności systemu bez kosztownej refaktoryzacji. Przewodnik omawia flagi funkcji, testy E2E, stopniowe wdrożenia oraz stałe nawyki operacyjne zespołu."
+        "articleId": "koszt-aplikacji-mvp"
       }
     ]
   }

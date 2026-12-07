@@ -1,0 +1,65 @@
+{
+  "title": "Modernizacja systemu legacy i dług techniczny — przewodnik | Mileszko",
+  "description": "Kiedy naprawiać system legacy, a kiedy dzielić monolit? Diagnoza w 48 h za 2 500 zł netto, modernizacja od 6 500 zł, proces krok po kroku i metryki.",
+  "article": {
+    "category": "Bezpieczeństwo i produkcja",
+    "date": "2026-12-07",
+    "description": "Ekspercki przewodnik po długu technicznym: diagnoza kodu w 48 h za 2 500 zł netto, modernizacja od 6 500 zł w 2–8 tyg., matryca decyzji i metryki.",
+    "readingTime": "13 min czytania",
+    "title": "Modernizacja systemu legacy i spłata długu technicznego — kiedy naprawiać, a kiedy dzielić monolit",
+    "lead": "Starsze oprogramowanie staje się problemem dopiero wtedy, gdy każda drobna zmiana spowalnia zespół, wywołuje awarie i uzależnia firmę od jednej osoby. W tym przewodniku pokazuję, jak odróżnić zwykły koszt rozwoju od ryzyka biznesowego, jak wybrać między naprawą, podziałem monolitu a przepisaniem oraz jakie są realne widełki diagnozy i modernizacji. Dostajesz konkretne tabele decyzyjne, ośmiokrokowy proces bezpiecznych zmian oraz zestaw metryk, którymi zmierzysz efekt prac.",
+    "linkLabel": "Czytaj przewodnik →",
+    "link": "$t(paths:guideArticles.modernizacja-legacy-dlug)",
+    "tldr": {
+      "items": [
+        {
+          "label": "Budżet",
+          "value": "Diagnoza repozytorium 2 500 zł netto; modernizacja od 6 500 zł netto; audyt od 4 500 zł netto; konsultacja 1 200 zł netto; doradztwo od 5 000 zł netto; utrzymanie 300–1 500 zł netto / mies."
+        },
+        {
+          "label": "Czas",
+          "value": "Diagnoza repozytorium 48 h, audyt 2–4 dni, konsultacja 90 min z pisemną rekomendacją, a etapowa modernizacja zwykle 2–8 tygodni zależnie od zakresu i liczby modułów"
+        },
+        {
+          "label": "Największe ryzyko",
+          "value": "Przepisywanie zarabiającego systemu od zera, brak testów automatycznych, krytyczne luki bezpieczeństwa oraz uzależnienie wiedzy od jednej osoby (bus factor)"
+        },
+        {
+          "label": "Pierwszy krok",
+          "value": "48-godzinna diagnoza repozytorium za 2 500 zł netto albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto przed rozpoczęciem przebudowy kodu"
+        }
+      ],
+      "takeaways": [
+        "Przepisywanie działającego systemu od zera niemal zawsze zatrzymuje rozwój biznesu i grozi utratą nieudokumentowanych reguł — bezpieczniejszą drogą jest modernizacja etapami.",
+        "Przed podziałem monolitu najpierw zabezpiecz kluczowe procesy testami i uporządkuj granice modułów wewnątrz aplikacji, bo pocięcie splątanego kodu przenosi chaos do sieci.",
+        "Skuteczność modernizacji weryfikuj twardymi metrykami: czasem buildu, częstotliwością wdrożeń, lead time, liczbą incydentów, MTTR, pokryciem testami i kosztem chmury."
+      ]
+    },
+    "cta": {
+      "href": "/wycena?t=rescue&o=legacy_app",
+      "title": "Skonfiguruj zakres diagnozy i modernizacji swojego systemu legacy oraz sprawdź orientacyjny koszt"
+    },
+    "faq": [
+      {
+        "question": "Kiedy system legacy warto naprawiać etapami, a kiedy rzeczywiście przepisać go od zera?",
+        "answer": "W większości firm B2B lepiej naprawiać kod przyrostowo, ponieważ działający system zawiera lata sprawdzonych wyjątków biznesowych, których brakuje w dokumentacji. Przepisanie wszystkiego naraz zamraża rozwój funkcji dla klientów i zmusza zespół do utrzymywania dwóch systemów równolegle. Pełne przepisanie ma sens dopiero wtedy, gdy stara technologia jest całkowicie niewspierana albo model biznesowy firmy zmienił się tak głęboko, że obecna architektura nie przystaje już do procesów."
+      },
+      {
+        "question": "Ile kosztuje diagnoza i modernizacja systemu legacy oraz od czego zależą widełki?",
+        "answer": "Diagnoza repozytorium z pisemnym planem modernizacji kosztuje 2 500 zł netto i trwa 48 godzin, a właściwa modernizacja lub dokończenie systemu zaczyna się od 6 500 zł netto i zajmuje zwykle 2–8 tygodni zależnie od zakresu i liczby modułów. Jeśli potrzebujesz pogłębionej oceny kodu, bezpieczeństwa lub kosztów chmury, audyt kosztuje od 4 500 zł netto w 2–4 dni, natomiast pojedynczą decyzję omówisz podczas 90-minutowej konsultacji za 1 200 zł netto z pisemną rekomendacją. Po zakończeniu prac bieżące utrzymanie małej aplikacji wynosi zwykle 300–1 500 zł netto miesięcznie."
+      },
+      {
+        "question": "Czy każdą modernizację systemu legacy da się przeprowadzić całkowicie bez przestoju?",
+        "answer": "W wielu projektach udaje się utrzymać ciągłość działania dzięki testom charakterystycznym, przełącznikom funkcji, wstecznie zgodnym migracjom bazy danych i stopniowemu przełączaniu ruchu. Nie obiecuję jednak braku przestoju w każdym systemie, bo w silnie splątanych aplikacjach z jedną starą bazą danych krótkie, zapowiedziane okno serwisowe poza godzinami pracy bywa znacznie bezpieczniejsze i tańsze. Zakres możliwych zmian w trybie ciągłym oraz ewentualną potrzebę okna serwisowego określam uczciwie już na etapie diagnozy."
+      },
+      {
+        "question": "Kiedy podzielić monolit na osobne usługi, a kiedy lepiej uporządkować go w środku?",
+        "answer": "Podział monolitu ma sens dopiero wtedy, gdy konkretny moduł ma zupełnie inny rytm zmian albo inne wymagania wydajnościowe niż reszta aplikacji. Jeżeli w systemie brakuje testów, a różne obszary zapisują dane do tych samych tabel, mechaniczne pocięcie kodu tylko rozproszy bałagan na sieć i podniesie koszty utrzymania. Zwykle najpierw porządkuję strukturę modułów wewnątrz obecnego monolitu, a wydzielam wyłącznie te fragmenty, które realnie blokują rozwój."
+      },
+      {
+        "question": "Jak sprawdzić po modernizacji, czy inwestycja faktycznie zmniejszyła dług techniczny?",
+        "answer": "Zamiast opierać się na subiektywnym wrażeniu, warto porównać punkt wyjścia z wynikami po wdrożeniu w siedmiu metrykach: czasie buildu, częstotliwości wdrożeń, lead time, liczbie incydentów, MTTR, pokryciu kluczowych ścieżek testami oraz koszcie chmury. Dobrze przeprowadzona modernizacja skraca drogę od decyzji biznesowej do produkcji, ogranicza liczbę awarii po publikacjach i stabilizuje wydatki na infrastrukturę. W dłuższej perspektywie te wskaźniki łatwo pilnować w ramach bieżącego utrzymania lub stałego doradztwa technologicznego od 5 000 zł netto."
+      }
+    ]
+  }
+}

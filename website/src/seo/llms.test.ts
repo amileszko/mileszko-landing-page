@@ -16,31 +16,31 @@ import { buildLlmsContent, type LlmsSourceData } from "./llmsContent";
 
 const EMOJI_PATTERN = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 
-const articlesDirectory = new URL(
-  "../i18n/pl/articles/",
+const guidesDirectory = new URL(
+  "../i18n/pl/guides/",
   import.meta.url,
 );
 
-const articles: LlmsSourceData["articles"] = Object.fromEntries(
-  fs.readdirSync(articlesDirectory)
+const guideArticles: LlmsSourceData["guideArticles"] = Object.fromEntries(
+  fs.readdirSync(guidesDirectory)
     .filter(fileName => fileName.endsWith(".json"))
     .map(fileName => [
       fileName.replace(/\.json$/, ""),
       JSON.parse(fs.readFileSync(
         new URL(
           fileName,
-          articlesDirectory,
+          guidesDirectory,
         ),
         "utf8",
-      )) as LlmsSourceData["articles"][string],
+      )) as LlmsSourceData["guideArticles"][string],
     ]),
 );
 
 const source: LlmsSourceData = {
   aboutMe,
-  articles,
   configurator,
   contact,
+  guideArticles,
   navigation,
   paths,
   projects,
@@ -97,11 +97,11 @@ describe(
       "orders guides newest first and strips emojis from source copy",
       () => {
         expect(content.guides)
-          .toHaveLength(15);
+          .toHaveLength(7);
         expect(content.guides[0]?.url)
-          .toBe(`${hostName}${paths.articles["15-08-11-2025"]}`);
+          .toBe(`${hostName}${paths.guideArticles["koszt-aplikacji-mvp"]}`);
         expect(new Set(content.guides.map(guide => guide.url)).size)
-          .toBe(15);
+          .toBe(7);
         expect([
           ...content.caseStudies,
           ...content.guides,
@@ -149,6 +149,8 @@ describe(
         expect(llmsTxt)
           .not.toContain("/profil");
         expect(llmsTxt)
+          .not.toContain("**TL;DR:**");
+        expect(llmsTxt)
           .not.toMatch(EMOJI_PATTERN);
         expect(llmsTxt.endsWith("\n"))
           .toBe(true);
@@ -161,7 +163,7 @@ describe(
         const llmsFullTxt = buildLlmsFullTxt(content);
 
         expect(llmsFullTxt.match(/^### /gm))
-          .toHaveLength(27);
+          .toHaveLength(19);
         expect(llmsFullTxt)
           .toContain("**Cena:** od 35 000 zł netto");
         expect(llmsFullTxt)
@@ -172,6 +174,10 @@ describe(
           .toContain("**Problem:**");
         expect(llmsFullTxt)
           .toContain("**Co zrobiłem:**");
+        expect(llmsFullTxt)
+          .toContain("**TL;DR:**");
+        expect(llmsFullTxt)
+          .toContain("Budżet:");
         expect(llmsFullTxt)
           .not.toContain("undefined");
         expect(llmsFullTxt)
