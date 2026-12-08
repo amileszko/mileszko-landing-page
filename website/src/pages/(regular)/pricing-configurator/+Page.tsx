@@ -1,19 +1,18 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
   Badge,
   Content,
+  FaqAccordion,
   H1,
-  H2,
+  H4,
   LedgerCard,
+  MicroIcon,
   MonoLabel,
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
 } from "@components";
-import { ChevronDown } from "lucide-react";
+import { Clock, KeyRound, ShieldCheck } from "lucide-react";
 import {
   type JSX,
   useEffect,
@@ -73,6 +72,12 @@ const getLocationSearch = () => globalThis.location.search;
 
 const getServerLocationSearch = () => "";
 
+const TRUST_ICONS = [
+  Clock,
+  ShieldCheck,
+  KeyRound,
+] as const;
+
 const Page = (): JSX.Element => {
   const { locale } = usePageContext();
   const { t } = useTranslation(
@@ -99,7 +104,7 @@ const Page = (): JSX.Element => {
   const trustItems = t(
     "configurator:trust.items",
     { returnObjects: true },
-  ) as string[];
+  ) as { description: string, title: string }[];
   const faqItems = t(
     "configurator:faq.items",
     { returnObjects: true },
@@ -222,7 +227,7 @@ const Page = (): JSX.Element => {
           </div>
         </Section>
 
-        <Section density="compact">
+        <Section density="compact" surface="alt">
           <div className="
             grid w-full min-w-0 gap-8
             lg:grid-cols-[minmax(0,1fr)_24rem]
@@ -325,25 +330,35 @@ const Page = (): JSX.Element => {
           </div>
         </Section>
 
-        <Section
-          density="compact"
-          surface="alt"
-        >
+        <Section density="compact">
           <div className="flex w-full flex-col gap-6">
-            <H2>{t("configurator:trust.title")}</H2>
+            <SectionIntro
+              eyebrow={t("configurator:trust.eyebrow")}
+              title={t("configurator:trust.title")}
+            />
             <div className="
               grid w-full gap-4
               md:grid-cols-3
             "
             >
               {
-                trustItems.map(item => (
-                  <LedgerCard key={item}>
-                    <SecondaryParagraph>
-                      {item}
-                    </SecondaryParagraph>
-                  </LedgerCard>
-                ))
+                trustItems.map((item, index) => {
+                  const Icon = TRUST_ICONS[index] ?? Clock;
+
+                  return (
+                    <LedgerCard key={item.title}>
+                      <div className="flex flex-col gap-3">
+                        <div className="flex items-center gap-3">
+                          <MicroIcon icon={Icon} />
+                          <H4>{item.title}</H4>
+                        </div>
+                        <SecondaryParagraph>
+                          {item.description}
+                        </SecondaryParagraph>
+                      </div>
+                    </LedgerCard>
+                  );
+                })
               }
             </div>
           </div>
@@ -352,42 +367,17 @@ const Page = (): JSX.Element => {
         <Section
           density="compact"
           id="faq"
+          surface="alt"
         >
           <div className="flex w-full flex-col gap-6">
-            <H2>{t("configurator:faq.title")}</H2>
-            <Accordion>
-              {
-                faqItems.map((item, index) => (
-                  <AccordionItem
-                    className="border-b border-border"
-                    key={item.question}
-                    value={`configurator-faq-${index}`}
-                  >
-                    <AccordionTrigger className="
-                      group flex w-full items-center justify-between
-                      gap-4 py-4 text-left font-heading text-h4
-                      font-semibold text-ink transition-colors
-                      hover:text-brand
-                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-                    "
-                    >
-                      <span>{item.question}</span>
-                      <ChevronDown
-                        aria-hidden="true"
-                        className="
-                          size-4 shrink-0 text-ink-muted transition-transform
-                          group-data-[state=open]:rotate-180
-                        "
-                        strokeWidth={2}
-                      />
-                    </AccordionTrigger>
-                    <AccordionContent className="pb-4 text-sm text-ink-secondary">
-                      {item.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))
-              }
-            </Accordion>
+            <SectionIntro
+              eyebrow={t("configurator:faq.eyebrow")}
+              title={t("configurator:faq.title")}
+            />
+            <FaqAccordion
+              idPrefix="configurator-faq"
+              items={faqItems}
+            />
           </div>
         </Section>
       </Content>

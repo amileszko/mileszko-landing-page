@@ -38,6 +38,7 @@
     "ledgerCtaLabel": "Wyceń naprawę"
   },
   "scenarios": {
+    "eyebrow": "01 // SYTUACJE AWARYJNE",
     "title": "Trzy sytuacje, w których pomagam",
     "lead": "Każda z nich ma inny punkt startu, ale ten sam cel — działająca aplikacja bez ryzyka dla danych i płatności.",
     "items": [
@@ -59,6 +60,7 @@
     ]
   },
   "checklist": {
+    "eyebrow": "02 // LISTA KONTROLNA DIAGNOSTYKI",
     "title": "Sześć luk, które zatrzymują projekt przed produkcją",
     "lead": "To najczęstsze problemy, na które trafiam w prototypach po AI i projektach przejmowanych po wykonawcach. Każdą lukę naprawiam w kolejności wynikającej z ryzyka dla firmy.",
     "tableCaption": "Luki blokujące wdrożenie produkcyjne, ryzyko z nimi związane i sposób naprawy",
@@ -103,6 +105,7 @@
     "note": "Kolejność napraw ustalam po diagnozie, zaczynając od luk, które mogą ujawnić dane albo blokują przyjmowanie płatności."
   },
   "diagnosis": {
+    "eyebrow": "03 // DIAGNOZA I WYCENA",
     "title": "Jak działa diagnoza repozytorium w 48 godzin",
     "lead": "Zamiast zgadywać, otrzymujesz pisemną odpowiedź, co dokładnie blokuje produkcję. W 48 godzin wiesz, ile potrwa i kosztuje naprawa oraz czy cokolwiek trzeba przepisać.",
     "steps": [
@@ -129,6 +132,7 @@
     "ctaNote": "Diagnoza nie zobowiązuje Cię do zlecenia naprawy, a gotowy raport pozostaje Twoją własnością."
   },
   "readiness": {
+    "eyebrow": "04 // GOTOWOŚĆ PRODUKCYJNA",
     "title": "Zanim przekażesz projekt: sprawdź cztery dostępy",
     "lead": "Te cztery obszary najczęściej opóźniają sprawne przejęcie projektu. Warto sprawdzić je jeszcze przed rozmową.",
     "items": [
@@ -152,6 +156,7 @@
     "note": "Jeśli któregoś dostępu brakuje, pomagam go odzyskać albo odtworzyć w bezpiecznej kolejności."
   },
   "faq": {
+    "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
     "title": "Najczęstsze pytania o ratunek projektu",
     "items": [
       {
@@ -185,21 +190,21 @@
     "title": "Wybierz sposób rozpoczęcia ratunku",
     "actions": [
       {
-        "eyebrow": "01 / DIAGNOZA 48 H",
+        "eyebrow": "01 // DIAGNOZA 48 H",
         "title": "Zacznij od diagnozy repozytorium",
         "description": "2 500 zł netto za pisemny raport w 48 godzin. Koszt odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
         "ctaLabel": "Zamów diagnozę →",
         "target": "diag"
       },
       {
-        "eyebrow": "02 / PRZEJĘCIE PROJEKTU",
+        "eyebrow": "02 // PRZEJĘCIE PROJEKTU",
         "title": "Przejmij projekt po wykonawcy",
         "description": "Wskaż pochodzenie kodu i blokady, a zobaczysz orientacyjny budżet oraz czas uporządkowania projektu.",
         "ctaLabel": "Wyceń przejęcie →",
         "target": "takeover"
       },
       {
-        "eyebrow": "03 / ROZMOWA POD NDA",
+        "eyebrow": "03 // ROZMOWA POD NDA",
         "title": "Pokaż kod poufnie",
         "description": "Opisz sytuację i rodzaj projektu. Rozmowę oraz przekazanie repozytorium obejmuję umową o poufności.",
         "ctaLabel": "Omów projekt pod NDA →",
@@ -208,6 +213,7 @@
     ]
   },
   "relatedGuides": {
+    "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
     "title": "Przewodniki o stabilizacji i bezpieczeństwie systemu",
     "lead": "Materiały o szybkim zamykaniu luk, opanowaniu długu technicznego i ograniczaniu awarii. Wskazują konkretne działania porządkujące system bez przestojów.",
     "linkLabel": "Czytaj przewodnik",

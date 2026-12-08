@@ -4,6 +4,8 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { ActionArrow } from "../../ActionArrow";
+import { ActionLabel } from "../../ActionLabel";
 import { Link } from "../../Link";
 import {
   NavigationMenu,
@@ -29,11 +31,14 @@ const MobileNavigationMenu = ({
   services,
   ...props
 }: MobileNavigationMenuProps) => {
-  const { locale } = usePageContext();
+  const { locale, urlOriginal } = usePageContext();
   const { t } = useTranslation(
     undefined,
     { lng: locale },
   );
+  const currentPath = urlOriginal.split(/[?#]/)[0];
+  const isServicesActive = currentPath === t("paths:offer") ||
+    services.some(service => service.path === currentPath);
   const [
     menuValue,
     setMenuValue,
@@ -98,25 +103,40 @@ const MobileNavigationMenu = ({
         </NavigationMenuItem>
 
         <NavigationMenuItem value="menu">
-          <div className="flex items-center gap-2">
-            <Link
-              href={t("paths:pricingConfigurator")}
-              size="sm"
-              variant="cta-primary"
+          <div>
+            <div className="
+              flex items-center gap-2
+              [&>span:empty]:absolute
+            "
             >
-              {t("navigation:quoteShort")}
-            </Link>
-            <MobileNavigationMenuTrigger />
+              <Link
+                href={t("paths:pricingConfigurator")}
+                size="sm"
+                variant="cta-primary"
+              >
+                <ActionLabel>{t("navigation:quoteShort")}</ActionLabel>
+              </Link>
+              <MobileNavigationMenuTrigger />
+            </div>
           </div>
           <MobileNavigationMenuContent>
             <div className="flex min-h-0 w-full flex-1 flex-col">
               <ul className="flex w-full flex-1 flex-col overflow-y-auto">
                 <li className="border-b border-border py-3">
                   <Link
-                    className="
-                      block w-full justify-start text-left text-base
-                      font-semibold text-ink
-                    "
+                    aria-current={isServicesActive ? "page" : undefined}
+                    className={
+                      isServicesActive ?
+                        `
+                          block w-full justify-start text-left text-base
+                          font-semibold text-ink underline decoration-brand decoration-1
+                          underline-offset-4
+                        ` :
+                        `
+                          block w-full justify-start text-left text-base
+                          font-semibold text-ink
+                        `
+                    }
                     href={t("paths:offer")}
                     onClick={
                       () => {
@@ -132,10 +152,18 @@ const MobileNavigationMenu = ({
                       services.map(service => (
                         <li key={service.name}>
                           <Link
-                            className="
-                              flex w-full items-start justify-start gap-2
-                              py-1.5 text-left text-sm
-                            "
+                            aria-current={currentPath === service.path ? "page" : undefined}
+                            className={
+                              currentPath === service.path ?
+                                `
+                                  flex w-full items-start justify-start gap-2
+                                  py-1.5 text-left text-sm font-semibold text-ink
+                                ` :
+                                `
+                                  flex w-full items-start justify-start gap-2
+                                  py-1.5 text-left text-sm
+                                `
+                            }
                             href={service.path}
                             onClick={
                               () => {
@@ -153,7 +181,15 @@ const MobileNavigationMenu = ({
                             >
                               {service.code}
                             </span>
-                            <span className="text-ink-secondary">
+                            <span className={
+                              currentPath === service.path ?
+                                "text-ink underline decoration-brand decoration-1 underline-offset-4" :
+                                `
+                                  text-ink-secondary
+                                  group-hover/btn:text-brand
+                                `
+                            }
+                            >
                               {service.name}
                             </span>
                           </Link>
@@ -164,25 +200,38 @@ const MobileNavigationMenu = ({
                 </li>
 
                 {
-                  links.map(link => (
-                    <li className="border-b border-border" key={link.name}>
-                      <Link
-                        className="
-                          block w-full py-3 text-left text-base
-                          font-medium
-                        "
-                        href={link.path}
-                        onClick={
-                          () => {
-                            onCloseHandler();
+                  links.map((link) => {
+                    const isActive = link.path.split(/[?#]/)[0] === currentPath;
+
+                    return (
+                      <li className="border-b border-border" key={link.name}>
+                        <Link
+                          aria-current={isActive ? "page" : undefined}
+                          className={
+                            isActive ?
+                              `
+                                block w-full py-3 text-left text-base
+                                font-semibold text-ink underline decoration-brand decoration-1
+                                underline-offset-4
+                              ` :
+                              `
+                                block w-full py-3 text-left text-base
+                                font-medium
+                              `
                           }
-                        }
-                        variant="navigation-link"
-                      >
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))
+                          href={link.path}
+                          onClick={
+                            () => {
+                              onCloseHandler();
+                            }
+                          }
+                          variant="navigation-link"
+                        >
+                          {link.name}
+                        </Link>
+                      </li>
+                    );
+                  })
                 }
               </ul>
 
@@ -203,7 +252,7 @@ const MobileNavigationMenu = ({
                   variant="cta-primary"
                 >
                   {t("navigation:quote")}
-                  <span aria-hidden="true">→</span>
+                  <ActionArrow />
                 </Link>
                 <Link
                   className="w-full"
@@ -219,7 +268,9 @@ const MobileNavigationMenu = ({
                   target="_blank"
                   variant="cta-secondary"
                 >
-                  {t("navigation:bookCall")}
+                  <ActionLabel addArrow direction="external">
+                    {t("navigation:bookCall")}
+                  </ActionLabel>
                 </Link>
               </div>
             </div>

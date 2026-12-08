@@ -1,7 +1,8 @@
 import { cn } from "@utils/classNameUtils";
 
+import { ActionLabel } from "./ActionLabel";
+import { Link } from "./Link";
 import { Status } from "./Status";
-import { TextLink } from "./TextLink";
 
 interface VerifiedRecommendation {
   company?: string
@@ -78,14 +79,15 @@ const VerifiedRecommendationsStrip = ({
                       </p>
                       {
                         item.linkedinUrl && (
-                          <TextLink
-                            className="mt-2 inline-block text-xs"
+                          <Link
+                            className="mt-2"
                             href={item.linkedinUrl}
                             rel="noopener noreferrer"
                             target="_blank"
+                            variant="cta-link"
                           >
-                            {verifiedLabel}
-                          </TextLink>
+                            <ActionLabel direction="external">{verifiedLabel}</ActionLabel>
+                          </Link>
                         )
                       }
                     </figcaption>
@@ -108,16 +110,19 @@ const VerifiedRecommendationsStrip = ({
                   <div className="flex flex-wrap gap-4">
                     {
                       links.map(link => (
-                        <TextLink
-                          className="inline-block text-xs"
+                        <Link
                           href={link.href}
                           key={link.href}
                           rel={link.external ? "noopener noreferrer" : undefined}
                           target={link.external ? "_blank" : undefined}
+                          variant="cta-link"
                         >
-                          {link.label}
-                          <span aria-hidden="true"> →</span>
-                        </TextLink>
+                          <ActionLabel
+                            direction={link.external ? "external" : "forward"}
+                          >
+                            {link.label}
+                          </ActionLabel>
+                        </Link>
                       ))
                     }
                   </div>

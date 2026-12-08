@@ -1,6 +1,7 @@
 import { cn } from "@utils/classNameUtils";
 import { trackBookCallClick } from "@utils/gtmUtils";
 
+import { ActionLabel } from "../ActionLabel";
 import { CockpitPanel } from "../Card";
 import { H2, H3, MonoLabel } from "../Header";
 import { Link } from "../Link";
@@ -21,6 +22,7 @@ interface ServiceClosingCockpitProps {
   actions: ServiceClosingAction[]
   className?: string
   eyebrow?: string
+  surface?: "alt" | "default"
   title: string
 }
 
@@ -28,11 +30,13 @@ const ServiceClosingCockpit = ({
   actions,
   className,
   eyebrow,
+  surface,
   title,
 }: ServiceClosingCockpitProps) => (
   <Section
     className={cn("", className)}
     density="compact"
+    surface={surface}
   >
     <CockpitPanel tab={eyebrow}>
       <H2 className="max-w-3xl text-cockpit-ink">{title}</H2>
@@ -74,7 +78,12 @@ const ServiceClosingCockpit = ({
                 target={action.external ? "_blank" : undefined}
                 variant={action.variant ?? "cta-cockpit-secondary"}
               >
-                {action.ctaLabel}
+                <ActionLabel
+                  addArrow
+                  direction={action.external ? "external" : "forward"}
+                >
+                  {action.ctaLabel}
+                </ActionLabel>
               </Link>
             </div>
           ))

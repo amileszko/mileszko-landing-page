@@ -14,10 +14,10 @@ import { usePageContext } from "vike-react/usePageContext";
 
 import { BlockQuote } from "./BlockQuote";
 import { H1, H2, H3, H4 } from "./Header";
-import { Link } from "./Link";
 import { PrimaryParagraph } from "./Paragraph";
 import { Separator } from "./Separator";
 import { Strong } from "./Strong";
+import { TextLink } from "./TextLink";
 
 interface GuideHeading {
   id: string
@@ -209,11 +209,22 @@ const MarkdownArticle = ({
       <ReactMarkdown
         components={
           {
-            a: ({ children, href }) => (
-              <Link href={href ?? ""} variant="cta-link">
-                {children}
-              </Link>
-            ),
+            a: ({
+              children,
+              href,
+            }) => {
+              const isExternal = href?.startsWith("http") ?? false;
+
+              return (
+                <TextLink
+                  href={href ?? ""}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  target={isExternal ? "_blank" : undefined}
+                >
+                  {children}
+                </TextLink>
+              );
+            },
             blockquote: ({ children }) => (
               <BlockQuote className="my-4">
                 {children}

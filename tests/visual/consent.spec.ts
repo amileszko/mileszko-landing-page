@@ -254,3 +254,41 @@ test(
       .toBe("inline");
   },
 );
+
+test(
+  "cookie category switches expose status and toggle with the keyboard",
+  async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Dostosuj" })
+      .click();
+    await page.getByRole("tab", { name: /Szczegóły/ })
+      .click();
+
+    const necessary = page.getByRole(
+      "switch",
+      { name: "Niezbędne" },
+    );
+    const statistics = page.getByRole(
+      "switch",
+      { name: "Statystyczne" },
+    );
+
+    await expect(necessary)
+      .toBeDisabled();
+    await expect(page.getByText("Zawsze aktywne"))
+      .toBeVisible();
+    await expect(statistics)
+      .not.toBeChecked();
+    await expect(page.getByText("Wyłączone"))
+      .toBeVisible();
+
+    await statistics.focus();
+    await page.keyboard.press("Space");
+
+    await expect(statistics)
+      .toBeChecked();
+    await expect(page.getByText("Włączone"))
+      .toBeVisible();
+  },
+);

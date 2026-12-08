@@ -5,6 +5,7 @@ import {
   getServiceById,
   type ServiceId,
 } from "../../constants/servicesCatalog";
+import { ActionArrow } from "../ActionArrow";
 import { CtaGroup } from "../CtaGroup";
 import { H1, MonoLabel } from "../Header";
 import { Link } from "../Link";
@@ -180,7 +181,7 @@ const ServiceHeroCockpit = ({
             variant="cta-primary"
           >
             {copy.ledgerCtaLabel}
-            <span aria-hidden="true">→</span>
+            <ActionArrow />
           </Link>
         </div>
       </div>

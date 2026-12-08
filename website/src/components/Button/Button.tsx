@@ -7,6 +7,8 @@ import { Slot } from "../Slot";
 interface ButtonContextType {
   isLoading?: boolean
   variant?: "brand-link" |
+    "chip-link" |
+    "cta-cockpit-link" |
     "cta-cockpit-secondary" |
     "cta-link" |
     "cta-primary" |
@@ -20,11 +22,12 @@ const ButtonContext = createContext<ButtonContextType | undefined>(undefined);
 
 const buttonVariants = cva(
   `
-    relative inline-flex cursor-pointer items-center justify-center
-    gap-2 rounded-sm transition-colors duration-200 ease-in-out
-    outline-none
+    group/btn relative inline-flex cursor-pointer items-center
+    justify-center gap-2 rounded-sm transition-colors duration-150
+    ease-out outline-none
     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
     disabled:cursor-not-allowed disabled:opacity-50
+    motion-reduce:transition-none
   `,
   {
     compoundVariants: [
@@ -65,22 +68,31 @@ const buttonVariants = cva(
       },
       variant: {
         "brand-link": "transition-colors",
+        "chip-link": `
+          border border-brand-border bg-brand-soft px-2.5 py-1
+          font-mono text-xs font-semibold text-brand
+          hover:border-brand hover:bg-brand/10 hover:text-brand-hover
+        `,
+        "cta-cockpit-link": `
+          font-mono text-xs font-semibold text-brand-bright
+          hover:text-surface
+        `,
         "cta-cockpit-secondary": `
           border border-cockpit-muted/40 bg-cockpit-card font-semibold text-cockpit-ink
-          hover:border-brand-bright hover:text-cockpit-ink
+          hover:border-brand-bright hover:bg-cockpit-border/60 hover:text-cockpit-ink
         `,
         "cta-link": `
-          font-mono text-xs font-semibold text-brand underline-offset-4
-          hover:text-brand-hover hover:underline
+          font-mono text-xs font-semibold text-brand
+          hover:text-brand-hover
         `,
         "cta-primary": `
           border border-brand bg-brand font-semibold text-surface
-          hover:border-brand-hover hover:bg-brand-hover
+          hover:border-brand-hover hover:bg-brand-hover hover:shadow-xs
           disabled:hover:border-brand disabled:hover:bg-brand
         `,
         "cta-secondary": `
           border border-border-input bg-surface font-semibold text-ink
-          hover:border-ink hover:bg-surface-muted
+          hover:border-ink hover:bg-surface-muted hover:shadow-xs
           disabled:hover:border-border-input disabled:hover:bg-surface
         `,
         "footer-link": `
@@ -92,8 +104,8 @@ const buttonVariants = cva(
           hover:text-cockpit-ink
         `,
         "navigation-link": `
-          py-2 text-sm font-medium underline-offset-4 transition-colors
-          hover:text-brand hover:underline
+          py-2 text-sm font-medium transition-colors
+          hover:text-brand
         `,
       },
     },
@@ -145,8 +157,12 @@ const Button = ({
             className,
           )
         }
-        disabled={isDisabled}
-        type={type}
+        {...(asChild ?
+          (isDisabled ? { "aria-disabled": true } : {}) :
+          {
+            disabled: isDisabled,
+            type,
+          })}
         {...props}
       >
         {children}

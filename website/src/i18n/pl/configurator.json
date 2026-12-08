@@ -52,14 +52,25 @@
     "success": "Konfiguracja została wysłana. Sprawdź skrzynkę e-mail."
   },
   "trust": {
+    "eyebrow": "01 // ZASADY WYCENY",
     "title": "Co warto wiedzieć",
     "items": [
-      "Wycena ma charakter orientacyjny — dokładną ofertę potwierdzam osobiście w 24h.",
-      "Wysłanie konfiguracji do niczego nie zobowiązuje.",
-      "Kod i chmura od pierwszego dnia pozostają na Twoim koncie."
+      {
+        "title": "Potwierdzenie w 24 h",
+        "description": "Wycena ma charakter orientacyjny, a dokładna oferta jest potwierdzana osobiście w ciągu 24 h."
+      },
+      {
+        "title": "Bez zobowiązań",
+        "description": "Wysłanie konfiguracji służy wyłącznie do przygotowania oferty i do niczego nie zobowiązuje."
+      },
+      {
+        "title": "Pełna własność kodu i chmury",
+        "description": "Kod źródłowy oraz infrastruktura chmurowa od pierwszego dnia znajdują się bezpośrednio na koncie klienta."
+      }
     ]
   },
   "faq": {
+    "eyebrow": "02 // PYTANIA O WYCENĘ",
     "title": "Najczęstsze pytania o wycenę",
     "items": [
       {

@@ -16,8 +16,7 @@
   "contact": "Kontakt",
   "blog": "Blog",
   "mobileNavigationMenu": {
-    "buttonLabel": "menu",
-    "closeButtonTitle": "zamknij",
-    "openButtonTitle": "menu"
+    "closeButtonTitle": "Zamknij menu nawigacji",
+    "openButtonTitle": "Otwórz menu nawigacji"
   }
 }

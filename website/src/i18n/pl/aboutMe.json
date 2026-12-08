@@ -1,17 +1,12 @@
 {
   "title": "O Mnie — Senior Full-Stack & Cloud Architect (Poznań) | Amadeusz Mileszko",
-  "description": "Poznaj zasady współpracy 1:1 z Senior Architektem IT (8+ lat w produkcji, AWS Solutions Architect Associate). Standardy technologiczne, RODO i własność kodu.",
+  "description": "Senior architekt oprogramowania: 8+ lat doświadczenia komercyjnego. Aplikacje webowe B2B, chmura AWS i prywatne AI zgodne z RODO. Pełna własność kodu.",
   "sections": {
     "hero": {
       "eyebrow": "O MNIE // ARCHITEKT SYSTEMÓW",
       "title": "Amadeusz Mileszko — architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
       "lead": "Od ponad 8 lat projektuję i wdrażam produkcyjne systemy informatyczne dla firm — mam na koncie ponad 12 uruchomionych wdrożeń oraz doświadczenie zdobyte między innymi w PwC i aveneo. Łączę kompetencje inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: ta sama osoba analizuje wymagania, podejmuje decyzje projektowe, pisze kod i odpowiada za uruchomienie systemu. Repozytorium kodu oraz konto chmurowe należą do Ciebie od pierwszego dnia współpracy.",
       "location": "Poznań • Polska i UE zdalnie",
-      "credential": {
-        "label": "Potwierdzony certyfikat",
-        "value": "AWS Certified Solutions Architect – Associate",
-        "detail": "Wydany w 2025, ważny do 2028"
-      },
       "primaryCta": {
         "label": "Skonfiguruj zakres i wycenę →",
         "description": "Uporządkuj zakres projektu i sprawdź wstępne widełki budżetowe przed pierwszą rozmową."
@@ -28,9 +23,18 @@
         "linksLabel": "Profile zawodowe",
         "githubLabel": "GitHub",
         "linkedinLabel": "LinkedIn"
+      },
+      "practice": {
+        "label": "ARCHITEKT PROWADZĄCY // WSPÓŁPRACA 1:1",
+        "name": "Amadeusz Mileszko",
+        "facts": [
+          "8+ lat praktyki produkcyjnej w PwC, aveneo i własnych produktach SaaS (12+ wdrożeń).",
+          "Wykształcenie kierunkowe: Mgr inż. informatyki, Politechnika Poznańska."
+        ]
       }
     },
     "principles": {
+      "eyebrow": "01 // ZASADY WSPÓŁPRACY",
       "title": "Jak myślę o architekturze i współpracy",
       "lead": "Pięć zasad, według których realizuję każdy projekt — od aplikacji webowych i integracji B2B po architekturę chmurową i rozwiązania AI.",
       "items": [
@@ -59,6 +63,7 @@
       "videoDescription": "Krótkie podsumowanie tego, jak prowadzę komunikację, podejmuję decyzje architektoniczne i dbam o bezpieczne przekazanie projektu."
     },
     "standards": {
+      "eyebrow": "02 // STANDARDY TECHNOLOGICZNE",
       "title": "Standard technologiczny, który chroni koszt i przekazanie projektu",
       "lead": "Wybieram wyłącznie dojrzałe, powszechnie znane technologie zamiast krótkotrwałych trendów. Dzięki temu ograniczasz całkowity koszt utrzymania i łatwo przekażesz dalszy rozwój wewnętrznemu zespołowi lub innemu specjaliście.",
       "pillars": [
@@ -108,6 +113,7 @@
       ]
     },
     "credentials": {
+      "eyebrow": "03 // DOŚWIADCZENIE I CERTYFIKATY",
       "title": "Wykształcenie, certyfikaty i ścieżka zawodowa",
       "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz ponad 8 lat praktyki przy ponad 12 produkcyjnych systemach — od własnych produktów po projekty dla dużych organizacji.",
       "education": {
@@ -178,6 +184,7 @@
       "careerTitle": "Ścieżka zawodowa"
     },
     "fit": {
+      "eyebrow": "04 // DOPASOWANIE I OCENA RYZYKA",
       "title": "Dopasowanie, ryzyko i zasady współpracy",
       "lead": "Jasne oczekiwania przed startem chronią budżet i harmonogram. Poniżej opisuję sytuacje, w których mój model pracy sprawdza się najlepiej, przypadki wymagające innego podejścia oraz sposób, w jaki ograniczam ryzyko pracy w pojedynkę.",
       "fitTitle": "Dobrze pasuje, gdy:",
@@ -212,28 +219,29 @@
           "question": "Jak zacząć współpracę i ile trwa pierwszy etap?",
           "answer": "Najprościej wypełnić konfigurator wyceny lub wysłać krótki opis problemu biznesowego przez formularz kontaktowy. Pierwszym krokiem jest rozmowa wstępna oraz uporządkowanie wymagań i założeń architektonicznych tak, aby przed rozpoczęciem kodowania znać zakres, ryzyka i budżet. Czas trwania tego etapu zależy od złożoności systemu i określam go wspólnie z Tobą przed podjęciem dalszych zobowiązań."
         }
-      ]
+      ],
+      "faqEyebrow": "05 // PYTANIA O WSPÓŁPRACĘ"
     },
     "closing": {
       "eyebrow": "NASTĘPNY KROK",
       "title": "Wybierz najwygodniejszy sposób, aby przejść do konkretów",
       "actions": [
         {
-          "eyebrow": "01 / WYCENA",
+          "eyebrow": "01 // WYCENA",
           "title": "Skonfiguruj zakres i budżet",
           "description": "Przejdź przez konfigurator wyceny, aby doprecyzować założenia projektu i otrzymać wstępne widełki kosztowe.",
           "ctaLabel": "Przejdź do wyceny →",
           "target": "configurator"
         },
         {
-          "eyebrow": "02 / OFERTA",
+          "eyebrow": "02 // OFERTA",
           "title": "Sprawdź szczegółowy zakres usług",
           "description": "Zobacz, w jakich obszarach realizuję projekty: od aplikacji webowych i integracji B2B po chmurę AWS i bezpieczne AI.",
           "ctaLabel": "Zobacz ofertę →",
           "target": "offer"
         },
         {
-          "eyebrow": "03 / KONTAKT",
+          "eyebrow": "03 // KONTAKT",
           "title": "Porozmawiaj bezpośrednio o projekcie",
           "description": "Opisz krótko wyzwanie biznesowe lub zadaj pytanie techniczne — odpowiem osobiście i zaproponuję konkretny kolejny krok.",
           "ctaLabel": "Przejdź do kontaktu →",
@@ -246,7 +254,7 @@
       "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
       "linkedinLabel": "Zobacz rekomendacje na LinkedIn",
       "badges": [
-        "AWS Certified Solutions Architect – Associate (2025)",
+        "8+ LAT: PWC, AVENEO I WŁASNE PRODUKTY SAAS",
         "Mgr inż. informatyki — Politechnika Poznańska",
         "Współpraca B2B / NDA / faktury VAT"
       ],

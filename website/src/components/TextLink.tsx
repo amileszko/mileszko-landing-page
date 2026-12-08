@@ -1,18 +1,32 @@
 import { cn } from "@utils/classNameUtils";
 
+interface TextLinkProps extends React.ComponentProps<"a"> {
+  tone?: "cockpit" | "default"
+}
+
 const TextLink = ({
   children,
   className,
+  tone = "default",
   ...props
-}: React.ComponentProps<"a">) => (
+}: TextLinkProps) => (
   <a
     className={
       cn(
         `
-          inline cursor-pointer break-words text-brand-600 underline
-          decoration-brand-600/40 decoration-1 underline-offset-2 transition-colors duration-200
-          hover:text-brand-700 hover:decoration-brand-700
+          inline cursor-pointer rounded-xs break-words underline
+          decoration-1 underline-offset-3 transition-colors duration-150 outline-none
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
         `,
+        tone === "cockpit" ?
+          `
+            text-brand-bright decoration-brand-bright/40
+            hover:text-brand-bright hover:decoration-brand-bright
+          ` :
+          `
+            text-brand decoration-brand/40
+            hover:text-brand-hover hover:decoration-brand-hover
+          `,
         className,
       )
     }
@@ -22,4 +36,4 @@ const TextLink = ({
   </a>
 );
 
-export { TextLink };
+export { TextLink, type TextLinkProps };

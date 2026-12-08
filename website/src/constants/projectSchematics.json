@@ -1,185 +1,220 @@
 {
   "quickQuote": {
     "title": "Schemat tworzenia wycen z nagrań głosowych",
-    "description": "Po zalogowaniu nagranie głosowe trafia do chmury, gdzie zamieniane jest na tekst, analizowane i składane w gotową wycenę PDF. System obsługuje też płatności abonamentowe i automatyczny obieg zdarzeń.",
-    "nodes": {
-      "panel": {
-        "title": "Aplikacja Vike/React",
-        "subtitle": "Strona główna i panel klienta"
+    "summaryBadge": "AWS Serverless",
+    "description": "Quick Quote to projekt w architekturze AWS serverless, zrealizowany w okresie XI 2025–III 2026, zamieniający nagrania głosowe z oględzin w gotowe oferty PDF. System automatyzuje transkrypcję mowy, ekstrakcję pozycji kosztorysowych oraz deterministyczną agregację kwot, obsługując jednocześnie rozliczanie subskrypcji użytkowników.",
+    "stages": [
+      {
+        "step": "01",
+        "layerLabel": "WEJŚCIE I INTERFEJS",
+        "icon": "Mic",
+        "title": "Nagranie głosowe z oględzin",
+        "stack": [
+          "Vike / React PWA"
+        ],
+        "detail": "Aplikacja PWA w Vike/React służy do rejestrowania nagrań głosowych podczas oględzin w terenie oraz wysyłania plików audio do dalszego przetwarzania."
       },
-      "api": {
-        "title": "API Gateway i Cognito",
-        "subtitle": "Interfejs REST i autoryzacja JWT"
+      {
+        "step": "02",
+        "layerLabel": "API I BEZPIECZEŃSTWO",
+        "icon": "ShieldCheck",
+        "title": "Autoryzacja i przyjęcie pliku",
+        "stack": [
+          "API Gateway",
+          "AWS Cognito JWT",
+          "S3"
+        ],
+        "detail": "Żądania trafiają do API Gateway, który weryfikuje tokeny Cognito JWT i autoryzuje bezpośredni zapis nagrań z oględzin w magazynie S3."
       },
-      "storage": {
-        "title": "Magazyn S3",
-        "subtitle": "Nagrania, transkrypcje i pliki PDF"
+      {
+        "step": "03",
+        "layerLabel": "SILNIK I PRZETWARZANIE",
+        "icon": "AudioLines",
+        "title": "Potok AI i kalkulacja kosztorysu",
+        "stack": [
+          "ElevenLabs STT",
+          "OpenAI",
+          "EventBridge"
+        ],
+        "detail": "Zdarzenia w EventBridge uruchamiają transkrypcję przez ElevenLabs STT, ekstrakcję pozycji, materiałów i stawek w OpenAI oraz deterministyczną agregację wyliczeń."
       },
-      "speech": {
-        "title": "Transkrypcja ElevenLabs",
-        "subtitle": "Zamiana nagrania głosu na tekst"
-      },
-      "openai": {
-        "title": "Analiza OpenAI",
-        "subtitle": "Wyodrębnianie danych z transkrypcji"
-      },
-      "aggregate": {
-        "title": "Agregacja wyceny",
-        "subtitle": "Stanowiska, materiały i stawki"
-      },
-      "pdf": {
-        "title": "Generator PDFKit",
-        "subtitle": "Generowanie gotowej oferty PDF"
-      },
-      "stripe": {
-        "title": "Płatności Stripe",
-        "subtitle": "Obsługa subskrypcji i płatności"
-      },
-      "events": {
-        "title": "Zdarzenia EventBridge",
-        "subtitle": "Saga, zdarzenia i ponowienia"
+      {
+        "step": "04",
+        "layerLabel": "DANE, WYNIK I UTRZYMANIE",
+        "icon": "FileCheck",
+        "title": "Gotowa oferta PDF i subskrypcje",
+        "stack": [
+          "DynamoDB",
+          "PDFKit",
+          "Stripe"
+        ],
+        "detail": "Wyniki trafiają do DynamoDB, PDFKit generuje gotową ofertę PDF, a Stripe rozlicza subskrypcje w architekturze AWS serverless (XI 2025–III 2026)."
       }
-    },
-    "screenshot": "/projects/quick-quote.webp",
-    "scrollHint": "Przewiń schemat w bok →"
+    ],
+    "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"
   },
   "retrivis": {
     "title": "Schemat automatycznego pobierania danych ze stron",
-    "description": "Wdrożona platforma łączy panel z logowaniem, płatności Stripe oraz automatyczne pobieranie treści ze stron w AWS. Osobno w repozytorium roboczym powstał moduł RAG w Pythonie (LangChain, Qdrant), jeszcze poza wdrożeniem produkcyjnym.",
-    "nodes": {
-      "front": {
-        "title": "Aplikacja Vike/React",
-        "subtitle": "Strona główna i panel użytkownika"
+    "summaryBadge": "AWS Multi-Tenant + ECS",
+    "description": "Retrivis to panel SaaS służący do konfiguracji domen, zarządzania asystentem AI oraz cyklicznego indeksowania stron z zachowaniem izolacji tenantów. System rozdziela produkcyjną warstwę API i przetwarzania od osobnego modułu RAG w stosie Python/LangChain/Qdrant, który powstał poza środowiskiem produkcyjnym.",
+    "stages": [
+      {
+        "step": "01",
+        "layerLabel": "WEJŚCIE I INTERFEJS",
+        "icon": "Globe",
+        "title": "Panel SaaS i konfiguracja źródeł",
+        "stack": [
+          "Vike / React",
+          "CloudFront + S3"
+        ],
+        "detail": "Panel SaaS w Vike/React, udostępniany przez CloudFront i S3, umożliwia użytkownikom konfigurację obsługiwanych domen oraz parametrów asystenta AI."
       },
-      "cdn": {
-        "title": "CloudFront i S3",
-        "subtitle": "Dystrybucja statycznej aplikacji"
+      {
+        "step": "02",
+        "layerLabel": "API I BEZPIECZEŃSTWO",
+        "icon": "ShieldCheck",
+        "title": "Wielodostępne API i role",
+        "stack": [
+          "API Gateway",
+          "Express",
+          "AWS Cognito"
+        ],
+        "detail": "Warstwa API Gateway i Express weryfikuje tokeny Cognito JWT, zapewnia izolację danych między tenantami oraz obsługuje płatności przez Stripe."
       },
-      "api": {
-        "title": "API Gateway i Express",
-        "subtitle": "Interfejs API i autoryzacja JWT"
+      {
+        "step": "03",
+        "layerLabel": "SILNIK I PRZETWARZANIE",
+        "icon": "Workflow",
+        "title": "Orkiestracja i pobieranie stron",
+        "stack": [
+          "AWS Step Functions",
+          "ECS Fargate",
+          "Playwright & Scrapy",
+          "SQS"
+        ],
+        "detail": "Step Functions oraz kolejki SQS orkiestrują cykliczne indeksowanie uruchamiane w kontenerach ECS Fargate z użyciem narzędzi Playwright/Scrapy.",
+        "note": "MODUŁ R&D (POZA PRODUKCJĄ): Python • LangChain • Qdrant"
       },
-      "auth": {
-        "title": "Dostęp Cognito",
-        "subtitle": "Logowanie użytkowników i role"
-      },
-      "db": {
-        "title": "Aurora PostgreSQL",
-        "subtitle": "Drizzle oraz RDS Data API"
-      },
-      "orchestration": {
-        "title": "Step Functions",
-        "subtitle": "Orkiestracja zadań i przepływów"
-      },
-      "scraper": {
-        "title": "ECS Fargate",
-        "subtitle": "Indeksowanie w Scrapy i Playwright"
-      },
-      "content": {
-        "title": "Magazyn S3",
-        "subtitle": "Zapisana treść stron i pliki"
-      },
-      "queue": {
-        "title": "Kolejka SQS",
-        "subtitle": "Kolejka wyników pobierania stron"
-      },
-      "payments": {
-        "title": "Płatności Stripe",
-        "subtitle": "Zarządzanie subskrypcjami"
-      },
-      "rag": {
-        "title": "Moduł RAG (roboczy)",
-        "subtitle": "Planowana integracja: Python i Qdrant"
+      {
+        "step": "04",
+        "layerLabel": "DANE, WYNIK I UTRZYMANIE",
+        "icon": "Database",
+        "title": "Baza relacyjna i archiwum treści",
+        "stack": [
+          "Aurora PostgreSQL",
+          "Drizzle",
+          "RDS Data API",
+          "S3"
+        ],
+        "detail": "Aurora PostgreSQL z Drizzle i RDS Data API oraz S3 przechowują dane, a osobny moduł RAG (Python/LangChain/Qdrant) powstał poza produkcją."
       }
-    },
-    "screenshot": "/projects/retrivis.webp",
-    "sourceUrl": "https://retrivis.com",
-    "scrollHint": "Przewiń schemat w bok →"
+    ],
+    "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"
   },
   "apetit": {
     "title": "Schemat składania zamówień przez kod QR i NFC",
-    "description": "Gość skanuje kod QR lub zbliża telefon (NFC), otwiera kartę dań w przeglądarce i zamawia do stolika, na wynos lub z dostawą. Może domawiać bez wzywania kelnera, a obsługa od razu widzi zamówienie w lokalu.",
-    "nodes": {
-      "guest": {
-        "title": "Gość z telefonem",
-        "subtitle": "Dostęp bez instalowania aplikacji"
+    "summaryBadge": ".NET + React Multi-Tenant SaaS",
+    "description": "apetit.io to wielodostępny system zamówień gastronomicznych rozwijany w latach 2020–2022 i wdrożony w ponad 10 lokalach bez konieczności instalowania aplikacji przez gości. Architektura obejmuje interfejs uruchamiany kodem QR lub NFC, .NET/C# REST API oraz silnik sesji stolika obsługujący zamówienia w czasie rzeczywistym.",
+    "stages": [
+      {
+        "step": "01",
+        "layerLabel": "WEJŚCIE I INTERFEJS",
+        "icon": "QrCode",
+        "title": "Wejście z kodu QR lub NFC przy stoliku",
+        "stack": [
+          "React Web App",
+          "0 instalacji"
+        ],
+        "detail": "Aplikacja internetowa w React otwiera się w przeglądarce po zeskanowaniu kodu QR lub NFC bez konieczności instalacji na urządzeniu."
       },
-      "tag": {
-        "title": "Kod QR lub znacznik NFC",
-        "subtitle": "Bezpośrednie wejście do menu"
+      {
+        "step": "02",
+        "layerLabel": "API I BEZPIECZEŃSTWO",
+        "icon": "Server",
+        "title": "Wielodostępne API zamówień",
+        "stack": [
+          ".NET / C# REST API",
+          "Izolacja lokali"
+        ],
+        "detail": "REST API w .NET/C# obsługuje wielodostępność, izolację lokali, autoryzację personelu, sesje stolika oraz zamówienia na miejscu, na wynos i z dostawą."
       },
-      "menu": {
-        "title": "Menu w przeglądarce",
-        "subtitle": "Zawsze aktualna karta dań"
+      {
+        "step": "03",
+        "layerLabel": "SILNIK I PRZETWARZANIE",
+        "icon": "Utensils",
+        "title": "Domówienia, rachunek wspólny i wezwania",
+        "stack": [
+          "Silnik sesji stolika",
+          "Podział kwot"
+        ],
+        "detail": "Silnik sesji stolika zarządza bieżącym stanem obsługi, umożliwiając składanie domówień, wezwanie kelnera oraz podział rachunku w czasie rzeczywistym."
       },
-      "order": {
-        "title": "Zamówienie",
-        "subtitle": "Do stolika, na wynos lub z dostawą"
-      },
-      "reorder": {
-        "title": "Kolejne zamówienie",
-        "subtitle": "Domówienie bez wzywania kelnera"
-      },
-      "staff": {
-        "title": "Panel obsługi",
-        "subtitle": "Widok dla kelnera i kuchni"
-      },
-      "venue": {
-        "title": "Lokal",
-        "subtitle": "Restauracja, hotel lub foodtruck"
-      },
-      "call": {
-        "title": "Wezwanie kelnera",
-        "subtitle": "Gość przywołuje obsługę z telefonu"
-      },
-      "bill": {
-        "title": "Podział rachunku",
-        "subtitle": "Goście zamawiają razem i dzielą kwotę"
+      {
+        "step": "04",
+        "layerLabel": "DANE, WYNIK I UTRZYMANIE",
+        "icon": "MonitorCheck",
+        "title": "Kokpit obsługi i baza SaaS",
+        "stack": [
+          "Panel kelnera i kuchni",
+          "PostgreSQL / SQL"
+        ],
+        "detail": "Baza PostgreSQL/SQL zasila panel kelnera i kuchni, a w latach 2020–2022 system obsługiwał produkcyjnie ponad 10 lokali gastronomicznych."
       }
-    },
-    "screenshot": "/projects/apetit-io.webp",
-    "sourceUrl": "https://apetitio.pl",
-    "scrollHint": "Przewiń schemat w bok →"
+    ],
+    "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"
   },
   "mileszko": {
     "title": "Schemat strony internetowej i panelu administracyjnego",
-    "description": "Przeglądarka szybko pobiera stronę i pliki z chmury, a zapytania trafiają do usług zapisujących dane w bazie i wysyłających wiadomości e-mail. Dostęp do panelu administracyjnego chroni bezpieczne logowanie.",
-    "nodes": {
-      "browser": {
-        "title": "Przeglądarka",
-        "subtitle": "Renderowanie SSR i hydracja"
+    "summaryBadge": "AWS CDK Serverless < 20 zł/mies.",
+    "description": "mileszko.pl to serwis z konfiguratorem zapisującym stan w URL, łączący prerenderowane strony SSR ze wspólnym silnikiem wyceny po stronie klienta i serwera. Architektura AWS utrzymuje koszty chmury poniżej 20 zł miesięcznie, zapewniając obsługę załączników, potwierdzeń e-mail, powiadomień oraz panelu admina.",
+    "stages": [
+      {
+        "step": "01",
+        "layerLabel": "WEJŚCIE I INTERFEJS",
+        "icon": "SlidersHorizontal",
+        "title": "Strona SSR i konfigurator wyceny",
+        "stack": [
+          "Vike / React",
+          "CloudFront CDN + S3"
+        ],
+        "detail": "Prerenderowany serwis Vike/React SSR dystrybuowany przez CloudFront CDN i S3 udostępnia konfigurator z kodowaniem bieżącego stanu w adresie URL."
       },
-      "cdn": {
-        "title": "CloudFront",
-        "subtitle": "Sieć CDN i szyfrowanie HTTPS"
+      {
+        "step": "02",
+        "layerLabel": "API I BEZPIECZEŃSTWO",
+        "icon": "ShieldCheck",
+        "title": "Walidacja kontraktów i ochrona formularzy",
+        "stack": [
+          "API Gateway",
+          "Zod / OpenAPI",
+          "AWS Cognito"
+        ],
+        "detail": "API Gateway ze schematami Zod/OpenAPI i Cognito realizuje ochronę formularzy oraz logowanie admina, wykorzystując wspólny silnik wyceny klient-serwer."
       },
-      "static": {
-        "title": "Pliki statyczne S3",
-        "subtitle": "Zbudowana wersja statyczna strony"
+      {
+        "step": "03",
+        "layerLabel": "SILNIK I PRZETWARZANIE",
+        "icon": "Cpu",
+        "title": "Obsługa zgłoszeń bez serwerów stałych",
+        "stack": [
+          "AWS Lambda ARM64",
+          "Node.js"
+        ],
+        "detail": "Funkcje AWS Lambda ARM64 na Node.js wykonują serwerowe przeliczanie konfiguracji, obsługę przesyłanych załączników oraz wysyłkę powiadomień o zgłoszeniach."
       },
-      "api": {
-        "title": "API Gateway",
-        "subtitle": "Obsługa zapytań wyceny i kontaktu"
-      },
-      "compute": {
-        "title": "Lambda ARM64",
-        "subtitle": "Logika zapytań i wysyłka e-maili"
-      },
-      "database": {
-        "title": "Baza DynamoDB",
-        "subtitle": "Zapis zgłoszeń i ich stanów"
-      },
-      "email": {
-        "title": "Poczta SES",
-        "subtitle": "Wysyłka e-maili transakcyjnych"
-      },
-      "admin": {
-        "title": "Dostęp Cognito",
-        "subtitle": "Logowanie do panelu administratora"
+      {
+        "step": "04",
+        "layerLabel": "DANE, WYNIK I UTRZYMANIE",
+        "icon": "MailCheck",
+        "title": "Dossier w bazie i poczta SES",
+        "stack": [
+          "DynamoDB",
+          "Amazon SES",
+          "Panel Admina"
+        ],
+        "detail": "DynamoDB zapisuje dane obsługiwane przez panel admina, a Amazon SES wysyła potwierdzenia e-mail przy koszcie chmury < 20 zł/mies."
       }
-    },
-    "screenshot": "/projects/mileszko-pl.webp",
-    "sourceUrl": "https://mileszko.pl/wycena",
-    "scrollHint": "Przewiń schemat w bok →"
+    ],
+    "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"
   }
 }

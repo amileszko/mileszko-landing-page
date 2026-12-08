@@ -37,6 +37,7 @@
     "ledgerCtaLabel": "Skonfiguruj zakres aplikacji"
   },
   "archetypes": {
+    "eyebrow": "01 // SCENARIUSZE I ZAKRES MVP",
     "title": "Co konkretnie buduję",
     "lead": "Cztery typy systemów, które najczęściej rozwiązują konkretne problemy operacyjne lub sprzedażowe w firmie.",
     "items": [
@@ -59,6 +60,7 @@
     ]
   },
   "blueprint": {
+    "eyebrow": "02 // ARCHITEKTURA WDROŻENIA",
     "title": "Jak wygląda droga od pomysłu do produkcji",
     "lead": "Stały rytm pracy: najpierw plan i makiety, a potem krótkie etapy z pokazem działającej wersji co tydzień.",
     "stages": [
@@ -89,6 +91,7 @@
     ]
   },
   "costs": {
+    "eyebrow": "03 // KOSZTY I ETAPY",
     "title": "Co podnosi koszt, a co pozwala go obniżyć",
     "lead": "Budżet zależy od złożoności procesów, integracji i jakości danych wejściowych. Mówię o tym wprost, bez ukrytych pozycji.",
     "driversTitle": "Koszt podnoszą przede wszystkim:",
@@ -114,6 +117,7 @@
     ]
   },
   "cases": {
+    "eyebrow": "04 // REALIZACJE I EFEKTY",
     "title": "Przykłady wdrożeń",
     "lead": "Dwa systemy zbudowane do codziennej pracy, nie na prezentację.",
     "items": [
@@ -138,6 +142,7 @@
     "effectLabel": "Efekt"
   },
   "faq": {
+    "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
     "title": "Najczęstsze pytania o budowę aplikacji",
     "items": [
       {
@@ -171,21 +176,21 @@
     "title": "Sprawdź zakres i widełki swojej aplikacji",
     "actions": [
       {
-        "eyebrow": "01 / KONFIGURATOR",
+        "eyebrow": "01 // KONFIGURATOR",
         "title": "Określ zakres i sprawdź orientacyjną wycenę",
         "description": "Wybierz skalę, integracje i hosting. Od razu zobaczysz widełki cenowe, czas realizacji i koszt utrzymania (OPEX).",
         "ctaLabel": "Otwórz konfigurator →",
         "target": "configurator"
       },
       {
-        "eyebrow": "02 / BEZPIECZNY START",
+        "eyebrow": "02 // BEZPIECZNY START",
         "title": "Zacznij od samego Blueprintu",
         "description": "4 500 zł netto za projekt architektury i makiety — kwotę w całości odliczam od budowy w ciągu 30 dni.",
         "ctaLabel": "Wybierz Blueprint →",
         "target": "safeStart"
       },
       {
-        "eyebrow": "03 / ROZMOWA 1:1",
+        "eyebrow": "03 // ROZMOWA 1:1",
         "title": "Omów projekt na 20-minutowej rozmowie",
         "description": "Sprawdzimy wykonalność, ryzyka i najkrótszą drogę do pierwszej działającej wersji.",
         "ctaLabel": "Wybierz termin w kalendarzu ↗",
@@ -194,6 +199,7 @@
     ]
   },
   "relatedGuides": {
+    "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
     "title": "Przewodniki przed startem budowy MVP",
     "lead": "Konkretne materiały o przygotowaniu zakresu, doborze technologii i wyborze wykonawcy. Pomogą uniknąć kosztownych błędów przed napisaniem pierwszej linii kodu.",
     "linkLabel": "Czytaj przewodnik",

@@ -3,7 +3,7 @@
   "description": "Zobacz realne wdrożenia produkcyjne: wyceny głosowe AI (Quick Quote), platforma SaaS AI (Retrivis), SaaS dla gastronomii (apetit.io) i architektura AWS.",
   "sections": {
     "hero": {
-      "eyebrow": "CASE STUDIES // PRODUKCJA",
+      "eyebrow": "REALIZACJE // WDROŻENIA PRODUKCYJNE",
       "title": "Wdrożenia produkcyjne i case studies — problem biznesowy, architektura i mierzalny efekt",
       "lead": "Pokazuję cztery systemy, które działają produkcyjnie lub zostały wdrożone w realnym środowisku, bo dopiero produkcja oddziela działające narzędzie od prezentacyjnego demo. Każdy opis rozbijam na trzy konkrety: problem biznesowy, decyzje architektoniczne i zweryfikowany efekt. Bez marketingowych obietnic i bez pomijania ograniczeń.",
       "metrics": [
@@ -45,6 +45,7 @@
       ]
     },
     "projects": {
+      "eyebrow": "01 // WDROŻENIA PRODUKCYJNE",
       "title": "Wybrane wdrożenia i systemy referencyjne",
       "lead": "Poniżej opisuję cztery projekty z mojego portfolio — od systemów głosowych AI po architekturę chmurową o minimalnym koszcie utrzymania. Przy każdym możesz przełączyć widok między interfejsem a schematem architektury.",
       "caseLabel": "CASE",
@@ -180,6 +181,7 @@
       ]
     },
     "experience": {
+      "eyebrow": "02 // DOŚWIADCZENIE BRANŻOWE",
       "title": "Przekrój doświadczenia architektonicznego (2017–2026)",
       "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie, a nie listę klientów agencji czy studia. Obejmuje ono projekty realizowane m.in. podczas pracy w PwC i aveneo.",
       "headers": [
@@ -218,6 +220,7 @@
       "scrollHint": "Przewiń tabelę w bok →"
     },
     "faq": {
+      "eyebrow": "03 // PYTANIA I ODPOWIEDZI",
       "title": "Najczęstsze pytania o projekty i współpracę",
       "items": [
         {
@@ -247,21 +250,21 @@
       "title": "Chcesz sprawdzić, jak podobna architektura zadziała u Ciebie?",
       "actions": [
         {
-          "eyebrow": "01 / KONFIGURATOR",
+          "eyebrow": "01 // KONFIGURATOR",
           "title": "Wypełnij konfigurator wyceny",
           "description": "Zaznacz typ systemu, kluczowe integracje i oczekiwany termin w konfiguratorze wyceny. Otrzymasz wstępne widełki kosztów oraz propozycję pierwszego etapu wdrożenia.",
           "ctaLabel": "Przejdź do wyceny",
           "target": "configurator"
         },
         {
-          "eyebrow": "02 / ROZMOWA 1:1",
+          "eyebrow": "02 // ROZMOWA 1:1",
           "title": "Umów 20-minutową rozmowę",
           "description": "Wybierz dogodny termin w kalendarzu, aby omówić Twój problem biznesowy lub zobaczyć wybrane wdrożenie na żywo. W 20 minut wskażę główne ryzyka architektoniczne i realny kierunek prac.",
           "ctaLabel": "Zarezerwuj termin",
           "target": "calendar"
         },
         {
-          "eyebrow": "03 / KONTAKT",
+          "eyebrow": "03 // KONTAKT",
           "title": "Napisz bezpośrednio",
           "description": "Jeśli masz gotową specyfikację, potrzebujesz podpisać NDA lub chcesz zlecić audyt istniejącego systemu, napisz przez formularz kontaktowy. Odpowiadam osobiście z konkretną propozycją dalszych kroków.",
           "ctaLabel": "Przejdź do kontaktu",
@@ -274,7 +277,7 @@
       "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
       "linkedinLabel": "Sprawdź pełny profil na LinkedIn",
       "badges": [
-        "AWS Certified Solutions Architect – Associate (2025)",
+        "12+ WDROŻEŃ PRODUKCYJNYCH B2B I SAAS",
         "Mgr inż. informatyki, Politechnika Poznańska",
         "Współpraca B2B, NDA i faktury VAT"
       ],

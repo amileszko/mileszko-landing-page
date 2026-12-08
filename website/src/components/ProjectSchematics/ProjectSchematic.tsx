@@ -1,173 +1,218 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  AudioLines,
+  Cpu,
+  Database,
+  FileCheck,
+  Globe,
+  MailCheck,
+  Mic,
+  MonitorCheck,
+  QrCode,
+  Server,
+  ShieldCheck,
+  SlidersHorizontal,
+  Utensils,
+  Workflow,
+} from "lucide-react";
 import { useId } from "react";
+
+import { Kicker } from "../Header";
+
+const SCHEMATIC_ICONS = {
+  AudioLines,
+  Cpu,
+  Database,
+  FileCheck,
+  Globe,
+  MailCheck,
+  Mic,
+  MonitorCheck,
+  QrCode,
+  Server,
+  ShieldCheck,
+  SlidersHorizontal,
+  Utensils,
+  Workflow,
+} as const;
 
 interface ProjectSchematicProps {
   description: string
-  edges: SchematicEdge[]
-  nodes: SchematicNode[]
-  scrollHint: string
+  kicker: string
+  stages: SchematicStage[]
+  summaryBadge: string
   title: string
 }
 
-interface SchematicEdge {
-  d: string
-  dashed?: boolean
-}
-
-interface SchematicNode {
-  accent?: boolean
-  id: string
-  subtitle: string
+interface SchematicStage {
+  detail: string
+  icon: string
+  layerLabel: string
+  note?: string
+  stack: string[]
+  step: string
   title: string
-  x: number
-  y: number
 }
-
-const NODE_HEIGHT = 84;
-const NODE_WIDTH = 200;
 
 const ProjectSchematic = ({
   description,
-  edges,
-  nodes,
-  scrollHint,
+  kicker,
+  stages,
+  summaryBadge,
   title,
 }: ProjectSchematicProps) => {
-  const titleId = useId();
   const descriptionId = useId();
-  const markerId = useId();
 
   return (
-    <div className="flex w-full flex-col gap-2">
-      <p className="
-        font-mono text-xs text-ink-muted
-        lg:hidden
+    <section
+      aria-describedby={descriptionId}
+      aria-label={title}
+      className="
+        w-full overflow-hidden rounded-sm border border-cockpit-border
+        bg-cockpit text-cockpit-ink
+      "
+    >
+      <p className="sr-only" id={descriptionId}>{description}</p>
+      <div className="
+        flex flex-wrap items-center justify-between gap-2
+        border-b border-cockpit-border px-4 py-3
+        sm:px-5
       "
       >
-        {scrollHint}
-      </p>
-      <div
-        aria-label={title}
-        className="
-          w-full overflow-x-auto rounded-sm border border-cockpit-border
-          bg-cockpit outline-none
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+        <div className="flex min-w-0 flex-col gap-1">
+          <Kicker className="text-brand-bright">{kicker}</Kicker>
+          <p className="text-sm font-semibold text-cockpit-ink">{title}</p>
+        </div>
+        <span className="
+          rounded-xs border border-cockpit-border bg-cockpit-card px-2.5
+          py-1 font-mono text-[11px] text-brand-bright
         "
-        role={title ? "region" : undefined}
-        tabIndex={0}
-      >
-        <svg
-          aria-describedby={descriptionId}
-          aria-labelledby={titleId}
-          className="
-            block h-auto w-[920px]
-            lg:w-full
-          "
-          role="img"
-          viewBox="0 0 920 440"
         >
-          <title id={titleId}>{title}</title>
-          <desc id={descriptionId}>{description}</desc>
-          <defs>
-            <marker
-              id={markerId}
-              markerHeight="7"
-              markerWidth="7"
-              orient="auto"
-              refX="6"
-              refY="3.5"
-            >
-              <path
-                d="M0 0 L7 3.5 L0 7 Z"
-                fill="#2DD4BF"
-              />
-            </marker>
-          </defs>
-          <rect
-            fill="#0A1314"
-            height="440"
-            width="920"
-          />
-          {
-            edges.map(edge => (
-              <path
-                d={edge.d}
-                fill="none"
-                key={`${edge.d}-${edge.dashed ? "async" : "sync"}`}
-                markerEnd={`url(#${markerId})`}
-                stroke="#0F766E"
-                strokeDasharray={edge.dashed ? "5 5" : undefined}
-                strokeWidth="1.5"
-              />
-            ))
-          }
-          {
-            nodes.map(node => (
-              <g key={node.id}>
-                <rect
-                  fill={node.accent ? "#0B2422" : "#101D1E"}
-                  height={NODE_HEIGHT}
-                  rx="4"
-                  stroke={node.accent ? "#0F766E" : "#243538"}
-                  strokeWidth="1.5"
-                  width={NODE_WIDTH}
-                  x={node.x}
-                  y={node.y}
-                />
-                <foreignObject
-                  height={NODE_HEIGHT}
-                  width={NODE_WIDTH}
-                  x={node.x}
-                  y={node.y}
+          {summaryBadge}
+        </span>
+      </div>
+
+      <ol className="
+        flex flex-col gap-3 p-4
+        sm:p-5
+        md:grid md:grid-cols-2
+        lg:grid-cols-4 lg:gap-8
+      "
+      >
+        {
+          stages.map((stage, index) => {
+            type SchematicIconName = keyof typeof SCHEMATIC_ICONS;
+            const Icon = SCHEMATIC_ICONS[stage.icon as SchematicIconName];
+
+            return (
+              <li
+                className="relative flex flex-col"
+                data-stage={stage.step}
+                key={stage.step}
+              >
+                <div className="
+                  flex flex-1 flex-col gap-3 rounded-sm
+                  border border-cockpit-border bg-cockpit-card p-4
+                "
                 >
-                  <div
-                    style={
-                      {
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "4px",
-                        padding: "10px 14px",
-                      }
-                    }
-                  >
-                    <span
-                      style={
-                        {
-                          color: "#F5F5F1",
-                          fontFamily: "'Inter', Arial, sans-serif",
-                          fontSize: "12.5px",
-                          fontWeight: 600,
-                          lineHeight: 1.15,
-                        }
-                      }
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="
+                      font-mono text-[10px] font-semibold tracking-wider text-brand-bright
+                      uppercase
+                    "
                     >
-                      {node.title}
+                      {stage.step}
+                      {" // "}
+                      {stage.layerLabel}
                     </span>
-                    <span
-                      style={
-                        {
-                          color: "#8FA3A1",
-                          fontFamily: "'JetBrains Mono', 'Courier New', monospace",
-                          fontSize: "11px",
-                          lineHeight: 1.25,
-                        }
-                      }
+                    <span className="
+                      flex size-8 shrink-0 items-center justify-center
+                      rounded-sm border border-brand-bright/30 bg-brand/15 text-brand-bright
+                    "
                     >
-                      {node.subtitle}
+                      <Icon
+                        aria-hidden="true"
+                        className="size-4"
+                        strokeWidth={1.75}
+                      />
                     </span>
                   </div>
-                </foreignObject>
-              </g>
-            ))
-          }
-        </svg>
-      </div>
-    </div>
+
+                  <h3 className="font-heading text-sm leading-snug font-semibold text-cockpit-ink">
+                    {stage.title}
+                  </h3>
+
+                  <ul className="flex flex-wrap gap-1.5">
+                    {
+                      stage.stack.map(item => (
+                        <li
+                          className="
+                            rounded-xs border border-cockpit-border bg-cockpit px-2
+                            py-0.5 font-mono text-[11px] text-brand-bright/90
+                          "
+                          key={item}
+                        >
+                          {item}
+                        </li>
+                      ))
+                    }
+                  </ul>
+
+                  <p className="text-xs leading-5 text-cockpit-muted">
+                    {stage.detail}
+                  </p>
+
+                  {
+                    stage.note && (
+                      <p className="
+                        mt-auto rounded-xs border border-warning-400/40 bg-warning-400/10
+                        px-2.5 py-2 font-mono text-[10px] leading-4
+                        text-warning-200
+                      "
+                      >
+                        {stage.note}
+                      </p>
+                    )
+                  }
+                </div>
+
+                {
+                  index < stages.length - 1 && (
+                    <ArrowDown
+                      aria-hidden="true"
+                      className="
+                        mx-auto mt-3 size-4 shrink-0 text-brand-bright/70
+                        md:hidden
+                      "
+                      strokeWidth={1.75}
+                    />
+                  )
+                }
+                {
+                  index < stages.length - 1 && (
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="
+                        absolute top-1/2 left-[calc(100%+1rem)] hidden size-4
+                        -translate-x-1/2 -translate-y-1/2 text-brand-bright/70
+                        lg:block
+                      "
+                      strokeWidth={1.75}
+                    />
+                  )
+                }
+              </li>
+            );
+          })
+        }
+      </ol>
+    </section>
   );
 };
 
 export {
   ProjectSchematic,
   type ProjectSchematicProps,
-  type SchematicEdge,
-  type SchematicNode,
+  type SchematicStage,
 };

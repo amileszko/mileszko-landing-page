@@ -40,6 +40,7 @@
     "ledgerCtaLabel": "Dobierz model wsparcia"
   },
   "scenarios": {
+    "eyebrow": "01 // SYTUACJE DECYZYJNE",
     "title": "Kiedy wchodzę do gry",
     "lead": "Wspieram firmy w czterech sytuacjach, w których decyzja techniczna ma bezpośredni wpływ na budżet, bezpieczeństwo lub tempo rozwoju.",
     "items": [
@@ -66,11 +67,12 @@
     ]
   },
   "economics": {
+    "eyebrow": "02 // MODEL WSPÓŁPRACY",
     "title": "Matematyka decyzji: dlaczego zewnętrzny architekt się opłaca",
     "lead": "Różnica nie polega wyłącznie na stawce godzinowej, lecz na całkowitym koszcie, czasie startu i elastyczności. Przed podjęciem decyzji warto porównać trzy modele działania.",
     "columns": [
       {
-        "eyebrow": "01 / BEZ NADZORU",
+        "eyebrow": "01 // BEZ NADZORU",
         "title": "Brak wsparcia technicznego",
         "price": "trudny do oszacowania",
         "priceNote": "ryzyko ukryte w wycenach i długu technicznym",
@@ -82,7 +84,7 @@
         ]
       },
       {
-        "eyebrow": "02 / ETAT",
+        "eyebrow": "02 // ETAT",
         "title": "Pełnoetatowy CTO",
         "price": "40 000 – 55 000+ zł / mies.",
         "priceNote": "całkowity koszt zatrudnienia",
@@ -94,7 +96,7 @@
         ]
       },
       {
-        "eyebrow": "03 / MOD. 05",
+        "eyebrow": "03 // MOD. 05",
         "title": "Zewnętrzny architekt",
         "price": "od 5 000 zł / mies.",
         "priceNote": "lub 1 200 zł za konsultację 90 min",
@@ -109,6 +111,7 @@
     "footnote": "Porównanie dotyczy całkowitego kosztu i czasu startu, a nie wyłącznie stawki za godzinę."
   },
   "collaboration": {
+    "eyebrow": "03 // WARUNKI I KOSZTY",
     "title": "Jak wygląda stała współpraca tydzień po tygodniu",
     "lead": "Po podpisaniu umowy nie znikam z projektu. Masz stały kanał decyzyjny, zaplanowane przeglądy techniczne oraz przejrzysty miesięczny bilans prac.",
     "items": [
@@ -132,6 +135,7 @@
     "note": "Zakres i częstotliwość przeglądów ustalamy wspólnie na starcie, a w kolejnych miesiącach dopasowuję je do aktualnych potrzeb firmy."
   },
   "trackRecord": {
+    "eyebrow": "04 // DOŚWIADCZENIE DORADCZE",
     "title": "Doświadczenie, które pozwala weryfikować wykonawców",
     "lead": "Rzetelna ocena architektury i wycen wymaga praktyki w wielu środowiskach produkcyjnych, a nie znajomości jednego narzędzia. Pracuję komercyjnie przy systemach produkcyjnych od ponad ośmiu lat.",
     "description": "Projektowałem i wdrażałem systemy SaaS, rozwiązania B2B, narzędzia finansowe oraz komercyjne wdrożenia AI w .NET, TypeScript/Node.js, React/Next.js, PostgreSQL oraz AWS. Dzięki temu potrafię ocenić, czy wycena i architektura wykonawcy sprawdzą się w realnym utrzymaniu, a nie tylko na etapie oferty.",
@@ -153,6 +157,7 @@
     "note": "8+ lat doświadczenia komercyjnego i 12+ wdrożonych systemów, w tym projektów objętych NDA."
   },
   "faq": {
+    "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
     "title": "Najczęstsze pytania o doradztwo",
     "items": [
       {
@@ -186,21 +191,21 @@
     "title": "Wybierz model wsparcia i sprawdź budżet",
     "actions": [
       {
-        "eyebrow": "01 / KONSULTACJA 90 MIN",
+        "eyebrow": "01 // KONSULTACJA 90 MIN",
         "title": "Rozwiąż jedną konkretną decyzję",
         "description": "1 200 zł netto za 90 minut rozmowy 1:1 i pisemną rekomendację. Jednorazowo, bez zobowiązania do dalszej współpracy.",
         "ctaLabel": "Zarezerwuj konsultację →",
         "target": "consult"
       },
       {
-        "eyebrow": "02 / STAŁY PARTNER",
+        "eyebrow": "02 // STAŁY PARTNER",
         "title": "Zapewnij sobie stałe wsparcie",
         "description": "Od 5 000 zł miesięcznie za około 10–12 godzin wsparcia architekta, przeglądów i bieżących decyzji technologicznych.",
         "ctaLabel": "Wybierz wsparcie miesięczne →",
         "target": "retainer"
       },
       {
-        "eyebrow": "03 / ROZMOWA 1:1",
+        "eyebrow": "03 // ROZMOWA 1:1",
         "title": "Omów model i zakres współpracy",
         "description": "Krótka rozmowa o etapie firmy, zespole i oczekiwanym wymiarze wsparcia. Konkretnie i bez sprzedażowego scenariusza.",
         "ctaLabel": "Omów współpracę →",
@@ -209,6 +214,7 @@
     ]
   },
   "relatedGuides": {
+    "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
     "title": "Przewodniki o architekturze, zespole i ROI IT",
     "lead": "Artykuły wspierające decyzje techniczne i organizacyjne na etapie skalowania firmy. Dotyczą podziału architektury, kolejności rekrutacji oraz raportowania efektów IT.",
     "linkLabel": "Czytaj przewodnik",

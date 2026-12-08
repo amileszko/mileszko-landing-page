@@ -1,12 +1,11 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+  ActionLabel,
   Badge,
+  CaseSummaryCard,
   CockpitPanel,
   Content,
   CtaGroup,
+  FaqAccordion,
   H1,
   H2,
   H3,
@@ -18,6 +17,7 @@ import {
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   VerifiedRecommendationsStrip,
   VideoTeaser,
 } from "@components";
@@ -25,7 +25,6 @@ import { Tabs } from "@components/Tabs/Tabs";
 import { TabsContent } from "@components/Tabs/TabsContent";
 import { TabsList } from "@components/Tabs/TabsList";
 import { TabsTrigger } from "@components/Tabs/TabsTrigger";
-import { ChevronDown } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -49,6 +48,7 @@ interface CaseItem {
 
 interface CasesContent {
   effectLabel: string
+  eyebrow: string
   industries: string[]
   industriesTitle: string
   items: CaseItem[]
@@ -74,6 +74,7 @@ interface ClosingContent {
 
 interface DirectContent {
   comparisonLinkLabel: string
+  eyebrow: string
   guarantees: { description: string, title: string }[]
   lead: string
   recommendations: React.ComponentProps<typeof VerifiedRecommendationsStrip> & {
@@ -86,12 +87,14 @@ interface DirectContent {
 }
 
 interface FaqContent {
+  eyebrow: string
   items: { answer: string, question: string }[]
   title: string
 }
 
 interface GuidesContent {
   allLabel: string
+  eyebrow: string
   items: { description: string, title: string }[]
   lead: string
   linkLabel: string
@@ -121,6 +124,7 @@ interface HomeContent {
 interface PillarContent {
   configureLabel: string
   detailsLabel: string
+  eyebrow: string
   lead: string
   tabs: { id: string, label: string }[]
   title: string
@@ -154,25 +158,6 @@ const getClosingHref = (
 
   return calendar;
 };
-
-const SectionIntro = ({
-  lead,
-  title,
-}: {
-  lead?: string
-  title: string
-}) => (
-  <div className="flex max-w-3xl flex-col gap-3">
-    <H2>{title}</H2>
-    {
-      lead && (
-        <PrimaryParagraph className="text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
 
 const getFilteredServices = (filterId: string): ServiceDefinition[] => {
   const ids = PILLAR_FILTERS[filterId] ?? PILLAR_FILTERS.all;
@@ -245,15 +230,13 @@ const PillarCard = ({
             href={getServicePublicPath(service)}
             variant="cta-link"
           >
-            {detailsLabel}
-            <span aria-hidden="true">→</span>
+            <ActionLabel>{detailsLabel}</ActionLabel>
           </Link>
           <Link
             href={`/wycena?t=${service.id}`}
             variant="cta-link"
           >
-            {configureLabel}
-            <span aria-hidden="true">→</span>
+            <ActionLabel>{configureLabel}</ActionLabel>
           </Link>
         </div>
       </div>
@@ -271,6 +254,15 @@ const Page = (): JSX.Element => {
     "home:sections",
     { returnObjects: true },
   ) as HomeContent;
+  const guideMetadata = t(
+    "guideArticles:guideArticles",
+    { returnObjects: true },
+  ) as Record<string, { article: { category: string, readingTime: string } }>;
+  const formatGuideMeta = (guideId: string) => {
+    const meta = guideMetadata[guideId].article;
+
+    return `${meta.category} // ${meta.readingTime}`;
+  };
 
   const casePaths: Record<string, string> = {
     "apetit.io": t("paths:apetitioProject"),
@@ -294,11 +286,7 @@ const Page = (): JSX.Element => {
               tracking-wider text-ink-secondary uppercase
             "
             >
-              [
-              {" "}
               {hero.kicker}
-              {" "}
-              ]
             </p>
             <H1>{hero.title}</H1>
             <PrimaryParagraph className="max-w-2xl text-ink-secondary">
@@ -357,6 +345,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={pillars.eyebrow}
             lead={pillars.lead}
             title={pillars.title}
           />
@@ -420,6 +409,7 @@ const Page = (): JSX.Element => {
       <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={cases.eyebrow}
             lead={cases.lead}
             title={cases.title}
           />
@@ -430,41 +420,20 @@ const Page = (): JSX.Element => {
           >
             {
               cases.items.map(item => (
-                <LedgerCard
-                  className="h-full"
+                <CaseSummaryCard
+                  category={item.category}
+                  effect={item.effect}
+                  effectLabel={cases.effectLabel}
+                  href={casePaths[item.title] ?? t("paths:projects")}
                   key={item.title}
-                  meta={`${item.category} // ${item.role}`}
-                >
-                  <div className="flex h-full flex-col gap-4">
-                    <H3 className="text-h4">{item.title}</H3>
-                    <div className="flex flex-col gap-3">
-                      {
-                        [
-                          [cases.problemLabel, item.problem],
-                          [cases.solutionLabel, item.solution],
-                          [cases.effectLabel, item.effect],
-                        ].map(([label, value]) => (
-                          <div key={label}>
-                            <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                              {label}
-                            </p>
-                            <p className="mt-1 text-sm leading-6 text-ink-secondary">
-                              {value}
-                            </p>
-                          </div>
-                        ))
-                      }
-                    </div>
-                    <Link
-                      className="mt-auto w-fit"
-                      href={casePaths[item.title] ?? t("paths:projects")}
-                      variant="cta-link"
-                    >
-                      {cases.linkLabel}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </LedgerCard>
+                  linkLabel={cases.linkLabel}
+                  problem={item.problem}
+                  problemLabel={cases.problemLabel}
+                  role={item.role}
+                  solution={item.solution}
+                  solutionLabel={cases.solutionLabel}
+                  title={item.title}
+                />
               ))
             }
           </div>
@@ -500,8 +469,7 @@ const Page = (): JSX.Element => {
               href="/projekty"
               variant="cta-link"
             >
-              {cases.portfolioLabel}
-              <span aria-hidden="true">→</span>
+              <ActionLabel>{cases.portfolioLabel}</ActionLabel>
             </Link>
           </div>
         </div>
@@ -513,6 +481,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={direct.eyebrow}
             lead={direct.lead}
             title={direct.title}
           />
@@ -552,8 +521,7 @@ const Page = (): JSX.Element => {
                   href="/oferta#porownanie"
                   variant="cta-link"
                 >
-                  {direct.comparisonLinkLabel}
-                  <span aria-hidden="true">→</span>
+                  <ActionLabel>{direct.comparisonLinkLabel}</ActionLabel>
                 </Link>
               </div>
             </LedgerCard>
@@ -572,8 +540,7 @@ const Page = (): JSX.Element => {
                   href={t("paths:aboutMe")}
                   variant="cta-link"
                 >
-                  {direct.videoLinkLabel}
-                  <span aria-hidden="true">→</span>
+                  <ActionLabel>{direct.videoLinkLabel}</ActionLabel>
                 </Link>
               </div>
             </LedgerCard>
@@ -600,6 +567,7 @@ const Page = (): JSX.Element => {
       <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={guides.eyebrow}
             lead={guides.lead}
             title={guides.title}
           />
@@ -615,6 +583,9 @@ const Page = (): JSX.Element => {
                   key={guide.title}
                 >
                   <div className="flex h-full flex-col gap-2">
+                    <MonoLabel>
+                      {formatGuideMeta(GUIDE_ARTICLE_IDS[index])}
+                    </MonoLabel>
                     <H4>{guide.title}</H4>
                     <SecondaryParagraph>
                       {guide.description}
@@ -624,8 +595,7 @@ const Page = (): JSX.Element => {
                       href={t(`paths:guideArticles.${GUIDE_ARTICLE_IDS[index]}`)}
                       variant="cta-link"
                     >
-                      {guides.linkLabel}
-                      <span aria-hidden="true">→</span>
+                      <ActionLabel>{guides.linkLabel}</ActionLabel>
                     </Link>
                   </div>
                 </LedgerCard>
@@ -637,8 +607,7 @@ const Page = (): JSX.Element => {
             href={t("paths:guides")}
             variant="cta-link"
           >
-            {guides.allLabel}
-            <span aria-hidden="true">→</span>
+            <ActionLabel>{guides.allLabel}</ActionLabel>
           </Link>
         </div>
       </Section>
@@ -649,40 +618,14 @@ const Page = (): JSX.Element => {
         surface="alt"
       >
         <div className="flex w-full flex-col gap-6">
-          <H2>{faq.title}</H2>
-          <Accordion>
-            {
-              faq.items.map((item, index) => (
-                <AccordionItem
-                  className="border-b border-border"
-                  key={item.question}
-                  value={`home-faq-${index}`}
-                >
-                  <AccordionTrigger className="
-                    group flex w-full items-center justify-between
-                    gap-4 py-4 text-left font-heading text-h4
-                    font-semibold text-ink transition-colors
-                    hover:text-brand
-                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-                  "
-                  >
-                    <span>{item.question}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="
-                        size-4 shrink-0 text-ink-muted transition-transform
-                        group-data-[state=open]:rotate-180
-                      "
-                      strokeWidth={2}
-                    />
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-6 text-ink-secondary">
-                    {item.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))
-            }
-          </Accordion>
+          <SectionIntro
+            eyebrow={faq.eyebrow}
+            title={faq.title}
+          />
+          <FaqAccordion
+            idPrefix="home-faq"
+            items={faq.items}
+          />
         </div>
       </Section>
 
@@ -736,7 +679,7 @@ const Page = (): JSX.Element => {
                           "cta-cockpit-secondary"
                       }
                     >
-                      {action.ctaLabel}
+                      <ActionLabel>{action.ctaLabel}</ActionLabel>
                     </Link>
                   </div>
                 );

@@ -37,6 +37,21 @@ export default defineConfig(({ command }) => {
   process.env.VITE_HOST_NAME = hostName ?? `https://localhost:${port}`;
 
   return {
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: "lucide-icons",
+                test: /node_modules\/lucide-react/,
+              },
+            ],
+          },
+        },
+      },
+    },
+
     plugins: [
       tailwindcss(),
       react(),

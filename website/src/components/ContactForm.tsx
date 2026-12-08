@@ -19,6 +19,7 @@ import {
   useSendContactMessageMutation,
 } from "../features/contact/api";
 import { trackEvent } from "../utils/gtmUtils";
+import { ActionLabel } from "./ActionLabel";
 import { AlertDescription } from "./Alert/AlertDescription";
 import { AnimatedAlert } from "./Alert/AnimatedAlert";
 import { Button, ButtonLoadingIndicator } from "./Button/Button";
@@ -381,7 +382,7 @@ const ContactForm = () => {
           type="submit"
           variant="cta-primary"
         >
-          {t("contact:sections.brief.submit.title")}
+          <ActionLabel>{t("contact:sections.brief.submit.title")}</ActionLabel>
           <ButtonLoadingIndicator />
         </Button>
         <p className="text-xs text-ink-muted">

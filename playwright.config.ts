@@ -5,7 +5,7 @@ export default defineConfig({
     timeout: 15_000,
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
-  fullyParallel: false,
+  fullyParallel: true,
   projects: [
     {
       name: "desktop",
@@ -69,5 +69,5 @@ export default defineConfig({
       url: "http://127.0.0.1:4174",
     },
   ],
-  workers: 1,
+  workers: process.env.CI ? 2 : 5,
 });

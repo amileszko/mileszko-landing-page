@@ -1,21 +1,19 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+  ActionLabel,
   CockpitPanel,
   Content,
+  FaqAccordion,
   GuideAuthorCard,
   Guides,
   H1,
   H2,
+  Kicker,
   Link,
-  MonoLabel,
   PrimaryParagraph,
   Section,
+  SectionIntro,
   SmallBlock,
 } from "@components";
-import { ChevronDown } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -31,12 +29,13 @@ interface HubContent {
   }
   articles: {
     empty: string
+    eyebrow: string
     linkLabel: string
     title: string
   }
   author: {
     avatarAlt: string
-    certification: string
+    bio: string
     education: string
     githubLabel: string
     linkedinLabel: string
@@ -52,6 +51,7 @@ interface HubContent {
     title: string
   }
   faq: {
+    eyebrow: string
     items: FaqItem[]
     title: string
   }
@@ -80,9 +80,9 @@ const Page = (): JSX.Element => {
 
   return (
     <Content>
-      <Section density="hero" divider>
+      <Section density="hero">
         <div className="flex max-w-4xl flex-col gap-4">
-          <MonoLabel>{content.hero.eyebrow}</MonoLabel>
+          <Kicker>{content.hero.eyebrow}</Kicker>
           <H1>{content.hero.title}</H1>
           <PrimaryParagraph className="text-ink-secondary">
             {content.hero.lead}
@@ -96,71 +96,44 @@ const Page = (): JSX.Element => {
       <Section
         className="scroll-mt-24"
         density="compact"
-        divider
         id="przewodniki"
+        surface="alt"
       >
-        <Guides
-          allLabel={content.filters.allLabel}
-          articlesTitle={content.articles.title}
-          categories={content.filters.categories}
-          emptyLabel={content.articles.empty}
-          linkLabel={content.articles.linkLabel}
-        />
-      </Section>
-
-      <Section density="compact">
-        <GuideAuthorCard
-          author={content.author}
-          githubHref={t("paths:github")}
-          linkedinHref={t("paths:linkedin")}
-          title={content.article.authorTitle}
-        />
+        <div className="flex w-full flex-col gap-8">
+          <Guides
+            allLabel={content.filters.allLabel}
+            articlesEyebrow={content.articles.eyebrow}
+            articlesTitle={content.articles.title}
+            categories={content.filters.categories}
+            emptyLabel={content.articles.empty}
+            linkLabel={content.articles.linkLabel}
+          />
+          <GuideAuthorCard
+            author={content.author}
+            githubHref={t("paths:github")}
+            linkedinHref={t("paths:linkedin")}
+            title={content.article.authorTitle}
+          />
+        </div>
       </Section>
 
       <Section
         density="compact"
         id="faq"
-        surface="alt"
       >
         <div className="flex w-full flex-col gap-6">
-          <H2>{content.faq.title}</H2>
-          <Accordion>
-            {
-              content.faq.items.map((item, index) => (
-                <AccordionItem
-                  className="border-b border-border"
-                  key={item.question}
-                  value={`guides-faq-${index}`}
-                >
-                  <AccordionTrigger className="
-                    group flex w-full items-center justify-between
-                    gap-4 py-4 text-left font-heading text-h4
-                    font-semibold text-ink transition-colors
-                    hover:text-brand
-                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-                  "
-                  >
-                    <span>{item.question}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="
-                        size-4 shrink-0 text-ink-muted transition-transform
-                        group-data-[state=open]:rotate-180
-                      "
-                      strokeWidth={2}
-                    />
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-6 text-ink-secondary">
-                    {item.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))
-            }
-          </Accordion>
+          <SectionIntro
+            eyebrow={content.faq.eyebrow}
+            title={content.faq.title}
+          />
+          <FaqAccordion
+            idPrefix="guides-faq"
+            items={content.faq.items}
+          />
         </div>
       </Section>
 
-      <Section density="compact">
+      <Section density="compact" surface="alt">
         <CockpitPanel tab={content.closing.eyebrow}>
           <SmallBlock>
             <H2 className="max-w-3xl text-cockpit-ink">
@@ -180,14 +153,16 @@ const Page = (): JSX.Element => {
               size="md"
               variant="cta-primary"
             >
-              {content.closing.primaryLabel}
+              <ActionLabel>{content.closing.primaryLabel}</ActionLabel>
             </Link>
             <Link
               href={t("paths:contact")}
               size="md"
               variant="cta-cockpit-secondary"
             >
-              {content.closing.secondaryLabel}
+              <ActionLabel addArrow direction="forward">
+                {content.closing.secondaryLabel}
+              </ActionLabel>
             </Link>
           </div>
         </CockpitPanel>

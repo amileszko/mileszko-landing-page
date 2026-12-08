@@ -53,7 +53,14 @@ const CookiesCategories = ({
     <Accordion>
       {
         cookiesCategories.map(category => (
-          <AccordionItem key={category.id} value={category.id}>
+          <AccordionItem
+            className="
+              border-b border-border pb-4
+              last:border-b-0 last:pb-0
+            "
+            key={category.id}
+            value={category.id}
+          >
             <SmallBlock>
               <div
                 className={
@@ -92,6 +99,7 @@ const CookiesCategories = ({
                       );
                     }
                   }
+                  required={category.required}
                 />
               </div>
               <PrimaryParagraph>{category.description}</PrimaryParagraph>

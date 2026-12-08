@@ -39,6 +39,7 @@
     "ledgerCtaLabel": "Skonfiguruj audyt"
   },
   "situations": {
+    "eyebrow": "01 // SCENARIUSZE AUDYTU",
     "title": "Kiedy niezależny audyt zwraca się od razu",
     "lead": "Audyt ma sens wtedy, gdy jedna decyzja lub jedna faktura może kosztować więcej niż całe jego wykonanie.",
     "items": [
@@ -60,6 +61,7 @@
     ]
   },
   "dossier": {
+    "eyebrow": "02 // ZAKRES AUDYTU",
     "title": "Co dokładnie dostajesz po audycie",
     "lead": "Raport przygotowuję tak, aby był od razu użyteczny dla zarządu, obecnego zespołu oraz przyszłego wykonawcy. Łączy podsumowanie biznesowe z konkretnymi plikami, wyliczeniem oszczędności i realistycznym czasem napraw.",
     "badge": "RAPORT AUDYTOWY // PRÓBKA",
@@ -92,6 +94,7 @@
     "footnote": "Raport pozostaje Twoją własnością i możesz przekazać go obecnemu zespołowi, inwestorowi albo nowemu wykonawcy."
   },
   "proof": {
+    "eyebrow": "03 // PRZYKŁADY I EFEKTY",
     "title": "Kosztowa strona audytu — na moim własnym systemie",
     "lead": "Sam utrzymuję produkcyjną platformę w AWS, więc wiem z praktyki, gdzie powstają zbędne opłaty. Poniższe liczby to przykłady z moich wdrożeń, a nie gwarancja identycznego wyniku w każdym projekcie.",
     "metrics": [
@@ -122,6 +125,7 @@
     "note": "Potencjał oszczędności zawsze liczę na Twoich rzeczywistych danych i fakturach, z podziałem na pozycje oraz jawne założenia."
   },
   "independence": {
+    "eyebrow": "04 // NIEZALEŻNOŚĆ AUDYTU",
     "title": "Niezależny audyt bez konfliktu interesów",
     "lead": "Nie zakładam z góry przejęcia Twojego projektu ani nie namawiam na przepisywanie systemu od zera. Otrzymujesz obiektywny raport z priorytetami, z którym obecny zespół może pracować od razu.",
     "points": [
@@ -132,6 +136,7 @@
     ]
   },
   "faq": {
+    "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
     "title": "Najczęstsze pytania o audyt",
     "items": [
       {
@@ -165,21 +170,21 @@
     "title": "Wybierz zakres audytu i sprawdź budżet",
     "actions": [
       {
-        "eyebrow": "01 / KOSZTY CHMURY",
+        "eyebrow": "01 // KOSZTY CHMURY",
         "title": "Sprawdź, gdzie przepłacasz",
         "description": "Audyt kosztów AWS, Azure, GCP, Vercel, Supabase lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
         "ctaLabel": "Wyceń audyt kosztów →",
         "target": "cost"
       },
       {
-        "eyebrow": "02 / WERYFIKACJA",
+        "eyebrow": "02 // WERYFIKACJA",
         "title": "Zweryfikuj wykonawcę i kod",
         "description": "Niezależna ocena jakości kodu, testów, dokumentacji, uprawnień oraz zasadności wycen przed odbiorem lub zmianą dostawcy.",
         "ctaLabel": "Wyceń weryfikację →",
         "target": "vendor"
       },
       {
-        "eyebrow": "03 / AUDYT 360°",
+        "eyebrow": "03 // AUDYT 360°",
         "title": "Zamów pełne due diligence",
         "description": "Kod, architektura, bezpieczeństwo i koszty w jednym raporcie. Pełny zakres dla inwestora, zakupu spółki lub klienta korporacyjnego.",
         "ctaLabel": "Wyceń audyt 360° →",
@@ -188,12 +193,13 @@
     ]
   },
   "relatedGuides": {
+    "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
     "title": "Przewodniki o audycie kosztów, zgodności i ROI IT",
     "lead": "Opracowania o ograniczaniu wydatków chmurowych, wymogach audytowych i mierzeniu efektywności IT. Pomagają przełożyć stan techniczny na liczby zrozumiałe dla zarządu.",
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {
-        "articleId": "optymalizacja-kostow-chmury"
+        "articleId": "optymalizacja-kosztow-chmury"
       },
       {
         "articleId": "weryfikacja-wykonawcy-roi-sla"

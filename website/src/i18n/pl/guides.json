@@ -18,6 +18,7 @@
       ]
     },
     "articles": {
+      "eyebrow": "01 // PRZEWODNIKI DECYZYJNE",
       "title": "Wszystkie przewodniki",
       "empty": "W tej kategorii nie ma przewodników. Wybierz inną kategorię lub wyświetl wszystkie materiały.",
       "linkLabel": "Czytaj przewodnik →"
@@ -41,13 +42,14 @@
       "name": "Amadeusz Mileszko",
       "role": "Senior Full-Stack & Cloud Architect",
       "education": "Mgr inż. informatyki, Politechnika Poznańska",
-      "certification": "AWS Certified Solutions Architect – Associate",
       "avatarAlt": "Amadeusz Mileszko",
       "linksLabel": "Profile techniczne i weryfikacja",
       "githubLabel": "GitHub",
-      "linkedinLabel": "LinkedIn"
+      "linkedinLabel": "LinkedIn",
+      "bio": "Senior architekt oprogramowania — 8+ lat praktyki przy architekturze systemów B2B, chmurze AWS i prywatnym AI zgodnym z RODO."
     },
     "faq": {
+      "eyebrow": "02 // PYTANIA O PRZEWODNIKI",
       "title": "Najczęstsze pytania o przewodniki",
       "items": [
         {

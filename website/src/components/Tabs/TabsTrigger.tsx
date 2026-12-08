@@ -1,6 +1,7 @@
 import { Trigger } from "@radix-ui/react-tabs";
 import { cn } from "@utils/classNameUtils";
 
+import { filterPillVariants } from "../FilterPill";
 import { type TabsListVariant } from "./TabsList";
 
 interface TabsTriggerProps extends React.ComponentProps<typeof Trigger> {
@@ -21,14 +22,10 @@ const TabsTrigger = ({
           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
         `,
         variant === "pills" ?
-          `
-            rounded-sm border border-border bg-surface px-3.5
-            py-2 text-left text-xs font-medium whitespace-normal
-            text-ink-secondary
-            hover:border-border-strong hover:text-ink
-            data-[state=active]:border-brand data-[state=active]:bg-brand-soft data-[state=active]:font-semibold data-[state=active]:text-brand
-            sm:text-sm
-          ` :
+          cn(
+            filterPillVariants(),
+            "data-[state=active]:border-brand data-[state=active]:bg-brand-soft data-[state=active]:font-semibold data-[state=active]:text-brand",
+          ) :
           `
             -mb-px border-b-2 border-transparent py-2.5 text-sm
             font-medium whitespace-nowrap text-ink-muted

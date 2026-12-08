@@ -19,7 +19,7 @@ const SHARED_NAMESPACES = [
 const pageRoutes: RouteDefinition[] = [
   {
     logicalPath: "/",
-    namespaces: ["home"],
+    namespaces: ["home", "guideArticles"],
     paths: { pl: plPaths.home },
   },
   {

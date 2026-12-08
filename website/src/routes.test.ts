@@ -76,7 +76,7 @@ describe(
       "returns the route-specific namespace set",
       () => {
         expect(getPageNamespaces("/"))
-          .toEqual(["home"]);
+          .toEqual(["home", "guideArticles"]);
         expect(getPageNamespaces("/guides/koszt-aplikacji-mvp"))
           .toEqual([
             "guides",

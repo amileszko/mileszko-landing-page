@@ -1,4 +1,5 @@
 import { cn } from "@utils/classNameUtils";
+import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
@@ -54,6 +55,14 @@ const CookiesAccordionTrigger = ({
         >
           {t("cookies:accordion.hide")}
         </span>
+        <ChevronDown
+          aria-hidden="true"
+          className="
+            size-3.5 shrink-0 transition-transform duration-150
+            group-data-[state=open]:rotate-180
+          "
+          strokeWidth={2}
+        />
       </Button>
     </AccordionTrigger>
   );

@@ -1,12 +1,12 @@
 import {
+  CaseSummaryCard,
   Content,
-  H2,
   H3,
+  IndexedCardHeader,
   LedgerCard,
-  Link,
-  PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   ServiceClosingCockpit,
   ServiceFaqSection,
   ServiceHeroCockpit,
@@ -14,6 +14,7 @@ import {
   ServiceRelatedGuides,
   type ServiceRelatedGuidesContent,
 } from "@components";
+import { BookOpenCheck, FileSpreadsheet, Workflow } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -38,6 +39,7 @@ interface CaseItem {
 
 interface CasesContent {
   effectLabel: string
+  eyebrow: string
   items: CaseItem[]
   lead: string
   linkLabel: string
@@ -64,6 +66,7 @@ interface EconomicsContent {
     value: string
   }[]
   comparisonTitle: string
+  eyebrow: string
   guardrails: string[]
   guardrailsTitle: string
   lead: string
@@ -72,6 +75,7 @@ interface EconomicsContent {
 }
 
 interface FaqContent {
+  eyebrow: string
   items: { answer: string, question: string }[]
   title: string
 }
@@ -80,6 +84,7 @@ interface MatrixContent {
   bestForLabel: string
   diagramDescription: string
   diagramTitle: string
+  eyebrow: string
   footnote: string
   lead: string
   nodes: MatrixNode[]
@@ -88,29 +93,17 @@ interface MatrixContent {
 }
 
 interface UseCasesContent {
+  eyebrow: string
   items: ArchetypeItem[]
   lead: string
   title: string
 }
 
-const SectionIntro = ({
-  lead,
-  title,
-}: {
-  lead?: string
-  title: string
-}) => (
-  <div className="flex max-w-3xl flex-col gap-3">
-    <H2>{title}</H2>
-    {
-      lead && (
-        <PrimaryParagraph className="text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
+const USE_CASE_ICONS = [
+  FileSpreadsheet,
+  BookOpenCheck,
+  Workflow,
+] as const;
 
 const Page = (): JSX.Element => {
   const { t } = useTranslation("serviceAi");
@@ -149,6 +142,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={useCases.eyebrow}
             lead={useCases.lead}
             title={useCases.title}
           />
@@ -162,13 +156,13 @@ const Page = (): JSX.Element => {
                 <LedgerCard
                   className="h-full"
                   key={item.title}
-                  meta={
-                    String(index + 1)
-                      .padStart(2, "0")
-                  }
                 >
-                  <div className="flex h-full flex-col gap-2">
-                    <H3 className="text-h4">{item.title}</H3>
+                  <div className="flex h-full flex-col gap-3">
+                    <IndexedCardHeader
+                      icon={USE_CASE_ICONS[index] ?? FileSpreadsheet}
+                      index={index}
+                      title={item.title}
+                    />
                     <SecondaryParagraph>
                       {item.description}
                     </SecondaryParagraph>
@@ -183,6 +177,7 @@ const Page = (): JSX.Element => {
       <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={matrix.eyebrow}
             lead={matrix.lead}
             title={matrix.title}
           />
@@ -203,6 +198,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={economics.eyebrow}
             lead={economics.lead}
             title={economics.title}
           />
@@ -267,10 +263,10 @@ const Page = (): JSX.Element => {
 
       <Section
         density="compact"
-        divider
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={cases.eyebrow}
             lead={cases.lead}
             title={cases.title}
           />
@@ -281,59 +277,31 @@ const Page = (): JSX.Element => {
           >
             {
               cases.items.map(item => (
-                <LedgerCard
-                  className="h-full"
+                <CaseSummaryCard
+                  category={item.category}
+                  effect={item.effect}
+                  effectLabel={cases.effectLabel}
+                  href={caseLinks[item.title] ?? t("paths:projects")}
                   key={item.title}
-                  meta={item.category}
-                >
-                  <div className="flex h-full flex-col gap-4">
-                    <H3 className="text-h4">{item.title}</H3>
-                    <div className="flex flex-col gap-3">
-                      <div>
-                        <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                          {cases.problemLabel}
-                        </p>
-                        <p className="mt-1 text-sm leading-6 text-ink-secondary">
-                          {item.problem}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                          {cases.solutionLabel}
-                        </p>
-                        <p className="mt-1 text-sm leading-6 text-ink-secondary">
-                          {item.solution}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                          {cases.effectLabel}
-                        </p>
-                        <p className="mt-1 text-sm leading-6 text-ink-secondary">
-                          {item.effect}
-                        </p>
-                      </div>
-                    </div>
-                    <Link
-                      className="mt-auto w-fit"
-                      href={caseLinks[item.title] ?? t("paths:projects")}
-                      variant="cta-link"
-                    >
-                      {cases.linkLabel}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </LedgerCard>
+                  linkLabel={cases.linkLabel}
+                  problem={item.problem}
+                  problemLabel={cases.problemLabel}
+                  solution={item.solution}
+                  solutionLabel={cases.solutionLabel}
+                  title={item.title}
+                />
               ))
             }
           </div>
         </div>
       </Section>
 
-      <ServiceRelatedGuides content={relatedGuides} />
+      <ServiceRelatedGuides content={relatedGuides} surface="alt" />
 
       <ServiceFaqSection
+        eyebrow={faq.eyebrow}
         items={faq.items}
+        surface="default"
         title={faq.title}
       />
 
@@ -351,6 +319,7 @@ const Page = (): JSX.Element => {
           }))
         }
         eyebrow={closing.eyebrow}
+        surface="alt"
         title={closing.title}
       />
     </Content>

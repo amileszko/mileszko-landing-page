@@ -82,10 +82,12 @@ const Section = ({
   return (
     <div className={
       cn(
-        "relative flex flex-col overflow-x-clip",
+        `
+          relative flex flex-col overflow-x-clip
+          last:border-b-0
+        `,
         sectionSurfaceVariants({ surface }),
         sectionDensityVariants({ density }),
-        divider && "border-b border-border",
       )
     }
     >
@@ -100,6 +102,26 @@ const Section = ({
       >
         {children}
       </Component>
+      {
+        divider && (
+          <div
+            aria-hidden="true"
+            className={
+              cn(
+                `
+                  pointer-events-none absolute inset-x-0 bottom-0 mx-auto
+                  w-full px-4
+                  sm:px-6
+                  lg:px-8
+                `,
+                size === "prose" ? "max-w-3xl" : "max-w-6xl",
+              )
+            }
+          >
+            <div className="border-b border-border" />
+          </div>
+        )
+      }
     </div>
   );
 };

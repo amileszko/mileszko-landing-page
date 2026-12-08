@@ -3,10 +3,10 @@ import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
 import { MediumBlock, SmallBlock } from "./Block";
-import { Button } from "./Button/Button";
 import { BlogCard } from "./Card";
+import { FilterPill } from "./FilterPill";
 import { Grid } from "./Grid";
-import { H2 } from "./Header";
+import { H2, Kicker } from "./Header";
 
 interface GuideCardContent {
   article: {
@@ -20,6 +20,7 @@ interface GuideCardContent {
 
 interface GuidesProps {
   allLabel: string
+  articlesEyebrow?: string
   articlesTitle: string
   categories: string[]
   emptyLabel: string
@@ -28,6 +29,7 @@ interface GuidesProps {
 
 const Guides = ({
   allLabel,
+  articlesEyebrow,
   articlesTitle,
   categories,
   emptyLabel,
@@ -87,27 +89,24 @@ const Guides = ({
   return (
     <MediumBlock>
       <SmallBlock>
+        {articlesEyebrow && <Kicker>{articlesEyebrow}</Kicker>}
         <H2>{articlesTitle}</H2>
         <div className="flex flex-wrap gap-2">
-          <Button
+          <FilterPill
+            active={selectedCategories.length === 0}
             aria-pressed={selectedCategories.length === 0}
             onClick={
               () => {
                 setSelectedCategories([]);
               }
             }
-            size="sm"
-            variant={
-              selectedCategories.length === 0 ?
-                "cta-primary" :
-                "cta-secondary"
-            }
           >
             {allLabel}
-          </Button>
+          </FilterPill>
           {
             categories.map(category => (
-              <Button
+              <FilterPill
+                active={selectedCategories.includes(category)}
                 aria-pressed={selectedCategories.includes(category)}
                 key={category}
                 onClick={
@@ -115,15 +114,9 @@ const Guides = ({
                     toggleCategory(category);
                   }
                 }
-                size="sm"
-                variant={
-                  selectedCategories.includes(category) ?
-                    "cta-primary" :
-                    "cta-secondary"
-                }
               >
                 {category}
-              </Button>
+              </FilterPill>
             ))
           }
         </div>

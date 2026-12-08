@@ -1,46 +1,50 @@
 import { cn } from "@utils/classNameUtils";
 
+import { ActionLabel } from "../ActionLabel";
 import { LedgerCard } from "../Card";
-import { H2, H4 } from "../Header";
+import { H4, MonoLabel } from "../Header";
 import { Link } from "../Link";
 import { SecondaryParagraph } from "../Paragraph";
 import { Section } from "../Section";
+import { SectionIntro } from "../SectionIntro";
 
 interface ServiceGuideLink {
+  category: string
   description: string
   href: string
   linkLabel: string
+  readingTime: string
   title: string
 }
 
 interface ServiceRelatedGuidesStripProps {
   className?: string
+  eyebrow?: string
   items: ServiceGuideLink[]
   lead?: string
+  surface?: "alt" | "default"
   title: string
 }
 
 const ServiceRelatedGuidesStrip = ({
   className,
+  eyebrow,
   items,
   lead,
+  surface,
   title,
 }: ServiceRelatedGuidesStripProps) => (
   <Section
     className={cn("", className)}
     density="compact"
+    surface={surface}
   >
     <div className="flex w-full flex-col gap-6">
-      <div className="flex max-w-3xl flex-col gap-3">
-        <H2>{title}</H2>
-        {
-          lead && (
-            <SecondaryParagraph>
-              {lead}
-            </SecondaryParagraph>
-          )
-        }
-      </div>
+      <SectionIntro
+        eyebrow={eyebrow}
+        lead={lead}
+        title={title}
+      />
       <div className="
         grid gap-4
         md:grid-cols-3
@@ -50,6 +54,11 @@ const ServiceRelatedGuidesStrip = ({
           items.map(item => (
             <LedgerCard key={item.title}>
               <div className="flex h-full flex-col gap-3">
+                <MonoLabel>
+                  {item.category}
+                  {" // "}
+                  {item.readingTime}
+                </MonoLabel>
                 <H4>{item.title}</H4>
                 <SecondaryParagraph>{item.description}</SecondaryParagraph>
                 <Link
@@ -57,8 +66,7 @@ const ServiceRelatedGuidesStrip = ({
                   href={item.href}
                   variant="cta-link"
                 >
-                  {item.linkLabel}
-                  <span aria-hidden="true">→</span>
+                  <ActionLabel>{item.linkLabel}</ActionLabel>
                 </Link>
               </div>
             </LedgerCard>

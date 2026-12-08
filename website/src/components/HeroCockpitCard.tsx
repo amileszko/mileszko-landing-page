@@ -6,6 +6,7 @@ import {
   servicesById,
   servicesCatalog,
 } from "../constants/servicesCatalog";
+import { ActionArrow } from "./ActionArrow";
 import { AvatarImage } from "./AvatarImage";
 import { Link } from "./Link";
 import { VideoIntroModal } from "./VideoIntroModal";
@@ -196,7 +197,7 @@ const HeroCockpitCard = ({
           variant="cta-primary"
         >
           {copy.ctaLabel}
-          <span aria-hidden="true">→</span>
+          <ActionArrow />
         </Link>
       </div>
     </div>

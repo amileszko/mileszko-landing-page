@@ -1,11 +1,12 @@
 import {
+  ActionArrow,
   Content,
   H1,
   H2,
   H3,
+  Kicker,
   LedgerCard,
   MediumBlock,
-  MonoLabel,
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
@@ -16,7 +17,6 @@ import { usePageContext } from "vike-react/usePageContext";
 
 interface ErrorContent {
   code: string
-  eyebrow: string
   info: string
   title: string
 }
@@ -31,6 +31,7 @@ interface RecoveryContent {
 
 interface RecoveryItem {
   description: string
+  eyebrow: string
   target: "configurator" | "guides" | "home" | "offer"
   title: string
 }
@@ -69,14 +70,7 @@ const Page = (): JSX.Element => {
       <Section density="hero">
         <div className="flex w-full flex-col gap-10">
           <div className="flex max-w-3xl flex-col gap-4">
-            <MonoLabel>{content.eyebrow}</MonoLabel>
-            <p className="
-              font-mono text-xs font-semibold tracking-[0.08em] text-brand
-              uppercase
-            "
-            >
-              {content.code}
-            </p>
+            <Kicker>{content.code}</Kicker>
             <H1>{content.title}</H1>
             <PrimaryParagraph className="text-ink-secondary">
               {content.info}
@@ -85,7 +79,7 @@ const Page = (): JSX.Element => {
 
           <MediumBlock>
             <div className="flex max-w-3xl flex-col gap-2">
-              <MonoLabel>{recovery.eyebrow}</MonoLabel>
+              <Kicker>{recovery.eyebrow}</Kicker>
               <H2>{recovery.title}</H2>
               <SecondaryParagraph>{recovery.lead}</SecondaryParagraph>
             </div>
@@ -97,39 +91,41 @@ const Page = (): JSX.Element => {
             "
             >
               {
-                recovery.items.map((item, index) => (
+                recovery.items.map(item => (
                   <LedgerCard
                     asChild
                     className="h-full"
+                    interactive
                     key={item.target}
                   >
                     <a
                       className="
-                        group flex h-full flex-col gap-3
+                        group/btn group flex h-full flex-col
+                        gap-3
                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
                       "
                       href={recoveryHrefs[item.target]}
                     >
                       <span className="font-mono text-xs text-brand">
-                        {
-                          `${String(index + 1)
-                            .padStart(
-                              2,
-                              "0",
-                            )} //`
-                        }
+                        {item.eyebrow}
                       </span>
                       <H3 className="text-base">{item.title}</H3>
                       <SecondaryParagraph>
                         {item.description}
                       </SecondaryParagraph>
                       <span className="
-                        mt-auto font-mono text-xs font-semibold text-brand
-                        group-hover:underline
+                        mt-auto inline-flex items-center gap-2 font-mono
+                        text-xs font-semibold text-brand
                       "
                       >
-                        {recovery.linkLabel}
-                        <span aria-hidden="true"> →</span>
+                        <span className="
+                          underline-offset-4
+                          group-hover:underline
+                        "
+                        >
+                          {recovery.linkLabel}
+                        </span>
+                        <ActionArrow />
                       </span>
                     </a>
                   </LedgerCard>

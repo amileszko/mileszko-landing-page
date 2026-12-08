@@ -4,8 +4,9 @@
     "closeButtonTitle": "zamknij"
   },
   "switch": {
-    "checked": "Tak",
-    "unchecked": "Nie"
+    "checked": "Włączone",
+    "unchecked": "Wyłączone",
+    "required": "Zawsze aktywne"
   },
   "alert": {
     "closeButtonTitle": "zamknij"

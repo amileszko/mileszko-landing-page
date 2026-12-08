@@ -1,22 +1,18 @@
 import { cn } from "@utils/classNameUtils";
-import { type VariantProps } from "class-variance-authority";
-import { cva } from "class-variance-authority";
 
+import { ActionLabel } from "./ActionLabel";
 import { ArticleHeader } from "./ArticleHeader";
-import { Badge } from "./Badge/Badge";
 import { MediumBlock, SmallBlock } from "./Block";
-import { CtaGroup, type CtaLink } from "./CtaGroup";
-import { H4, MonoLabel } from "./Header";
+import { H4 } from "./Header";
 import { Link } from "./Link";
-import { UnorderedList } from "./List";
-import { PrimaryParagraph, SecondaryParagraph } from "./Paragraph";
+import { SecondaryParagraph } from "./Paragraph";
 import { Slot } from "./Slot";
-import { Strong } from "./Strong";
 
 interface LedgerCardProps extends React.ComponentProps<"div"> {
   asChild?: boolean
   footer?: React.ReactNode
   highlight?: boolean
+  interactive?: boolean
   meta?: string
 }
 
@@ -26,6 +22,7 @@ const LedgerCard = ({
   className,
   footer,
   highlight = false,
+  interactive = false,
   meta,
   ...props
 }: LedgerCardProps) => {
@@ -42,10 +39,12 @@ const LedgerCard = ({
             `,
             highlight ?
               "border-brand shadow-md" :
-              `
-                border-border
-                hover:border-border-strong
-              `,
+              (interactive ?
+                `
+                  border-border transition-[border-color,box-shadow] duration-150
+                  hover:border-brand/60 hover:shadow-xs
+                ` :
+                "border-border"),
             className,
           )
         }
@@ -69,10 +68,12 @@ const LedgerCard = ({
           `,
           highlight ?
             "border-brand shadow-md" :
-            `
-              border-border
-              hover:border-border-strong
-            `,
+            (interactive ?
+              `
+                border-border transition-[border-color,box-shadow] duration-150
+                hover:border-brand/60 hover:shadow-xs
+              ` :
+              "border-border"),
           hasChrome ?
             "p-0" :
             `
@@ -134,31 +135,6 @@ const LedgerCard = ({
 };
 
 const Card = LedgerCard;
-
-const DossierTab = ({
-  children,
-  className,
-  ...props
-}: React.ComponentProps<"div">) => {
-  return (
-    <div
-      className={
-        cn(
-          `
-            inline-flex items-center gap-2 rounded-t-sm bg-brand
-            px-3 py-1.5 font-mono text-xs font-semibold
-            tracking-[0.04em] text-surface uppercase
-          `,
-          className,
-        )
-      }
-      {...props}
-    >
-      {children}
-    </div>
-  );
-};
-
 interface CockpitPanelProps extends React.ComponentProps<"div"> {
   asChild?: boolean
   tab?: string
@@ -236,282 +212,6 @@ const CockpitPanel = ({
     </div>
   );
 };
-
-interface MetricCardProps extends React.ComponentProps<"div"> {
-  label: string
-  value: string
-}
-
-const MetricCard = ({
-  className,
-  label,
-  value,
-  ...props
-}: MetricCardProps) => {
-  return (
-    <LedgerCard
-      className={className}
-      {...props}
-    >
-      <div className="flex flex-col gap-2">
-        <span className="font-mono text-h3 font-semibold tracking-tight text-brand">
-          {value}
-        </span>
-        <MonoLabel>{label}</MonoLabel>
-      </div>
-    </LedgerCard>
-  );
-};
-
-interface NumbersCardProps extends React.ComponentProps<typeof Card> {
-  number: string
-  subtitle: string
-  title: string
-}
-
-const NumbersCard = ({
-  className,
-  number,
-  subtitle,
-  title,
-  ...props
-}: NumbersCardProps) => {
-  return (
-    <Card
-      className={className}
-      {...props}
-    >
-      <MediumBlock>
-        <span className="font-mono text-h3 font-semibold text-brand">
-          {number}
-        </span>
-        <SmallBlock>
-          <H4>{title}</H4>
-          <SecondaryParagraph>{subtitle}</SecondaryParagraph>
-        </SmallBlock>
-      </MediumBlock>
-    </Card>
-  );
-};
-
-interface ProjectCardProps extends React.ComponentProps<typeof Card> {
-  category: string
-  link: string
-  linkLabel: string
-  subtitle: string
-  title: string
-}
-
-const ProjectCard = ({
-  category,
-  className,
-  link,
-  linkLabel,
-  subtitle,
-  title,
-  ...props
-}: ProjectCardProps) => {
-  return (
-    <Card
-      className={className}
-      {...props}
-    >
-      <MediumBlock className="h-full justify-between gap-6">
-        <SmallBlock>
-          <MonoLabel>{category}</MonoLabel>
-          <H4>
-            <Strong>{title}</Strong>
-          </H4>
-          <SecondaryParagraph>{subtitle}</SecondaryParagraph>
-        </SmallBlock>
-        <Link href={link} variant="cta-link">
-          {linkLabel}
-        </Link>
-      </MediumBlock>
-    </Card>
-  );
-};
-
-interface PackageCardProps extends React.ComponentProps<typeof Card> {
-  description: string
-  link: string
-  linkLabel: string
-  price: string
-  tag: string
-  title: string
-}
-
-const PackageCard = ({
-  className,
-  description,
-  link,
-  linkLabel,
-  price,
-  tag,
-  title,
-  ...props
-}: PackageCardProps) => {
-  return (
-    <Card
-      className={className}
-      footer={price}
-      meta={tag}
-      {...props}
-    >
-      <MediumBlock className="h-full justify-between gap-6">
-        <SmallBlock>
-          <H4>{title}</H4>
-          <SecondaryParagraph>{description}</SecondaryParagraph>
-        </SmallBlock>
-        <Link href={link} variant="cta-link">
-          {linkLabel}
-        </Link>
-      </MediumBlock>
-    </Card>
-  );
-};
-
-interface ExtendedPackageCardProps extends React.ComponentProps<typeof Card> {
-  description: string
-  duration: string
-  forWhom: string
-  icon: React.ReactNode
-  includes: {
-    items: string[]
-    title: string
-  }
-  label: string
-  outcomes: {
-    items: string[]
-    title: string
-  }
-  price: string
-  title: string
-}
-
-const ExtendedPackageCard = ({
-  className,
-  description,
-  duration,
-  forWhom,
-  icon,
-  includes,
-  label,
-  outcomes,
-  price,
-  title,
-  ...props
-}: ExtendedPackageCardProps) => {
-  return (
-    <Card
-      className={className}
-      footer={price}
-      meta={label}
-      {...props}
-    >
-      <MediumBlock className="h-full gap-6">
-        <MediumBlock>
-          <SmallBlock className="flex-row items-center gap-3">
-            <div className={
-              `
-                flex size-10 shrink-0 items-center justify-center
-                rounded-sm border border-border bg-surface-muted
-              `
-            }
-            >
-              {icon}
-            </div>
-            <H4 className="flex flex-col">
-              <span className="font-semibold text-ink">{title}</span>
-              <span className="text-sm font-normal text-ink-secondary">{duration}</span>
-            </H4>
-          </SmallBlock>
-
-          <div className="flex flex-wrap gap-2">
-            <Badge className="text-xs">{forWhom}</Badge>
-          </div>
-
-          <SecondaryParagraph>{description}</SecondaryParagraph>
-        </MediumBlock>
-
-        <MediumBlock>
-          <SmallBlock>
-            <PrimaryParagraph className="text-sm font-semibold">
-              {includes.title}
-            </PrimaryParagraph>
-            <UnorderedList
-              items={includes.items}
-              list="checkmark"
-              variant="secondary"
-            />
-          </SmallBlock>
-
-          <SmallBlock>
-            <PrimaryParagraph className="text-sm font-semibold">
-              {outcomes.title}
-            </PrimaryParagraph>
-            <UnorderedList
-              items={outcomes.items}
-              list="arrow"
-              variant="secondary"
-            />
-          </SmallBlock>
-        </MediumBlock>
-      </MediumBlock>
-    </Card>
-  );
-};
-
-interface FeatureCardProps extends React.ComponentProps<typeof Card> {
-  description: string
-  icon: React.ReactNode
-  number: string
-  title: string
-}
-
-const FeatureCard = ({
-  className,
-  description,
-  icon,
-  number,
-  title,
-  ...props
-}: FeatureCardProps) => {
-  return (
-    <Card
-      className={cn("relative", className)}
-      {...props}
-    >
-      <Badge
-        className={
-          `
-            absolute top-4 right-4 size-6 justify-center
-            p-0 font-mono text-xs font-semibold
-          `
-        }
-      >
-        {number}
-      </Badge>
-
-      <SmallBlock>
-        <div className="flex items-center gap-3 pr-10">
-          <div className={
-            `
-              flex size-10 shrink-0 items-center justify-center
-              rounded-sm border border-border bg-surface-muted text-brand
-            `
-          }
-          >
-            {icon}
-          </div>
-          <H4 className="leading-tight break-words hyphens-auto">{title}</H4>
-        </div>
-        <SecondaryParagraph>{description}</SecondaryParagraph>
-      </SmallBlock>
-    </Card>
-  );
-};
-
 interface BlogCardProps extends React.ComponentProps<typeof Card> {
   category: string
   date: string
@@ -538,6 +238,7 @@ const BlogCard = ({
       className={cn("group", className)}
       {...props}
       asChild
+      interactive
     >
       <article>
         <MediumBlock>
@@ -551,154 +252,10 @@ const BlogCard = ({
             <SecondaryParagraph>{description}</SecondaryParagraph>
           </SmallBlock>
           <Link href={link} variant="cta-link">
-            {linkLabel}
+            <ActionLabel>{linkLabel}</ActionLabel>
           </Link>
         </MediumBlock>
       </article>
-    </Card>
-  );
-};
-
-interface StatusCardProps extends React.ComponentProps<typeof Card> {
-  description: string
-  icon: React.ReactNode
-  title: string
-}
-
-const StatusCard = ({
-  className,
-  description,
-  icon,
-  title,
-  ...props
-}: StatusCardProps) => {
-  return (
-    <Card
-      className={className}
-      {...props}
-    >
-      <div className="flex items-start gap-3">
-        <div className={
-          `
-            flex size-10 shrink-0 items-center justify-center
-            rounded-sm border border-border bg-surface-muted text-brand
-          `
-        }
-        >
-          {icon}
-        </div>
-        <SmallBlock>
-          <H4>{title}</H4>
-          {
-            description && (
-              <SecondaryParagraph>{description}</SecondaryParagraph>
-            )
-          }
-        </SmallBlock>
-      </div>
-    </Card>
-  );
-};
-
-const ctaCardVariants = cva(
-  undefined,
-  {
-    variants: {
-      variant: {
-        primary: `
-          border-brand-border bg-brand-soft
-          hover:border-brand
-        `,
-        secondary: `
-          border-border bg-surface-muted
-          hover:border-border-strong
-        `,
-      },
-    },
-  },
-);
-
-const ctaCardTitleVariants = cva(
-  undefined,
-  {
-    variants: {
-      variant: {
-        primary: "text-brand",
-        secondary: "text-ink",
-      },
-    },
-  },
-);
-
-const ctaCardIconVariants = cva(
-  `
-    flex size-10 shrink-0 items-center justify-center
-    rounded-sm border
-  `,
-  {
-    variants: {
-      variant: {
-        primary: "border-brand-border bg-surface text-brand",
-        secondary: "border-border bg-surface text-ink-muted",
-      },
-    },
-  },
-);
-
-interface CtaCardProps
-  extends React.ComponentProps<typeof Card>,
-  VariantProps<typeof ctaCardVariants> {
-  description: string
-  icon?: React.ReactNode
-  links: CtaLink[]
-  title: string
-}
-
-const CtaCard = ({
-  className,
-  description,
-  icon,
-  links,
-  title,
-  variant,
-  ...props
-}: CtaCardProps) => {
-  return (
-    <Card
-      className={
-        cn(
-          ctaCardVariants({ variant }),
-          className,
-        )
-      }
-      {...props}
-    >
-      <div className="flex items-start gap-3">
-        {
-          icon && (
-            <div className={
-              cn(ctaCardIconVariants({ variant }))
-            }
-            >
-              {icon}
-            </div>
-          )
-        }
-        <MediumBlock className="h-full justify-between gap-4">
-          <SmallBlock>
-            <H4 className={
-              cn(ctaCardTitleVariants({ variant }))
-            }
-            >
-              {title}
-            </H4>
-            <SecondaryParagraph>{description}</SecondaryParagraph>
-          </SmallBlock>
-          <SmallBlock>
-            <CtaGroup links={links} />
-          </SmallBlock>
-        </MediumBlock>
-      </div>
     </Card>
   );
 };
@@ -707,14 +264,5 @@ export {
   BlogCard,
   Card,
   CockpitPanel,
-  CtaCard,
-  DossierTab,
-  ExtendedPackageCard,
-  FeatureCard,
   LedgerCard,
-  MetricCard,
-  NumbersCard,
-  PackageCard,
-  ProjectCard,
-  StatusCard,
 };

@@ -34,6 +34,7 @@
     "ledgerCtaLabel": "Skonfiguruj wdrożenie AI"
   },
   "useCases": {
+    "eyebrow": "01 // ZASTOSOWANIA AI",
     "title": "Trzy zastosowania, które zwracają się najszybciej",
     "lead": "Zaczynam od procesu, który pochłania najwięcej ręcznej pracy, a nie od oderwanych eksperymentów z modelami.",
     "items": [
@@ -52,6 +53,7 @@
     ]
   },
   "matrix": {
+    "eyebrow": "02 // MACIERZ DECYZYJNA",
     "title": "Trzy poziomy poufności danych",
     "lead": "Poziom zabezpieczeń dobierasz do rodzaju dokumentów i wymogów prawnych, a nie rynkowej mody. Każdy wariant oznacza inne zasady przepływu danych oraz inny koszt wdrożenia i utrzymania.",
     "diagramTitle": "Droga danych w prywatnym wdrożeniu AI",
@@ -126,6 +128,7 @@
     "footnote": "Kwoty dla poziomów 2 i 3 stanowią orientacyjny dodatek do ceny wdrożenia, a nie pełny koszt usługi — ostateczna wycena zależy od liczby dokumentów, zapytań oraz wybranego modelu."
   },
   "economics": {
+    "eyebrow": "03 // KOSZTY I RODO",
     "title": "Koszty tokenów kontra oszczędność czasu",
     "lead": "Zamiast stałego abonamentu za każde stanowisko płacisz za rzeczywiste użycie modelu przez API. Bez limitów i monitoringu koszt zapytań potrafi jednak rosnąć szybciej niż oszczędności.",
     "comparisonTitle": "Co porównujesz",
@@ -153,6 +156,7 @@
     "note": "Podane kwoty miesięczne są orientacyjne i zależą od liczby zapytań, długości dokumentów oraz wybranego modelu."
   },
   "cases": {
+    "eyebrow": "04 // REALIZACJE I EFEKTY",
     "title": "Przykłady wdrożeń AI",
     "lead": "Dwa systemy zbudowane do codziennej pracy operacyjnej, nie na prezentację.",
     "items": [
@@ -177,6 +181,7 @@
     "effectLabel": "Efekt"
   },
   "faq": {
+    "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
     "title": "Najczęstsze pytania o wdrożenia AI",
     "items": [
       {
@@ -210,21 +215,21 @@
     "title": "Wybierz proces i sprawdź budżet wdrożenia AI",
     "actions": [
       {
-        "eyebrow": "01 / PILOTAŻ",
+        "eyebrow": "01 // PILOTAŻ",
         "title": "Zacznij od jednego procesu",
         "description": "Wybierz automatyzację dokumentów, wycen lub inny powtarzalny proces w firmie. Sprawdzisz orientacyjny budżet oraz czas potrzebny na uruchomienie pilotażu.",
         "ctaLabel": "Wybierz pilotaż →",
         "target": "pilot"
       },
       {
-        "eyebrow": "02 / BAZA WIEDZY",
+        "eyebrow": "02 // BAZA WIEDZY",
         "title": "Zbuduj prywatną bazę wiedzy RAG",
         "description": "Wskaż dokumenty, potrzebne integracje oraz wymagany poziom poufności. Zobaczysz orientacyjne widełki dla firmowego asystenta z cytatami źródeł.",
         "ctaLabel": "Skonfiguruj bazę wiedzy →",
         "target": "rag"
       },
       {
-        "eyebrow": "03 / ROZMOWA POD NDA",
+        "eyebrow": "03 // ROZMOWA POD NDA",
         "title": "Omów wdrożenie poufnie",
         "description": "Opisz proces oraz rodzaj dokumentów, z którymi pracuje zespół. Rozmowę i przekazanie próbek danych obejmuję umową o poufności (NDA).",
         "ctaLabel": "Omów wdrożenie pod NDA →",
@@ -233,6 +238,7 @@
     ]
   },
   "relatedGuides": {
+    "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
     "title": "Przewodniki o wdrożeniach AI i kontroli kosztów",
     "lead": "Praktyczne opracowania o doborze funkcji AI, kosztach utrzymania modeli i wymogach zgodności. Pomogą oddzielić realną wartość biznesową od nieopłacalnych eksperymentów.",
     "linkLabel": "Czytaj przewodnik",

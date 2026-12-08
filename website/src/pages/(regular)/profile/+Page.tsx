@@ -1,4 +1,5 @@
 import {
+  ActionLabel,
   Badge,
   CockpitPanel,
   Content,
@@ -6,6 +7,7 @@ import {
   H2,
   H3,
   H4,
+  Kicker,
   LedgerCard,
   Link,
   MediumBlock,
@@ -13,9 +15,11 @@ import {
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   SmallBlock,
   UnorderedList,
 } from "@components";
+import { Calendar, Download, Mail } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -146,7 +150,7 @@ const Page = (): JSX.Element => {
         "
         >
           <div className="flex min-w-0 flex-col gap-5">
-            <MonoLabel>{hero.eyebrow}</MonoLabel>
+            <Kicker>{hero.eyebrow}</Kicker>
             <H1>{hero.title}</H1>
             <PrimaryParagraph className="max-w-2xl text-ink-secondary">
               {hero.lead}
@@ -172,6 +176,11 @@ const Page = (): JSX.Element => {
                   size="lg"
                   variant="cta-primary"
                 >
+                  <Download
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                    strokeWidth={1.75}
+                  />
                   {hero.primaryCta.label}
                 </Link>
                 <p className="max-w-xs text-xs text-ink-muted">
@@ -191,7 +200,9 @@ const Page = (): JSX.Element => {
                   target="_blank"
                   variant="cta-secondary"
                 >
-                  {hero.secondaryCta.label}
+                  <ActionLabel addArrow direction="external">
+                    {hero.secondaryCta.label}
+                  </ActionLabel>
                 </Link>
                 <p className="max-w-xs text-xs text-ink-muted">
                   {hero.secondaryCta.description}
@@ -204,8 +215,7 @@ const Page = (): JSX.Element => {
               href={`mailto:${t("paths:email")}`}
               variant="cta-link"
             >
-              {hero.emailCta.label}
-              <span aria-hidden="true"> →</span>
+              <ActionLabel>{hero.emailCta.label}</ActionLabel>
             </Link>
           </div>
 
@@ -220,13 +230,16 @@ const Page = (): JSX.Element => {
 
             <dl className="
               mt-5 flex w-full flex-col divide-y
-              divide-border border-y border-border
+              divide-border border-t border-border
             "
             >
               {
                 summary.facts.map(fact => (
                   <div
-                    className="flex flex-col gap-0.5 py-2.5"
+                    className="
+                      flex flex-col gap-0.5 py-2.5
+                      last:pb-0
+                    "
                     key={fact.label}
                   >
                     <dt className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
@@ -250,11 +263,11 @@ const Page = (): JSX.Element => {
         surface="alt"
       >
         <div className="flex w-full flex-col gap-6">
-          <div className="flex max-w-3xl flex-col gap-2">
-            <MonoLabel>{experience.eyebrow}</MonoLabel>
-            <H2>{experience.title}</H2>
-            <SecondaryParagraph>{experience.lead}</SecondaryParagraph>
-          </div>
+          <SectionIntro
+            eyebrow={experience.eyebrow}
+            lead={experience.lead}
+            title={experience.title}
+          />
 
           <div className="flex w-full flex-col gap-4">
             {
@@ -289,7 +302,7 @@ const Page = (): JSX.Element => {
                         item.tech.map(tech => (
                           <Badge
                             key={tech}
-                            tone="neutral"
+                            tone="muted"
                           >
                             {tech}
                           </Badge>
@@ -307,7 +320,6 @@ const Page = (): JSX.Element => {
       <Section
         className="scroll-mt-24"
         density="compact"
-        divider
         id="kwalifikacje"
       >
         <div className="
@@ -316,10 +328,10 @@ const Page = (): JSX.Element => {
         "
         >
           <div className="flex flex-col gap-4">
-            <div className="flex max-w-xl flex-col gap-2">
-              <MonoLabel>{credentials.eyebrow}</MonoLabel>
-              <H2>{credentials.title}</H2>
-            </div>
+            <SectionIntro
+              eyebrow={credentials.eyebrow}
+              title={credentials.title}
+            />
 
             <LedgerCard meta={credentials.education.label}>
               <SmallBlock>
@@ -378,7 +390,7 @@ const Page = (): JSX.Element => {
         </div>
       </Section>
 
-      <Section density="compact">
+      <Section density="compact" surface="alt">
         <CockpitPanel tab={closing.eyebrow}>
           <MediumBlock>
             <H2 className="max-w-3xl text-cockpit-ink">{closing.title}</H2>
@@ -396,6 +408,9 @@ const Page = (): JSX.Element => {
               closing.actions.map((action) => {
                 const isCalendar = action.target === "calendar";
                 const isCv = action.target === "cv";
+                const ActionIcon = isCalendar ?
+                  Calendar :
+                  (isCv ? Download : Mail);
 
                 return (
                   <Link
@@ -414,7 +429,24 @@ const Page = (): JSX.Element => {
                     target={isCalendar ? "_blank" : undefined}
                     variant={isCv ? "cta-primary" : "cta-cockpit-secondary"}
                   >
-                    {action.label}
+                    {
+                      isCalendar ?
+                        (
+                          <ActionLabel addArrow direction="external">
+                            {action.label}
+                          </ActionLabel>
+                        ) :
+                        (
+                          <>
+                            <ActionIcon
+                              aria-hidden="true"
+                              className="size-4 shrink-0"
+                              strokeWidth={1.75}
+                            />
+                            {action.label}
+                          </>
+                        )
+                    }
                   </Link>
                 );
               })

@@ -108,6 +108,7 @@ describe(
             verifiedLabel="Zweryfikowana opinia na LinkedIn"
           />,
         );
+        const plainText = html.replaceAll(/<[^>]+>/gu, "");
 
         expect(html)
           .toContain("Zweryfikowane opinie");
@@ -117,7 +118,7 @@ describe(
           .toContain("Anna Kowalska");
         expect(html)
           .toContain("Founder, Retrivis");
-        expect(html)
+        expect(plainText)
           .toContain("Zweryfikowana opinia na LinkedIn");
       },
     );

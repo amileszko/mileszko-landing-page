@@ -100,5 +100,32 @@ describe(
         }
       },
     );
+    it(
+      "links every service related guide to an existing guide path",
+      () => {
+        const paths = JSON.parse(fs.readFileSync(
+          new URL("pl/paths.json", import.meta.url),
+          "utf8",
+        )) as { guideArticles: Record<string, string> };
+        const i18nDirectory = new URL("pl/", import.meta.url);
+        const serviceFiles = fs.readdirSync(i18nDirectory)
+          .filter(fileName => /^service.*\.json$/u.test(fileName));
+
+        expect(serviceFiles.length)
+          .toBeGreaterThan(0);
+
+        for (const fileName of serviceFiles) {
+          const service = JSON.parse(fs.readFileSync(
+            new URL(fileName, i18nDirectory),
+            "utf8",
+          )) as { relatedGuides?: { items: { articleId: string }[] } };
+
+          for (const item of service.relatedGuides?.items ?? []) {
+            expect(paths.guideArticles[item.articleId], `${fileName}: ${item.articleId}`)
+              .toBeTruthy();
+          }
+        }
+      },
+    );
   },
 );

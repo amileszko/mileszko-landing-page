@@ -87,7 +87,7 @@ test(
       .toBeLessThan(headingBox?.y ?? Infinity);
     await expect(page.getByText("Czas czytania: 12 min"))
       .toBeVisible();
-    await expect(page.getByText("← Wróć do wszystkich przewodników")
+    await expect(page.getByText(/Wróć do wszystkich przewodników/)
       .filter({ visible: true })
       .first())
       .toBeVisible();

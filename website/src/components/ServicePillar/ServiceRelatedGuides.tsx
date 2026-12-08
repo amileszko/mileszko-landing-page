@@ -6,6 +6,7 @@ import {
 } from "./ServiceRelatedGuidesStrip";
 
 interface ServiceRelatedGuidesContent {
+  eyebrow?: string
   items: {
     articleId: string
   }[]
@@ -16,18 +17,26 @@ interface ServiceRelatedGuidesContent {
 
 interface ServiceRelatedGuidesProps {
   content: ServiceRelatedGuidesContent
+  surface?: "alt" | "default"
 }
 
 const ServiceRelatedGuides = ({
   content,
+  surface,
 }: ServiceRelatedGuidesProps) => {
   const { t } = useTranslation();
   const items: ServiceGuideLink[] = content.items.map(item => ({
+    category: t(
+      `guideArticles:guideArticles.${item.articleId}.article.category`,
+    ),
     description: t(
       `guideArticles:guideArticles.${item.articleId}.article.description`,
     ),
     href: t(`paths:guideArticles.${item.articleId}`),
     linkLabel: content.linkLabel,
+    readingTime: t(
+      `guideArticles:guideArticles.${item.articleId}.article.readingTime`,
+    ),
     title: t(
       `guideArticles:guideArticles.${item.articleId}.article.title`,
     ),
@@ -35,8 +44,10 @@ const ServiceRelatedGuides = ({
 
   return (
     <ServiceRelatedGuidesStrip
+      eyebrow={content.eyebrow}
       items={items}
       lead={content.lead}
+      surface={surface}
       title={content.title}
     />
   );

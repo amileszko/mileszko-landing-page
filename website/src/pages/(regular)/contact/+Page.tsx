@@ -1,14 +1,13 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+  ActionArrow,
   CockpitPanel,
   ContactForm,
   Content,
+  FaqAccordion,
   H1,
   H2,
   H3,
+  Kicker,
   LedgerCard,
   Link,
   MediumBlock,
@@ -16,10 +15,11 @@ import {
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   SmallBlock,
   TextLink,
 } from "@components";
-import { Briefcase, ChevronDown, GitBranch, Mail } from "lucide-react";
+import { Briefcase, GitBranch, Mail } from "lucide-react";
 import { type JSX } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -131,10 +131,10 @@ const Page = (): JSX.Element => {
 
   return (
     <Content>
-      <Section density="hero" divider>
+      <Section density="hero">
         <div className="flex w-full flex-col gap-6">
           <div className="flex max-w-3xl flex-col gap-4">
-            <MonoLabel>{hero.eyebrow}</MonoLabel>
+            <Kicker>{hero.eyebrow}</Kicker>
             <H1>{hero.title}</H1>
             <PrimaryParagraph className="text-ink-secondary">
               {hero.lead}
@@ -164,7 +164,7 @@ const Page = (): JSX.Element => {
               variant="cta-secondary"
             >
               {hero.triage.ctaLabel}
-              <span aria-hidden="true">→</span>
+              <ActionArrow />
             </Link>
           </div>
         </div>
@@ -174,6 +174,7 @@ const Page = (): JSX.Element => {
         className="scroll-mt-24"
         density="compact"
         id="formularz"
+        surface="alt"
       >
         <div className="
           grid w-full gap-6
@@ -245,7 +246,7 @@ const Page = (): JSX.Element => {
                 variant="cta-primary"
               >
                 {booking.link.title}
-                <span aria-hidden="true">↗</span>
+                <ActionArrow direction="external" />
               </Link>
 
               <p className="mt-3 text-xs leading-relaxed text-cockpit-muted">
@@ -254,11 +255,8 @@ const Page = (): JSX.Element => {
                     {
                       privacyPolicyLink: (
                         <TextLink
-                          className="
-                            text-brand-bright decoration-brand-bright/40
-                            hover:text-brand-bright hover:decoration-brand-bright
-                          "
                           href={t("paths:privacyPolicy")}
+                          tone="cockpit"
                         />
                       ),
                     }
@@ -286,8 +284,8 @@ const Page = (): JSX.Element => {
                       return (
                         <a
                           className="
-                            group flex items-center justify-between gap-4
-                            py-3 outline-none
+                            group/btn group flex items-center justify-between
+                            gap-4 py-3 outline-none
                             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
                           "
                           href={getChannelHref(channel.id)}
@@ -306,14 +304,18 @@ const Page = (): JSX.Element => {
                             </span>
                           </span>
                           <span className="
+                            flex min-w-0 items-center justify-end gap-1.5
                             text-right font-mono text-xs text-ink-muted transition-colors
                             group-hover:text-brand
                           "
                           >
-                            {channel.value}
-                            <span aria-hidden="true">
-                              {isExternal ? " ↗" : " →"}
+                            <span className="min-w-0 break-words">
+                              {channel.value}
                             </span>
+                            <ActionArrow
+                              className="shrink-0"
+                              direction={isExternal ? "external" : "forward"}
+                            />
                           </span>
                         </a>
                       );
@@ -346,46 +348,16 @@ const Page = (): JSX.Element => {
       <Section
         density="compact"
         id="faq"
-        surface="alt"
       >
         <div className="flex w-full flex-col gap-6">
-          <div className="flex max-w-3xl flex-col gap-2">
-            <MonoLabel>{faq.eyebrow}</MonoLabel>
-            <H2>{faq.title}</H2>
-          </div>
-          <Accordion>
-            {
-              faq.items.map((item, index) => (
-                <AccordionItem
-                  className="border-b border-border"
-                  key={item.question}
-                  value={`contact-faq-${index}`}
-                >
-                  <AccordionTrigger className="
-                    group flex w-full items-center justify-between
-                    gap-4 py-4 text-left font-heading text-h4
-                    font-semibold text-ink transition-colors
-                    hover:text-brand
-                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-                  "
-                  >
-                    <span>{item.question}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="
-                        size-4 shrink-0 text-ink-muted transition-transform
-                        group-data-[state=open]:rotate-180
-                      "
-                      strokeWidth={2}
-                    />
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-6 text-ink-secondary">
-                    {item.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))
-            }
-          </Accordion>
+          <SectionIntro
+            eyebrow={faq.eyebrow}
+            title={faq.title}
+          />
+          <FaqAccordion
+            idPrefix="contact-faq"
+            items={faq.items}
+          />
         </div>
       </Section>
     </Content>

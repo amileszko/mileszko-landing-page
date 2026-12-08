@@ -55,6 +55,7 @@
       }
     },
     "pillars": {
+      "eyebrow": "01 // ZAKRES USŁUG",
       "title": "Z czym mogę Ci pomóc? Wybierz swój scenariusz",
       "lead": "Oferuję pięć modeli współpracy — wybierz ten, dzięki któremu najszybciej odzyskasz kontrolę nad projektem, kosztami lub decyzjami technologicznymi.",
       "tabs": [
@@ -83,6 +84,7 @@
       "configureLabel": "Wyceń w konfiguratorze"
     },
     "cases": {
+      "eyebrow": "02 // WDROŻENIA PRODUKCYJNE",
       "title": "Systemy, które zaprojektowałem i wdrożyłem produkcyjnie",
       "lead": "Prawdziwe wdrożenia pod moim nazwiskiem — architektura, kod i mierzalny efekt biznesowy.",
       "items": [
@@ -133,6 +135,7 @@
       "effectLabel": "Efekt"
     },
     "direct": {
+      "eyebrow": "03 // BEZPOŚREDNIA WSPÓŁPRACA",
       "title": "Dlaczego właściciele firm i CTO wybierają współpracę 1:1 ze mną zamiast software house'u?",
       "lead": "Za projekt odpowiadam osobiście — pracuję w jasnym rytmie, a kontrolę nad kodem masz od pierwszego dnia.",
       "guarantees": [
@@ -161,7 +164,7 @@
         "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
         "items": [],
         "badges": [
-          "AWS Certified Solutions Architect – Associate (2025)",
+          "8+ LAT DOŚWIADCZENIA W SYSTEMACH PRODUKCYJNYCH",
           "Mgr inż. informatyki (Politechnika Poznańska)",
           "Współpraca B2B, umowy NDA i faktury VAT"
         ],
@@ -170,6 +173,7 @@
       "videoLinkLabel": "Poznaj moje doświadczenie"
     },
     "guides": {
+      "eyebrow": "04 // PRZEWODNIKI DECYZYJNE",
       "title": "Przewodniki decyzyjne i kosztowe dla zlecających projekty IT",
       "lead": "Konkretne wyliczenia budżetów oraz omówienie ryzyk RODO i architektury — napisane językiem biznesu, by ułatwić decyzję, zanim wydasz złotówkę.",
       "items": [
@@ -190,6 +194,7 @@
       "allLabel": "Wszystkie przewodniki i kalkulacje"
     },
     "faq": {
+      "eyebrow": "05 // PYTANIA I ODPOWIEDZI",
       "title": "Najczęstsze pytania przed rozpoczęciem współpracy",
       "items": [
         {
@@ -222,28 +227,28 @@
       "title": "Sprawdź orientacyjny budżet w 60 sekund albo porozmawiajmy o Twoim systemie",
       "actions": [
         {
-          "eyebrow": "01 / SAMODZIELNIE ONLINE",
+          "eyebrow": "01 // SAMODZIELNIE ONLINE",
           "title": "Skonfiguruj usługę i odbierz specyfikację na e-mail bez dzwonienia",
           "description": "Wybierz opcje, sprawdź widełki cenowe i czas realizacji, a kopię specyfikacji wyślij na swój adres e-mail.",
           "ctaLabel": "Otwórz konfigurator wyceny →",
           "target": "configurator"
         },
         {
-          "eyebrow": "02 / ODPOWIEDŹ W 24H",
+          "eyebrow": "02 // ODPOWIEDŹ W 24H",
           "title": "Opisz problem w 3 zdaniach lub podeślij link do repozytorium",
           "description": "Możesz wysłać krótki opis sprawy, link lub materiały — również po podpisaniu NDA. Odpowiadam w ciągu 24 godzin.",
           "ctaLabel": "Wyślij krótki opis →",
           "target": "contact"
         },
         {
-          "eyebrow": "03 / ROZMOWA 1:1 (20 MIN)",
+          "eyebrow": "03 // ROZMOWA 1:1 (20 MIN)",
           "title": "Bezpłatna rozmowa wstępna o wykonalności projektu i najszybszej drodze wdrożenia",
           "description": "W 20 minut ocenimy zakres, ryzyka i kolejny krok. Bez prezentacji sprzedażowej.",
           "ctaLabel": "Wybierz termin w kalendarzu ↗",
           "target": "calendar"
         }
       ],
-      "eyebrow": "07 // NASTĘPNY KROK"
+      "eyebrow": "NASTĘPNY KROK"
     }
   }
 }

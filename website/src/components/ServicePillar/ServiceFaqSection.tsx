@@ -1,13 +1,6 @@
-import { ChevronDown } from "lucide-react";
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "../Accordion";
-import { H2 } from "../Header";
+import { FaqAccordion } from "../Accordion";
 import { Section } from "../Section";
+import { SectionIntro } from "../SectionIntro";
 
 interface ServiceFaqItem {
   answer: string
@@ -15,6 +8,8 @@ interface ServiceFaqItem {
 }
 
 interface ServiceFaqSectionProps {
+  divider?: boolean
+  eyebrow?: string
   id?: string
   items: ServiceFaqItem[]
   surface?: "alt" | "default"
@@ -22,6 +17,8 @@ interface ServiceFaqSectionProps {
 }
 
 const ServiceFaqSection = ({
+  divider = false,
+  eyebrow,
   id = "faq",
   items,
   surface = "alt",
@@ -29,44 +26,16 @@ const ServiceFaqSection = ({
 }: ServiceFaqSectionProps) => (
   <Section
     density="compact"
+    divider={divider}
     id={id}
     surface={surface}
   >
     <div className="flex w-full flex-col gap-6">
-      <H2>{title}</H2>
-      <Accordion>
-        {
-          items.map((item, index) => (
-            <AccordionItem
-              className="border-b border-border"
-              key={item.question}
-              value={`service-faq-${index}`}
-            >
-              <AccordionTrigger className="
-                group flex w-full items-center justify-between
-                gap-4 py-4 text-left font-heading text-h4
-                font-semibold text-ink transition-colors
-                hover:text-brand
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-              "
-              >
-                <span>{item.question}</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className="
-                    size-4 shrink-0 text-ink-muted transition-transform
-                    group-data-[state=open]:rotate-180
-                  "
-                  strokeWidth={2}
-                />
-              </AccordionTrigger>
-              <AccordionContent className="pb-4 text-sm leading-6 text-ink-secondary">
-                {item.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))
-        }
-      </Accordion>
+      <SectionIntro eyebrow={eyebrow} title={title} />
+      <FaqAccordion
+        idPrefix={`${id}-faq`}
+        items={items}
+      />
     </div>
   </Section>
 );

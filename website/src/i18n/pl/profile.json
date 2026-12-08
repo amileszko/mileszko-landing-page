@@ -3,7 +3,7 @@
   "description": "Nieindeksowany profil techniczny Amadeusza Mileszko: 9 lat doświadczenia (2017–2026) w architekturze full-stack, chmurze AWS i produkcyjnych wdrożeniach AI/RAG.",
   "sections": {
     "hero": {
-      "eyebrow": "PROFIL TECHNICZNY // B2B",
+      "eyebrow": "PROFIL TECHNICZNY // WSPÓŁPRACA B2B",
       "title": "Amadeusz Mileszko — architekt oprogramowania, Senior Full-Stack i specjalista AI/AWS",
       "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową AWS oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie — zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
       "unlistedNote": "Strona nieindeksowana w wyszukiwarkach — przygotowana bezpośrednio dla rekruterów ról Principal/Staff oraz liderów technicznych B2B.",
@@ -20,7 +20,7 @@
       }
     },
     "summary": {
-      "eyebrow": "PODSUMOWANIE",
+      "eyebrow": "PODSUMOWANIE PROFILU",
       "title": "Najważniejsze informacje w skrócie",
       "lead": "Pracuję na styku architektury systemów, rozwoju aplikacji webowych, chmury AWS oraz produkcyjnych wdrożeń AI. Działam samodzielnie i zespołowo, przejmując odpowiedzialność za decyzje projektowe oraz jakość kodu.",
       "facts": [
@@ -37,8 +37,8 @@
           "value": "Mgr inż. i inż. informatyki, Politechnika Poznańska (2014–2019)"
         },
         {
-          "label": "Certyfikat",
-          "value": "AWS Certified Solutions Architect – Associate (09.2025 – 09.2028)"
+          "label": "PRAKTYKA PRODUKCYJNA",
+          "value": "12+ wdrożeń: architektura multi-tenant na AWS Serverless/ECS zgodna z RODO."
         },
         {
           "label": "Lokalizacja",
@@ -51,7 +51,7 @@
       ]
     },
     "experience": {
-      "eyebrow": "DOŚWIADCZENIE",
+      "eyebrow": "01 // DOŚWIADCZENIE ZAWODOWE",
       "title": "Przebieg kariery i zrealizowane systemy",
       "lead": "Poniżej zestawiam pięć głównych ról z lat 2017–2026 — od systemów enterprise i modernizacji w dużej skali po własne produkty SaaS i niezależną praktykę architektoniczną.",
       "items": [
@@ -154,7 +154,7 @@
       ]
     },
     "credentials": {
-      "eyebrow": "KWALIFIKACJE",
+      "eyebrow": "02 // KWALIFIKACJE I CERTYFIKATY",
       "title": "Wykształcenie, certyfikaty i wyróżnienia",
       "education": {
         "label": "Wykształcenie",
@@ -201,7 +201,7 @@
       "credentialIdLabel": "ID certyfikatu"
     },
     "closing": {
-      "eyebrow": "KONTAKT",
+      "eyebrow": "NASTĘPNY KROK",
       "title": "Porozmawiajmy o roli lub projekcie",
       "lead": "Jeśli szukasz inżyniera na stanowisko Principal/Staff albo niezależnego architekta do projektu B2B, pobierz moje CV, wybierz termin krótkiej rozmowy lub napisz bezpośrednio.",
       "actions": [

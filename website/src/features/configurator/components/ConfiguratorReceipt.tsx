@@ -1,4 +1,5 @@
 import {
+  ActionLabel,
   Button,
   ButtonLoadingIndicator,
   CockpitPanel,
@@ -505,7 +506,7 @@ const ConfiguratorReceipt = ({
           type="submit"
           variant="cta-primary"
         >
-          {t("configurator:receipt.submit")}
+          <ActionLabel>{t("configurator:receipt.submit")}</ActionLabel>
           <ButtonLoadingIndicator />
         </Button>
 
@@ -547,8 +548,8 @@ const ConfiguratorReceipt = ({
               {
                 privacyPolicyLink: (
                   <TextLink
-                    className="text-brand-bright"
                     href={t("paths:privacyPolicy")}
+                    tone="cockpit"
                   />
                 ),
               }

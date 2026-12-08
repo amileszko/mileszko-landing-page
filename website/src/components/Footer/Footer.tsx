@@ -1,4 +1,5 @@
 import { cn } from "@utils/classNameUtils";
+import { SlidersHorizontal } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -7,6 +8,7 @@ import {
   getServicePublicPath,
   servicesCatalog,
 } from "../../constants/servicesCatalog";
+import { ActionArrow } from "../ActionArrow";
 import { Button } from "../Button/Button";
 import { useCookiesPreferences } from "../Cookies";
 import { MonoLabel } from "../Header";
@@ -167,13 +169,12 @@ const Footer = (): JSX.Element => {
                             target={link.external ? "_blank" : undefined}
                             variant="footer-link"
                           >
-                            <span className="
-                              underline-offset-4
-                              group-hover:underline
-                            "
-                            >
-                              {link.name}
-                            </span>
+                            {link.name}
+                            {
+                              link.external && (
+                                <ActionArrow direction="external" />
+                              )
+                            }
                           </Link>
                         ))
                       }
@@ -184,7 +185,7 @@ const Footer = (): JSX.Element => {
             </nav>
           </div>
 
-          <Separator className="bg-brand/20" />
+          <Separator className="bg-cockpit-border" />
 
           <div className={
             `
@@ -209,26 +210,14 @@ const Footer = (): JSX.Element => {
                 href={t("paths:privacyPolicy")}
                 variant="footer-link-secondary"
               >
-                <span className="
-                  underline-offset-4
-                  group-hover:underline
-                "
-                >
-                  {t("footer:privacyPolicy")}
-                </span>
+                {t("footer:privacyPolicy")}
               </Link>
               <Link
                 className="group"
                 href={t("paths:cookiesPolicy")}
                 variant="footer-link-secondary"
               >
-                <span className="
-                  underline-offset-4
-                  group-hover:underline
-                "
-                >
-                  {t("footer:cookiesPolicy")}
-                </span>
+                {t("footer:cookiesPolicy")}
               </Link>
               <Button
                 aria-label={t("cookies:buttonLabel")}
@@ -236,13 +225,12 @@ const Footer = (): JSX.Element => {
                 onClick={openCookiesDialog}
                 variant="footer-link-secondary"
               >
-                <span className="
-                  underline-offset-4
-                  group-hover:underline
-                "
-                >
-                  {t("cookies:footerLink")}
-                </span>
+                <SlidersHorizontal
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0"
+                  strokeWidth={1.75}
+                />
+                {t("cookies:footerLink")}
               </Button>
             </div>
           </div>

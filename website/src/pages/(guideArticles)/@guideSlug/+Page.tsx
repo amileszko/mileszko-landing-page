@@ -1,25 +1,23 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+  ActionArrow,
+  ActionLabel,
   Content,
   extractGuideHeadings,
+  FaqAccordion,
   GuideAuthorCard,
   H1,
   H2,
   H3,
+  Kicker,
   LedgerCard,
   Link,
   MarkdownArticle,
-  MonoLabel,
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
   SmallBlock,
   UnorderedList,
 } from "@components";
-import { ChevronDown } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { useData } from "vike-react/useData";
@@ -29,7 +27,7 @@ import { type Data } from "./+data";
 
 interface AuthorContent {
   avatarAlt: string
-  certification: string
+  bio: string
   education: string
   githubLabel: string
   linkedinLabel: string
@@ -128,13 +126,13 @@ const Page = (): JSX.Element => {
             href={article.cta.href}
             variant="cta-primary"
           >
-            {labels.ctaLabel}
+            <ActionLabel>{labels.ctaLabel}</ActionLabel>
           </Link>
           <Link
             href={t("paths:contact")}
             variant="cta-link"
           >
-            {labels.ctaSecondaryLabel}
+            <ActionLabel>{labels.ctaSecondaryLabel}</ActionLabel>
           </Link>
         </div>
       </SmallBlock>
@@ -194,7 +192,7 @@ const Page = (): JSX.Element => {
                 <a
                   className="
                     text-sm text-ink-secondary
-                    hover:text-brand hover:underline
+                    hover:text-brand
                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
                   "
                   href={`#${heading.id}`}
@@ -213,8 +211,16 @@ const Page = (): JSX.Element => {
       href={t("paths:guides")}
       variant="cta-link"
     >
-      <span aria-hidden="true">← </span>
-      {labels.backLabel}
+      <span className="inline-flex items-center gap-1.5">
+        <ActionArrow direction="back" />
+        <span className="
+          decoration-brand-hover decoration-1 underline-offset-4
+          group-hover/btn:underline
+        "
+        >
+          {labels.backLabel}
+        </span>
+      </span>
     </Link>
   );
 
@@ -222,13 +228,13 @@ const Page = (): JSX.Element => {
     <Content>
       <Section density="hero" divider>
         <div className="flex max-w-4xl flex-col gap-3">
-          <MonoLabel>
+          <Kicker>
             {article.category}
             {" // "}
             {labels.updatedLabel}
             {" "}
             {formatDate(article.date)}
-          </MonoLabel>
+          </Kicker>
           <H1>{article.title}</H1>
           <PrimaryParagraph className="text-ink-secondary">
             {article.lead}
@@ -285,39 +291,10 @@ const Page = (): JSX.Element => {
               id="faq"
             >
               <H2>{labels.faqTitle}</H2>
-              <Accordion>
-                {
-                  article.faq.map((item, index) => (
-                    <AccordionItem
-                      className="border-b border-border"
-                      key={item.question}
-                      value={`guide-faq-${index}`}
-                    >
-                      <AccordionTrigger className="
-                        group flex w-full items-center justify-between
-                        gap-4 py-4 text-left font-heading text-h4
-                        font-semibold text-ink transition-colors
-                        hover:text-brand
-                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-                      "
-                      >
-                        <span>{item.question}</span>
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="
-                            size-4 shrink-0 text-ink-muted transition-transform
-                            group-data-[state=open]:rotate-180
-                          "
-                          strokeWidth={2}
-                        />
-                      </AccordionTrigger>
-                      <AccordionContent className="pb-4 text-sm leading-6 text-ink-secondary">
-                        {item.answer}
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))
-                }
-              </Accordion>
+              <FaqAccordion
+                idPrefix="guide-faq"
+                items={article.faq}
+              />
             </div>
 
             <div className="lg:hidden">
@@ -342,7 +319,7 @@ const Page = (): JSX.Element => {
                   size="sm"
                   variant="cta-primary"
                 >
-                  {labels.ctaLabel}
+                  <ActionLabel>{labels.ctaLabel}</ActionLabel>
                 </Link>
               </SmallBlock>
             </LedgerCard>

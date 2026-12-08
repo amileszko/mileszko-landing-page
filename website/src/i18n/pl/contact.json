@@ -3,7 +3,7 @@
   "description": "Opisz projekt, udostępnij repozytorium po podpisaniu NDA lub umów krótką rozmowę online. W ciągu 24 godzin odpowiem z konkretną oceną i planem działania.",
   "sections": {
     "hero": {
-      "eyebrow": "Kontakt // odpowiedź w 24 h",
+      "eyebrow": "KONTAKT // ODPOWIEDŹ W CIĄGU 24 H",
       "title": "Skonsultuj swój system — odpowiem z planem działania w 24 h",
       "lead": "Masz specyfikację, repozytorium do przeglądu, zapytanie ofertowe albo chcesz najpierw podpisać NDA? Wyślij zgłoszenie lub zarezerwuj krótką rozmowę. Każde zapytanie analizuję osobiście w dni robocze.",
       "triage": {
@@ -13,7 +13,7 @@
       }
     },
     "brief": {
-      "eyebrow": "Formularz // opis projektu",
+      "eyebrow": "01 // FORMULARZ KONTAKTOWY",
       "title": "Opisz projekt, problem lub cel",
       "description": "Jedno zgłoszenie wystarczy, żebym ocenił temat. Im konkretniej opiszesz cel, ograniczenia i obecny stan systemu, tym dokładniej odpowiem już w pierwszej wiadomości.",
       "fields": {
@@ -81,7 +81,7 @@
       "privacyNotice": "Administratorem Twoich danych osobowych jest <strong>Amadeusz Mileszko</strong> (Poznań, NIP: 2810095737). Dane z formularza i załączników przetwarzam w celu analizy zgłoszenia, udzielenia odpowiedzi, przygotowania wyceny lub zawarcia umowy NDA albo umowy współpracy (art. 6 ust. 1 lit. b lub lit. f RODO). Kopia techniczna zgłoszenia w chmurze AWS jest usuwana po 365 dniach. Szczegóły dotyczące odbiorców danych, przekazywania danych poza EOG oraz przysługujących Ci praw znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>."
     },
     "booking": {
-      "eyebrow": "Rozmowa 1:1 // 20–30 min",
+      "eyebrow": "02 // REZERWACJA ROZMOWY",
       "title": "Zarezerwuj termin rozmowy",
       "description": "Krótka rozmowa online przez Google Meet lub Teams. Zbiorę kontekst techniczny, pomogę doprecyzować zakres i zaproponuję konkretne kolejne kroki.",
       "details": [
@@ -105,7 +105,7 @@
       "privacyNotice": "Kliknięcie przycisku otworzy zewnętrzny kalendarz rezerwacji obsługiwany przez <strong>Cal.com, Inc.</strong> Zasady przetwarzania danych przy rezerwacji rozmowy opisuje <privacyPolicyLink>Polityka prywatności</privacyPolicyLink>."
     },
     "company": {
-      "eyebrow": "Dane rejestrowe // kontakt bezpośredni",
+      "eyebrow": "03 // DANE REJESTROWE",
       "title": "Faktury, NDA i kontakt bezpośredni",
       "lead": "Potrzebujesz danych do faktury, umowy lub NDA? Znajdziesz je poniżej. Jeśli wolisz pominąć formularz, napisz do mnie bezpośrednio.",
       "linksLabel": "Kontakt bezpośredni",
@@ -136,7 +136,7 @@
       "nip": "2810095737"
     },
     "faq": {
-      "eyebrow": "Pytania // pierwszy kontakt",
+      "eyebrow": "04 // PYTANIA I ODPOWIEDZI",
       "title": "Najczęstsze pytania przed pierwszym kontaktem",
       "items": [
         {

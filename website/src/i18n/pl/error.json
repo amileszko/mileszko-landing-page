@@ -1,39 +1,41 @@
 {
   "title": "Błąd strony | Amadeusz Mileszko",
   "404": {
-    "eyebrow": "Brak strony",
-    "code": "STATUS 404 // STRONA NIE ISTNIEJE LUB ZOSTAŁA PRZENIESIONA",
+    "code": "404 // BRAK SZUKANEJ STRONY",
     "title": "Nie znalazłem strony pod tym adresem",
     "info": "Adres może zawierać literówkę albo przeniosłem tę podstronę podczas aktualizacji serwisu. Poniżej zebrałem główne sekcje, które pozwolą Ci przejść bezpośrednio do wyceny, oferty lub materiałów technicznych."
   },
   "500": {
-    "eyebrow": "Błąd techniczny",
-    "code": "STATUS 500 // BŁĄD SERWERA",
+    "code": "500 // BŁĄD SERWERA",
     "title": "Wystąpił błąd po stronie serwera",
     "info": "Serwer nie obsłużył tego żądania poprawnie po mojej stronie. Odśwież stronę za chwilę lub przejdź do jednej z poniższych sekcji; jeśli problem się powtarza, daj mi znać przez formularz kontaktowy."
   },
   "recovery": {
-    "eyebrow": "Dalsze kroki",
+    "eyebrow": "POWRÓT DO SERWISU",
     "title": "Gdzie chcesz przejść dalej",
     "lead": "Zebrałem poniżej kluczowe sekcje serwisu — od konfiguratora wyceny po ofertę i poradniki techniczne.",
     "linkLabel": "Przejdź",
     "items": [
       {
+        "eyebrow": "01 // KONFIGURATOR WYCENY",
         "target": "configurator",
         "title": "Skonfiguruj usługę i wycenę online",
         "description": "Określ zakres projektu i poznaj orientacyjne widełki cenowe oraz czas realizacji bez wcześniejszej rozmowy."
       },
       {
+        "eyebrow": "02 // OFERTA CENOWA",
         "target": "offer",
         "title": "Sprawdź zakres usług i cennik",
         "description": "Zobacz, jak buduję aplikacje webowe, wdrażam prywatne AI, naprawiam systemy i rozliczam współpracę."
       },
       {
+        "eyebrow": "03 // PRZEWODNIKI",
         "target": "guides",
         "title": "Przeczytaj przewodniki kosztowe i techniczne",
         "description": "W artykułach omawiam koszty budowy systemów, architekturę chmurową, audyty kodu i bezpieczne wdrożenia AI."
       },
       {
+        "eyebrow": "04 // STRONA GŁÓWNA",
         "target": "home",
         "title": "Wróć na stronę główną",
         "description": "Zacznij od przeglądu mojego doświadczenia, zrealizowanych wdrożeń i dostępnych modeli współpracy."

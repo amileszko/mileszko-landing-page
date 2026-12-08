@@ -1,25 +1,31 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+  ActionLabel,
   Badge,
   Content,
+  FaqAccordion,
   H1,
-  H2,
   H3,
   H4,
+  Kicker,
   LedgerCard,
   Link,
-  MonoLabel,
+  MicroIcon,
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   ServiceClosingCockpit,
+  UnorderedList,
   VerifiedRecommendationsStrip,
   VideoIntroModal,
 } from "@components";
-import { Check, ChevronDown, X } from "lucide-react";
+import {
+  Cloud,
+  Database,
+  Monitor,
+  Server,
+  ShieldCheck,
+} from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -62,6 +68,7 @@ interface CredentialsContent {
     title: string
   }
   educationLabel: string
+  eyebrow: string
   items: CredentialItem[]
   lead: string
   title: string
@@ -72,6 +79,8 @@ interface FitContent {
   busFactorTitle: string
   declineItems: string[]
   declineTitle: string
+  eyebrow: string
+  faqEyebrow: string
   faqs: { answer: string, question: string }[]
   faqTitle: string
   fitItems: string[]
@@ -82,11 +91,6 @@ interface FitContent {
 
 interface HeroContent {
   avatarAlt: string
-  credential: {
-    detail: string
-    label: string
-    value: string
-  }
   eyebrow: string
   identity: {
     githubLabel: string
@@ -96,6 +100,11 @@ interface HeroContent {
   }
   lead: string
   location: string
+  practice: {
+    facts: string[]
+    label: string
+    name: string
+  }
   primaryCta: {
     description: string
     label: string
@@ -110,6 +119,7 @@ interface HeroContent {
 }
 
 interface PrinciplesContent {
+  eyebrow: string
   items: { description: string, title: string }[]
   lead: string
   title: string
@@ -126,6 +136,7 @@ interface RecommendationsContent {
 }
 
 interface StandardsContent {
+  eyebrow: string
   lead: string
   pillars: {
     description: string
@@ -135,24 +146,12 @@ interface StandardsContent {
   title: string
 }
 
-const SectionIntro = ({
-  lead,
-  title,
-}: {
-  lead?: string
-  title: string
-}) => (
-  <div className="flex max-w-3xl flex-col gap-3">
-    <H2>{title}</H2>
-    {
-      lead && (
-        <PrimaryParagraph className="text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
+const STANDARD_ICONS = [
+  Monitor,
+  Server,
+  Database,
+  Cloud,
+] as const;
 
 const Page = (): JSX.Element => {
   const { t } = useTranslation("aboutMe");
@@ -182,7 +181,7 @@ const Page = (): JSX.Element => {
         "
         >
           <div className="flex min-w-0 flex-col gap-5">
-            <MonoLabel>{hero.eyebrow}</MonoLabel>
+            <Kicker>{hero.eyebrow}</Kicker>
             <H1>{hero.title}</H1>
             <PrimaryParagraph className="max-w-2xl text-ink-secondary">
               {hero.lead}
@@ -198,7 +197,7 @@ const Page = (): JSX.Element => {
                   href="/wycena"
                   variant="cta-primary"
                 >
-                  {hero.primaryCta.label}
+                  <ActionLabel>{hero.primaryCta.label}</ActionLabel>
                 </Link>
                 <p className="max-w-xs text-xs text-ink-muted">
                   {hero.primaryCta.description}
@@ -214,7 +213,7 @@ const Page = (): JSX.Element => {
 
           <LedgerCard
             className="self-start"
-            meta={hero.credential.label}
+            meta={hero.practice.label}
           >
             <div className="
               flex flex-col gap-4
@@ -233,15 +232,26 @@ const Page = (): JSX.Element => {
                 width={400}
               />
               <div className="flex flex-col gap-2">
-                <MonoLabel className="text-brand">
-                  {hero.identity.role}
-                </MonoLabel>
+                <Kicker>{hero.identity.role}</Kicker>
                 <p className="font-heading text-base font-semibold text-ink">
-                  {hero.credential.value}
+                  {hero.practice.name}
                 </p>
-                <p className="text-xs leading-5 text-ink-secondary">
-                  {hero.credential.detail}
-                </p>
+                <ul className="flex flex-col gap-1.5">
+                  {
+                    hero.practice.facts.map(fact => (
+                      <li
+                        className="flex gap-2 text-xs leading-5 text-ink-secondary"
+                        key={fact}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 size-1 shrink-0 rounded-full bg-brand"
+                        />
+                        {fact}
+                      </li>
+                    ))
+                  }
+                </ul>
                 <p className="text-xs leading-5 text-ink-muted">
                   {hero.location}
                 </p>
@@ -259,8 +269,9 @@ const Page = (): JSX.Element => {
                     target="_blank"
                     variant="cta-link"
                   >
-                    {hero.identity.githubLabel}
-                    <span aria-hidden="true">↗</span>
+                    <ActionLabel direction="external">
+                      {hero.identity.githubLabel}
+                    </ActionLabel>
                   </Link>
                   <Link
                     href={t("paths:linkedin")}
@@ -268,8 +279,9 @@ const Page = (): JSX.Element => {
                     target="_blank"
                     variant="cta-link"
                   >
-                    {hero.identity.linkedinLabel}
-                    <span aria-hidden="true">↗</span>
+                    <ActionLabel direction="external">
+                      {hero.identity.linkedinLabel}
+                    </ActionLabel>
                   </Link>
                 </div>
               </div>
@@ -278,9 +290,10 @@ const Page = (): JSX.Element => {
         </div>
       </Section>
 
-      <Section density="compact">
+      <Section density="compact" surface="alt">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={principles.eyebrow}
             lead={principles.lead}
             title={principles.title}
           />
@@ -312,10 +325,10 @@ const Page = (): JSX.Element => {
         className="scroll-mt-24"
         density="compact"
         id="standardy-technologiczne"
-        surface="alt"
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={standards.eyebrow}
             lead={standards.lead}
             title={standards.title}
           />
@@ -325,32 +338,67 @@ const Page = (): JSX.Element => {
           "
           >
             {
-              standards.pillars.map((pillar, index) => (
-                <LedgerCard
-                  className="h-full"
-                  key={pillar.title}
-                  meta={
-                    String(index + 1)
-                      .padStart(2, "0")
-                  }
-                >
-                  <div className="flex h-full flex-col gap-3">
-                    <H3 className="text-h4">{pillar.title}</H3>
-                    <SecondaryParagraph>
-                      {pillar.description}
-                    </SecondaryParagraph>
-                    <ul className="mt-auto flex flex-wrap gap-2">
-                      {
-                        pillar.items.map(item => (
-                          <li key={item}>
-                            <Badge tone="neutral">{item}</Badge>
-                          </li>
-                        ))
-                      }
-                    </ul>
-                  </div>
-                </LedgerCard>
-              ))
+              standards.pillars.map((pillar, index) => {
+                const Icon = STANDARD_ICONS[index] ?? Monitor;
+
+                return (
+                  <article
+                    className="
+                      flex h-full flex-col overflow-hidden rounded-sm
+                      border border-border bg-surface
+                    "
+                    key={pillar.title}
+                  >
+                    <div className="
+                      flex items-center justify-between gap-3 border-b
+                      border-border bg-canvas-alt/55 px-5 py-3
+                    "
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="
+                          flex size-8 shrink-0 items-center justify-center
+                          rounded-sm border border-brand-border bg-brand-soft text-brand
+                        "
+                        >
+                          <Icon
+                            aria-hidden="true"
+                            className="size-4"
+                            strokeWidth={1.75}
+                          />
+                        </span>
+                        <H3 className="text-h4">{pillar.title}</H3>
+                      </div>
+                      <span className="font-mono text-xs font-semibold text-brand">
+                        {
+                          String(index + 1)
+                            .padStart(
+                              2,
+                              "0",
+                            )
+                        }
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col gap-3 p-5">
+                      <SecondaryParagraph>
+                        {pillar.description}
+                      </SecondaryParagraph>
+                      <ul className="
+                        mt-auto flex flex-wrap gap-2 border-t
+                        border-dashed border-border pt-3.5
+                      "
+                      >
+                        {
+                          pillar.items.map(item => (
+                            <li key={item}>
+                              <Badge tone="muted">{item}</Badge>
+                            </li>
+                          ))
+                        }
+                      </ul>
+                    </div>
+                  </article>
+                );
+              })
             }
           </div>
         </div>
@@ -360,9 +408,11 @@ const Page = (): JSX.Element => {
         className="scroll-mt-24"
         density="compact"
         id="sciezka-i-certyfikaty"
+        surface="alt"
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={credentials.eyebrow}
             lead={credentials.lead}
             title={credentials.title}
           />
@@ -461,12 +511,10 @@ const Page = (): JSX.Element => {
         </div>
       </Section>
 
-      <Section
-        density="compact"
-        surface="alt"
-      >
+      <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={fit.eyebrow}
             lead={fit.lead}
             title={fit.title}
           />
@@ -475,96 +523,56 @@ const Page = (): JSX.Element => {
             md:grid-cols-2
           "
           >
-            <LedgerCard className="h-full">
-              <div className="flex h-full flex-col gap-3">
-                <H3 className="text-h4">{fit.fitTitle}</H3>
-                <ul className="flex flex-col gap-3">
-                  {
-                    fit.fitItems.map(item => (
-                      <li
-                        className="flex gap-3 text-sm leading-6 text-ink-secondary"
-                        key={item}
-                      >
-                        <Check
-                          aria-hidden="true"
-                          className="mt-1 size-4 shrink-0 text-brand"
-                          strokeWidth={2}
-                        />
-                        {item}
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
+            <LedgerCard
+              className="h-full border-t-2 border-t-brand"
+              meta={fit.fitTitle}
+            >
+              <UnorderedList
+                items={fit.fitItems}
+                list="checkmark"
+                variant="secondary"
+              />
             </LedgerCard>
-            <LedgerCard className="h-full">
-              <div className="flex h-full flex-col gap-3">
-                <H3 className="text-h4">{fit.declineTitle}</H3>
-                <ul className="flex flex-col gap-3">
-                  {
-                    fit.declineItems.map(item => (
-                      <li
-                        className="flex gap-3 text-sm leading-6 text-ink-secondary"
-                        key={item}
-                      >
-                        <X
-                          aria-hidden="true"
-                          className="mt-1 size-4 shrink-0 text-ink-muted"
-                          strokeWidth={2}
-                        />
-                        {item}
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
+            <LedgerCard
+              className="h-full border-t-2 border-t-error/70"
+              meta={fit.declineTitle}
+            >
+              <UnorderedList
+                items={fit.declineItems}
+                list="cross"
+                variant="secondary"
+              />
             </LedgerCard>
           </div>
           <LedgerCard>
-            <div className="flex flex-col gap-2">
-              <H3 className="text-h4">{fit.busFactorTitle}</H3>
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <MicroIcon icon={ShieldCheck} />
+                <H3 className="text-h4">{fit.busFactorTitle}</H3>
+              </div>
               <SecondaryParagraph>
                 {fit.busFactorDescription}
               </SecondaryParagraph>
             </div>
           </LedgerCard>
 
-          <div className="flex flex-col gap-4">
-            <H3>{fit.faqTitle}</H3>
-            <Accordion>
-              {
-                fit.faqs.map((item, index) => (
-                  <AccordionItem
-                    className="border-b border-border"
-                    key={item.question}
-                    value={`about-faq-${index}`}
-                  >
-                    <AccordionTrigger className="
-                      group flex w-full items-center justify-between
-                      gap-4 py-4 text-left font-heading text-h4
-                      font-semibold text-ink transition-colors
-                      hover:text-brand
-                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-                    "
-                    >
-                      <span>{item.question}</span>
-                      <ChevronDown
-                        aria-hidden="true"
-                        className="
-                          size-4 shrink-0 text-ink-muted transition-transform
-                          group-data-[state=open]:rotate-180
-                        "
-                        strokeWidth={2}
-                      />
-                    </AccordionTrigger>
-                    <AccordionContent className="pb-4 text-sm leading-6 text-ink-secondary">
-                      {item.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))
-              }
-            </Accordion>
-          </div>
+        </div>
+      </Section>
+
+      <Section
+        density="compact"
+        id="faq"
+        surface="alt"
+      >
+        <div className="flex w-full flex-col gap-6">
+          <SectionIntro
+            eyebrow={fit.faqEyebrow}
+            title={fit.faqTitle}
+          />
+          <FaqAccordion
+            idPrefix="about-faq"
+            items={fit.faqs}
+          />
         </div>
       </Section>
 

@@ -1,11 +1,11 @@
 import {
+  ActionLabel,
   ApetitSchematic,
   Badge,
   Content,
   H1,
-  H2,
   H3,
-  LedgerCard,
+  Kicker,
   Link,
   MileszkoSchematic,
   MonoLabel,
@@ -14,6 +14,7 @@ import {
   RetrivisSchematic,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   ServiceClosingCockpit,
   ServiceFaqSection,
   Table,
@@ -23,6 +24,7 @@ import { Tabs } from "@components/Tabs/Tabs";
 import { TabsContent } from "@components/Tabs/TabsContent";
 import { TabsList } from "@components/Tabs/TabsList";
 import { TabsTrigger } from "@components/Tabs/TabsTrigger";
+import { cn } from "@utils/classNameUtils";
 import { type ComponentType, type JSX } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -57,6 +59,7 @@ interface ClosingContent {
 }
 
 interface ExperienceContent {
+  eyebrow: string
   headers: string[]
   lead: string
   note: string
@@ -66,6 +69,7 @@ interface ExperienceContent {
 }
 
 interface FaqContent {
+  eyebrow: string
   items: { answer: string, question: string }[]
   title: string
 }
@@ -82,6 +86,7 @@ interface HeroContent {
 interface ProjectsContent {
   caseLabel: string
   ctaLabel: string
+  eyebrow: string
   items: CaseStudy[]
   lead: string
   liveLabel: string
@@ -112,25 +117,6 @@ const SCHEMATICS: Record<string, ComponentType> = {
   "retrivis": RetrivisSchematic,
 };
 
-const SectionIntro = ({
-  lead,
-  title,
-}: {
-  lead?: string
-  title: string
-}) => (
-  <div className="flex max-w-3xl flex-col gap-3">
-    <H2>{title}</H2>
-    {
-      lead && (
-        <PrimaryParagraph className="text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
-
 const CaseDossier = ({
   content,
   isFirst,
@@ -143,37 +129,59 @@ const CaseDossier = ({
   const Schematic = SCHEMATICS[project.id];
 
   return (
-    <LedgerCard
-      className="scroll-mt-24"
+    <article
+      className="
+        scroll-mt-24 overflow-hidden rounded-sm border border-border
+        bg-surface
+      "
       id={project.id}
-      meta={`${content.caseLabel} ${project.caseNumber} // ${project.role} // ${project.industry}`}
     >
-      <div className="flex flex-col gap-6">
-        <div className="
-          flex flex-col gap-3
-          md:flex-row md:items-start md:justify-between
-        "
-        >
-          <div className="flex max-w-3xl flex-col gap-2">
-            <H3 className="text-h3">{project.name}</H3>
-            <PrimaryParagraph className="text-ink-secondary">
-              {project.tagline}
-            </PrimaryParagraph>
-          </div>
-          {
-            project.liveUrl && (
-              <Link
-                className="w-fit shrink-0"
-                href={project.liveUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-                variant="cta-link"
-              >
-                {content.liveLabel}
-                <span aria-hidden="true">↗</span>
-              </Link>
-            )
-          }
+      <div className="
+        flex flex-wrap items-center justify-between gap-3
+        bg-cockpit px-5 py-3 text-cockpit-ink
+      "
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="
+            rounded-xs bg-brand px-2 py-0.5 font-mono
+            text-xs font-semibold text-surface
+          "
+          >
+            {content.caseLabel}
+            {" "}
+            {project.caseNumber}
+          </span>
+          <span className="font-mono text-[11px] text-cockpit-muted">
+            {project.role}
+            {" // "}
+            {project.industry}
+          </span>
+        </div>
+        {
+          project.liveUrl && (
+            <Link
+              className="shrink-0"
+              href={project.liveUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+              variant="cta-cockpit-link"
+            >
+              <ActionLabel direction="external">{content.liveLabel}</ActionLabel>
+            </Link>
+          )
+        }
+      </div>
+
+      <div className="
+        flex flex-col gap-6 p-4
+        md:p-6
+      "
+      >
+        <div className="flex max-w-3xl flex-col gap-2">
+          <H3 className="text-h3">{project.name}</H3>
+          <PrimaryParagraph className="text-ink-secondary">
+            {project.tagline}
+          </PrimaryParagraph>
         </div>
 
         <Tabs defaultValue="ui">
@@ -235,16 +243,37 @@ const CaseDossier = ({
           {
             (["problem", "architecture", "result"] as const).map(key => (
               <div
-                className="
-                  flex h-full flex-col gap-2 rounded-sm
-                  border border-border bg-surface-muted p-4
-                "
+                className={
+                  cn(
+                    `
+                      flex h-full flex-col gap-2 rounded-sm
+                      border p-4
+                    `,
+                    key === "result" ?
+                      "border-brand-border bg-brand-soft/65" :
+                      "border-border bg-surface-muted",
+                  )
+                }
                 key={key}
               >
-                <MonoLabel>{content.outcomeLabels[key]}</MonoLabel>
-                <SecondaryParagraph>
-                  {project[key]}
-                </SecondaryParagraph>
+                <MonoLabel
+                  className={key === "result" ? "font-semibold text-brand" : undefined}
+                >
+                  {content.outcomeLabels[key]}
+                </MonoLabel>
+                {
+                  key === "result" ?
+                    (
+                      <p className="text-sm leading-6 font-medium text-ink">
+                        {project[key]}
+                      </p>
+                    ) :
+                    (
+                      <SecondaryParagraph>
+                        {project[key]}
+                      </SecondaryParagraph>
+                    )
+                }
               </div>
             ))
           }
@@ -254,7 +283,7 @@ const CaseDossier = ({
           {
             project.tech.map(item => (
               <li key={item}>
-                <Badge tone="neutral">{item}</Badge>
+                <Badge tone="muted">{item}</Badge>
               </li>
             ))
           }
@@ -265,10 +294,10 @@ const CaseDossier = ({
           href={project.ctaHref}
           variant="cta-primary"
         >
-          {content.ctaLabel}
+          <ActionLabel>{content.ctaLabel}</ActionLabel>
         </Link>
       </div>
-    </LedgerCard>
+    </article>
   );
 };
 
@@ -305,7 +334,7 @@ const Page = (): JSX.Element => {
       <Tabs defaultValue="all">
         <Section density="hero">
           <div className="flex w-full flex-col gap-6">
-            <MonoLabel>{hero.eyebrow}</MonoLabel>
+            <Kicker>{hero.eyebrow}</Kicker>
             <H1>{hero.title}</H1>
             <PrimaryParagraph className="max-w-3xl text-ink-secondary">
               {hero.lead}
@@ -329,6 +358,20 @@ const Page = (): JSX.Element => {
                 ))
               }
             </dl>
+          </div>
+        </Section>
+
+        <Section
+          density="compact"
+          id="projekty"
+          surface="alt"
+        >
+          <div className="flex w-full flex-col gap-6">
+            <SectionIntro
+              eyebrow={projects.eyebrow}
+              lead={projects.lead}
+              title={projects.title}
+            />
             <TabsList
               aria-label={hero.filtersLabel}
               variant="pills"
@@ -345,19 +388,6 @@ const Page = (): JSX.Element => {
                 ))
               }
             </TabsList>
-          </div>
-        </Section>
-
-        <Section
-          density="compact"
-          divider
-          id="projekty"
-        >
-          <div className="flex w-full flex-col gap-6">
-            <SectionIntro
-              lead={projects.lead}
-              title={projects.title}
-            />
             {
               hero.filters.map(filter => (
                 <TabsContent
@@ -386,10 +416,10 @@ const Page = (): JSX.Element => {
           className="scroll-mt-24"
           density="compact"
           id="doswiadczenie-branzowe"
-          surface="alt"
         >
           <div className="flex w-full flex-col gap-6">
             <SectionIntro
+              eyebrow={experience.eyebrow}
               lead={experience.lead}
               title={experience.title}
             />
@@ -422,8 +452,9 @@ const Page = (): JSX.Element => {
         </Section>
 
         <ServiceFaqSection
+          eyebrow={faq.eyebrow}
           items={faq.items}
-          surface="default"
+          surface="alt"
           title={faq.title}
         />
 

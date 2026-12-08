@@ -1,13 +1,14 @@
 import {
+  ActionLabel,
   Badge,
   Content,
-  H2,
   H3,
+  IndexedCardHeader,
   LedgerCard,
   Link,
-  PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   ServiceClosingCockpit,
   ServiceFaqSection,
   ServiceHeroCockpit,
@@ -15,6 +16,7 @@ import {
   ServiceRelatedGuides,
   type ServiceRelatedGuidesContent,
 } from "@components";
+import { Database, GitBranch, Globe, KeyRound } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -24,6 +26,7 @@ import {
 } from "./ProductionWallChecklist";
 
 interface ChecklistContent {
+  eyebrow: string
   headers: string[]
   items: ProductionWallItem[]
   lead: string
@@ -48,6 +51,7 @@ interface ClosingContent {
 interface DiagnosisContent {
   ctaLabel: string
   ctaNote: string
+  eyebrow: string
   lead: string
   price: string
   priceBadge: string
@@ -59,11 +63,13 @@ interface DiagnosisContent {
 }
 
 interface FaqContent {
+  eyebrow: string
   items: { answer: string, question: string }[]
   title: string
 }
 
 interface ReadinessContent {
+  eyebrow: string
   items: {
     description: string
     title: string
@@ -74,6 +80,7 @@ interface ReadinessContent {
 }
 
 interface ScenariosContent {
+  eyebrow: string
   items: {
     description: string
     label: string
@@ -83,24 +90,12 @@ interface ScenariosContent {
   title: string
 }
 
-const SectionIntro = ({
-  lead,
-  title,
-}: {
-  lead?: string
-  title: string
-}) => (
-  <div className="flex max-w-3xl flex-col gap-3">
-    <H2>{title}</H2>
-    {
-      lead && (
-        <PrimaryParagraph className="text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
+const READINESS_ICONS = [
+  GitBranch,
+  Database,
+  Globe,
+  KeyRound,
+] as const;
 
 const Page = (): JSX.Element => {
   const { t } = useTranslation("serviceRescue");
@@ -137,6 +132,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={scenarios.eyebrow}
             lead={scenarios.lead}
             title={scenarios.title}
           />
@@ -168,6 +164,7 @@ const Page = (): JSX.Element => {
       <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={checklist.eyebrow}
             lead={checklist.lead}
             title={checklist.title}
           />
@@ -187,6 +184,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={diagnosis.eyebrow}
             lead={diagnosis.lead}
             title={diagnosis.title}
           />
@@ -240,7 +238,7 @@ const Page = (): JSX.Element => {
                   href={closingHrefs.diag}
                   variant="cta-primary"
                 >
-                  {diagnosis.ctaLabel}
+                  <ActionLabel>{diagnosis.ctaLabel}</ActionLabel>
                 </Link>
                 <p className="mt-auto text-xs leading-5 text-ink-muted">
                   {diagnosis.ctaNote}
@@ -253,10 +251,10 @@ const Page = (): JSX.Element => {
 
       <Section
         density="compact"
-        divider
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={readiness.eyebrow}
             lead={readiness.lead}
             title={readiness.title}
           />
@@ -270,13 +268,13 @@ const Page = (): JSX.Element => {
                 <LedgerCard
                   className="h-full"
                   key={item.title}
-                  meta={
-                    String(index + 1)
-                      .padStart(2, "0")
-                  }
                 >
-                  <div className="flex h-full flex-col gap-2">
-                    <H3 className="text-h4">{item.title}</H3>
+                  <div className="flex h-full flex-col gap-3">
+                    <IndexedCardHeader
+                      icon={READINESS_ICONS[index] ?? KeyRound}
+                      index={index}
+                      title={item.title}
+                    />
                     <SecondaryParagraph>
                       {item.description}
                     </SecondaryParagraph>
@@ -291,10 +289,12 @@ const Page = (): JSX.Element => {
         </div>
       </Section>
 
-      <ServiceRelatedGuides content={relatedGuides} />
+      <ServiceRelatedGuides content={relatedGuides} surface="alt" />
 
       <ServiceFaqSection
+        eyebrow={faq.eyebrow}
         items={faq.items}
+        surface="default"
         title={faq.title}
       />
 
@@ -312,6 +312,7 @@ const Page = (): JSX.Element => {
           }))
         }
         eyebrow={closing.eyebrow}
+        surface="alt"
         title={closing.title}
       />
     </Content>

@@ -1,29 +1,35 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+  ActionLabel,
   Badge,
   CockpitPanel,
   Content,
   CtaGroup,
+  FaqAccordion,
   Grid,
   H1,
   H2,
   H3,
   H4,
-  Kicker,
   LedgerCard,
   Link,
+  MicroIcon,
   MonoLabel,
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   Table,
   UnorderedList,
 } from "@components";
 import { cn } from "@utils/classNameUtils";
-import { ChevronDown } from "lucide-react";
+import {
+  FileCheck2,
+  FileCode2,
+  KeyRound,
+  Lock,
+  ReceiptText,
+  ShieldCheck,
+} from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -121,37 +127,20 @@ interface ProcessContent {
   title: string
 }
 
-interface SectionIntroProps {
-  eyebrow: string
-  lead?: string
-  title: string
-}
-
 interface StepContent {
   description: string
   number: string
   title: string
 }
 
-const SectionIntro = ({
-  eyebrow,
-  lead,
-  title,
-}: SectionIntroProps) => (
-  <div className="flex flex-col gap-4">
-    <div className="flex flex-col gap-2">
-      <Kicker>{eyebrow}</Kicker>
-      <H2>{title}</H2>
-    </div>
-    {
-      lead && (
-        <PrimaryParagraph className="max-w-3xl text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
+const GUARANTEE_ICONS = [
+  FileCheck2,
+  KeyRound,
+  Lock,
+  ReceiptText,
+  FileCode2,
+  ShieldCheck,
+] as const;
 
 const Page = (): JSX.Element => {
   const { locale } = usePageContext();
@@ -291,7 +280,7 @@ const Page = (): JSX.Element => {
                           href={`${t("paths:pricingConfigurator")}?t=${service.id}`}
                           variant="cta-link"
                         >
-                          {packages.quoteLabel}
+                          <ActionLabel>{packages.quoteLabel}</ActionLabel>
                         </Link>
                       </div>
                     )
@@ -336,8 +325,8 @@ const Page = (): JSX.Element => {
                     </div>
 
                     <div className="
-                      flex flex-col gap-1.5 border-y border-border
-                      py-2.5
+                      flex flex-col gap-1.5 border-b border-border
+                      pb-3
                     "
                     >
                       {
@@ -381,7 +370,7 @@ const Page = (): JSX.Element => {
                       href={getServicePublicPath(service)}
                       variant="cta-link"
                     >
-                      {packages.detailsLabel}
+                      <ActionLabel>{packages.detailsLabel}</ActionLabel>
                     </Link>
                   </div>
                 </LedgerCard>
@@ -444,16 +433,23 @@ const Page = (): JSX.Element => {
             <H3>{process.guarantees.title}</H3>
             <Grid columns={3} gap="loose">
               {
-                process.guarantees.items.map(item => (
-                  <LedgerCard key={item.title}>
-                    <div className="flex flex-col gap-2">
-                      <H4>{item.title}</H4>
-                      <SecondaryParagraph>
-                        {item.description}
-                      </SecondaryParagraph>
-                    </div>
-                  </LedgerCard>
-                ))
+                process.guarantees.items.map((item, index) => {
+                  const Icon = GUARANTEE_ICONS[index] ?? ShieldCheck;
+
+                  return (
+                    <LedgerCard key={item.title}>
+                      <div className="flex flex-col gap-2">
+                        <div className="flex items-center gap-3">
+                          <MicroIcon icon={Icon} />
+                          <H4>{item.title}</H4>
+                        </div>
+                        <SecondaryParagraph>
+                          {item.description}
+                        </SecondaryParagraph>
+                      </div>
+                    </LedgerCard>
+                  );
+                })
               }
             </Grid>
           </div>
@@ -469,25 +465,25 @@ const Page = (): JSX.Element => {
           />
 
           <Grid columns={2} gap="loose">
-            <LedgerCard>
-              <div className="flex flex-col gap-4">
-                <H3>{fit.fitTitle}</H3>
-                <UnorderedList
-                  items={fit.fitItems}
-                  list="checkmark"
-                  variant="secondary"
-                />
-              </div>
+            <LedgerCard
+              className="border-t-2 border-t-brand"
+              meta={fit.fitTitle}
+            >
+              <UnorderedList
+                items={fit.fitItems}
+                list="checkmark"
+                variant="secondary"
+              />
             </LedgerCard>
-            <LedgerCard>
-              <div className="flex flex-col gap-4">
-                <H3>{fit.declineTitle}</H3>
-                <UnorderedList
-                  items={fit.declineItems}
-                  list="cross"
-                  variant="secondary"
-                />
-              </div>
+            <LedgerCard
+              className="border-t-2 border-t-error/70"
+              meta={fit.declineTitle}
+            >
+              <UnorderedList
+                items={fit.declineItems}
+                list="cross"
+                variant="secondary"
+              />
             </LedgerCard>
           </Grid>
         </div>
@@ -500,43 +496,10 @@ const Page = (): JSX.Element => {
             title={faq.title}
           />
 
-          <Accordion>
-            {
-              faq.items.map((item, index) => (
-                <AccordionItem
-                  className="border-b border-border"
-                  key={item.question}
-                  value={`faq-${index}`}
-                >
-                  <AccordionTrigger className={
-                    `
-                      group flex w-full items-center justify-between
-                      gap-4 py-4 text-left font-heading text-h4
-                      font-semibold text-ink transition-colors
-                      hover:text-brand
-                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
-                    `
-                  }
-                  >
-                    <span>{item.question}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={
-                        `
-                          size-4 shrink-0 text-ink-muted transition-transform
-                          group-data-[state=open]:rotate-180
-                        `
-                      }
-                      strokeWidth={2}
-                    />
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm text-ink-secondary">
-                    {item.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))
-            }
-          </Accordion>
+          <FaqAccordion
+            idPrefix="offer-faq"
+            items={faq.items}
+          />
         </div>
       </Section>
 
@@ -544,7 +507,7 @@ const Page = (): JSX.Element => {
         <CockpitPanel tab={closing.eyebrow}>
           <div className="
             grid gap-8
-            lg:grid-cols-[1fr_auto] lg:items-center
+            lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-4
           "
           >
             <div className="flex flex-col gap-6">
@@ -568,10 +531,10 @@ const Page = (): JSX.Element => {
                   sm:w-auto
                 "
                 href={t("paths:pricingConfigurator")}
-                size="lg"
+                size="md"
                 variant="cta-primary"
               >
-                {closing.primaryLabel}
+                <ActionLabel>{closing.primaryLabel}</ActionLabel>
               </Link>
               <Link
                 className="
@@ -585,11 +548,13 @@ const Page = (): JSX.Element => {
                   }
                 }
                 rel="noopener noreferrer"
-                size="lg"
+                size="md"
                 target="_blank"
                 variant="cta-cockpit-secondary"
               >
-                {closing.secondaryLabel}
+                <ActionLabel addArrow direction="external">
+                  {closing.secondaryLabel}
+                </ActionLabel>
               </Link>
             </div>
           </div>

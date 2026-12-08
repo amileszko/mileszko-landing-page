@@ -26,10 +26,10 @@ const unorderedListIconVariants = cva(
   {
     variants: {
       list: {
-        arrow: "text-brand-600",
-        bullet: "text-brand-600",
-        checkmark: "text-success-600",
-        cross: "text-error-600",
+        arrow: "text-brand",
+        bullet: "text-brand",
+        checkmark: "text-brand",
+        cross: "text-error",
       },
     },
   },
@@ -41,7 +41,7 @@ const unorderedListItemVariants = cva(
     variants: {
       variant: {
         primary: "text-ink",
-        secondary: "text-ink-secondary",
+        secondary: "text-sm leading-6 text-ink-secondary",
       },
     },
   },
@@ -92,15 +92,25 @@ const UnorderedList = ({
     >
       {
         items.map(item => (
-          <li className="flex items-start gap-2" key={item}>
+          <li
+            className="flex items-start gap-2.5"
+            key={item}
+          >
             <span className={
-              cn(unorderedListIconVariants({ list }))
+              cn(
+                "mt-1 shrink-0",
+                variant === "primary" && "mt-1.5",
+                unorderedListIconVariants({ list }),
+              )
             }
             >
               {icon}
             </span>
             <p className={
-              cn(unorderedListItemVariants({ variant }))
+              cn(
+                "leading-6",
+                unorderedListItemVariants({ variant }),
+              )
             }
             >
               {item}

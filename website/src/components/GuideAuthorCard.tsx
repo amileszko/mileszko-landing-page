@@ -1,6 +1,7 @@
+import { ActionLabel } from "./ActionLabel";
 import { SmallBlock } from "./Block";
 import { LedgerCard } from "./Card";
-import { H3, MonoLabel } from "./Header";
+import { H3, Kicker } from "./Header";
 import { Link } from "./Link";
 import { SecondaryParagraph } from "./Paragraph";
 
@@ -13,7 +14,7 @@ interface GuideAuthorCardProps {
 
 interface GuideAuthorContent {
   avatarAlt: string
-  certification: string
+  bio: string
   education: string
   githubLabel: string
   linkedinLabel: string
@@ -48,9 +49,9 @@ const GuideAuthorCard = ({
       />
       <SmallBlock>
         <H3 className="text-base">{author.name}</H3>
-        <MonoLabel className="text-brand">{author.role}</MonoLabel>
+        <Kicker>{author.role}</Kicker>
         <SecondaryParagraph>{author.education}</SecondaryParagraph>
-        <SecondaryParagraph>{author.certification}</SecondaryParagraph>
+        <SecondaryParagraph>{author.bio}</SecondaryParagraph>
         <p className="
           mt-1 font-mono text-[10px] tracking-wider text-ink-muted
           uppercase
@@ -65,8 +66,7 @@ const GuideAuthorCard = ({
             target="_blank"
             variant="cta-link"
           >
-            {author.githubLabel}
-            <span aria-hidden="true"> ↗</span>
+            <ActionLabel direction="external">{author.githubLabel}</ActionLabel>
           </Link>
           <Link
             href={linkedinHref}
@@ -74,8 +74,7 @@ const GuideAuthorCard = ({
             target="_blank"
             variant="cta-link"
           >
-            {author.linkedinLabel}
-            <span aria-hidden="true"> ↗</span>
+            <ActionLabel direction="external">{author.linkedinLabel}</ActionLabel>
           </Link>
         </div>
       </SmallBlock>

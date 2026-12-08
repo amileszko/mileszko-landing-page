@@ -1,14 +1,15 @@
 import {
+  ActionLabel,
   Badge,
   Content,
-  H2,
   H3,
+  Kicker,
   LedgerCard,
   Link,
-  MonoLabel,
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   ServiceClosingCockpit,
   ServiceFaqSection,
   ServiceHeroCockpit,
@@ -47,6 +48,7 @@ interface CrossLinkContent {
 
 interface DossierContent {
   badge: string
+  eyebrow: string
   footnote: string
   items: DossierItem[]
   lead: string
@@ -54,11 +56,13 @@ interface DossierContent {
 }
 
 interface FaqContent {
+  eyebrow: string
   items: { answer: string, question: string }[]
   title: string
 }
 
 interface IndependenceContent {
+  eyebrow: string
   lead: string
   points: string[]
   title: string
@@ -67,6 +71,7 @@ interface IndependenceContent {
 interface ProofContent {
   caseDescription: string
   caseTitle: string
+  eyebrow: string
   lead: string
   metrics: {
     label: string
@@ -79,6 +84,7 @@ interface ProofContent {
 }
 
 interface SituationsContent {
+  eyebrow: string
   items: {
     description: string
     label: string
@@ -87,25 +93,6 @@ interface SituationsContent {
   lead: string
   title: string
 }
-
-const SectionIntro = ({
-  lead,
-  title,
-}: {
-  lead?: string
-  title: string
-}) => (
-  <div className="flex max-w-3xl flex-col gap-3">
-    <H2>{title}</H2>
-    {
-      lead && (
-        <PrimaryParagraph className="text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
 
 const Page = (): JSX.Element => {
   const { t } = useTranslation("serviceAudit");
@@ -143,6 +130,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={situations.eyebrow}
             lead={situations.lead}
             title={situations.title}
           />
@@ -174,6 +162,7 @@ const Page = (): JSX.Element => {
       <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={dossier.eyebrow}
             lead={dossier.lead}
             title={dossier.title}
           />
@@ -191,6 +180,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={proof.eyebrow}
             lead={proof.lead}
             title={proof.title}
           />
@@ -231,7 +221,7 @@ const Page = (): JSX.Element => {
                   {
                     proof.stack.map(item => (
                       <li key={item}>
-                        <Badge tone="neutral">{item}</Badge>
+                        <Badge tone="muted">{item}</Badge>
                       </li>
                     ))
                   }
@@ -248,6 +238,7 @@ const Page = (): JSX.Element => {
       <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={independence.eyebrow}
             lead={independence.lead}
             title={independence.title}
           />
@@ -277,54 +268,49 @@ const Page = (): JSX.Element => {
               ))
             }
           </ul>
-        </div>
-      </Section>
 
-      <Section
-        density="compact"
-        surface="alt"
-      >
-        <div className="
-          flex w-full flex-col gap-5 rounded-sm
-          border border-brand bg-brand-soft p-6
-          md:flex-row md:items-center md:justify-between
-        "
-        >
-          <div className="flex max-w-3xl flex-col gap-2">
-            <MonoLabel className="text-brand">
-              {crossLink.eyebrow}
-            </MonoLabel>
-            <H2 className="text-h3">{crossLink.title}</H2>
-            <PrimaryParagraph className="text-ink-secondary">
-              {crossLink.description}
-            </PrimaryParagraph>
-          </div>
           <div className="
-            flex flex-col gap-3
-            sm:flex-row
-            md:shrink-0
+            flex w-full flex-col gap-5 rounded-sm
+            border border-brand bg-brand-soft p-6
+            md:flex-row md:items-center md:justify-between
           "
           >
-            <Link
-              href={t("paths:serviceAdvisory")}
-              variant="cta-primary"
+            <div className="flex max-w-3xl flex-col gap-2">
+              <Kicker>{crossLink.eyebrow}</Kicker>
+              <H3 className="text-h3">{crossLink.title}</H3>
+              <PrimaryParagraph className="text-ink-secondary">
+                {crossLink.description}
+              </PrimaryParagraph>
+            </div>
+            <div className="
+              flex flex-col gap-3
+              sm:flex-row
+              md:shrink-0
+            "
             >
-              {crossLink.advisoryLabel}
-            </Link>
-            <Link
-              href={t("paths:contact")}
-              variant="cta-secondary"
-            >
-              {crossLink.contactLabel}
-            </Link>
+              <Link
+                href={t("paths:serviceAdvisory")}
+                variant="cta-primary"
+              >
+                <ActionLabel>{crossLink.advisoryLabel}</ActionLabel>
+              </Link>
+              <Link
+                href={t("paths:contact")}
+                variant="cta-secondary"
+              >
+                <ActionLabel>{crossLink.contactLabel}</ActionLabel>
+              </Link>
+            </div>
           </div>
         </div>
       </Section>
 
-      <ServiceRelatedGuides content={relatedGuides} />
+      <ServiceRelatedGuides content={relatedGuides} surface="alt" />
 
       <ServiceFaqSection
+        eyebrow={faq.eyebrow}
         items={faq.items}
+        surface="default"
         title={faq.title}
       />
 
@@ -342,6 +328,7 @@ const Page = (): JSX.Element => {
           }))
         }
         eyebrow={closing.eyebrow}
+        surface="alt"
         title={closing.title}
       />
     </Content>

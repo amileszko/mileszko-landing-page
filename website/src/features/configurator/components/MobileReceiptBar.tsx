@@ -1,4 +1,4 @@
-import { Button } from "@components";
+import { ActionLabel, Button } from "@components";
 import {
   DialogContent,
   DialogDescription,
@@ -83,9 +83,9 @@ const MobileReceiptBar = ({
             type="button"
             variant="cta-primary"
           >
-            {t("configurator:receipt.mobileSummary")}
-            {" "}
-            ↑
+            <ActionLabel direction="up">
+              {t("configurator:receipt.mobileSummary")}
+            </ActionLabel>
           </Button>
         </div>
       </div>

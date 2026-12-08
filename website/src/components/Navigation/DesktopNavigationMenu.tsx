@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { ActionArrow } from "../ActionArrow";
 import { Link } from "../Link";
 import {
   NavigationMenu,
@@ -38,7 +39,9 @@ const ServicesDropdown = ({
   const openedByHoverRef = useRef(false);
   const rootRef = useRef<HTMLLIElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const isServicesActive = urlOriginal.split(/[?#]/)[0] === t("paths:offer");
+  const currentPath = urlOriginal.split(/[?#]/)[0];
+  const isServicesActive = currentPath === t("paths:offer") ||
+    services.some(service => service.path === currentPath);
 
   const cancelClose = () => {
     if (closeTimeoutRef.current !== undefined) {
@@ -124,18 +127,23 @@ const ServicesDropdown = ({
     >
       <button
         aria-controls="desktop-services-menu"
+        aria-current={isServicesActive ? "page" : undefined}
         aria-expanded={isOpen}
         aria-haspopup="true"
         className={
           cn(
             `
-              flex cursor-pointer items-center gap-1 py-2
-              text-sm transition-colors outline-none
+              relative flex cursor-pointer items-center gap-1
+              py-2 text-sm transition-colors outline-none
               hover:text-brand
               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             `,
             isServicesActive ?
-              "font-semibold text-ink" :
+              `
+                font-semibold text-ink
+                after:absolute after:right-0 after:bottom-2 after:left-0 after:h-px
+                after:bg-brand
+              ` :
               "font-medium text-ink-secondary",
           )
         }
@@ -200,12 +208,17 @@ const ServicesDropdown = ({
             }
           >
             <a
+              aria-current={currentPath === t("paths:offer") ? "page" : undefined}
               className={
-                `
-                  block border-b border-border px-3 py-2.5
-                  text-sm font-semibold text-ink transition-colors
-                  hover:bg-surface-muted
-                `
+                cn(
+                  `
+                    block border-b border-border px-3 py-2.5
+                    text-sm font-semibold text-ink transition-colors outline-none
+                    hover:bg-surface-muted
+                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+                  `,
+                  currentPath === t("paths:offer") && "bg-brand-soft/60",
+                )
               }
               href={t("paths:offer")}
               onClick={
@@ -219,12 +232,17 @@ const ServicesDropdown = ({
             {
               services.map(service => (
                 <a
+                  aria-current={currentPath === service.path ? "page" : undefined}
                   className={
-                    `
-                      flex items-start gap-3 px-3 py-2.5
-                      transition-colors
-                      hover:bg-surface-muted
-                    `
+                    cn(
+                      `
+                        flex items-start gap-3 px-3 py-2.5
+                        transition-colors outline-none
+                        hover:bg-surface-muted
+                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+                      `,
+                      currentPath === service.path && "bg-brand-soft/60 font-semibold",
+                    )
                   }
                   href={service.path}
                   key={service.name}
@@ -349,7 +367,7 @@ const DesktopNavigationMenu = ({
             variant="cta-primary"
           >
             {t("navigation:quote")}
-            <span aria-hidden="true">→</span>
+            <ActionArrow />
           </Link>
         </li>
       </NavigationMenuList>

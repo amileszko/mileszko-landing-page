@@ -1,13 +1,13 @@
 import {
+  ActionArrow,
   Badge,
   Content,
-  H2,
   H3,
   LedgerCard,
   Link,
-  PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  SectionIntro,
   ServiceClosingCockpit,
   ServiceFaqSection,
   ServiceHeroCockpit,
@@ -36,6 +36,7 @@ interface ClosingContent {
 }
 
 interface CollaborationContent {
+  eyebrow: string
   items: {
     description: string
     title: string
@@ -47,17 +48,20 @@ interface CollaborationContent {
 
 interface EconomicsContent {
   columns: CtoEconomicsColumn[]
+  eyebrow: string
   footnote: string
   lead: string
   title: string
 }
 
 interface FaqContent {
+  eyebrow: string
   items: { answer: string, question: string }[]
   title: string
 }
 
 interface ScenariosContent {
+  eyebrow: string
   items: {
     description: string
     label: string
@@ -71,31 +75,13 @@ interface TrackRecordContent {
   cases: string[]
   casesTitle: string
   description: string
+  eyebrow: string
   lead: string
   note: string
   stack: string[]
   stackTitle: string
   title: string
 }
-
-const SectionIntro = ({
-  lead,
-  title,
-}: {
-  lead?: string
-  title: string
-}) => (
-  <div className="flex max-w-3xl flex-col gap-3">
-    <H2>{title}</H2>
-    {
-      lead && (
-        <PrimaryParagraph className="text-ink-secondary">
-          {lead}
-        </PrimaryParagraph>
-      )
-    }
-  </div>
-);
 
 const Page = (): JSX.Element => {
   const { t } = useTranslation("serviceAdvisory");
@@ -138,6 +124,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={scenarios.eyebrow}
             lead={scenarios.lead}
             title={scenarios.title}
           />
@@ -169,6 +156,7 @@ const Page = (): JSX.Element => {
       <Section density="compact">
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={economics.eyebrow}
             lead={economics.lead}
             title={economics.title}
           />
@@ -185,6 +173,7 @@ const Page = (): JSX.Element => {
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={collaboration.eyebrow}
             lead={collaboration.lead}
             title={collaboration.title}
           />
@@ -226,10 +215,10 @@ const Page = (): JSX.Element => {
 
       <Section
         density="compact"
-        divider
       >
         <div className="flex w-full flex-col gap-6">
           <SectionIntro
+            eyebrow={trackRecord.eyebrow}
             lead={trackRecord.lead}
             title={trackRecord.title}
           />
@@ -246,7 +235,7 @@ const Page = (): JSX.Element => {
                   {
                     trackRecord.stack.map(item => (
                       <li key={item}>
-                        <Badge tone="neutral">{item}</Badge>
+                        <Badge tone="muted">{item}</Badge>
                       </li>
                     ))
                   }
@@ -262,9 +251,10 @@ const Page = (): JSX.Element => {
                       <li key={item}>
                         <Link
                           href={caseLinks[item]}
-                          variant="brand-link"
+                          variant="chip-link"
                         >
-                          <Badge tone="neutral">{item}</Badge>
+                          {item}
+                          <ActionArrow />
                         </Link>
                       </li>
                     ))
@@ -279,10 +269,12 @@ const Page = (): JSX.Element => {
         </div>
       </Section>
 
-      <ServiceRelatedGuides content={relatedGuides} />
+      <ServiceRelatedGuides content={relatedGuides} surface="alt" />
 
       <ServiceFaqSection
+        eyebrow={faq.eyebrow}
         items={faq.items}
+        surface="default"
         title={faq.title}
       />
 
@@ -300,6 +292,7 @@ const Page = (): JSX.Element => {
           }))
         }
         eyebrow={closing.eyebrow}
+        surface="alt"
         title={closing.title}
       />
     </Content>
