@@ -7,9 +7,9 @@ import { VideoIntroModal } from "./VideoIntroModal";
 
 const copy: HeroCockpitCopy = {
   authorName: "Amadeusz Mileszko",
-  authorRole: "Principal Full-Stack & Cloud Architect",
+  authorRole: "Senior Full-Stack & Cloud Architect",
   creditedLabel: "100% odliczane",
-  ctaLabel: "Dopasuj opcje w kalkulatorze",
+  ctaLabel: "Dopasuj opcje w konfiguratorze",
   floorLabel: "Orientacyjny próg",
   safeStartLabel: "Bezpieczny start",
   timelineLabel: "Czas realizacji",
@@ -38,7 +38,7 @@ describe(
         expect(html)
           .toContain("Amadeusz Mileszko");
         expect(html)
-          .toContain("Principal Full-Stack &amp; Cloud Architect");
+          .toContain("Senior Full-Stack &amp; Cloud Architect");
         expect(html.match(/aria-pressed="true"/g))
           .toHaveLength(1);
         expect(html.match(/aria-pressed="false"/g))
@@ -128,16 +128,38 @@ describe(
       () => {
         const html = renderToStaticMarkup(
           <VerifiedRecommendationsStrip
-            badges={["8+ lat w produkcji", "12+ wdrożonych systemów"]}
+            badges={["9 lat w produkcji", "12+ wdrożonych systemów"]}
             items={[]}
             verifiedLabel="Zweryfikowana opinia na LinkedIn"
           />,
         );
 
         expect(html)
-          .toContain("8+ lat w produkcji");
+          .toContain("9 lat w produkcji");
         expect(html)
           .toContain("12+ wdrożonych systemów");
+      },
+    );
+
+    it(
+      "replaces an unfulfilled quote heading with a credential label",
+      () => {
+        const html = renderToStaticMarkup(
+          <VerifiedRecommendationsStrip
+            badges={["Mgr inż. informatyki, Politechnika Poznańska"]}
+            emptyLabel="Weryfikacja kompetencji i kwalifikacji"
+            heading="Zaufanie zbudowane na wdrożeniach"
+            items={[]}
+            verifiedLabel="Zweryfikowana opinia na LinkedIn"
+          />,
+        );
+
+        expect(html)
+          .toContain("Weryfikacja kompetencji i kwalifikacji");
+        expect(html)
+          .not.toContain("<h3");
+        expect(html)
+          .not.toContain("Zaufanie zbudowane na wdrożeniach");
       },
     );
   },

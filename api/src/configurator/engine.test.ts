@@ -194,7 +194,7 @@ describe(
         expect(summary.totalLabel)
           .toBe("39 500 – 52 500 zł netto");
         expect(summary.timelineLabel)
-          .toBe("4,5 – 5,5 tyg.");
+          .toBe("4 – 6 tyg.");
         expect(summary.opexLabel)
           .toBe("150 – 350 zł / mies.");
         expect(summary.lineItems.map(item => item.id))
@@ -221,6 +221,10 @@ describe(
 
         expect(summary.totalLabel)
           .toBe("20 000 – 28 000 zł netto");
+        expect(summary.timelineLabel)
+          .toBe("3 – 5 tyg.");
+        expect(summary.opexLabel)
+          .toBe("100 – 500 zł / mies.");
       },
     );
 
@@ -249,7 +253,7 @@ describe(
         expect(summary.totalLabel)
           .toBe("35 000 – 48 000 zł netto");
         expect(summary.timelineLabel)
-          .toBe("4 – 5 tyg.");
+          .toBe("3,5 – 5,5 tyg.");
         expect(summary.lineItems.map(item => item.id))
           .toEqual(["mvp"]);
       },
@@ -341,7 +345,7 @@ describe(
         expect(advisory.totalLabel)
           .toBe("1 200 zł netto (jednorazowo)");
         expect(advisory.timelineLabel)
-          .toBe("termin w 48 h");
+          .toBe("termin w 2 dni robocze");
       },
     );
 
@@ -381,7 +385,7 @@ describe(
         expect(monthly.timelineLabel)
           .toBe("stała współpraca miesięczna");
         expect(custom.totalLabel)
-          .toBe("Wycena indywidualna w 24 h");
+          .toBe("Wycena indywidualna w 1 dzień roboczy");
         expect(custom.totalMin)
           .toBeUndefined();
         expect(custom.totalMax)

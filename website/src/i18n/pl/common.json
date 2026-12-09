@@ -1,7 +1,7 @@
 {
   "skipToContent": "Przejdź do treści",
   "dialog": {
-    "closeButtonTitle": "zamknij"
+    "closeButtonTitle": "Zamknij"
   },
   "switch": {
     "checked": "Włączone",
@@ -9,12 +9,12 @@
     "required": "Zawsze aktywne"
   },
   "alert": {
-    "closeButtonTitle": "zamknij"
+    "closeButtonTitle": "Zamknij"
   },
   "fileUpload": {
     "selectFiles": "Wybierz pliki",
     "selectedFiles": "Wybrane pliki",
-    "removeFile": "usuń",
+    "removeFile": "Usuń",
     "dropFiles": "Upuść pliki tutaj..."
   },
   "markdown": {
@@ -24,7 +24,7 @@
   "structuredData": {
     "owner": {
       "name": "Amadeusz Mileszko",
-      "jobTitle": "Senior Full-Stack Architect & SaaS Consultant"
+      "jobTitle": "Senior Full-Stack & Cloud Architect"
     }
   }
 }

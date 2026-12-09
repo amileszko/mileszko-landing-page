@@ -127,7 +127,7 @@ describe(
         expect(html)
           .toContain("Wyjaśnienie opcji:");
         expect(html)
-          .toContain("Na warsztacie startowym");
+          .toContain("Zaczynam od warsztatu (4 500 zł netto)");
         expect(html)
           .toContain('role="note"');
         expect(html)

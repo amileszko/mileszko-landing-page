@@ -8,6 +8,8 @@ interface ContactMessageDeliveredConfiguratorEmailProps {
   ledgerPlaceholder: string
 }
 
+const bodyLinkClassName =
+  "inline cursor-pointer text-brand-500 underline";
 const footerLinkClassName =
   "inline cursor-pointer text-brand-300 underline";
 
@@ -32,6 +34,7 @@ const ContactMessageDeliveredConfiguratorEmail = ({
               >
                 {t("deliveredConfigurator.footerHelpLink")}
               </Link>
+              .
             </Text>
             <Spacer className="h-6" />
             <Text className="m-0 text-footer-text">
@@ -70,6 +73,55 @@ const ContactMessageDeliveredConfiguratorEmail = ({
       <Text className="m-0 text-sm text-muted">
         {t("deliveredConfigurator.setupNote")}
       </Text>
+      <Spacer className="h-8" />
+      <Heading
+        as="h2"
+        className="m-0 font-heading text-h3 font-semibold text-ink"
+      >
+        {t("deliveredConfigurator.nextStepsHeading")}
+      </Heading>
+      <Spacer className="h-4" />
+      <table
+        cellPadding="0"
+        cellSpacing="0"
+        className="text-base text-ink"
+        width="100%"
+      >
+        <tbody>
+          <tr>
+            <td className="pl-0 pr-3 align-top text-brand-500">
+              →
+            </td>
+            <td className="align-top">
+              <Text className="m-0">
+                {t("deliveredConfigurator.ndaText")}
+              </Text>
+              <Spacer className="h-3" />
+            </td>
+          </tr>
+          <tr>
+            <td className="pl-0 pr-3 align-top text-brand-500">
+              →
+            </td>
+            <td className="align-top">
+              <Text className="m-0">
+                {t("deliveredConfigurator.schedulePrefix")}
+                {" "}
+                <Link
+                  className={bodyLinkClassName}
+                  href={t("paths.calendar")}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {t("deliveredConfigurator.scheduleLink")}
+                </Link>
+                {" "}
+                {t("deliveredConfigurator.scheduleSuffix")}
+              </Text>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </EmailLayout>
   );
 };

@@ -1,16 +1,16 @@
 {
-  "title": "Tworzenie Aplikacji Webowych, Systemów B2B i Budowa MVP | Amadeusz Mileszko",
-  "description": "Projektuję i buduję aplikacje webowe, portale klienta B2B i SaaS MVP w 4–6 tygodni. Stały budżet etapu, kod i chmura od 1. dnia Twoje. Sprawdź wycenę online.",
+  "title": "Dedykowane aplikacje webowe, portale i SaaS MVP | Mileszko",
+  "description": "Projektuję aplikacje webowe, portale klienta, systemy i SaaS MVP dla firm i startupów w 4–6 tygodni. Stały budżet etapu, kod i chmura należą do Ciebie.",
   "hero": {
     "kicker": "MOD. 01 // BUDOWA APLIKACJI I MVP",
-    "title": "Budowa aplikacji webowych, portali B2B i SaaS MVP — od pomysłu do produkcji w 4–6 tygodni",
-    "lead": "Pomagam właścicielom firm zamienić codzienne procesy w działający portal dla klientów, a założycielom startupów zweryfikować produkt SaaS bez przepalania budżetu. Osobiście projektuję architekturę, piszę kod i uruchamiam gotowy system.",
+    "title": "Budowa aplikacji webowych, portali klienta, systemów i SaaS MVP — od pomysłu do produkcji w 4–6 tygodni",
+    "lead": "Pomagam właścicielom MŚP, założycielom startupów i zespołom produktowym przejść od pomysłu do działającej aplikacji — niezależnie, czy tworzysz portal klienta, wewnętrzny system operacyjny, czy komercyjny produkt SaaS (B2B, B2C lub B2B2C). Osobiście projektuję architekturę, piszę kod i uruchamiam gotowy system bez przepalania budżetu.",
     "primaryCta": {
       "label": "Skonfiguruj zakres swojej aplikacji →",
       "description": "Wybierz zakres i sprawdź orientacyjne widełki cenowe, czas realizacji oraz koszt utrzymania."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (20 min)",
+      "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Omówimy cel biznesowy, główne ryzyka i najkrótszą drogę do pierwszej działającej wersji."
     },
     "ledgerTitle": "Widełki startowe",
@@ -21,15 +21,15 @@
         "badge": "100% odliczane"
       },
       {
-        "label": "Prototyp (PoC) kluczowego procesu",
+        "label": "Prototyp do sprawdzenia pomysłu (PoC)",
         "value": "od 12 000 zł netto"
       },
       {
-        "label": "Produkcyjne MVP / portal B2B",
+        "label": "Produkcyjne MVP / aplikacja lub portal",
         "value": "od 35 000 zł netto"
       },
       {
-        "label": "Utrzymanie po starcie (OPEX)",
+        "label": "Utrzymanie po starcie (chmura i baza)",
         "value": "zwykle 80–350 zł / mies."
       }
     ],
@@ -38,8 +38,8 @@
   },
   "archetypes": {
     "eyebrow": "01 // SCENARIUSZE I ZAKRES MVP",
-    "title": "Co konkretnie buduję",
-    "lead": "Cztery typy systemów, które najczęściej rozwiązują konkretne problemy operacyjne lub sprzedażowe w firmie.",
+    "title": "Dedykowane aplikacje webowe, portale klienta, systemy wewnętrzne i produkty SaaS",
+    "lead": "Tworzę oprogramowanie dopasowane do rzeczywistego obiegu pracy w firmie — bez płacenia za rozbudowane licencje pełne zbędnych funkcji. Poniżej cztery najczęstsze typy systemów dla MŚP i startupów.",
     "items": [
       {
         "title": "Portale klienta i hurtownie B2B",
@@ -51,7 +51,7 @@
       },
       {
         "title": "Produkty komercyjne SaaS MVP",
-        "description": "Rejestracja, płatności Stripe lub BLIK, panel klienta i pierwsza wersja gotowa do sprzedaży."
+        "description": "Produkty dla startupów (B2B, B2C i B2B2C) oraz użytkowników końcowych: rejestracja, płatności Stripe lub BLIK, panel klienta i pierwsza wersja gotowa do sprzedaży."
       },
       {
         "title": "Systemy z modułem AI",
@@ -61,38 +61,38 @@
   },
   "blueprint": {
     "eyebrow": "02 // ARCHITEKTURA WDROŻENIA",
-    "title": "Jak wygląda droga od pomysłu do produkcji",
-    "lead": "Stały rytm pracy: najpierw plan i makiety, a potem krótkie etapy z pokazem działającej wersji co tydzień.",
+    "title": "Droga od pomysłu do produkcji w 4–6 tygodni",
+    "lead": "Pracę dzielę na cztery jasno opisane etapy, zaczynając od projektu architektury i makiet ekranów. Co tydzień pokazuję działającą wersję systemu, dzięki czemu widzisz postępy i na bieżąco potwierdzasz kierunek prac.",
     "stages": [
       {
         "shortTitle": "Blueprint",
-        "title": "Etap 0: Blueprint i makiety",
+        "title": "Blueprint i makiety",
         "timeline": "3–5 dni",
-        "description": "Ustalam z Tobą cel, architekturę i zakres pierwszej wersji. Dostajesz makiety kluczowych ekranów oraz plan wdrożenia."
+        "description": "Wspólnie doprecyzowujemy cel biznesowy, architekturę systemu i zakres pierwszej wersji. Dostajesz makiety kluczowych ekranów, harmonogram prac oraz stałą wycenę wdrożenia."
       },
       {
         "shortTitle": "Fundament",
-        "title": "Tydzień 1–2: Fundament",
-        "timeline": "1–2 tyg.",
-        "description": "Stawiam logowanie, role użytkowników i bazę danych na Twoim koncie. Repozytorium kodu i chmura od początku należą do Ciebie."
+        "title": "Fundament",
+        "timeline": "1 tyg.",
+        "description": "Konfiguruję środowisko w chmurze, bazę danych, logowanie i role użytkowników bezpośrednio na koncie Twojej firmy. Repozytorium kodu oraz infrastruktura od pierwszego dnia należą do Ciebie."
       },
       {
         "shortTitle": "Procesy",
-        "title": "Tydzień 3–4: Kluczowe procesy",
-        "timeline": "2 tyg.",
-        "description": "Buduję najważniejsze procesy biznesowe oraz integracje z ERP, KSeF lub płatnościami i co tydzień pokazuję działającą wersję."
+        "title": "Kluczowe procesy",
+        "timeline": "1,5–2,5 tyg.",
+        "description": "Buduję kluczowe procesy biznesowe oraz integracje z ERP, KSeF lub płatnościami. Każdy tydzień kończymy pokazem działającej wersji, dzięki czemu na bieżąco weryfikujesz efekty i priorytety."
       },
       {
         "shortTitle": "Produkcja",
-        "title": "Tydzień 5–6: Produkcja",
-        "timeline": "2 tyg.",
-        "description": "Przeprowadzam testy end-to-end, wdrażam system na produkcję, przekazuję dokumentację i daję 30 dni gwarancji rozruchowej w cenie."
+        "title": "Produkcja",
+        "timeline": "1–1,5 tyg.",
+        "description": "Przeprowadzam automatyczne testy całego przepływu użytkownika i wdrażam system na produkcję. Przekazuję pełną dokumentację techniczną oraz 30 dni gwarancji rozruchowej w cenie."
       }
     ]
   },
   "costs": {
     "eyebrow": "03 // KOSZTY I ETAPY",
-    "title": "Co podnosi koszt, a co pozwala go obniżyć",
+    "title": "Koszt budowy aplikacji na zamówienie: co go podnosi, a co obniża",
     "lead": "Budżet zależy od złożoności procesów, integracji i jakości danych wejściowych. Mówię o tym wprost, bez ukrytych pozycji.",
     "driversTitle": "Koszt podnoszą przede wszystkim:",
     "drivers": [
@@ -111,29 +111,31 @@
     ],
     "leanTitle": "Budżet trzymam pod kontrolą dzięki:",
     "leanItems": [
-      "Gotowym, sprawdzonym komponentom interfejsu B2B zamiast wielotygodniowego projektu graficznego.",
+      "Gotowym, sprawdzonym komponentom interfejsu aplikacji zamiast wielotygodniowego projektu graficznego.",
       "Etapowaniu prac: najpierw wdrażam proces, który przynosi efekt, a dopiero potem kolejne moduły.",
-      "Testom end-to-end i wdrażaniu od pierwszego dnia na Twojej infrastrukturze."
-    ]
+      "Automatycznym testom i wdrożeniom (CI/CD) obejmującym cały przepływ użytkownika (end-to-end), uruchamianym od pierwszego dnia na Twojej infrastrukturze."
+    ],
+    "techNote": "Systemy buduję w sprawdzonych technologiach produkcyjnych: TypeScript, React, Node.js lub .NET i PostgreSQL. Infrastrukturę dobieram do projektu (chmura AWS, Azure, GCP lub dedykowany VPS) i zapisuję jako kod (IaC: AWS CDK, Terraform lub Docker) z automatycznymi wdrożeniami (CI/CD), dzięki czemu cały system łatwo przejmie Twój zespół.",
+    "techLinkLabel": "Zobacz moje standardy technologiczne"
   },
   "cases": {
     "eyebrow": "04 // REALIZACJE I EFEKTY",
-    "title": "Przykłady wdrożeń",
+    "title": "Przykłady wdrożeń aplikacji webowych, portali klienta i produktów SaaS",
     "lead": "Dwa systemy zbudowane do codziennej pracy, nie na prezentację.",
     "items": [
       {
         "title": "Quick Quote",
         "category": "SaaS B2B / wyceny głosowe z AI",
         "problem": "Ręczne przygotowywanie kosztorysów budowlanych zabierało wieczory i zwiększało ryzyko pomyłek.",
-        "solution": "System tworzący kosztorysy z notatek głosowych przy wsparciu AI.",
-        "effect": "Szybsza odpowiedź dla klientów i mniej pracy przy przepisywaniu danych."
+        "solution": "Aplikacja zamienia notatkę głosową nagraną podczas oględzin w uporządkowany kosztorys z pozycjami i stawkami. Po akceptacji wykonawcy generuje gotową ofertę PDF, a abonamenty i płatności obsługuje przez Stripe.",
+        "effect": "Wykonawca wysyła gotową ofertę PDF od razu po oględzinach zamiast przepisywać notatki wieczorem, a koszty chmury rosną wyłącznie wraz z użyciem."
       },
       {
         "title": "apetit.io",
         "category": "SaaS dla gastronomii / QR i NFC",
         "problem": "Lokale potrzebowały prostego sposobu zamawiania i płacenia przy stoliku.",
-        "solution": "System zamówień stolikowych i płatności QR/NFC.",
-        "effect": "Pilotaż w ponad 10 lokalach gastronomicznych."
+        "solution": "Gość skanuje kod QR lub zbliża telefon do znacznika NFC na stoliku i od razu otwiera interaktywne menu w przeglądarce, bez instalowania żadnej aplikacji. W tym samym oknie składa zamówienie, wzywa obsługę i dzieli rachunek, a zgłoszenia trafiają prosto do panelu lokalu.",
+        "effect": "System przeszedł pilotaż w ponad 10 lokalach gastronomicznych, a rezygnacja z instalacji aplikacji przyniosła spadek odrzuceń o 30%."
       }
     ],
     "linkLabel": "Zobacz opis wdrożenia",
@@ -151,7 +153,7 @@
       },
       {
         "question": "Kto jest właścicielem kodu, repozytorium i konta chmurowego?",
-        "answer": "Repozytorium, bazę danych i konta chmurowe zakładam na Twoją firmę od pierwszego dnia. Pracuję na nadanym dostępie, a Ty zachowujesz pełną kontrolę nad kodem i infrastrukturą."
+        "answer": "Repozytorium, bazę danych i konta chmurowe zakładam na Twoją firmę od pierwszego dnia. Pracuję na nadanym dostępie, środowisko konfiguruję pod wymogi RODO, a gdy mam dostęp do danych osobowych, podpisujemy umowę powierzenia przetwarzania danych (DPA). Przez cały projekt zachowujesz pełną kontrolę nad kodem, danymi i infrastrukturą."
       },
       {
         "question": "Co się dzieje, gdy zmieniają się priorytety w trakcie budowy?",
@@ -159,7 +161,7 @@
       },
       {
         "question": "Ile wynosi miesięczny koszt utrzymania aplikacji?",
-        "answer": "Dla aplikacji B2B to zwykle 80–350 zł miesięcznie za chmurę i bazę danych — zależnie od ruchu, wykorzystania modeli AI i wymaganego monitoringu. Osobno podaję koszt opieki SLA, jeśli zdecydujesz się na stałe wsparcie."
+        "answer": "Sama chmura i baza danych kosztują zwykle 80–350 zł miesięcznie, zależnie od ruchu i zakresu monitoringu. Jeśli po 30 dniach gwarancji potrzebujesz stałego wsparcia, opcjonalna opieka SLA wynosi zazwyczaj 1 500–3 000 zł netto miesięcznie. Nie narzucam stałych pakietów — po wdrożeniu możesz rozwijać system własnym zespołem albo zgłaszać się wyłącznie przy kolejnych rozbudowach."
       },
       {
         "question": "Czy będę mógł przejąć projekt i rozwijać go wewnętrznie?",
@@ -178,7 +180,7 @@
       {
         "eyebrow": "01 // KONFIGURATOR",
         "title": "Określ zakres i sprawdź orientacyjną wycenę",
-        "description": "Wybierz skalę, integracje i hosting. Od razu zobaczysz widełki cenowe, czas realizacji i koszt utrzymania (OPEX).",
+        "description": "Wybierz skalę, integracje i hosting. Od razu zobaczysz widełki cenowe, czas realizacji i koszt utrzymania (chmura i usługi).",
         "ctaLabel": "Otwórz konfigurator →",
         "target": "configurator"
       },
@@ -191,9 +193,9 @@
       },
       {
         "eyebrow": "03 // ROZMOWA 1:1",
-        "title": "Omów projekt na 20-minutowej rozmowie",
+        "title": "Omów projekt na 30-minutowej rozmowie",
         "description": "Sprawdzimy wykonalność, ryzyka i najkrótszą drogę do pierwszej działającej wersji.",
-        "ctaLabel": "Wybierz termin w kalendarzu ↗",
+        "ctaLabel": "Wybierz termin rozmowy (30 min)",
         "target": "calendar"
       }
     ]

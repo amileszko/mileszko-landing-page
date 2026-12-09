@@ -35,6 +35,8 @@ interface ClosingContent {
     title: string
   }[]
   eyebrow: string
+  ndaLabel: string
+  ndaLead: string
   title: string
 }
 
@@ -71,6 +73,7 @@ interface IndependenceContent {
 interface ProofContent {
   caseDescription: string
   caseTitle: string
+  commercialNote: string
   eyebrow: string
   lead: string
   metrics: {
@@ -78,6 +81,8 @@ interface ProofContent {
     value: string
   }[]
   note: string
+  patterns: string[]
+  patternsTitle: string
   stack: string[]
   stackTitle: string
   title: string
@@ -215,6 +220,30 @@ const Page = (): JSX.Element => {
               </SecondaryParagraph>
               <div className="flex flex-col gap-2">
                 <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                  {proof.patternsTitle}
+                </p>
+                <ul className="flex flex-col gap-2">
+                  {
+                    proof.patterns.map(pattern => (
+                      <li
+                        className="flex gap-3 text-sm leading-6 text-ink-secondary"
+                        key={pattern}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
+                        />
+                        {pattern}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+              <SecondaryParagraph>
+                {proof.commercialNote}
+              </SecondaryParagraph>
+              <div className="flex flex-col gap-2">
+                <p className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                   {proof.stackTitle}
                 </p>
                 <ul className="flex flex-wrap gap-2">
@@ -328,6 +357,26 @@ const Page = (): JSX.Element => {
           }))
         }
         eyebrow={closing.eyebrow}
+        footer={
+          (
+            <div className="
+              flex flex-col gap-3
+              sm:flex-row sm:items-center sm:justify-between
+            "
+            >
+              <p className="max-w-3xl text-sm leading-6 text-cockpit-muted">
+                {closing.ndaLead}
+              </p>
+              <Link
+                className="w-fit shrink-0"
+                href={t("paths:contactForm")}
+                variant="cta-cockpit-link"
+              >
+                <ActionLabel>{closing.ndaLabel}</ActionLabel>
+              </Link>
+            </div>
+          )
+        }
         surface="alt"
         title={closing.title}
       />

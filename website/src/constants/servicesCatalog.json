@@ -3,7 +3,7 @@
     {
       "id": "mvp",
       "name": "Budowa aplikacji webowych i SaaS MVP",
-      "description": "Systemy B2B, portale klienta i SaaS MVP — od warsztatu i architektury po wdrożenie na produkcję.",
+      "description": "Aplikacje webowe, portale klienta i produkty SaaS (B2B i B2C) dla firm i startupów — od architektury po wdrożenie produkcyjne.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -14,7 +14,7 @@
       "deliverables": [
         "Warsztat celu, zakresu i metryk MVP",
         "Architektura, stack i plan sprintów",
-        "Działający produkt z CI/CD, testami i dokumentacją",
+        "Działający produkt: automatyczne testy i wdrożenia (CI/CD), infrastruktura zapisana jako kod (IaC) i dokumentacja",
         "Wdrożenie produkcyjne i 30 dni wsparcia"
       ],
       "entryTier": {
@@ -30,7 +30,7 @@
       "tiers": [
         {
           "id": "poc",
-          "name": "PoC / kluczowy proces (1–2 moduły)",
+          "name": "Prototyp weryfikacyjny (PoC) — kluczowy proces, 1–2 moduły",
           "priceFrom": {
             "currency": "PLN",
             "value": 12000
@@ -39,7 +39,7 @@
         },
         {
           "id": "mvp",
-          "name": "Produkcyjne MVP / system B2B",
+          "name": "Produkcyjne MVP — aplikacja webowa, portal klienta lub SaaS",
           "priceFrom": {
             "currency": "PLN",
             "value": 35000
@@ -51,7 +51,7 @@
     {
       "id": "ai",
       "name": "Bezpieczne wdrożenia AI i automatyzacje w firmie",
-      "description": "Prywatne AI, bazy wiedzy RAG i automatyzacje procesów z integracjami ERP, CRM i KSeF.",
+      "description": "Prywatna baza wiedzy na dokumentach firmy (RAG), agenci AI i automatyzacje procesów z integracją ERP, CRM i KSeF.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -61,9 +61,9 @@
       "path": "/uslugi/wdrozenia-ai-dla-firm",
       "deliverables": [
         "Wybór procesu i modelu AI pod realny zwrot",
-        "Prywatna baza wiedzy (RAG) lub agent AI",
+        "Prywatna baza wiedzy (RAG) na danych firmy lub agent AI",
         "Integracje ERP, CRM i KSeF z kontrolą uprawnień",
-        "Wdrożenie z monitoringiem kosztów i umową DPA"
+        "Kontrola kosztów, wdrożenie zgodne z RODO i umowa powierzenia przetwarzania danych (DPA)"
       ],
       "entryTier": {
         "name": "Pilotaż / pojedynczy proces AI",
@@ -101,7 +101,7 @@
       "deliverables": [
         "Diagnoza repozytorium i lista ryzyk",
         "Plan naprawy z zamkniętym budżetem etapu",
-        "Uszczelnienie auth, RLS, kluczy i płatności",
+        "Zabezpieczenie logowania, uprawnień, kluczy i płatności",
         "Wdrożenie na produkcję z testami i monitoringiem"
       ],
       "entryTier": {
@@ -117,7 +117,7 @@
       "tiers": [
         {
           "id": "rescue",
-          "name": "Pakiet uszczelnienia i wdrożenia na prod",
+          "name": "Pakiet zabezpieczenia i wdrożenia produkcyjnego",
           "priceFrom": {
             "currency": "PLN",
             "value": 6500
@@ -125,10 +125,22 @@
           "timeline": "1–2 tyg."
         },
         {
+          "id": "takeover",
+          "name": "Przejęcie projektu po poprzednim wykonawcy",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 10000
+          },
+          "timeline": "2–3 tyg."
+        },
+        {
           "id": "legacy",
           "name": "Modernizacja systemów legacy",
-          "priceLabel": "wycena etapowa",
-          "timeline": "zakres etapowy"
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 16000
+          },
+          "timeline": "3–5 tyg."
         }
       ]
     },
@@ -145,7 +157,7 @@
       "path": "/uslugi/audyt-aplikacji-i-kosztow",
       "deliverables": [
         "Przegląd kodu, architektury i bezpieczeństwa",
-        "Analiza kosztów chmury i AI (OPEX/TCO)",
+        "Analiza bieżących i całkowitych kosztów chmury i AI",
         "Lista ryzyk i rekomendacje w kolejności wpływu",
         "Plan usprawnień z estymacją nakładu"
       ],
@@ -161,6 +173,15 @@
       },
       "tiers": [
         {
+          "id": "vendor-verify",
+          "name": "Niezależna weryfikacja wykonawcy / kodu",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 6500
+          },
+          "timeline": "3–5 dni"
+        },
+        {
           "id": "audit-360",
           "name": "Audyt 360°",
           "priceFrom": {
@@ -174,7 +195,7 @@
     {
       "id": "advisory",
       "name": "Doradztwo technologiczne i wsparcie architekta",
-      "description": "Decyzje technologiczne, FinOps i wsparcie architekta dla founderów, CTO i zespołów produktowych.",
+      "description": "Decyzje techniczne, kontrola kosztów i wsparcie architekta dla zarządów i zespołów.",
       "billing": "monthly",
       "priceFrom": {
         "currency": "PLN",
@@ -185,7 +206,7 @@
       "deliverables": [
         "Sesje decyzyjne 1:1 z architektem",
         "Przegląd architektury, kosztów i roadmapy",
-        "Wsparcie zespołu w code review i refaktoryzacji",
+        "Wsparcie zespołu w przeglądach i porządkowaniu kodu",
         "Miesięczny raport z liczbami i rekomendacjami"
       ],
       "entryTier": {
@@ -201,7 +222,7 @@
       "tiers": [
         {
           "id": "retainer",
-          "name": "Pakiet doradczy",
+          "name": "Stały partner technologiczny",
           "priceFrom": {
             "currency": "PLN",
             "value": 5000
@@ -216,6 +237,12 @@
             "value": 10000
           },
           "timeline": "25–40 h/mies."
+        },
+        {
+          "id": "principal",
+          "name": "Główny architekt na kontrakcie B2B",
+          "priceLabel": "wycena indywidualna",
+          "timeline": "80–160 h/mies."
         }
       ]
     }

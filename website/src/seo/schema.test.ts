@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { businessProfile } from "../constants/businessProfile";
-import { buildGuidesHubSchema } from "./guides";
+import { buildGuidesItemList } from "./guides";
 import {
   buildBreadcrumbSchema,
   buildBusinessSchema,
   buildFaqSchema,
   buildGuideSchema,
+  buildOfferCatalogSchema,
   buildOwnerSchema,
   buildServiceSchema,
   buildWebApplicationSchema,
@@ -19,7 +20,7 @@ const baseUrl = "https://mileszko.pl";
 const owner = buildOwnerSchema({
   baseUrl,
   email: "kontakt@b2b.mileszko.pl",
-  jobTitle: "Senior Full-Stack Architect & SaaS Consultant",
+  jobTitle: "Senior Full-Stack & Cloud Architect",
   name: "Amadeusz Mileszko",
   profiles: [
     "https://github.com/amileszko",
@@ -61,15 +62,33 @@ describe(
             "https://www.linkedin.com/in/amadeusz-mileszko",
           ]);
         expect(owner.knowsAbout)
-          .toContain("AI/LLM/RAG");
+          .toContain("Wdrożenia AI");
+        expect(owner.alumniOf)
+          .toMatchObject({
+            "@type": "CollegeOrUniversity",
+            "name": "Politechnika Poznańska",
+          });
+        expect(owner.award)
+          .toEqual(["Data Ninja — 3. miejsce"]);
+        const credentials = (Array.isArray(owner.hasCredential) ?
+          owner.hasCredential :
+          []) as { name?: string }[];
+
+        expect(credentials.map(credential => credential.name))
+          .toEqual([
+            "Mgr inż. informatyki — Technologie Inżynierii Oprogramowania",
+            "AWS Certified Solutions Architect – Associate",
+          ]);
         expect(business)
           .toMatchObject({
             "@id": "https://mileszko.pl/#business",
             "@type": "ProfessionalService",
             "email": "kontakt@b2b.mileszko.pl",
             "founder": { "@id": owner["@id"] },
-            "priceRange": "4500 PLN - 100000 PLN",
-            "taxID": "PL2810095737",
+            "image": "https://mileszko.pl/og-default.png",
+            "logo": "https://mileszko.pl/web-app-manifest-192x192.png",
+            "priceRange": "1200 PLN - 160000 PLN",
+            "taxID": "2810095737",
             "vatID": "PL2810095737",
           });
         expect(business.address)
@@ -79,6 +98,7 @@ describe(
             "addressLocality": "Poznań",
             "addressRegion": "Wielkopolskie",
             "postalCode": "60-514",
+            "streetAddress": "ul. Augustyna Szamarzewskiego 21/lok. 2",
           });
         expect(business.areaServed)
           .toEqual([
@@ -89,6 +109,10 @@ describe(
             {
               "@type": "City",
               "name": "Poznań",
+            },
+            {
+              "@type": "AdministrativeArea",
+              "name": "Unia Europejska",
             },
           ]);
       },
@@ -151,6 +175,33 @@ describe(
     );
 
     it(
+      "uses one page node for the generic and subtype variants",
+      () => {
+        const pageUrl = "https://mileszko.pl/o-mnie";
+        const profilePage = buildWebPageSchema({
+          aboutId: owner["@id"],
+          authorId: owner["@id"],
+          description: "Opis profilu",
+          image: `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
+          inLanguage: "pl",
+          mainEntityId: owner["@id"],
+          name: "O mnie",
+          type: "ProfilePage",
+          url: pageUrl,
+          websiteId: website["@id"],
+        });
+
+        expect(profilePage)
+          .toMatchObject({
+            "@id": "https://mileszko.pl/o-mnie#webPage",
+            "@type": "ProfilePage",
+            "about": { "@id": owner["@id"] },
+            "mainEntity": { "@id": owner["@id"] },
+          });
+      },
+    );
+
+    it(
       "numbers breadcrumb items from the home page down",
       () => {
         const breadcrumb = buildBreadcrumbSchema(
@@ -173,13 +224,23 @@ describe(
           .toEqual([
             {
               "@type": "ListItem",
-              "item": { "@id": "https://mileszko.pl/" },
+              "item": {
+                "@id": "https://mileszko.pl/",
+                "@type": "WebPage",
+                "name": "Strona główna",
+                "url": "https://mileszko.pl/",
+              },
               "name": "Strona główna",
               "position": 1,
             },
             {
               "@type": "ListItem",
-              "item": { "@id": "https://mileszko.pl/oferta" },
+              "item": {
+                "@id": "https://mileszko.pl/oferta",
+                "@type": "WebPage",
+                "name": "Oferta",
+                "url": "https://mileszko.pl/oferta",
+              },
               "name": "Oferta",
               "position": 2,
             },
@@ -195,6 +256,7 @@ describe(
             "Poznań",
             "Polska",
           ],
+          billing: "project",
           description: "Audyt architektury i kosztów",
           name: "Architecture & Cost Audit",
           price: { currency: "PLN", value: 4500 },
@@ -219,6 +281,88 @@ describe(
               "priceCurrency": "PLN",
             },
           });
+      },
+    );
+
+    it(
+      "marks monthly retainers with a unit price specification",
+      () => {
+        const service = buildServiceSchema({
+          billing: "monthly",
+          description: "Wsparcie architekta",
+          name: "Doradztwo technologiczne",
+          price: { currency: "PLN", value: 5000 },
+          providerId: business["@id"],
+          url: "https://mileszko.pl/uslugi/doradztwo-technologiczne",
+        });
+
+        expect(service.offers)
+          .toMatchObject({
+            "@type": "Offer",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "minPrice": 5000,
+              "priceCurrency": "PLN",
+              "unitCode": "MON",
+            },
+          });
+      },
+    );
+
+    it(
+      "builds an offer catalog with entry tiers and monthly units",
+      () => {
+        const catalog = buildOfferCatalogSchema(
+          "Usługi IT",
+          [
+            {
+              billing: "project",
+              description: "Diagnoza repozytorium",
+              name: "Diagnoza repozytorium i plan ratunkowy",
+              price: { currency: "PLN", value: 2500 },
+              serviceName: "Dokończenie aplikacji",
+              url: "https://mileszko.pl/uslugi/dokonczenie-i-naprawa-aplikacji",
+            },
+            {
+              billing: "monthly",
+              description: "Wsparcie architekta",
+              name: "Stały partner technologiczny",
+              price: { currency: "PLN", value: 5000 },
+              serviceName: "Doradztwo technologiczne",
+              url: "https://mileszko.pl/uslugi/doradztwo-technologiczne",
+            },
+          ],
+          "https://mileszko.pl/oferta",
+        );
+
+        expect(catalog["@id"])
+          .toBe("https://mileszko.pl/oferta#offerCatalog");
+        expect(catalog.itemListElement)
+          .toHaveLength(2);
+        expect(catalog.itemListElement)
+          .toMatchObject([
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Dokończenie aplikacji",
+                "provider": { "@id": "https://mileszko.pl/#business" },
+              },
+              "name": "Diagnoza repozytorium i plan ratunkowy",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 2500,
+              },
+            },
+            {
+              "@type": "Offer",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 5000,
+                "unitCode": "MON",
+              },
+            },
+          ]);
       },
     );
 
@@ -272,7 +416,7 @@ describe(
     );
 
     it(
-      "builds guide articles with dates, absolute image and graph links",
+      "builds guide articles with dates, section, absolute image and graph links",
       () => {
         const guide = buildGuideSchema({
           authorId: owner["@id"],
@@ -283,6 +427,7 @@ describe(
           image: `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
           inLanguage: "pl",
           publisherId: business["@id"],
+          section: "Koszty i wyceny",
           type: "BlogPosting",
           url: "https://mileszko.pl/przewodniki/artykul",
         });
@@ -291,6 +436,7 @@ describe(
           .toMatchObject({
             "@id": "https://mileszko.pl/przewodniki/artykul#article",
             "@type": "BlogPosting",
+            "articleSection": "Koszty i wyceny",
             "dateModified": "2025-08-25T00:00:00.000Z",
             "datePublished": "2025-08-25T00:00:00.000Z",
             "image": `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
@@ -319,46 +465,50 @@ describe(
     );
 
     it(
-      "builds the guides hub with one ItemList and an FAQPage",
+      "builds the guides hub with complete article items",
       () => {
-        const graph = buildGuidesHubSchema({
+        const itemList = buildGuidesItemList({
+          authorId: owner["@id"],
           baseUrl,
-          description: "Opis hubu przewodników",
-          faqItems: [
-            {
-              answer: "Odpowiedź",
-              question: "Pytanie",
-            },
-          ],
           guides: [
             {
+              category: "Koszty i wyceny",
+              date: "2026-12-07",
               description: "Opis pierwszego przewodnika",
               path: "/przewodniki/pierwszy",
               title: "Pierwszy przewodnik",
             },
             {
+              category: "AI i RODO",
+              date: "2026-12-07",
               description: "Opis drugiego przewodnika",
               path: "/przewodniki/drugi",
               title: "Drugi przewodnik",
             },
           ],
-          path: "/przewodniki",
-          title: "Przewodniki",
+          image: `https://mileszko.pl${businessProfile.defaultOgImagePath}`,
+          inLanguage: "pl",
+          publisherId: business["@id"],
         });
-        const nodes = graph["@graph"] as unknown as Record<string, unknown>[];
-        const collectionPage = nodes.find(node =>
-          node["@type"] === "CollectionPage") as {
-          mainEntity: {
-            itemListElement: unknown[]
-          }
-        };
+        const items = itemList.itemListElement as unknown as {
+          item: Record<string, unknown>
+        }[];
 
-        expect(collectionPage.mainEntity.itemListElement)
+        expect(items)
           .toHaveLength(2);
-        expect(nodes.filter(node => node["@type"] === "ItemList"))
-          .toHaveLength(0);
-        expect(nodes.some(node => node["@type"] === "FAQPage"))
-          .toBe(true);
+        expect(items[0]?.item)
+          .toMatchObject({
+            "@id": "https://mileszko.pl/przewodniki/pierwszy#article",
+            "@type": "TechArticle",
+            "articleSection": "Koszty i wyceny",
+            "author": { "@id": owner["@id"] },
+            "datePublished": "2026-12-07T00:00:00.000Z",
+            "publisher": { "@id": business["@id"] },
+          });
+        expect(items[1]?.item)
+          .toMatchObject({
+            "@id": "https://mileszko.pl/przewodniki/drugi#article",
+          });
       },
     );
   },

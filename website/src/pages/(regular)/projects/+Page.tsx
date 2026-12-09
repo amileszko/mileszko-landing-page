@@ -33,6 +33,7 @@ interface CaseStudy {
   caseNumber: string
   categories: string[]
   ctaHref: string
+  ctaLabel?: string
   id: string
   imageAlt: string
   industry: string
@@ -80,6 +81,14 @@ interface HeroContent {
   filtersLabel: string
   lead: string
   metrics: { label: string, value: string }[]
+  primaryCta: {
+    description: string
+    label: string
+  }
+  secondaryCta: {
+    description: string
+    label: string
+  }
   title: string
 }
 
@@ -294,7 +303,7 @@ const CaseDossier = ({
           href={project.ctaHref}
           variant="cta-primary"
         >
-          <ActionLabel>{content.ctaLabel}</ActionLabel>
+          <ActionLabel>{project.ctaLabel ?? content.ctaLabel}</ActionLabel>
         </Link>
       </div>
     </article>
@@ -339,6 +348,36 @@ const Page = (): JSX.Element => {
             <PrimaryParagraph className="max-w-3xl text-ink-secondary">
               {hero.lead}
             </PrimaryParagraph>
+            <div className="
+              flex flex-col gap-3
+              sm:flex-row sm:items-start
+            "
+            >
+              <div className="flex flex-col gap-1">
+                <Link
+                  className="w-fit"
+                  href="/wycena"
+                  variant="cta-primary"
+                >
+                  <ActionLabel>{hero.primaryCta.label}</ActionLabel>
+                </Link>
+                <p className="max-w-xs text-xs text-ink-muted">
+                  {hero.primaryCta.description}
+                </p>
+              </div>
+              <div className="flex flex-col gap-1">
+                <Link
+                  className="w-fit"
+                  href="#projekty"
+                  variant="cta-secondary"
+                >
+                  <ActionLabel>{hero.secondaryCta.label}</ActionLabel>
+                </Link>
+                <p className="max-w-xs text-xs text-ink-muted">
+                  {hero.secondaryCta.description}
+                </p>
+              </div>
+            </div>
             <dl className="
               grid grid-cols-2 gap-3 border-t border-border
               pt-5

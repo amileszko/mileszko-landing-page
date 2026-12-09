@@ -41,7 +41,7 @@ interface ClosingContent {
     ctaLabel: string
     description: string
     eyebrow: string
-    target: "configurator" | "contact" | "offer"
+    target: "calendar" | "configurator" | "contact"
     title: string
   }[]
   eyebrow: string
@@ -59,6 +59,7 @@ interface CredentialItem {
 
 interface CredentialsContent {
   career: CareerItem[]
+  careerNote: string
   careerTitle: string
   credentialsLabel: string
   education: {
@@ -93,6 +94,7 @@ interface HeroContent {
   avatarAlt: string
   eyebrow: string
   identity: {
+    availability: string
     githubLabel: string
     linkedinLabel: string
     linksLabel: string
@@ -123,8 +125,6 @@ interface PrinciplesContent {
   items: { description: string, title: string }[]
   lead: string
   title: string
-  videoDescription: string
-  videoTitle: string
 }
 
 interface RecommendationsContent {
@@ -167,9 +167,9 @@ const Page = (): JSX.Element => {
     ClosingContent["actions"][number]["target"],
     string
   > = {
+    calendar: t("paths:calendar"),
     configurator: "/wycena",
     contact: t("paths:contact"),
-    offer: t("paths:offer"),
   };
 
   return (
@@ -253,7 +253,7 @@ const Page = (): JSX.Element => {
                   }
                 </ul>
                 <p className="text-xs leading-5 text-ink-muted">
-                  {hero.location}
+                  {hero.identity.availability}
                 </p>
                 <p className="
                   mt-1 font-mono text-[10px] tracking-wider text-ink-muted
@@ -491,23 +491,30 @@ const Page = (): JSX.Element => {
                   ))
                 }
               </ol>
+              <p className="text-xs leading-5 text-ink-muted">
+                {credentials.careerNote}
+              </p>
             </div>
           </div>
-          <VerifiedRecommendationsStrip
-            badges={recommendations.badges}
-            heading={recommendations.heading}
-            items={recommendations.items}
-            links={
-              [
-                {
-                  external: true,
-                  href: t("paths:linkedin"),
-                  label: recommendations.linkedinLabel,
-                },
-              ]
-            }
-            verifiedLabel={recommendations.verifiedLabel}
-          />
+          {
+            recommendations.items.length > 0 && (
+              <VerifiedRecommendationsStrip
+                badges={recommendations.badges}
+                heading={recommendations.heading}
+                items={recommendations.items}
+                links={
+                  [
+                    {
+                      external: true,
+                      href: t("paths:linkedin"),
+                      label: recommendations.linkedinLabel,
+                    },
+                  ]
+                }
+                verifiedLabel={recommendations.verifiedLabel}
+              />
+            )
+          }
         </div>
       </Section>
 
@@ -581,9 +588,13 @@ const Page = (): JSX.Element => {
           closing.actions.map(action => ({
             ctaLabel: action.ctaLabel,
             description: action.description,
+            external: action.target === "calendar",
             eyebrow: action.eyebrow,
             href: closingHrefs[action.target],
             title: action.title,
+            trackingPlacement: action.target === "calendar" ?
+              "about-closing" :
+              undefined,
             variant: action.target === "configurator" ?
               "cta-primary" :
               "cta-cockpit-secondary",

@@ -62,16 +62,20 @@ describe(
     );
 
     it(
-      "keeps the Retrivis R&D module outside production",
+      "presents the Retrivis RAG engine as a ready modular service",
       () => {
         const html = renderToStaticMarkup(<RetrivisSchematic />);
 
         expect(html)
-          .toContain("MODUŁ R&amp;D (POZA PRODUKCJĄ)");
+          .toContain("dedykowany serwis wyszukiwania wektorowego i RAG");
+        expect(html)
+          .not.toContain("poza środowiskiem produkcyjnym");
         expect(html)
           .toContain("Python");
         expect(html)
           .toContain("Qdrant");
+        expect(html)
+          .toContain("Temporal");
       },
     );
 

@@ -4,6 +4,7 @@ import {
   ButtonLoadingIndicator,
   CockpitPanel,
   Input,
+  Link,
   TextArea,
   TextLink,
 } from "@components";
@@ -15,9 +16,10 @@ import { usePageContext } from "vike-react/usePageContext";
 
 import {
   MAX_ATTACHMENT_SIZE_MB,
+  MAX_ATTACHMENTS,
   MAX_DESCRIPTION_LENGTH,
 } from "../../../constants/contact";
-import { trackEvent } from "../../../utils/gtmUtils";
+import { trackBookCallClick, trackEvent } from "../../../utils/gtmUtils";
 import {
   serializeContactMessageFormData,
   useSendContactMessageMutation,
@@ -39,8 +41,6 @@ interface ConfiguratorReceiptProps {
   state: ConfiguratorState
   summary: ConfiguratorSummary
 }
-
-const CONFIGURATOR_MAX_ATTACHMENTS = 3;
 
 type CopyStatus = "copied" | "error" | "idle";
 type FormStatus = "error" | "idle" | "success";
@@ -168,6 +168,10 @@ const ConfiguratorReceipt = ({
 
       if (result.messageDelivered) {
         setNoticeForState({ form: "success" });
+        setNote("");
+        setFiles([]);
+        setNda(false);
+        setShowAttachments(false);
         trackEvent(
           "generate_lead",
           {
@@ -464,12 +468,12 @@ const ConfiguratorReceipt = ({
                   t(
                     "configurator:receipt.attachmentsDescription",
                     {
-                      maxFiles: CONFIGURATOR_MAX_ATTACHMENTS,
+                      maxFiles: MAX_ATTACHMENTS,
                       maxSizeMb: MAX_ATTACHMENT_SIZE_MB,
                     },
                   )
                 }
-                maxFiles={CONFIGURATOR_MAX_ATTACHMENTS}
+                maxFiles={MAX_ATTACHMENTS}
                 onFilesChange={setFiles}
                 placeholder={t("configurator:receipt.attachmentsPlaceholder")}
                 surface="cockpit"
@@ -512,15 +516,34 @@ const ConfiguratorReceipt = ({
 
         {
           formStatus === "success" && (
-            <p
+            <div
               className="
                 rounded-sm border border-brand-bright/40 bg-brand/20 px-3
                 py-2 text-xs text-brand-bright
               "
               role="status"
             >
-              {t("configurator:form.success")}
-            </p>
+              <p>{t("configurator:form.success")}</p>
+              <p className="mt-1 text-cockpit-muted">
+                {t("configurator:form.successHint")}
+              </p>
+              <Link
+                className="mt-2 w-fit"
+                href={t("paths:calendar")}
+                onClick={
+                  () => {
+                    trackBookCallClick("configurator-success");
+                  }
+                }
+                rel="noopener noreferrer"
+                target="_blank"
+                variant="cta-cockpit-link"
+              >
+                <ActionLabel direction="external">
+                  {t("configurator:form.successCalendarLabel")}
+                </ActionLabel>
+              </Link>
+            </div>
           )
         }
 

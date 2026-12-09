@@ -28,6 +28,7 @@ const ContactMessageDeliveredEmail = () => {
               >
                 {t("delivered.footerHelpLink")}
               </Link>
+              .
             </Text>
             <Spacer className="h-6" />
             <Text className="m-0 text-footer-text">

@@ -1,12 +1,12 @@
 {
-  "title": "Oferta i Cennik Usług IT: Aplikacje Webowe, Wdrożenia AI, Audyty | Amadeusz Mileszko",
-  "description": "Sprawdź zakres i widełki cenowe: budowa aplikacji webowych i MVP, prywatne wdrożenia AI zgodne z RODO, dokończenie aplikacji po AI oraz audyty kodu i kosztów chmury. Kod Twój od 1. dnia.",
+  "title": "Oferta i cennik IT: aplikacje webowe, AI i audyt | Mileszko",
+  "description": "Sprawdź 5 modeli usług IT dla firm i startupów od 1 200 zł netto: aplikacje webowe, AI i audyt kodu. Jawne widełki, bezpieczny start i 30 dni gwarancji.",
   "sections": {
     "hero": {
-      "eyebrow": "OFERTA I ZASADY WSPÓŁPRACY // B2B PL & UE",
-      "badge": "ODPOWIEDŹ W 24H",
-      "title": "Jasne zasady, jawne widełki i własność kodu od 1. dnia",
-      "lead": "Pracujesz bezpośrednio z niezależnym Senior Architektem, z zamkniętym budżetem etapu i cotygodniowym demo. Repozytorium i konta chmurowe należą do Ciebie od 1. dnia, a współpracę zabezpieczają NDA, RODO/DPA oraz 30 dni gwarancji.",
+      "eyebrow": "OFERTA I ZASADY WSPÓŁPRACY // POLSKA I UE",
+      "badge": "ODPOWIEDŹ W 24 H",
+      "title": "Oferta i cennik usług IT: aplikacje webowe, wdrożenia AI i audyt kodu",
+      "lead": "Projektuję i wdrażam oprogramowanie dla firm (MŚP) oraz startupów: aplikacje SaaS, produkty dla użytkowników końcowych, portale klienta i systemy wewnętrzne. Pracujesz bezpośrednio ze mną, bez pośredników — w krótkich etapach z ustaloną ceną i cotygodniowym demo. Współpracę zabezpieczają umowa o poufności (NDA), zgodność z RODO, umowa powierzenia przetwarzania danych (DPA) i 30 dni gwarancji.",
       "trustBadges": [
         "Zamknięty budżet etapu",
         "Kod i chmura Twoje od 1. dnia",
@@ -14,7 +14,7 @@
       ],
       "primaryCta": {
         "label": "Skonfiguruj zakres i sprawdź wycenę →",
-        "description": "Określ zakres w konfiguratorze, aby od razu poznać orientacyjne widełki cenowe, czas realizacji i koszt utrzymania. Dokładną ofertę potwierdzam w ciągu 24 godzin w dni robocze."
+        "description": "Określ zakres w konfiguratorze, aby od razu poznać orientacyjne widełki cenowe, czas realizacji i koszt utrzymania. Dokładną ofertę potwierdzam w 1 dzień roboczy."
       },
       "secondaryCta": {
         "label": "Umów bezpłatną rozmowę 1:1 (30 min)",
@@ -23,18 +23,20 @@
     },
     "packages": {
       "eyebrow": "01 // MODELE WSPÓŁPRACY",
-      "title": "Wybierz model dopasowany do etapu projektu",
-      "lead": "Każdy model ma jawne widełki przed startem, zamknięty budżet etapu, cotygodniowe demo oraz pełną własność kodu i kont chmurowych.",
+      "title": "Modele współpracy i cennik usług IT: aplikacje webowe, wdrożenia AI i audyt",
+      "lead": "Wybór spośród pięciu modułów (MOD. 01–05) zależy od etapu Twojego projektu — pierwsze kroki wyceniam od 1 200 zł netto, w tym diagnozę za 2 500 zł i analizę za 4 500 zł. Końcową kwotę kształtują termin, liczba integracji i rozwiązania AI, takie jak prywatna baza wiedzy na dokumentach firmy (RAG).",
       "catalogName": "Usługi IT",
       "entryLabel": "Bezpieczny start",
       "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
       "quoteLabel": "Wyceń projekt →",
-      "detailsLabel": "Szczegóły usługi →"
+      "detailsLabel": "Szczegóły usługi →",
+      "proofLead": "Zanim wybierzesz model współpracy, obejrzyj zrealizowane wdrożenia aplikacji, systemów AI i audytów — z opisem architektury oraz efektów dla firm.",
+      "proofLabel": "Zobacz zrealizowane wdrożenia"
     },
     "comparison": {
       "eyebrow": "02 // PORÓWNANIE MODELI",
-      "title": "Bezpośrednia współpraca na tle alternatyw",
-      "lead": "Porównanie odpowiedzialności, przewidywalności budżetu, bezpieczeństwa danych i łatwości przejęcia systemu w trzech modelach.",
+      "title": "Porównanie modeli współpracy: software house, freelancer czy niezależny architekt",
+      "lead": "Zestawienie pokazuje, jak w każdym z trzech modeli wypadają odpowiedzialność za kod, kontrola budżetu, bezpieczeństwo danych oraz późniejsze przejęcie i utrzymanie systemu.",
       "scrollHint": "Przewiń tabelę w bok →",
       "headers": [
         "Kryterium",
@@ -47,51 +49,53 @@
           "criterion": "Kto odpowiada za architekturę i kod",
           "softwareHouse": "Zespół z podziałem ról; projekt prowadzi lead, ale bieżący kod często piszą młodsi programiści.",
           "freelancer": "Jedna osoba bez wsparcia albo samo AI; wysokie ryzyko niespójnej architektury i błędów w kodzie.",
-          "senior": "Ten sam architekt projektuje system i pisze kod, odpowiadając osobiście za jakość całości."
+          "senior": "Osobiście projektuję architekturę, piszę kod i odpowiadam za jakość całości — bez przekazywania prac młodszym programistom."
         },
         {
           "criterion": "Szybkość startu i wdrożenia",
           "softwareHouse": "Start wydłużają umowy i faza analizy; większy zespół pomaga głównie w rozbudowanych projektach.",
           "freelancer": "Prototyp powstaje w kilka dni, ale wdrożenie stabilnej wersji produkcyjnej często się przeciąga.",
-          "senior": "Start w kilka dni bez pośredników; działająca wersja produkcyjna powstaje zwykle w kilka tygodni."
+          "senior": "Wchodzę w projekt w kilka dni bez zbędnych procedur, a działającą wersję produkcyjną dostarczam Ci zwykle w kilka tygodni."
         },
         {
           "criterion": "Bezpieczeństwo danych, RODO i umowy DPA",
           "softwareHouse": "Ustalone procedury, wsparcie prawne i standardowe umowy DPA, choć ich negocjacje wydłużają start.",
           "freelancer": "Często pomijane; brak umów DPA oraz ryzyko wysyłania wrażliwych danych do publicznych modeli AI.",
-          "senior": "Jasna umowa DPA, przetwarzanie danych w UE oraz konfiguracja API wykluczająca trenowanie modeli."
+          "senior": "Podpisuję umowę powierzenia przetwarzania danych (DPA), utrzymuję Twoje środowisko w UE i konfiguruję API wykluczające trenowanie modeli AI."
         },
         {
           "criterion": "Przewidywalność budżetu",
           "softwareHouse": "Stawki obejmują narzut na zarządzanie i biuro; przy rozliczeniu godzinowym budżet łatwo rośnie.",
           "freelancer": "Niski koszt startu, ale poprawki lub przepisanie wadliwego kodu często podnoszą wydatki końcowe.",
-          "senior": "Bez narzutu agencyjnego; budżet kontrolują uzgodniony zakres prac i rozliczenia za krótkie etapy."
+          "senior": "Kontrolujesz budżet od startu — nie płacisz narzutu agencyjnego, a zakres zamykam w krótkich etapach ze stałą wyceną."
         },
         {
           "criterion": "Własność repozytorium i kont chmurowych",
           "softwareHouse": "Prawa przechodzą po opłaceniu faktur, lecz kod i środowiska bywają początkowo na kontach agencji.",
           "freelancer": "Kod i klucze API często zostają na prywatnych kontach wykonawcy, co utrudnia odzyskanie kontroli.",
-          "senior": "Repozytorium i chmura należą od pierwszego dnia do klienta; architekt korzysta z nadanego dostępu."
+          "senior": "Od pierwszego dnia pracuję na Twoim repozytorium i koncie chmurowym — pełne prawa oraz kontrola dostępu zostają u Ciebie."
         },
         {
           "criterion": "Koszty utrzymania po starcie (serwery i tokeny AI)",
           "softwareHouse": "Rozbudowana chmura i stały abonament SLA dają wsparcie, lecz podnoszą miesięczne rachunki.",
           "freelancer": "Brak limitów i optymalizacji zapytań do modeli AI grozi niekontrolowanym wzrostem rachunków.",
-          "senior": "Lekka infrastruktura, limity tokenów, buforowanie i alerty kosztowe utrzymują niskie rachunki."
+          "senior": "Dobieram lekką infrastrukturę zapisaną jako kod (IaC), ustawiam limity tokenów, buforowanie i alerty, by Twoje rachunki pozostały niskie."
         },
         {
           "criterion": "Komunikacja i widoczność postępów",
           "softwareHouse": "Kontakt przez Project Managera i cykliczne spotkania; ustalenia trafiają do zespołu pośrednio.",
           "freelancer": "Kontakt bywa nieregularny, a przy pracy z samym AI weryfikacja postępu i jakości spada na klienta.",
-          "senior": "Bezpośredni kontakt z osobą piszącą kod, regularne pokazy i podgląd działającej wersji testowej."
+          "senior": "Rozmawiasz wprost ze mną, bez pośredników — co tydzień pokazuję Ci działające przyrosty i daję stały dostęp do środowiska testowego."
         },
         {
           "criterion": "Gwarancja i łatwość przekazania systemu dalej",
           "softwareHouse": "Formalna gwarancja i zastępowalność w zespole, lecz rozbudowany kod bywa trudny do przejęcia.",
           "freelancer": "Zwykle brak gwarancji, testów i dokumentacji; kolejny programista często woli zacząć od zera.",
-          "senior": "Okres gwarancji, testy automatyczne i dokumentacja pozwalają płynnie przekazać system dalej."
+          "senior": "Dostajesz 30 dni gwarancji, automatyczne testy i wdrożenia (CI/CD) oraz dokumentację, więc każdy zespół płynnie przejmie Twój system."
         }
-      ]
+      ],
+      "soloRiskLead": "Pracuję samodzielnie, dlatego decyzje techniczne opisuję w ADR — krótkich notatkach z ich uzasadnieniem. Wiedza zostaje w Twoim repozytorium, a inny zespół łatwo przejmie projekt.",
+      "soloRiskLabel": "Sprawdź, jak ograniczam ryzyko współpracy"
     },
     "process": {
       "eyebrow": "03 // STANDARD WSPÓŁPRACY",
@@ -101,7 +105,7 @@
         {
           "number": "01",
           "title": "Konfigurator wyceny lub 30-minutowa rozmowa",
-          "description": "Określasz zakres w konfiguratorze, by od razu zobaczyć orientacyjne widełki cenowe, albo umawiasz 30-minutową rozmowę bez zobowiązań. Odpowiadam w ciągu 24 godzin w dni robocze — ustalam z Tobą cel biznesowy, kluczowe ograniczenia i oceniam, czy projekt odpowiada moim kompetencjom."
+          "description": "Określasz zakres w konfiguratorze, by od razu zobaczyć orientacyjne widełki cenowe, albo umawiasz 30-minutową rozmowę bez zobowiązań. Odpowiadam w 1 dzień roboczy — ustalam z Tobą cel biznesowy, kluczowe ograniczenia i oceniam, czy projekt odpowiada moim kompetencjom."
         },
         {
           "number": "02",
@@ -162,8 +166,8 @@
       ],
       "declineTitle": "Uczciwie polecę inne rozwiązanie, gdy:",
       "declineItems": [
-        "Potrzebujesz prostego landingu na WordPressie za ok. 2 tys. zł — tu szybszy i bardziej opłacalny będzie specjalista od gotowych szablonów.",
-        "Szukasz całodobowego helpdesku L1 24/7 do bieżącej obsługi zgłoszeń użytkowników końcowych.",
+        "Potrzebujesz prostej strony wizytówki na WordPressie za ok. 2 tys. zł — w takim przypadku szybciej i taniej zrealizuje ją specjalista od gotowych szablonów.",
+        "Szukasz całodobowej pierwszej linii wsparcia technicznego (24/7) do obsługi bieżących zgłoszeń użytkowników końcowych.",
         "Głównym kryterium jest najniższa cena na rynku bez dbałości o architekturę, testy i bezpieczeństwo danych.",
         "Projekt ma czysto korporacyjny charakter i od pierwszego dnia wymaga 20-osobowego zespołu realizacyjnego."
       ]
@@ -174,7 +178,7 @@
       "items": [
         {
           "question": "Jak szybko mogę rozpocząć współpracę?",
-          "answer": "Na zgłoszenie z konfiguratora lub formularza kontaktowego odpowiadam w ciągu 24 godzin w dni robocze — w tym czasie potwierdzam też dokładną ofertę. Możesz również od razu zarezerwować rozmowę. Rozpoczęcie prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwe w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
+          "answer": "Na zgłoszenie z konfiguratora lub formularza kontaktowego odpowiadam w 1 dzień roboczy — w tym czasie potwierdzam też dokładną ofertę. Możesz również od razu zarezerwować rozmowę. Rozpoczęcie prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwe w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
         },
         {
           "question": "Co jeśli specyfikacja projektu jest jeszcze niekompletna?",
@@ -186,7 +190,7 @@
         },
         {
           "question": "Jak wygląda wsparcie i SLA po upływie 30 dni gwarancji?",
-          "answer": "Po zakończeniu 30-dniowej gwarancji możesz w pełni samodzielnie przejąć utrzymanie rozwiązania albo przejść na opcjonalną umowę SLA. Taka umowa określa gwarantowane czasy reakcji, aktualizacje zależności, monitoring oraz pulę godzin na rozwój. Warunki dobieram do wagi biznesowej systemu, bez narzucania zbędnych pakietów."
+          "answer": "Po upływie 30 dni gwarancji możesz samodzielnie przejąć utrzymanie systemu albo zdecydować się na opcjonalne wsparcie SLA w przedziale 1 500–3 000 zł netto/mies. Umowa obejmuje gwarantowany czas reakcji, aktualizacje bezpieczeństwa, stały nadzór nad działaniem aplikacji oraz uzgodnioną pulę godzin na rozwój. Zakres dopasowuję do roli systemu w Twojej firmie, bez narzucania sztywnych ani zbędnych pakietów."
         },
         {
           "question": "Czy mogę zmienić priorytety w trakcie realizacji etapu?",
@@ -205,9 +209,9 @@
     "closing": {
       "eyebrow": "NASTĘPNY KROK",
       "title": "Sprawdź wycenę w konfiguratorze albo porozmawiaj ze mną o projekcie",
-      "description": "Określ zakres prac, aby od razu poznać orientacyjne widełki cenowe, czas realizacji i koszt utrzymania — dokładną ofertę potwierdzam w ciągu 24 godzin w dni robocze. Jeśli wolisz rozmowę, zarezerwuj 30 minut.",
+      "description": "Po przesłaniu konfiguracji analizuję Twoje wymagania i w 1 dzień roboczy wracam z potwierdzeniem zakresu, konkretnych widełek oraz najbliższego wolnego terminu startu. Jeśli wolisz najpierw omówić projekt bezpośrednio, możesz wybrać bezpłatną 30-minutową rozmowę.",
       "primaryLabel": "Otwórz konfigurator wyceny",
-      "secondaryLabel": "Umów 30-min rozmowę w Cal.com"
+      "secondaryLabel": "Umów bezpłatną rozmowę (30 min)"
     }
   }
 }

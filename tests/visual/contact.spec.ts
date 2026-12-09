@@ -50,7 +50,7 @@ test(
       .click();
     await page.getByRole(
       "option",
-      { name: "Budowa aplikacji, portalu B2B lub MVP" },
+      { name: "Budowa aplikacji webowej, SaaS, portalu klienta lub MVP" },
     )
       .click();
     await page.getByRole(
@@ -59,8 +59,15 @@ test(
     )
       .click();
 
-    await expect(page.getByText("Dziękuję za zgłoszenie. Odpowiem w ciągu 24 godzin"))
+    await expect(page.getByText("Dziękuję za zgłoszenie. Odpowiem osobiście w 1 dzień roboczy"))
       .toBeVisible();
+
+    await expect(page.getByLabel("Twój adres e-mail"))
+      .toHaveValue("");
+    await expect(page.getByLabel("Temat zgłoszenia"))
+      .toHaveValue("");
+    await expect(page.getByLabel("Opis problemu lub celu"))
+      .toHaveValue("");
 
     const hasLeadEvent = await page.evaluate(() => {
       const dataLayer = (globalThis as typeof globalThis & {

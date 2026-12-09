@@ -1,5 +1,6 @@
 import { cn } from "@utils/classNameUtils";
 import { trackBookCallClick } from "@utils/gtmUtils";
+import { type ReactNode } from "react";
 
 import { ActionLabel } from "../ActionLabel";
 import { CockpitPanel } from "../Card";
@@ -22,6 +23,7 @@ interface ServiceClosingCockpitProps {
   actions: ServiceClosingAction[]
   className?: string
   eyebrow?: string
+  footer?: ReactNode
   surface?: "alt" | "default"
   title: string
 }
@@ -30,6 +32,7 @@ const ServiceClosingCockpit = ({
   actions,
   className,
   eyebrow,
+  footer,
   surface,
   title,
 }: ServiceClosingCockpitProps) => (
@@ -89,6 +92,13 @@ const ServiceClosingCockpit = ({
           ))
         }
       </div>
+      {
+        footer && (
+          <div className="mt-6 border-t border-cockpit-border pt-4">
+            {footer}
+          </div>
+        )
+      }
     </CockpitPanel>
   </Section>
 );

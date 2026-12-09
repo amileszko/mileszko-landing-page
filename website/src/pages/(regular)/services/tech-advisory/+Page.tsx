@@ -28,7 +28,7 @@ interface ClosingContent {
     ctaLabel: string
     description: string
     eyebrow: string
-    target: "consult" | "contact" | "retainer"
+    target: "calendar" | "consult" | "retainer"
     title: string
   }[]
   eyebrow: string
@@ -98,8 +98,8 @@ const Page = (): JSX.Element => {
     ClosingContent["actions"][number]["target"],
     string
   > = {
+    calendar: t("paths:calendar"),
     consult: "/wycena?t=advisory&e=consult_90m",
-    contact: t("paths:contact"),
     retainer: "/wycena?t=advisory&e=advisor_10h",
   };
 
@@ -283,9 +283,13 @@ const Page = (): JSX.Element => {
           closing.actions.map(action => ({
             ctaLabel: action.ctaLabel,
             description: action.description,
+            external: action.target === "calendar",
             eyebrow: action.eyebrow,
             href: closingHrefs[action.target],
             title: action.title,
+            trackingPlacement: action.target === "calendar" ?
+              "service-advisory-closing" :
+              undefined,
             variant: action.target === "consult" ?
               "cta-primary" :
               "cta-cockpit-secondary",

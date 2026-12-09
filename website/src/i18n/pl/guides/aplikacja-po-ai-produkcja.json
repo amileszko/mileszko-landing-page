@@ -1,24 +1,22 @@
 {
-  "title": "Prototyp z Lovable, Bolt lub Cursor na produkcji — 7 luk | Mileszko",
-  "description": "Jak wdrożyć prototyp z Lovable, Bolt lub Cursor na produkcję? 7 luk bezpieczeństwa, diagnoza w 48 h (2 500 zł netto), naprawa od 6 500 zł i plan startu.",
+  "title": "Prototyp z Lovable/Bolt/Cursor na produkcję: 7 luk | Mileszko",
+  "description": "Pokazuję 7 luk blokujących wdrożenie prototypu na produkcję. Diagnoza w 2 dni robocze (48 h) to 2 500 zł netto (100% odliczam), naprawa od 6 500 zł.",
   "article": {
     "category": "Bezpieczeństwo i produkcja",
     "date": "2026-12-07",
-    "description": "Ekspercki przewodnik wdrożenia aplikacji po AI na produkcję: 7 luk bezpieczeństwa, koszty diagnozy i naprawy oraz decyzja, czy naprawiać, czy przepisać.",
-    "readingTime": "12 min czytania",
-    "title": "Jak wdrożyć prototyp z Lovable, Bolt lub Cursor na produkcję — 7 luk i koszt naprawy",
-    "lead": "Kiedy audytuję prototypy zbudowane w Lovable, Bolt lub Cursor tuż przed otwarciem sprzedaży, niemal zawsze znajduję powtarzalne luki w izolacji danych, kluczach API, uprawnieniach i płatnościach. W tym przewodniku pokazuję siedem krytycznych blokad premiery, realne widełki diagnozy i naprawy oraz jasne kryteria decyzji między ratowaniem kodu a przepisaniem go od zera. Na końcu dostajesz konkretny plan bezpiecznego przejścia z demo na produkcję.",
-    "linkLabel": "Czytaj przewodnik →",
-    "link": "$t(paths:guideArticles.aplikacja-po-ai-produkcja)",
+    "description": "Pokazuję 7 luk blokujących wdrożenie prototypu na produkcję. Diagnoza w 2 dni robocze (48 h) to 2 500 zł netto (100% odliczam), naprawa od 6 500 zł.",
+    "readingTime": "11 min czytania",
+    "title": "Prototyp z Lovable, Bolt lub Cursor na produkcję: 7 luk i realny koszt naprawy",
+    "lead": "Działające demo z Lovable, Bolt lub Cursor potrafi wyglądać jak gotowy produkt, a jednocześnie ukrywać brak izolacji danych (RLS), klucze API w przeglądarce i dziurawe płatności. Wskazuję siedem najgroźniejszych blokad premiery, realne widełki diagnozy i naprawy oraz jasne kryteria decyzji, kiedy ratować kod, a kiedy przepisać rdzeń od podstaw.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Diagnoza 2 500 zł netto (48 h), naprawa od 6 500 zł netto, audyt od 4 500 zł netto; utrzymanie 300–1 500 zł netto miesięcznie"
+          "value": "Zaczynam od diagnozy za 2 500 zł netto (100% kwoty odliczam przy naprawie rozpoczętej w ciągu 30 dni); naprawa i utwardzenie kosztują od 6 500 zł, przejęcie po wykonawcy od 10 000 zł, a przebudowa na MVP od 35 000 zł — po starcie sama chmura to 80–350 zł/mies., a opcjonalne SLA 1 500–3 000 zł netto/mies."
         },
         {
           "label": "Czas",
-          "value": "Diagnoza 48 h, audyt 2–4 dni, naprawa i wdrożenie produkcyjne zwykle 1–4 tygodnie (konsultacja decyzyjna 90 min)"
+          "value": "Diagnozę dostarczam w 2 dni robocze (48 h), naprawę i utwardzenie realizuję w 1–2 tygodnie, przejęcie po wykonawcy zajmuje 2–3 tygodnie, a przebudowa na MVP trwa 4–6 tygodni."
         },
         {
           "label": "Największe ryzyko",
@@ -46,19 +44,31 @@
       },
       {
         "question": "Ile kosztuje i jak długo trwa doprowadzenie aplikacji po AI do produkcji?",
-        "answer": "Pracę rozpoczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 500 zł netto, którą dostarczam w 48 h. Sama naprawa albo dokończenie aplikacji zaczyna się od 6 500 zł netto i zajmuje zwykle 1–4 tygodnie w zależności od liczby modułów oraz długu technicznego. Po premierze utrzymanie małej aplikacji kosztuje zazwyczaj 300–1 500 zł netto miesięcznie za chmurę, monitoring, domeny, pocztę i aktualizacje."
+        "answer": "Każdy projekt zaczynam od diagnozy repozytorium za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz naprawę w ciągu 30 dni. Na tej podstawie realizuję wybrany wariant: naprawa i utwardzenie kosztują od 6 500 zł netto (1–2 tygodnie), przejęcie projektu po poprzednim wykonawcy od 10 000 zł netto (2–3 tygodnie), a przebudowa na MVP od 35 000 zł netto (4–6 tygodni). Po uruchomieniu czysta chmura to zwykle 80–350 zł/mies., a opcjonalne SLA ze stałym wsparciem wyceniam na 1 500–3 000 zł netto/mies."
       },
       {
         "question": "Kiedy lepiej naprawiać kod po AI, a kiedy przepisać system od zera?",
-        "answer": "Naprawę rekomenduję wtedy, gdy prototyp ma dobrze sprawdzony interfejs albo system już zarabia, a problemy koncentrują się w uprawnieniach, kluczach API i płatnościach. Przepisanie wybranych warstw lub rdzenia ma sens, gdy chaotyczna baza danych blokuje rozwój, a koszt doraźnego łatania przewyższa budowę czystego fundamentu. Konkretną decyzję zawsze opieram na faktach z diagnozy repozytorium."
+        "answer": "Naprawę i utwardzenie rekomenduję wtedy, gdy interfejs dobrze działa i spełnia potrzeby użytkowników, a poprawy wymagają głównie zabezpieczenia, uprawnienia oraz stabilność. Przebudowę na MVP proponuję natomiast wtedy, gdy model danych jest mocno splątany, a łatanie istniejącego kodu kosztowałoby więcej niż zbudowanie czystych fundamentów. Konkretną rekomendację przedstawiam po diagnozie, dzięki czemu decyzję podejmujesz na podstawie faktów z własnego kodu, a nie domysłów."
       },
       {
         "question": "Dlaczego brak reguł RLS i klucze API w kodzie klienta są tak groźne?",
-        "answer": "Klucz zaszyty po stronie przeglądarki może odczytać każdy użytkownik w standardowych narzędziach deweloperskich, co naraża firmę na przejęcie kont zewnętrznych i wysokie rachunki za płatne interfejsy. Brak reguł RLS oraz kontroli uprawnień do zasobów pozwala z kolei zalogowanej osobie podejrzeć lub zmienić dane innych klientów. Obie luki stanowią poważne ryzyko finansowe, wizerunkowe oraz związane z RODO."
+        "answer": "RLS to reguły izolacji wierszy w bazie danych, które gwarantują, że każdy użytkownik ma dostęp wyłącznie do swoich rekordów. Bez nich, szczególnie gdy prototyp ujawnia klucze dostępowe w przeglądarce, jeden klient może łatwo odczytać lub zmienić dane innych firm. W ramach utwardzania zawsze zamykam te luki po stronie bazy i serwera, ponieważ nieautoryzowany dostęp do danych klientów oznacza poważne naruszenie RODO."
       },
       {
         "question": "Czy przed naprawą mogę najpierw skonsultować kierunek albo zlecić sam audyt?",
-        "answer": "Tak, nie trzeba od razu decydować się na pełny pakiet naprawczy. Gdy chcesz omówić architekturę, ryzyka i opcje budżetowe, sprawdzi się konsultacja decyzyjna za 1 200 zł netto za 90 min z pisemną rekomendacją, a przy dłuższej współpracy stałe doradztwo od 5 000 zł netto. Jeżeli potrzebujesz niezależnej weryfikacji kodu, bezpieczeństwa lub kosztów chmury, możesz wybrać audyt od 4 500 zł netto realizowany w 2–4 dni."
+        "answer": "Tak — przed naprawą możesz wybrać 90-minutową konsultację decyzyjną za 1 200 zł netto (z pisemną rekomendacją), diagnozę repozytorium w 48 h za 2 500 zł netto albo niezależny audyt bezpieczeństwa i kosztów od 4 500 zł netto (2–4 dni). Kwotę diagnozy w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni, więc nie płacisz za wstępną ocenę dwukrotnie. Po uruchomieniu aplikacji na produkcji mogę dodatkowo wspierać rozwój w ramach opcjonalnego doradztwa technologicznego od 5 000 zł netto/mies."
+      }
+    ],
+    "updatedAt": "2026-12-08",
+    "relatedGuides": [
+      {
+        "articleId": "koszt-aplikacji-mvp"
+      },
+      {
+        "articleId": "modernizacja-legacy-dlug"
+      },
+      {
+        "articleId": "wybor-wykonawcy-it"
       }
     ]
   }

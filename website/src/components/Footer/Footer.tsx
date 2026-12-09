@@ -49,6 +49,10 @@ const Footer = (): JSX.Element => {
     {
       links: [
         {
+          name: t("navigation:offer"),
+          path: t("paths:offer"),
+        },
+        {
           name: t("navigation:work"),
           path: t("paths:projects"),
         },

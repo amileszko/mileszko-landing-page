@@ -85,11 +85,19 @@ test(
       .toBeLessThan(tocBox?.y ?? Infinity);
     expect(tocBox?.y)
       .toBeLessThan(headingBox?.y ?? Infinity);
-    await expect(page.getByText("Czas czytania: 12 min"))
+    await expect(page.getByText("Czas czytania: 10 min"))
       .toBeVisible();
     await expect(page.getByText(/Wróć do wszystkich przewodników/)
       .filter({ visible: true })
       .first())
+      .toBeVisible();
+    await expect(page.locator("time")
+      .first())
+      .toBeVisible();
+    await expect(page.getByRole("link", { name: /O mnie i moim doświadczeniu/ })
+      .first())
+      .toBeVisible();
+    await expect(page.getByText("Przeczytaj też powiązane przewodniki decyzyjne"))
       .toBeVisible();
 
     const avatar = page.locator('img[src="/avatar.webp"]');

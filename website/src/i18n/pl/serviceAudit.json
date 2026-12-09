@@ -1,6 +1,6 @@
 {
-  "title": "Audyt Kodu Aplikacji, Bezpieczeństwa i Kosztów Chmury | Amadeusz Mileszko",
-  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP/RODO), pracy software house'u oraz optymalizacja kosztów chmury (AWS, GCP, Azure, AI) w 2–8 dni. Sprawdź wycenę.",
+  "title": "Audyt kodu, bezpieczeństwa i kosztów chmury | Mileszko",
+  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) oraz kosztów chmury i AI. Raport z priorytetami napraw i wyceną oszczędności w 2–8 dni, od 4 500 zł.",
   "hero": {
     "kicker": "MOD. 04 // AUDYT KODU, BEZPIECZEŃSTWA I KOSZTÓW",
     "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów utrzymania systemu — konkrety na liczbach w kilka dni",
@@ -10,7 +10,7 @@
       "description": "Wybierz cel oraz skalę systemu, a zobaczysz orientacyjny budżet i czas realizacji audytu."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (20 min)",
+      "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Podczas krótkiej rozmowy dobiorę właściwy zakres: audyt kosztów, weryfikację wykonawcy albo pełne due diligence."
     },
     "ledgerTitle": "Widełki startowe",
@@ -40,13 +40,13 @@
   },
   "situations": {
     "eyebrow": "01 // SCENARIUSZE AUDYTU",
-    "title": "Kiedy niezależny audyt zwraca się od razu",
+    "title": "Audyt kodu, koszty chmury i weryfikacja wykonawcy — najczęstsze powody",
     "lead": "Audyt ma sens wtedy, gdy jedna decyzja lub jedna faktura może kosztować więcej niż całe jego wykonanie.",
     "items": [
       {
         "label": "Sytuacja 01",
         "title": "Rosnące rachunki za chmurę i AI",
-        "description": "Sprawdzam konfigurację AWS, Azure, GCP, Vercel, Supabase oraz zużycie API modeli AI. Wykrywam przewymiarowane instancje, puste zasoby, kosztowny transfer NAT i niekontrolowane zapytania do modeli LLM. Wskazuję zmiany FinOps, które obniżają rachunki bez pogorszenia wydajności."
+        "description": "Rachunki za AWS, Azure, GCP, Vercel lub Supabase rosną szybciej niż przychody, a zespół nie ma czasu szukać przyczyny. Najczęściej pieniądze uciekają przez przewymiarowane instancje, puste zasoby, kosztowny transfer danych między strefami (NAT) oraz nieoptymalne zapytania do modeli językowych (LLM). Porządkuję zarządzanie kosztami chmury (FinOps) i przygotowuję listę zmian z wyceną miesięcznych oszczędności."
       },
       {
         "label": "Sytuacja 02",
@@ -56,7 +56,7 @@
       {
         "label": "Sytuacja 03",
         "title": "Due diligence i bezpieczeństwo przed decyzją",
-        "description": "Realizuję audyt OWASP, RODO oraz licencji oprogramowania przed wejściem inwestora, zakupem spółki lub odbiorem przez klienta korporacyjnego. Wskazuję krytyczne ryzyka techniczne i formalne, które mogą zatrzymać transakcję albo wdrożenie. Dostajesz jasny obraz stanu systemu przed podjęciem decyzji."
+        "description": "Przed rundą inwestycyjną, sprzedażą spółki lub kontraktem z dużym klientem korporacyjnym potrzebujesz rzetelnego sprawdzenia produktu. Przeprowadzam przegląd najczęstszych luk bezpieczeństwa aplikacji (OWASP), weryfikuję zgodność przetwarzania danych z RODO, umowy powierzenia danych (DPA) oraz ryzyka związane z licencjami bibliotek. Otrzymujesz dokument gotowy na techniczne due diligence oraz jasną listę poprawek do zamknięcia przed podpisaniem umowy."
       }
     ]
   },
@@ -67,7 +67,7 @@
     "badge": "RAPORT AUDYTOWY // PRÓBKA",
     "items": [
       {
-        "number": "01 / EXECUTIVE SUMMARY",
+        "number": "01 / WNIOSKI DLA ZARZĄDU",
         "meta": "2 STRONY",
         "title": "Podsumowanie dla zarządu",
         "description": "Dwustronicowa ocena systemu w skali czerwony, bursztynowy i zielony, główne ryzyka biznesowe oraz lista rekomendacji w kolejności wpływu bez technicznego żargonu."
@@ -82,7 +82,7 @@
         "number": "03 / OSZCZĘDNOŚCI",
         "meta": "PLN / ROK",
         "title": "Koszty infrastruktury i AI",
-        "description": "Tabela zmian konfiguracyjnych i architektonicznych dla chmury oraz tokenów AI, które obniżają miesięczny OPEX. Każdą pozycję wyliczam w złotych rocznie wraz z założeniami."
+        "description": "Tabela zmian konfiguracyjnych i architektonicznych dla chmury oraz tokenów AI, które obniżają miesięczne koszty utrzymania (OPEX). Każdą pozycję wyliczam w złotych rocznie wraz z założeniami."
       },
       {
         "number": "04 / WYCENA NAPRAW",
@@ -95,20 +95,20 @@
   },
   "proof": {
     "eyebrow": "03 // PRZYKŁADY I EFEKTY",
-    "title": "Kosztowa strona audytu — na moim własnym systemie",
-    "lead": "Sam utrzymuję produkcyjną platformę w AWS, więc wiem z praktyki, gdzie powstają zbędne opłaty. Poniższe liczby to przykłady z moich wdrożeń, a nie gwarancja identycznego wyniku w każdym projekcie.",
+    "title": "Efekty audytu w liczbach — optymalizacja kosztów chmury i FinOps w praktyce",
+    "lead": "Sam utrzymuję produkcyjną platformę w chmurze, więc wiem z praktyki, gdzie powstają zbędne opłaty. Poniższe liczby to przykłady z moich wdrożeń, a nie gwarancja identycznego wyniku w każdym projekcie.",
     "metrics": [
       {
         "value": "< 20 zł",
         "label": "miesięczny koszt utrzymania mileszko.pl w AWS"
       },
       {
-        "value": "do 80%",
-        "label": "obniżka OPEX chmury w moich optymalizacjach"
+        "value": "40–80%",
+        "label": "Obniżka kosztów chmury po optymalizacji"
       },
       {
-        "value": "2×",
-        "label": "szybsze wdrożenia produkcyjne bez przestoju"
+        "value": "3×",
+        "label": "Szybsze budowanie i wdrożenia bez przestoju"
       }
     ],
     "caseTitle": "mileszko.pl — architektura bezserwerowa AWS",
@@ -122,7 +122,14 @@
       "Cognito",
       "SES"
     ],
-    "note": "Potencjał oszczędności zawsze liczę na Twoich rzeczywistych danych i fakturach, z podziałem na pozycje oraz jawne założenia."
+    "note": "Potencjał oszczędności zawsze liczę na Twoich rzeczywistych danych i fakturach, z podziałem na pozycje oraz jawne założenia.",
+    "patternsTitle": "Typowe źródła oszczędności w firmowych systemach",
+    "patterns": [
+      "Przewymiarowane bazy danych i środowiska testowe działające całą dobę.",
+      "Niepotrzebny transfer danych między strefami przez bramy NAT.",
+      "Powtarzalne, niebuforowane zapytania do modeli językowych (LLM)."
+    ],
+    "commercialNote": "W komercyjnych modernizacjach, między innymi w aveneo, uporządkowanie architektury i procesów wdrażania przyspieszyło budowanie 3× oraz ograniczyło liczbę incydentów produkcyjnych o 50%."
   },
   "independence": {
     "eyebrow": "04 // NIEZALEŻNOŚĆ AUDYTU",
@@ -153,7 +160,7 @@
       },
       {
         "question": "Jak zareaguje mój obecny software house?",
-        "answer": "Raport opisuje fakty i priorytety, a nie ocenia ludzi ani nie zakłada z góry, czy wykonawca jest dobry albo zły. Podczas spotkania omówieniowego mogę przejść przez wnioski razem z obecnym zespołem, aby mógł od razu wdrażać poprawki. Jeśli zdecydujesz się na zmianę wykonawcy, dokumentacja porządkuje i ułatwia przekazanie projektu."
+        "answer": "Raport opiera się wyłącznie na mierzalnych faktach z kodu, architektury i infrastruktury, a nie na ocenach personalnych. Nie zakładam z góry złej woli obecnego wykonawcy — celem przeglądu jest ustalenie stanu faktycznego, ryzyk i priorytetów naprawczych. Dzięki rzeczowej formie dokument ułatwia konstruktywną rozmowę z zespołem i podjęcie świadomej decyzji o dalszej współpracy."
       },
       {
         "question": "Czy możesz wdrożyć optymalizacje po audycie?",
@@ -190,7 +197,9 @@
         "ctaLabel": "Wyceń audyt 360° →",
         "target": "audit360"
       }
-    ]
+    ],
+    "ndaLead": "W przypadku wrażliwego audytu lub technicznego due diligence podpisuję umowę o poufności (NDA) jeszcze przed pierwszą rozmową.",
+    "ndaLabel": "Umów rozmowę pod NDA"
   },
   "relatedGuides": {
     "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",

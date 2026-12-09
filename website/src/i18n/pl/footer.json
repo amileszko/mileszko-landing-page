@@ -3,16 +3,15 @@
   "copyright": "© {{year}} Amadeusz Mileszko",
   "groups": {
     "services": "Usługi",
-    "company": "Firma",
+    "company": "Więcej informacji",
     "contact": "Kontakt",
     "shortcuts": "Skróty"
   },
   "navigationLabel": "Nawigacja w stopce",
   "privacyPolicy": "Polityka prywatności",
   "shortcuts": {
-    "title": "skróty",
     "github": "GitHub",
     "linkedin": "LinkedIn"
   },
-  "trust": "Poznań • Cała Polska (zdalnie)"
+  "trust": "Poznań • Cała Polska (zdalnie) • NIP 2810095737"
 }

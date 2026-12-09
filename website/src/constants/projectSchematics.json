@@ -2,7 +2,7 @@
   "quickQuote": {
     "title": "Schemat tworzenia wycen z nagrań głosowych",
     "summaryBadge": "AWS Serverless",
-    "description": "Quick Quote to projekt w architekturze AWS serverless, zrealizowany w okresie XI 2025–III 2026, zamieniający nagrania głosowe z oględzin w gotowe oferty PDF. System automatyzuje transkrypcję mowy, ekstrakcję pozycji kosztorysowych oraz deterministyczną agregację kwot, obsługując jednocześnie rozliczanie subskrypcji użytkowników.",
+    "description": "Quick Quote to projekt w architekturze AWS serverless, zrealizowany w okresie XI 2025–III 2026, zamieniający nagrania głosowe z oględzin w gotowe oferty PDF. System automatyzuje transkrypcję mowy, ekstrakcję pozycji kosztorysowych oraz sumowanie wycen według ustalonych stawek, obsługując jednocześnie rozliczanie subskrypcji użytkowników.",
     "stages": [
       {
         "step": "01",
@@ -48,7 +48,7 @@
           "PDFKit",
           "Stripe"
         ],
-        "detail": "Wyniki trafiają do DynamoDB, PDFKit generuje gotową ofertę PDF, a Stripe rozlicza subskrypcje w architekturze AWS serverless (XI 2025–III 2026)."
+        "detail": "Wyniki trafiają do DynamoDB, PDFKit generuje gotową ofertę PDF, a Stripe rozlicza subskrypcje w architekturze AWS serverless."
       }
     ],
     "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"
@@ -56,7 +56,7 @@
   "retrivis": {
     "title": "Schemat automatycznego pobierania danych ze stron",
     "summaryBadge": "AWS Multi-Tenant + ECS",
-    "description": "Retrivis to panel SaaS służący do konfiguracji domen, zarządzania asystentem AI oraz cyklicznego indeksowania stron z zachowaniem izolacji tenantów. System rozdziela produkcyjną warstwę API i przetwarzania od osobnego modułu RAG w stosie Python/LangChain/Qdrant, który powstał poza środowiskiem produkcyjnym.",
+    "description": "Retrivis to modułowa platforma SaaS do konfiguracji domen, obsługi asystenta AI i cyklicznego indeksowania stron ze ścisłą izolacją danych każdej organizacji. Rozdzielony rdzeń SaaS i indeksowania uzupełnia dedykowany serwis wyszukiwania wektorowego i RAG (Python/LangChain/Qdrant/Temporal), przygotowany do pełnej integracji z platformą oraz dedykowanych wdrożeń firmowych i enterprise.",
     "stages": [
       {
         "step": "01",
@@ -79,7 +79,7 @@
           "Express",
           "AWS Cognito"
         ],
-        "detail": "Warstwa API Gateway i Express weryfikuje tokeny Cognito JWT, zapewnia izolację danych między tenantami oraz obsługuje płatności przez Stripe."
+        "detail": "Warstwa API Gateway i Express weryfikuje tokeny Cognito JWT, zapewnia izolację danych między organizacjami klientów oraz obsługuje płatności przez Stripe."
       },
       {
         "step": "03",
@@ -92,8 +92,7 @@
           "Playwright & Scrapy",
           "SQS"
         ],
-        "detail": "Step Functions oraz kolejki SQS orkiestrują cykliczne indeksowanie uruchamiane w kontenerach ECS Fargate z użyciem narzędzi Playwright/Scrapy.",
-        "note": "MODUŁ R&D (POZA PRODUKCJĄ): Python • LangChain • Qdrant"
+        "detail": "Step Functions oraz kolejki SQS orkiestrują cykliczne indeksowanie uruchamiane w kontenerach ECS Fargate z użyciem narzędzi Playwright/Scrapy."
       },
       {
         "step": "04",
@@ -106,7 +105,7 @@
           "RDS Data API",
           "S3"
         ],
-        "detail": "Aurora PostgreSQL z Drizzle i RDS Data API oraz S3 przechowują dane, a osobny moduł RAG (Python/LangChain/Qdrant) powstał poza produkcją."
+        "detail": "Aurora PostgreSQL z Drizzle i RDS Data API oraz S3 przechowują dane produkcyjne platformy i indeksowanych stron."
       }
     ],
     "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"
@@ -114,7 +113,7 @@
   "apetit": {
     "title": "Schemat składania zamówień przez kod QR i NFC",
     "summaryBadge": ".NET + React Multi-Tenant SaaS",
-    "description": "apetit.io to wielodostępny system zamówień gastronomicznych rozwijany w latach 2020–2022 i wdrożony w ponad 10 lokalach bez konieczności instalowania aplikacji przez gości. Architektura obejmuje interfejs uruchamiany kodem QR lub NFC, .NET/C# REST API oraz silnik sesji stolika obsługujący zamówienia w czasie rzeczywistym.",
+    "description": "apetit.io to wielodostępny system zamówień gastronomicznych rozwijany w latach 2020–2022 i wdrożony w ponad 10 lokalach bez konieczności instalowania aplikacji przez gości. Architektura obejmuje interfejs uruchamiany kodem QR lub NFC, .NET/C# REST API oraz silnik sesji stolika obsługujący zamówienia w czasie rzeczywistym. Brak instalacji aplikacji przyniósł spadek odrzuceń o 30%.",
     "stages": [
       {
         "step": "01",
@@ -158,7 +157,7 @@
           "Panel kelnera i kuchni",
           "PostgreSQL / SQL"
         ],
-        "detail": "Baza PostgreSQL/SQL zasila panel kelnera i kuchni, a w latach 2020–2022 system obsługiwał produkcyjnie ponad 10 lokali gastronomicznych."
+        "detail": "Baza PostgreSQL/SQL zasila panel kelnera i kuchni, a w latach 2020–2022 system został wdrożony w ponad 10 lokalach gastronomicznych."
       }
     ],
     "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"

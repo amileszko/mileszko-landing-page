@@ -1,24 +1,22 @@
 {
-  "title": "Modernizacja systemu legacy i dług techniczny — przewodnik | Mileszko",
-  "description": "Kiedy naprawiać system legacy, a kiedy dzielić monolit? Diagnoza w 48 h za 2 500 zł netto, modernizacja od 6 500 zł, proces krok po kroku i metryki.",
+  "title": "Modernizacja legacy czy przepisanie od zera: koszty | Mileszko",
+  "description": "Diagnoza systemu legacy w 48 h to 2 500 zł netto (100% odliczam od wdrożenia). Modernizuję etapowo od 16 000 zł, a Audyt 360° wyceniam od 9 500 zł.",
   "article": {
     "category": "Bezpieczeństwo i produkcja",
     "date": "2026-12-07",
-    "description": "Ekspercki przewodnik po długu technicznym: diagnoza kodu w 48 h za 2 500 zł netto, modernizacja od 6 500 zł w 2–8 tyg., matryca decyzji i metryki.",
-    "readingTime": "13 min czytania",
-    "title": "Modernizacja systemu legacy i spłata długu technicznego — kiedy naprawiać, a kiedy dzielić monolit",
-    "lead": "Starsze oprogramowanie staje się problemem dopiero wtedy, gdy każda drobna zmiana spowalnia zespół, wywołuje awarie i uzależnia firmę od jednej osoby. W tym przewodniku pokazuję, jak odróżnić zwykły koszt rozwoju od ryzyka biznesowego, jak wybrać między naprawą, podziałem monolitu a przepisaniem oraz jakie są realne widełki diagnozy i modernizacji. Dostajesz konkretne tabele decyzyjne, ośmiokrokowy proces bezpiecznych zmian oraz zestaw metryk, którymi zmierzysz efekt prac.",
-    "linkLabel": "Czytaj przewodnik →",
-    "link": "$t(paths:guideArticles.modernizacja-legacy-dlug)",
+    "description": "Diagnoza systemu legacy w 48 h to 2 500 zł netto (100% odliczam od wdrożenia). Modernizuję etapowo od 16 000 zł, a Audyt 360° wyceniam od 9 500 zł.",
+    "readingTime": "11 min czytania",
+    "title": "Modernizacja systemu legacy i spłata długu technicznego — kiedy naprawiać etapami, a kiedy przepisać od zera",
+    "lead": "Starszy system nie wymaga przepisania tylko dlatego, że ma kilka lat — sygnałem alarmowym są rosnące koszty prostych zmian, awarie po wdrożeniach i wiedza skupiona u jednej osoby. Poniżej sprowadzam wybór między etapową modernizacją, porządkowaniem monolitu a przepisaniem od zera do konkretnych widełek, procesu zmian bez przestoju i twardych metryk efektu.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Diagnoza repozytorium 2 500 zł netto; modernizacja od 6 500 zł netto; audyt od 4 500 zł netto; konsultacja 1 200 zł netto; doradztwo od 5 000 zł netto; utrzymanie 300–1 500 zł netto / mies."
+          "value": "Zaczynam od diagnozy repozytorium za 2 500 zł netto (100% kwoty odliczam przy modernizacji rozpoczętej w ciągu 30 dni), a większe systemy sprawdzam w ramach Audytu 360° od 9 500 zł netto. Etapową modernizację wyceniam od 16 000 zł netto, stałe doradztwo prowadzę od 5 000 zł netto/mies., a utrzymanie po wdrożeniu rozdzielam na czystą chmurę (80–350 zł/mies.) i opcjonalne SLA (1 500–3 000 zł netto/mies.)."
         },
         {
           "label": "Czas",
-          "value": "Diagnoza repozytorium 48 h, audyt 2–4 dni, konsultacja 90 min z pisemną rekomendacją, a etapowa modernizacja zwykle 2–8 tygodni zależnie od zakresu i liczby modułów"
+          "value": "Diagnozę dostarczam w 2 dni robocze (48 h), Audyt 360° realizuję w 5–8 dni, a modernizację prowadzę etapami po 3–5 tygodni na jeden etap."
         },
         {
           "label": "Największe ryzyko",
@@ -42,15 +40,15 @@
     "faq": [
       {
         "question": "Kiedy system legacy warto naprawiać etapami, a kiedy rzeczywiście przepisać go od zera?",
-        "answer": "W większości firm B2B lepiej naprawiać kod przyrostowo, ponieważ działający system zawiera lata sprawdzonych wyjątków biznesowych, których brakuje w dokumentacji. Przepisanie wszystkiego naraz zamraża rozwój funkcji dla klientów i zmusza zespół do utrzymywania dwóch systemów równolegle. Pełne przepisanie ma sens dopiero wtedy, gdy stara technologia jest całkowicie niewspierana albo model biznesowy firmy zmienił się tak głęboko, że obecna architektura nie przystaje już do procesów."
+        "answer": "W większości firm lepiej naprawiać kod przyrostowo, ponieważ działający system zawiera lata sprawdzonych wyjątków biznesowych, których brakuje w dokumentacji. Przepisanie wszystkiego naraz zamraża rozwój funkcji dla użytkowników i zmusza zespół do utrzymywania dwóch systemów równolegle. Pełne przepisanie ma sens dopiero wtedy, gdy stara technologia jest całkowicie niewspierana albo model biznesowy zmienił się tak głęboko, że obecna architektura nie przystaje już do procesów."
       },
       {
         "question": "Ile kosztuje diagnoza i modernizacja systemu legacy oraz od czego zależą widełki?",
-        "answer": "Diagnoza repozytorium z pisemnym planem modernizacji kosztuje 2 500 zł netto i trwa 48 godzin, a właściwa modernizacja lub dokończenie systemu zaczyna się od 6 500 zł netto i zajmuje zwykle 2–8 tygodni zależnie od zakresu i liczby modułów. Jeśli potrzebujesz pogłębionej oceny kodu, bezpieczeństwa lub kosztów chmury, audyt kosztuje od 4 500 zł netto w 2–4 dni, natomiast pojedynczą decyzję omówisz podczas 90-minutowej konsultacji za 1 200 zł netto z pisemną rekomendacją. Po zakończeniu prac bieżące utrzymanie małej aplikacji wynosi zwykle 300–1 500 zł netto miesięcznie."
+        "answer": "Każdą współpracę zaczynam od diagnozy kodu za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz modernizację w ciągu 30 dni. Dla rozbudowanych monolitów proponuję pogłębiony Audyt 360° od 9 500 zł netto realizowany w 5–8 dni. Właściwą modernizację wyceniam i prowadzę etapowo od 16 000 zł netto, dzięki czemu kontrolujesz budżet i zakres przed każdym kolejnym krokiem. Po wdrożeniu koszt utrzymania rozdzielam na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne SLA (1 500–3 000 zł netto/mies.), a przy stałym nadzorze nad zespołem prowadzę doradztwo od 5 000 zł netto/mies."
       },
       {
         "question": "Czy każdą modernizację systemu legacy da się przeprowadzić całkowicie bez przestoju?",
-        "answer": "W wielu projektach udaje się utrzymać ciągłość działania dzięki testom charakterystycznym, przełącznikom funkcji, wstecznie zgodnym migracjom bazy danych i stopniowemu przełączaniu ruchu. Nie obiecuję jednak braku przestoju w każdym systemie, bo w silnie splątanych aplikacjach z jedną starą bazą danych krótkie, zapowiedziane okno serwisowe poza godzinami pracy bywa znacznie bezpieczniejsze i tańsze. Zakres możliwych zmian w trybie ciągłym oraz ewentualną potrzebę okna serwisowego określam uczciwie już na etapie diagnozy."
+        "answer": "Większość zmian modernizacyjnych da się przeprowadzić bez przestoju — w praktyce rozbijam je na małe kroki z użyciem przełączników funkcji (feature flags), wstecznie kompatybilnych migracji bazy danych oraz automatycznych testów i wdrożeń (CI/CD). Wyjątkiem są mocno sprzężone schematy bazodanowe lub krytyczne przełączenia infrastruktury, przy których najbezpieczniejszym wyjściem jest krótkie, zapowiedziane okno serwisowe poza godzinami pracy użytkowników. Plan przełączenia i ścieżkę szybkiego wycofania ustalamy zawsze przed startem etapu, żeby firma zachowała ciągłość działania."
       },
       {
         "question": "Kiedy podzielić monolit na osobne usługi, a kiedy lepiej uporządkować go w środku?",
@@ -58,7 +56,19 @@
       },
       {
         "question": "Jak sprawdzić po modernizacji, czy inwestycja faktycznie zmniejszyła dług techniczny?",
-        "answer": "Zamiast opierać się na subiektywnym wrażeniu, warto porównać punkt wyjścia z wynikami po wdrożeniu w siedmiu metrykach: czasie buildu, częstotliwości wdrożeń, lead time, liczbie incydentów, MTTR, pokryciu kluczowych ścieżek testami oraz koszcie chmury. Dobrze przeprowadzona modernizacja skraca drogę od decyzji biznesowej do produkcji, ogranicza liczbę awarii po publikacjach i stabilizuje wydatki na infrastrukturę. W dłuższej perspektywie te wskaźniki łatwo pilnować w ramach bieżącego utrzymania lub stałego doradztwa technologicznego od 5 000 zł netto."
+        "answer": "Zamiast opierać się na subiektywnych odczuciach, porównuję stan przed i po pracach w siedmiu konkretnych metrykach: czasie budowania aplikacji, częstotliwości wdrożeń, czasie od decyzji biznesowej do wdrożenia (lead time), liczbie incydentów, czasie przywrócenia systemu po awarii (MTTR), pokryciu kluczowych procesów testami oraz koszcie chmury. Dobrze przeprowadzona modernizacja skraca drogę zmian na produkcję, ogranicza liczbę awarii po publikacjach i stabilizuje wydatki na infrastrukturę. W dłuższej perspektywie pomagam pilnować tych wskaźników w ramach stałego doradztwa technologicznego od 5 000 zł netto/mies."
+      }
+    ],
+    "updatedAt": "2026-12-08",
+    "relatedGuides": [
+      {
+        "articleId": "aplikacja-po-ai-produkcja"
+      },
+      {
+        "articleId": "optymalizacja-kosztow-chmury"
+      },
+      {
+        "articleId": "wybor-wykonawcy-it"
       }
     ]
   }

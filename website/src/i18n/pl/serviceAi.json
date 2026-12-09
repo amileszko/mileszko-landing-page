@@ -1,6 +1,6 @@
 {
-  "title": "Wdrożenia AI dla Firm: Prywatny RAG (RODO) i Automatyzacja | Mileszko",
-  "description": "Wdrażam prywatne AI (RAG z przypisami do źródeł) i automatyzacje dokumentów zgodne z RODO. Bez trenowania modeli na danych firmy. Wycena online w 60 s.",
+  "title": "Wdrożenia AI dla firm: prywatna baza RAG i RODO | Mileszko",
+  "description": "Prywatne AI i baza wiedzy RAG zgodne z RODO, bez trenowania modeli na danych firmy. Automatyzacja dokumentów i pilotaż od 9 000 zł. Wycena w 60 s.",
   "hero": {
     "kicker": "MOD. 02 // WDROŻENIA AI W FIRMIE",
     "title": "Bezpieczne wdrożenia AI w firmie — prywatna baza wiedzy i automatyzacja procesów zgodna z RODO",
@@ -10,7 +10,7 @@
       "description": "Wybierz proces, źródła danych i poziom poufności, a otrzymasz orientacyjny budżet oraz czas wdrożenia."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (20 min)",
+      "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Podczas rozmowy wskażę proces o największym sensie na start oraz ustalę, jakie dane wymagają zabezpieczenia."
     },
     "ledgerTitle": "Widełki startowe",
@@ -35,8 +35,8 @@
   },
   "useCases": {
     "eyebrow": "01 // ZASTOSOWANIA AI",
-    "title": "Trzy zastosowania, które zwracają się najszybciej",
-    "lead": "Zaczynam od procesu, który pochłania najwięcej ręcznej pracy, a nie od oderwanych eksperymentów z modelami.",
+    "title": "Zastosowania AI w firmie: automatyzacja dokumentów i bazy wiedzy",
+    "lead": "Zaczynam od procesów pochłaniających najwięcej ręcznej pracy, a nie od kosztownych eksperymentów bez przełożenia na wynik. Poniżej trzy obszary, w których prywatne wdrożenie AI przynosi mierzalną oszczędność czasu już na etapie pilotażu.",
     "items": [
       {
         "title": "Kosztorysy, oferty i dane z dokumentów",
@@ -44,7 +44,7 @@
       },
       {
         "title": "Prywatny asystent wiedzy firmowej",
-        "description": "Buduję asystentów w architekturze RAG na umowach, regulaminach, dokumentacji technicznej oraz cennikach firmy. System odpowiada wyłącznie na podstawie udostępnionych źródeł i każdorazowo podaje cytat z nazwą pliku oraz numerem strony. Zespół szybko weryfikuje zapisy bez ryzyka zmyślania kwot przez model."
+        "description": "RAG polega na tym, że system najpierw wyszukuje właściwe fragmenty w dokumentach firmy, a potem układa odpowiedź wyłącznie na ich podstawie. Buduję takie rozwiązania na bazie umów, regulaminów, dokumentacji technicznej i cenników; każda odpowiedź zawiera cytat z nazwą pliku i numerem strony. Kontrola uprawnień ogranicza dostęp do plików według ról, a zespół szybko weryfikuje zapisy bez ryzyka zmyślania kwot."
       },
       {
         "title": "Agenci AI połączeni z systemami firmy",
@@ -54,8 +54,8 @@
   },
   "matrix": {
     "eyebrow": "02 // MACIERZ DECYZYJNA",
-    "title": "Trzy poziomy poufności danych",
-    "lead": "Poziom zabezpieczeń dobierasz do rodzaju dokumentów i wymogów prawnych, a nie rynkowej mody. Każdy wariant oznacza inne zasady przepływu danych oraz inny koszt wdrożenia i utrzymania.",
+    "title": "Bezpieczeństwo danych i RODO we wdrożeniach AI — trzy poziomy ochrony",
+    "lead": "Architekturę bezpieczeństwa dobierasz do wrażliwości dokumentów i wymogów prawnych, a nie rynkowej mody. Każdy poziom wyznacza inne zasady przepływu danych oraz inny koszt wdrożenia i miesięcznego utrzymania.",
     "diagramTitle": "Droga danych w prywatnym wdrożeniu AI",
     "diagramDescription": "Dokumenty i dane z systemów firmowych trafiają do bramki uprawnień oraz opcjonalnej anonimizacji, następnie do wybranego modelu, a odpowiedź wraca z cytatem źródła i wpisem w dzienniku audytowym.",
     "nodes": [
@@ -84,43 +84,43 @@
       {
         "level": "POZIOM 1",
         "name": "Chmura UE z umową DPA",
-        "subtitle": "Standard dla większości wdrożeń B2B",
-        "description": "Korzystam z modeli komercyjnych uruchamianych w regionach UE, takich jak AWS Bedrock Frankfurt, Azure EU lub Enterprise API. Przetwarzanie zabezpiecza umowa powierzenia danych (DPA) oraz brak trenowania modeli na dokumentach firmy.",
+        "subtitle": "Standard dla większości firm",
+        "description": "Zapytania oraz fragmenty plików są przetwarzane szyfrowanym kanałem w chmurze na terenie Unii Europejskiej na podstawie umowy powierzenia przetwarzania danych (DPA). Eliminujesz ryzyko wycieku poufnych informacji, które towarzyszy wklejaniu firmowych dokumentów do publicznych czatów.",
         "guarantee": "DPA i brak trenowania na danych firmy",
         "bestFor": "Firmy, które chcą sprawnie wdrożyć asystenta na własnych dokumentach i nie mają wymogu pełnej izolacji infrastruktury.",
         "cost": "W cenie wdrożenia",
         "features": [
-          "Model komercyjny w regionie UE (np. AWS Bedrock Frankfurt, Azure EU lub Enterprise API).",
-          "Umowa powierzenia danych (DPA) i brak trenowania modeli na danych firmy.",
-          "Odpowiedzi z cytatem źródła oraz kontrola uprawnień użytkowników."
+          "Konfiguracja komercyjnego modelu z przetwarzaniem wyłącznie w regionie UE (AWS Bedrock Frankfurt lub Azure EU lub GCP Europe West).",
+          "Zapisy umowne DPA wykluczające trenowanie modeli na danych firmy oraz ograniczenie czasu przechowywania dzienników.",
+          "Odpowiedzi z dokładnym cytatem pliku i numerem strony powiązane z uprawnieniami użytkowników."
         ]
       },
       {
         "level": "POZIOM 2",
         "name": "Chmura UE z anonimizacją",
         "subtitle": "Dla dokumentów wrażliwych",
-        "description": "Przed wysłaniem zapytania do modelu w chmurze UE system automatycznie maskuje dane osobowe oraz kwoty. Każde użycie asystenta i dostęp do dokumentu trafiają do pełnego dziennika audytowego.",
+        "description": "Zanim zapytanie opuści środowisko firmy, warstwa pośrednia usuwa z tekstu dane wrażliwe, dzięki czemu model w chmurze UE pracuje wyłącznie na zanonimizowanym kontekście. Pełna historia zapytań oraz dostępów ułatwia wewnętrzne kontrole i wykazanie zgodności z procedurami bezpieczeństwa.",
         "guarantee": "Maskowanie danych osobowych i pełny dziennik audytowy",
         "bestFor": "Działy kadr, finansów oraz obsługi prawnej pracujące z danymi osobowymi, umowami lub poufnymi stawkami.",
         "cost": "Dodatek od 4 000 zł netto + zwykle 50–150 zł / mies.",
         "features": [
-          "Automatyczne maskowanie danych osobowych i kwot przed wysłaniem zapytania.",
-          "Pełny dziennik audytowy dostępu do dokumentów oraz odpowiedzi.",
-          "Praca na dokumentach wrażliwych bez rezygnacji z chmury UE."
+          "Automatyczne maskowanie danych osobowych, numerów PESEL lub NIP oraz kwot przed wysłaniem zapytania do modelu.",
+          "Dziennik audytowy rejestrujący każde zapytanie, wykorzystane źródło i tożsamość użytkownika z możliwością eksportu.",
+          "Filtrowanie wyszukiwanych dokumentów według ról w firmie oraz weryfikacja jakości odpowiedzi na zestawie pytań testowych."
         ]
       },
       {
         "level": "POZIOM 3",
         "name": "Model lokalny na serwerze GPU",
         "subtitle": "Pełna izolacja infrastruktury",
-        "description": "Wdrażam otwarty model językowy (np. Bielik, Mistral lub Llama) na prywatnym serwerze GPU klienta w architekturze on-prem. Żadne dane nie opuszczają infrastruktury firmy, jednak rosną koszty uruchomienia i utrzymania sprzętu.",
+        "description": "Cały system wraz z modelem językowym działa we własnej infrastrukturze firmy (on-premise), więc dokumenty w ogóle nie opuszczają sieci wewnętrznej. Pełna izolacja spełnia najbardziej restrykcyjne wymogi regulacyjne, ale wiąże się z wyższym kosztem uruchomienia oraz utrzymania serwerów z kartami graficznymi.",
         "guarantee": "Dane nie opuszczają infrastruktury firmy",
         "bestFor": "Organizacje objęte restrykcyjnymi wymaganiami bezpieczeństwa lub regulacjami wykluczającymi wysyłanie dokumentów do chmury.",
         "cost": "Dodatek od 9 000 zł netto + zwykle 600–1 800 zł / mies.",
         "features": [
-          "Otwarty model (np. Bielik, Mistral lub Llama) na prywatnym serwerze GPU klienta.",
-          "Brak transmisji dokumentów do zewnętrznego dostawcy modelu.",
-          "Pełna kontrola nad wersją modelu oraz harmonogramem aktualizacji."
+          "Wdrożenie otwartego modelu językowego (np. Bielik, Mistral lub Llama) na dedykowanym serwerze GPU.",
+          "Całkowity brak transmisji dokumentów i zapytań do zewnętrznych dostawców modeli.",
+          "Kontrola nad wersją modelu, harmonogramem aktualizacji oraz testy jakości odpowiedzi na firmowym zbiorze pytań."
         ]
       }
     ],
@@ -129,7 +129,7 @@
   },
   "economics": {
     "eyebrow": "03 // KOSZTY I RODO",
-    "title": "Koszty tokenów kontra oszczędność czasu",
+    "title": "Koszty wdrożenia AI i miesięcznego utrzymania modeli",
     "lead": "Zamiast stałego abonamentu za każde stanowisko płacisz za rzeczywiste użycie modelu przez API. Bez limitów i monitoringu koszt zapytań potrafi jednak rosnąć szybciej niż oszczędności.",
     "comparisonTitle": "Co porównujesz",
     "comparisonRows": [
@@ -161,24 +161,29 @@
     "lead": "Dwa systemy zbudowane do codziennej pracy operacyjnej, nie na prezentację.",
     "items": [
       {
-        "title": "Retrivis",
-        "category": "SaaS AI / chatbot wiedzy",
-        "problem": "Produkt wymagał wielodostępnej platformy SaaS z asystentem AI, cyklicznym pobieraniem i indeksowaniem treści stron internetowych oraz pełną obsługą kont klientów i subskrypcji.",
-        "solution": "Wdrożyłem wielodostępny SaaS w AWS z asystentem AI, indeksowaniem stron (ECS Fargate ze Scrapy/Playwright, Step Functions, S3, SQS), Aurora PostgreSQL, Cognito i Stripe. Moduł RAG (Python, LangChain, Qdrant, Temporal) powstał w osobnym repozytorium.",
-        "effect": "Wdrożona platforma SaaS w AWS zebrała ponad 50 zgłoszeń na listę oczekujących. Osobny moduł RAG nie został wdrożony produkcyjnie i nie jest częścią działającej platformy."
-      },
-      {
         "title": "Quick Quote",
         "category": "SaaS B2B / wyceny głosowe z AI",
-        "problem": "Ręczne przygotowywanie kosztorysów budowlanych zajmowało wieczory i zwiększało ryzyko pomyłek przy przepisywaniu danych.",
-        "solution": "Wdrożyłem system tworzący uporządkowane kosztorysy budowlane z notatek głosowych z pomocą AI, przy zachowaniu kontroli człowieka.",
-        "effect": "Rozwiązanie przełożyło się na szybszą odpowiedź dla klientów oraz mniej ręcznego przepisywania danych."
+        "problem": "W firmach usługowych i wykonawczych ręczne przepisywanie notatek z oględzin do arkuszy zabierało wieczory i prowadziło do pomyłek w stawkach oraz ilościach.",
+        "solution": "Zbudowałem system, który zamienia nagranie głosowe w uporządkowany kosztorys z pozycjami, materiałami i stawkami, a następnie generuje gotową ofertę w formacie PDF. Przed wysłaniem dokumentu do klienta pracownik weryfikuje i zatwierdza wycenę w panelu.",
+        "effect": "Działający produkt zamienia kilkuminutową notatkę głosową w gotową ofertę PDF bez ręcznego przepisywania danych, a architektura bezserwerowa utrzymuje koszty przetwarzania proporcjonalnie do liczby wycen."
+      },
+      {
+        "title": "Retrivis",
+        "category": "SaaS AI / chatbot wiedzy",
+        "problem": "Projekt wymagał wielodostępnej platformy z asystentem AI, która automatycznie pobiera i indeksuje aktualne treści stron internetowych z pełną izolacją danych każdego klienta. Równolegle potrzebna była obsługa kont użytkowników, ról dostępu oraz rozliczeń subskrypcyjnych.",
+        "solution": "Zbudowałem w chmurze AWS wielodostępną platformę SaaS z asystentem wiedzy AI, ścisłą izolacją danych poszczególnych firm, kontami użytkowników, subskrypcjami Stripe oraz automatycznym indeksowaniem dynamicznych stron internetowych. Równolegle zaprojektowałem wydzielony moduł wyszukiwania semantycznego i RAG (Python, LangChain, Qdrant, Temporal), przygotowany przed docelowym włączeniem do platformy jako gotowa architektura referencyjna dla firmowych baz wiedzy.",
+        "effect": "Działająca platforma zebrała ponad 50 zapisów na listę oczekujących i potwierdziła gotowość wielodostępnej architektury do bezpiecznej obsługi wielu firm w jednym środowisku."
       }
     ],
     "linkLabel": "Zobacz opis wdrożenia",
     "problemLabel": "Problem",
     "solutionLabel": "Rozwiązanie",
-    "effectLabel": "Efekt"
+    "effectLabel": "Efekt",
+    "trackRecord": {
+      "title": "Doświadczenie korporacyjne w systemach RAG i dokumentach",
+      "description": "W bieżącej pracy zawodowej w PwC rozwijam i wdrażam produkcyjne systemy RAG, przetwarzanie dokumentów oraz orkiestrację agentów AI z użyciem LangGraph i MCP, między innymi dla sektora farmaceutycznego w USA. Wzmianka o PwC opisuje moje osobiste doświadczenie zawodowe — nie jest to klient mileszko.pl. Szczegóły architektoniczne, nazwy projektów i dane biznesowe tych realizacji pozostają objęte umowami o poufności (NDA).",
+      "linkLabel": "Zobacz pełne doświadczenie branżowe"
+    }
   },
   "faq": {
     "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
@@ -250,7 +255,7 @@
         "articleId": "aplikacja-po-ai-produkcja"
       },
       {
-        "articleId": "weryfikacja-wykonawcy-roi-sla"
+        "articleId": "optymalizacja-kosztow-chmury"
       }
     ]
   }

@@ -1,46 +1,51 @@
 {
   "delivered": {
     "attachmentsText": "Masz dodatkowe materiały? Doślij je — pomogą mi przygotować precyzyjny plan.",
-    "footerHelpLink": "LinkedIn.",
+    "footerHelpLink": "LinkedIn",
     "footerHelpPrefix": "W razie pytań odpisz na tę wiadomość albo napisz do mnie na",
-    "heading": "Twoja wiadomość dotarła — konkretna odpowiedź w 24h",
-    "intro": "Twoje zgłoszenie jest już u mnie. W ciągu 24 godzin wrócę z planem i propozycją działania albo rzetelną diagnozą, jeśli sprawa wykracza poza mój zakres. Nie tracisz czasu — zawsze wiesz, na czym stoisz.",
+    "heading": "Twoja wiadomość dotarła",
+    "intro": "Otrzymałem Twoje zgłoszenie i zapoznaję się ze szczegółami. Najpóźniej następnego dnia roboczego odezwę się do Ciebie osobiście z planem działania albo rzetelną oceną, jeśli temat wykracza poza mój zakres.",
     "ndaText": "Potrzebujesz NDA? Prześlij dane lub wzór — podpiszę umowę, zanim przejdziemy do szczegółów.",
     "nextStepsHeading": "Co możesz zrobić teraz?",
-    "plainTextTitle": "Potwierdzenie zgłoszenia — odpowiedź i plan działania w 24 h",
-    "preview": "Twoja wiadomość dotarła. Zapoznaję się z tematem i wrócę z konkretną odpowiedzią w ciągu 24 godzin.",
+    "plainTextTitle": "Potwierdzenie otrzymania Twojego zgłoszenia",
+    "preview": "Twoja wiadomość dotarła — zapoznaję się ze zgłoszeniem i przygotowuję odpowiedź.",
     "scheduleLink": "Umów krótką rozmowę",
     "schedulePrefix": "Chcesz przyspieszyć?",
     "scheduleSuffix": "— wspólnie ustalimy najlepszy kierunek.",
     "signature": "Amadeusz Mileszko",
     "signOff": "Pozdrawiam",
-    "subject": "Potwierdzenie zgłoszenia — odpowiedź i plan działania w 24h | Amadeusz Mileszko"
+    "subject": "Potwierdzenie zgłoszenia | Amadeusz Mileszko"
   },
   "deliveredConfigurator": {
-    "footerHelpLink": "LinkedIn.",
+    "footerHelpLink": "LinkedIn",
     "footerHelpPrefix": "W razie pytań odpisz na tę wiadomość albo napisz do mnie na",
-    "heading": "Twoja konfiguracja dotarła — zweryfikuję ją osobiście w 24h",
-    "intro": "Twoja konfiguracja została zapisana. Poniżej znajdziesz podsumowanie zakresu i orientacyjne widełki. W ciągu 24 godzin osobiście je zweryfikuję i wrócę z rekomendacją kolejnego kroku.",
-    "plainTextTitle": "Twoja specyfikacja i orientacyjna wycena online — odpowiedź w 24 h",
-    "preview": "Twoja konfiguracja jest już u mnie. Sprawdzam zakres i w ciągu 24 godzin wrócę z osobistą rekomendacją.",
+    "heading": "Twoja konfiguracja dotarła",
+    "intro": "Twoja konfiguracja została zapisana — poniżej znajdziesz podsumowanie zakresu i orientacyjne widełki. Osobiście zweryfikuję zgłoszenie i wrócę z konkretną rekomendacją kolejnego kroku najpóźniej następnego dnia roboczego.",
+    "plainTextTitle": "Twoja specyfikacja z konfiguratora i orientacyjna wycena",
+    "preview": "Twoja konfiguracja dotarła — w środku znajdziesz podsumowanie wybranego zakresu i orientacyjne widełki.",
     "setupNote": "Konfiguracja jest punktem wyjścia do rozmowy — żaden z wyborów nie jest wiążący.",
     "signature": "Amadeusz Mileszko",
     "signOff": "Pozdrawiam",
-    "subject": "Twoja specyfikacja i orientacyjna wycena online — odpowiedź w 24h | Amadeusz Mileszko"
+    "subject": "Twoja specyfikacja i orientacyjna wycena | Amadeusz Mileszko",
+    "nextStepsHeading": "Co możesz zrobić teraz?",
+    "ndaText": "Jeśli potrzebujesz NDA, prześlij dane lub wzór — podpiszę umowę o poufności, zanim przejdziemy do szczegółów.",
+    "schedulePrefix": "Chcesz przyspieszyć?",
+    "scheduleLink": "Umów krótką rozmowę",
+    "scheduleSuffix": "— omówimy zakres i kolejne kroki."
   },
   "ledger": {
-    "disclaimer": "Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej — w ciągu 24h wrócę z osobistą weryfikacją zakresu.",
+    "disclaimer": "Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego — ostateczny zakres oraz wycenę potwierdzam po weryfikacji.",
     "kicker": "{{moduleCode}} — SPECYFIKACJA Z KONFIGURATORA",
     "openLink": "Otwórz lub edytuj swoją konfigurację →",
-    "opex": "Szacowany koszt utrzymania (OPEX)",
+    "opex": "Szacowany miesięczny koszt utrzymania (OPEX)",
     "safeStart": "Bezpieczny start",
     "timeline": "Szacowany czas realizacji",
     "total": "Orientacyjna inwestycja",
     "context": "Kontekst"
   },
   "legal": {
-    "company": "Administratorem danych osobowych jest Amadeusz Mileszko z siedzibą przy ul. Augustyna Szamarzewskiego 21/lok. 2, 60-514 Poznań, NIP 2810095737.",
-    "privacyPolicyLinkLabel": "polityce prywatności.",
+    "company": "Administratorem danych osobowych jest Amadeusz Mileszko, prowadzący działalność gospodarczą pod firmą Amadeusz Mileszko, ul. Augustyna Szamarzewskiego 21/lok. 2, 60-514 Poznań, NIP: 2810095737.",
+    "privacyPolicyLinkLabel": "polityce prywatności",
     "privacyPolicyPrefix": "Więcej informacji na temat przetwarzania danych osobowych znajdziesz w mojej"
   },
   "notification": {

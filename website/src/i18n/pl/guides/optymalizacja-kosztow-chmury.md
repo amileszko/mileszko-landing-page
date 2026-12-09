@@ -1,37 +1,53 @@
-# Jak obniżyć koszty chmury AWS, Azure, GCP i tokenów AI o 30–80% bez utraty wydajności
+# Jak obniżyć koszty chmury i tokenów AI bez utraty wydajności
 
-Kiedy przeglądam faktury chmurowe firm B2B w AWS, Azure i GCP, regularnie widzę tę samą zagadkę: liczba klientów i zapytań pozostaje niemal bez zmian, a rachunek rośnie z kwartału na kwartał. Przyczyna rzadko leży w gwałtownym wzroście ruchu. Najczęściej odpowiada za nią cicha akumulacja zmian po drodze — kolejne środowiska testowe, rozrastające się logi, kopie zapasowe bez terminu wygasania oraz brak osoby łączącej decyzje techniczne z pozycjami na fakturze.
+Kiedy wchodzę do firmy na przegląd infrastruktury, rzadko widzę rachunek napompowany przez nagły wzrost liczby użytkowników. Zwykle ruch pozostaje stabilny, a faktura od dostawcy chmury rośnie co kwartał o kolejne kilka lub kilkanaście procent. Powód bywa prozaiczny: architektura kumuluje decyzje podjęte w pośpiechu sprzed miesięcy. Ktoś podniósł rozmiar bazy danych przed większą kampanią i nie cofnął zmiany, inny zespół zostawił logi w trybie debug na produkcji, a usługi zaczęły przesyłać gigabajty danych przez płatne bramy NAT między strefami dostępności. Gdy dochodzą do tego funkcje AI, koszt rośnie jeszcze szybciej, bo każde zapytanie trafia do najdroższego modelu bez pamięci podręcznej i z przesadnie rozbudowanym kontekstem.
 
-W chmurze niemal każdy pośpiech przy premierze ma cenę, która wraca co miesiąc. Zamiast poprawić wolne zapytanie w bazie, łatwiej podnieść serwer o kolejny próg; zamiast skrócić kontekst wysyłany do modelu językowego, łatwiej zaakceptować rosnący rachunek za API. W tym przewodniku pokazuję, skąd naprawdę biorą się koszty chmury i AI, ile kosztuje uporządkowanie tego obszaru oraz jak ciąć wydatki bez ryzyka dla stabilności systemu.
+Większość tych wydatków wynika z projektowania na zapas, a nie z rzeczywistego obciążenia. Pieniądze uciekają na domyślne ustawienia dostawcy, nieograniczoną retencję logów i środowiska testowe działające po godzinach. Sam staram się pilnować kosztów jeszcze zanim powstanie pierwsza linia kodu. Dobrym przykładem takiej dyscypliny jest [mileszko.pl](/projekty#mileszko-pl), gdzie prosty stos technologiczny i rezygnacja ze zbędnych warstw pośrednich pozwoliły utrzymać miesięczne opłaty na symbolicznym poziomie, przy zachowaniu krótkich czasów odpowiedzi. Tę samą zasadę stosuję w rozbudowanych systemach chmurowych i projektach AI: najpierw odcinam zasoby pracujące na jałowym biegu, a dopiero później negocjuję plany rabatowe czy rozważam zmianę dostawcy.
 
 ## Skąd naprawdę biorą się koszty chmury
 
 Faktura od dostawcy chmury to zbiór niezależnych liczników, których nie widać z poziomu samej aplikacji. Najbardziej oczywista jest moc obliczeniowa (compute) — maszyny wirtualne, kontenery i funkcje bezserwerowe. Obok nich pracują zarządzane bazy danych z replikami odczytowymi, pamięć masowa (storage) pełna starych migawek oraz usługi równoważenia ruchu naliczające opłaty za samą gotowość i wolumen połączeń.
 
-Drugą warstwą zaskakującą zarządy i zespoły są sieć oraz obserwowalność. Ruch wychodzący z chmury (egress), transfer między strefami dostępności i bramy NAT potrafią pochłonąć sporą część faktury. Podobnie działają logi i monitoring: domyślna konfiguracja zapisuje każdy komunikat bez daty usunięcia, a narzędzia analityczne rozliczają zarówno przyjmowanie danych, jak i ich przechowywanie oraz zapytania.
+Drugą warstwą zaskakującą zarządy i zespoły są sieć oraz obserwowalność. Ruch wychodzący z chmury (egress, czyli dane wysyłane poza infrastrukturę dostawcy), transfer między strefami dostępności i bramy NAT (płatne przejścia dla ruchu wewnętrznego) potrafią pochłonąć sporą część faktury. Podobnie działają logi i monitoring: domyślna konfiguracja zapisuje każdy komunikat bez daty usunięcia, a narzędzia analityczne rozliczają zarówno przyjmowanie danych, jak i ich przechowywanie oraz zapytania.
 
-Trzecim źródłem wzrostu stały się tokeny AI oraz licencje oprogramowania kupowanego przez rynek chmurowy lub w abonamencie. Przy modelach LLM płacisz za każdy znak wysłany w instrukcji, historii rozmowy i załączonym kontekście, a stawki między najmocniejszym a mniejszym modelem różnią się wielokrotnie. Do tego dochodzą płatne licencje baz komercyjnych, wyszukiwarek i narzędzi bezpieczeństwa pozostawione na środowiskach testowych. Dopiero łączne spojrzenie na te warstwy wyjaśnia, dlaczego koszt rośnie mimo stabilnego ruchu.
+Trzecim źródłem wzrostu stały się tokeny AI oraz licencje oprogramowania kupowanego przez AWS/Azure Marketplace lub w abonamencie. Przy modelach LLM płacisz za każdy znak wysłany w instrukcji, historii rozmowy i załączonym kontekście, a stawki między najmocniejszym a mniejszym modelem różnią się wielokrotnie. Do tego dochodzą płatne licencje baz komercyjnych, wyszukiwarek i narzędzi bezpieczeństwa pozostawione na środowiskach testowych. Dopiero łączne spojrzenie na te warstwy wyjaśnia, dlaczego koszt rośnie mimo stabilnego ruchu.
 
 ## Ile kosztuje audyt i optymalizacja kosztów
 
-Zanim podejmiesz decyzję o zmianach w infrastrukturze, warto rozdzielić diagnozę od wdrożenia oraz stałego nadzoru. Poniżej zestawiam widełki współpracy przy porządkowaniu kosztów chmury i AI:
+Zanim podejmiesz decyzję o zmianach w infrastrukturze, warto rozdzielić diagnozę od wdrożenia oraz stałego nadzoru. Skuteczna optymalizacja i kontrola kosztów chmury (FinOps) oraz tokenów AI zaczyna się od pomiaru — poniżej zestawiam widełki współpracy:
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
 | Audyt kosztów chmury i AI | Analiza faktur w AWS, Azure lub GCP, ocena wykorzystania serwerów, baz, sieci, logów i wywołań LLM oraz priorytetowy plan zmian. | od 4 500 zł netto | 2–4 dni |
 | Konsultacja decyzyjna | Robocze spotkanie poświęcone konkretnemu problemowi kosztowemu, architekturze lub ofertom dostawców, zakończone pisemną rekomendacją. | 1 200 zł netto | 90 min + pisemna rekomendacja |
-| Stałe doradztwo technologiczne | Regularny nadzór architektoniczny i kosztowy nad pracą zespołu lub wykonawcy, przeglądy zmian i kontrola higieny chmury. | od 5 000 zł netto | stała współpraca |
+| Audyt 360° | Kod, architektura, bezpieczeństwo, koszty chmury i AI w jednym raporcie z priorytetami i wyceną napraw. | od 9 500 zł netto | 5–8 dni |
+| Stałe doradztwo technologiczne | Regularny nadzór architektoniczny i kosztowy nad pracą zespołu lub wykonawcy, przeglądy zmian i kontrola higieny chmury. | od 5 000 zł netto/mies. | stała współpraca |
 | Wdrożenie rekomendacji | Realizacja zmian w infrastrukturze, zapytaniach bazodanowych, logach, sieci i wywołaniach AI zgodnie z planem po audycie. | wycena indywidualna | zależnie od zakresu po audycie |
 
-Po audycie typowe oszczędności mieszczą się w przedziale 30–80% w obszarach takich jak nieużywane zasoby, źle dobrane instancje, retencja logów, egress, bazy danych i tokeny AI. Nigdy jednak nie obiecuję konkretnego procentu przed zajrzeniem do rachunku i metryk — dobrze utrzymane środowisko ma mniejszy margines szybkich cięć niż infrastruktura rozwijana latami bez nadzoru. Dlatego punktem wyjścia jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow), który w 2–4 dni zamienia domysły w konkretną listę zmian.
+Po audycie typowe szybkie oszczędności mieszczą się w przedziale 25–60%, a przy mocno przewymiarowanych środowiskach lub migracji do architektury bezserwerowej sięgają do 80% w obszarach takich jak nieużywane zasoby, źle dobrane instancje, retencja logów, egress, bazy danych i tokeny AI. Nigdy jednak nie obiecuję konkretnego procentu przed zajrzeniem do rachunku i metryk — dobrze utrzymane środowisko ma mniejszy margines szybkich cięć niż infrastruktura rozwijana latami bez nadzoru. Dlatego punktem wyjścia jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow), który w 2–4 dni zamienia domysły w konkretną listę zmian.
 
-Wdrożenie rekomendacji wyceniam zawsze indywidualnie po poznaniu zakresu prac. Czym innym jest wyłączenie odpiętych dysków i skrócenie retencji logów, a czym innym optymalizacja wolnych zapytań w bazie, dodanie pamięci podręcznej czy przebudowa wywołań modeli AI. Jeśli chcesz wstępnie określić zakres przed rozmową, zaznacz interesujące Cię obszary w [konfiguratorze wyceny audytu kosztów](/wycena?t=audit&p=cost_opt).
+Wdrożenie rekomendacji wyceniam zawsze indywidualnie po poznaniu zakresu prac, dobierając kolejność zmian tak, aby jak najszybciej obniżyć miesięczne koszty utrzymania (OPEX). Czym innym jest wyłączenie odpiętych dysków i skrócenie retencji logów — zwłaszcza gdy projekt wykorzystuje infrastrukturę zapisaną jako kod (IaC) — a czym innym optymalizacja wolnych zapytań w bazie, dodanie pamięci podręcznej czy przebudowa wywołań modeli AI. Jeśli chcesz wstępnie określić zakres przed rozmową, zaznacz interesujące Cię obszary w [konfiguratorze wyceny audytu kosztów](/wycena?t=audit&p=cost_opt).
+
+### Przykład: rachunek przed i po optymalizacji
+
+Aby pokazać skalę możliwych zmian, posłużę się typowym scenariuszem aplikacji SaaS lub sklepu z modułem AI, który generuje miesięczny rachunek na poziomie 8 000 zł. W punkcie wyjścia budżet rozkłada się następująco:
+
+- compute (serwery i kontenery): 3 200 zł po przewymiarowaniu instancji bez autoskalowania,
+- bazy danych: 1 600 zł za zbyt duży klaster z nadmiarowymi kopiami zapasowymi,
+- sieć i bramy NAT: 900 zł przez ruch między strefami i brak prywatnych endpointów,
+- logi i monitoring: 700 zł przy długiej retencji i zbyt szczegółowym poziomie zapisu,
+- środowiska testowe: 600 zł za maszyny działające bez przerwy przez całą dobę,
+- wywołania LLM: 1 000 zł, bo wszystkie zadania obsługuje jeden, najdroższy model.
+
+Po uporządkowaniu konfiguracji ten sam system kosztuje znacznie mniej. Zmniejszenie i dopasowanie maszyn wraz z automatycznym skalowaniem obniża compute do 1 900 zł, a przegląd instancji i indeksów ścina koszt baz do 900 zł. Przełączenie komunikacji na wewnętrzne endpointy zmniejsza opłaty sieciowe do 300 zł, ograniczenie retencji sprowadza logi do 250 zł, a wyłączanie środowisk testowych po godzinach pracy zamyka tę pozycję w przedziale 0–150 zł. Po dodaniu pamięci podręcznej i routingu prostszych zapytań do tańszych modeli rachunek za LLM spada do 450 zł.
+
+Nowa faktura wynosi około 3 800–3 950 zł. Daje to oszczędność na poziomie około 51–53% miesięcznie, czyli około 49–51 tys. zł rocznie. Zawsze podkreślam, że to wyłącznie poglądowy przykład, a nie gwarancja takiego samego wyniku. Rzeczywista skala oszczędności zależy od punktu startowego, profilu ruchu, architektury aplikacji i zakresu zmian, na które zespół może sobie pozwolić bez ryzyka dla stabilności usług.
 
 <!-- configurator-cta -->
 
-## 7 obszarów, w których najczęściej ukryte są oszczędności
+## 8 obszarów, w których najczęściej ukryte są oszczędności
 
-W audytach B2B straty skupiają się niemal zawsze w siedmiu klasycznych obszarach chmurowych oraz w ósmym, który rośnie najszybciej — tokenach AI. Poniższa tabela zbiera najczęstsze marnotrawstwo i pierwszy bezpieczny krok:
+W audytach systemów produkcyjnych straty skupiają się niemal zawsze w ośmiu obszarach: siedmiu klasycznych warstwach chmurowych oraz tokenach AI, które rosną najszybciej. Poniższa tabela zbiera najczęstsze marnotrawstwo i pierwszy bezpieczny krok:
 
 | Obszar | Typowe marnotrawstwo | Potencjał | Pierwszy krok |
 | --- | --- | --- | --- |
@@ -68,15 +84,19 @@ Nie każda obniżka faktury jest dobrą decyzją. Cięcie zasobów bez danych z 
 | Decyzja | Ryzyko | Bezpieczny warunek |
 | --- | --- | --- |
 | Wyłączanie zasobów | Usunięcie elementu wspierającego rzadki proces, np. rozliczenia miesięczne lub raporty okresowe. | Sprawdzenie zależności, kopia zapasowa i czasowe zatrzymanie zasobu przed trwałym usunięciem. |
-| Downsizing | Przeciążenie serwera lub bazy w szczycie ruchu, dłuższe odpowiedzi i błędy braku pamięci. | Analiza szczytów z co najmniej 30 dni, zachowanie marginesu zapasu i testy przed zmianą na produkcji. |
+| Downsizing (zmniejszenie rozmiaru instancji) | Przeciążenie serwera lub bazy w szczycie ruchu, dłuższe odpowiedzi i błędy braku pamięci. | Analiza szczytów z co najmniej 30 dni, zachowanie marginesu zapasu i testy przed zmianą na produkcji. |
 | Rezerwacje | Zablokowanie budżetu na 1–3 lata dla źle dobranych lub przewymiarowanych zasobów. | Najpierw porządek w architekturze i rozmiarze instancji, potem rezerwacje tylko dla stabilnej bazy obciążenia. |
 | Zmiana dostawcy | Wysoki koszt pracy zespołu, opłaty za transfer danych i wielomiesięczne wstrzymanie rozwoju produktu. | Rzetelne porównanie pełnego kosztu migracji z oszczędnościami dostępnymi u obecnego dostawcy. |
 | Ograniczenie logów | Utrata danych potrzebnych do diagnozy awarii, incydentu bezpieczeństwa lub wymogów RODO. | Oddzielenie logów audytowych i błędów krytycznych od szumu diagnostycznego oraz retencja zgodna z wymogami. |
 | Tańszy model AI | Spadek trafności odpowiedzi, więcej błędów merytorycznych lub uszkodzony format danych. | Zestaw testowy na realnych przykładach z firmy i ocena jakości przed przełączeniem produkcji. |
 
+Gdy rachunki za modele językowe zaczynają ciążyć budżetowi, układam routing zapytań i warstwę cache dla LLM w ramach [wdrożeń AI dla firm](/uslugi/wdrozenia-ai-dla-firm).
+
 Najczęściej odradzam dwa skrajne ruchy: kupowanie długich rezerwacji przed uporządkowaniem infrastruktury oraz pochopną zmianę dostawcy chmury jako pierwszą reakcję na wysoką fakturę. W obu przypadkach zamrażasz nieefektywną architekturę albo płacisz czasem inżynierów znacznie więcej, niż wyniesie oszczędność na serwerach. Najlepszy zwrot daje najpierw higiena zasobów, poprawa bazy, uporządkowanie logów i kontrola wywołań AI.
 
-Gdy w firmie brakuje osoby pilnującej styku między decyzjami programistów a fakturą za chmurę, sprawdza się [stałe doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto. Pozwala utrzymać dyscyplinę kosztową przy kolejnych wdrożeniach bez tworzenia etatu, a przy pojedynczej decyzji wystarcza konsultacja za 1 200 zł netto (90 minut z pisemną rekomendacją).
+Jeżeli poza kosztami planujesz bezpieczne użycie danych firmowych lub wybór partnera do realizacji projektu, opisałem te tematy osobno w przewodnikach o [wdrożeniu AI, RAG i RODO](/przewodniki/wdrozenie-ai-rag-w-firmie-koszty-i-rodo) oraz [weryfikacji wykonawcy, ROI i SLA](/przewodniki/jak-zweryfikowac-software-house-sla-i-roi).
+
+Gdy w firmie brakuje osoby pilnującej styku między decyzjami programistów a fakturą za chmurę, sprawdza się [stałe doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto/mies. Pozwala utrzymać dyscyplinę kosztową przy kolejnych wdrożeniach bez tworzenia etatu, a przy pojedynczej decyzji wystarcza konsultacja za 1 200 zł netto (90 minut z pisemną rekomendacją).
 
 ## Podsumowanie
 

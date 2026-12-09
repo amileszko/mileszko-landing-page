@@ -1,6 +1,6 @@
 {
-  "title": "Case Studies IT: Aplikacje Webowe, Wdrożenia AI i Chmura | A. Mileszko",
-  "description": "Zobacz realne wdrożenia produkcyjne: wyceny głosowe AI (Quick Quote), platforma SaaS AI (Retrivis), SaaS dla gastronomii (apetit.io) i architektura AWS.",
+  "title": "Realizacje: aplikacje webowe, SaaS, AI i chmura | Mileszko",
+  "description": "Wdrożenia produkcyjne: wyceny głosowe AI (Quick Quote), platforma AI SaaS (Retrivis), zamówienia QR/NFC (apetit.io) i serwis mileszko.pl (< 20 zł/mies.).",
   "sections": {
     "hero": {
       "eyebrow": "REALIZACJE // WDROŻENIA PRODUKCYJNE",
@@ -8,12 +8,12 @@
       "lead": "Pokazuję cztery systemy, które działają produkcyjnie lub zostały wdrożone w realnym środowisku, bo dopiero produkcja oddziela działające narzędzie od prezentacyjnego demo. Każdy opis rozbijam na trzy konkrety: problem biznesowy, decyzje architektoniczne i zweryfikowany efekt. Bez marketingowych obietnic i bez pomijania ograniczeń.",
       "metrics": [
         {
-          "value": "8+",
+          "value": "9",
           "label": "lat przy systemach produkcyjnych"
         },
         {
-          "value": "4",
-          "label": "nazwane systemy referencyjne"
+          "value": "12+",
+          "label": "wdrożeń: 4 publiczne dossier i systemy NDA"
         },
         {
           "value": "↓ do 80%",
@@ -32,7 +32,7 @@
         },
         {
           "id": "b2b",
-          "label": "Aplikacje B2B i MVP"
+          "label": "Aplikacje webowe, SaaS i MVP"
         },
         {
           "id": "ai",
@@ -42,7 +42,17 @@
           "id": "architecture",
           "label": "Architektura i Koszty Chmury"
         }
-      ]
+      ],
+      "primaryCta": {
+        "label": "Sprawdź orientacyjną wycenę projektu",
+        "description": "Wybierz zakres, integracje i termin, aby od razu zobaczyć orientacyjne widełki kosztów oraz plan pierwszego etapu.",
+        "target": "configurator"
+      },
+      "secondaryCta": {
+        "label": "Przejdź do opisów wdrożeń",
+        "description": "Zobacz cztery publiczne dossier z problemem biznesowym, architekturą i mierzalnym wynikiem.",
+        "target": "projects"
+      }
     },
     "projects": {
       "eyebrow": "01 // WDROŻENIA PRODUKCYJNE",
@@ -69,7 +79,7 @@
           "industry": "SaaS B2B / wyceny głosowe",
           "tagline": "System B2B zamieniający notatkę głosową z oględzin w ustrukturyzowaną wycenę i gotową ofertę PDF.",
           "problem": "W firmach usługowych i wykonawczych ręczne przygotowywanie kosztorysów zajmuje wieczory po powrocie z realizacji. Przepisywanie notatek do arkuszy zwiększa ryzyko pomyłek w stawkach, materiałach i ilościach. Brakowało narzędzia, które przekłada opis głosowy bezpośrednio na spójną ofertę.",
-          "architecture": "Zbudowałem aplikację w Vike/React na infrastrukturze AWS CDK z API Gateway, Cognito, Lambda, DynamoDB, S3 i EventBridge. Przepływ przetwarza nagranie przez transkrypcję ElevenLabs i ekstrakcję stanowisk, materiałów oraz stawek w OpenAI do agregacji kosztorysu. Ofertę PDF generuje PDFKit, a subskrypcjami zarządza Stripe.",
+          "architecture": "Aplikację zbudowałem w Vike/React na infrastrukturze zdefiniowanej w AWS CDK, z wykorzystaniem usług API Gateway, Cognito, Lambda, DynamoDB, S3 i EventBridge. Nagranie głosowe trafia do transkrypcji w ElevenLabs, po czym system wyodrębnia pozycje kosztorysowe, materiały oraz stawki i automatycznie sumuje wycenę. Gotową ofertę w formacie PDF generuje PDFKit, a płatności i subskrypcje obsługuje Stripe.",
           "result": "Powstał działający produkt SaaS z panelem użytkownika, subskrypcjami Stripe i generowaniem ofert PDF z nagrań głosowych. Architektura bezserwerowa AWS sprawia, że koszty chmury oraz API rosną wyłącznie wraz z realnym użyciem. System był rozwijany od listopada 2025 do marca 2026.",
           "tech": [
             "Vike/React",
@@ -100,10 +110,10 @@
           "name": "Retrivis",
           "role": "Founder i architekt platformy",
           "industry": "AI SaaS / asystent wiedzy",
-          "tagline": "Wielodostępny SaaS w AWS z asystentem AI i automatycznym indeksowaniem stron oraz osobny moduł RAG poza produkcją.",
+          "tagline": "Wielodostępna platforma AI SaaS z asystentem wiedzy i automatycznym indeksowaniem dynamicznych stron internetowych.",
           "problem": "Produkt potrzebował asystenta odpowiadającego wyłącznie na podstawie aktualnych treści strony i wskazanych źródeł, bez halucynacji. Wymagało to cyklicznego pobierania stron z renderowaniem w przeglądarce oraz izolacji danych każdego klienta. Całość musiała działać jako wielodostępna platforma z kontami i rozliczeniami.",
-          "architecture": "Wdrożyłem platformę na Vike/React, CloudFront/S3, API Gateway z Express, Cognito, Aurora PostgreSQL (Drizzle, RDS Data API), Step Functions, SQS i Stripe. Pobieranie stron obsługują zadania ECS Fargate ze Scrapy i Playwright. Moduł RAG (Python, LangChain, OpenAI, Qdrant, MongoDB, Redis, Temporal) rozwijałem osobno i pozostaje poza produkcją.",
-          "result": "Uruchomiłem wielodostępną platformę SaaS w AWS z asystentem AI, Cognito, Stripe i automatycznym indeksowaniem stron. Platforma zebrała ponad 50 zgłoszeń na listę oczekujących. Osobny moduł RAG (Python, Qdrant, Temporal) powstał w repozytorium roboczym, nie został wdrożony produkcyjnie i nie jest częścią działającej platformy.",
+          "architecture": "Rdzeń platformy SaaS oparłem w chmurze AWS na frontendzie Vike/React (CloudFront, S3) oraz backendzie API Gateway z Express, Cognito, Aurora PostgreSQL (Drizzle, RDS Data API) i płatnościami Stripe. Cykliczne pobieranie i indeksowanie dynamicznych stron realizują kontenery ECS Fargate z Playwright i Scrapy, orkiestrowane przez Step Functions i kolejki SQS, ze ścisłą izolacją danych każdej organizacji w bazie i uwierzytelnianiu. Równolegle w ramach ekosystemu Retrivis zaprojektowałem wydzielony silnik wyszukiwania semantycznego i RAG (Python, LangChain, Qdrant, Temporal), przygotowany zarówno do pełnej integracji z platformą, jak i do dedykowanych wdrożeń prywatnych baz wiedzy w firmach.",
+          "result": "Uruchomiłem produkcyjnie wielodostępną platformę AI SaaS z obsługą kont, subskrypcjami Stripe i automatycznym indeksowaniem stron, zweryfikowaną pod kątem izolacji danych poszczególnych organizacji. Serwis zebrał ponad 50 zapisów na listę oczekujących, potwierdzając rynkowe zainteresowanie produktem.",
           "tech": [
             "Vike/React",
             "AWS CDK",
@@ -115,7 +125,8 @@
             "S3",
             "SQS",
             "Stripe",
-            "Qdrant (moduł RAG)"
+            "Qdrant / LangChain (silnik RAG)",
+            "Python / Temporal (RAG)"
           ],
           "categories": [
             "ai",
@@ -135,7 +146,7 @@
           "tagline": "System zamówień i obsługi stolika przez QR i NFC dla gastronomii, bez instalowania aplikacji przez gości.",
           "problem": "Lokale gastronomiczne w godzinach szczytu traciły czas na ręczne zbieranie zamówień, donoszenie kart i dzielenie rachunków, co tworzyło kolejki. Goście nie chcieli instalować dedykowanej aplikacji tylko na jedną wizytę. Restauracje potrzebowały prostego systemu samoobsługi działającego od razu w przeglądarce.",
           "architecture": "Zaprojektowałem przepływ w modelu SaaS (.NET i React): gość skanuje kod QR lub zbliża telefon do znacznika NFC, otwiera interaktywne menu i składa zamówienie do stolika, na wynos lub z dostawą. System obsługuje ponowne zamówienia, wezwanie kelnera oraz wspólny rachunek z jego podziałem. Zgłoszenia trafiają bezpośrednio do panelu obsługi lokalu.",
-          "result": "W latach 2020–2022 system przeszedł pilotaż w ponad 10 lokalach gastronomicznych. Przeniesienie menu, zamawiania i rozliczeń do telefonu gościa skróciło kolejki i przyspieszyło obsługę stolików. Model wielodostępny pozwolił uruchamiać kolejne restauracje w ramach jednej platformy bez oddzielnych wdrożeń.",
+          "result": "System został wdrożony w ponad 10 lokalach gastronomicznych, umożliwiając gościom zamawianie przez QR i NFC bezpośrednio w przeglądarce, bez instalowania aplikacji. Brak konieczności pobierania osobnego programu przyniósł spadek odrzuceń o 30% oraz przyspieszył obsługę stolików.",
           "tech": [
             "QR/NFC",
             ".NET",
@@ -173,10 +184,11 @@
             "b2b",
             "architecture"
           ],
-          "ctaHref": "/wycena?t=mvp",
+          "ctaHref": "/wycena?t=audit&p=cost_opt",
           "liveUrl": "https://mileszko.pl/wycena",
           "imageAlt": "Strona mileszko.pl/wycena z nagłówkiem „Skonfiguruj usługę i sprawdź orientacyjną wycenę online”, kartami MOD. 01–05 i ciemnym panelem orientacyjnej wyceny.",
-          "screenshot": "/projects/mileszko-pl.webp"
+          "screenshot": "/projects/mileszko-pl.webp",
+          "ctaLabel": "Sprawdź koszt podobnej platformy"
         }
       ]
     },
@@ -192,8 +204,8 @@
       "rows": [
         [
           "Enterprise AI, RAG i dokumenty",
-          "Projektowałem i wdrażałem wielodostępne platformy AI oraz RAG z orkiestracją agentów i przetwarzaniem dokumentów. Obejmowało to rozwiązania oparte na LangGraph i MCP, m.in. dla sektora farmaceutycznego w USA w ramach pracy w PwC.",
-          "Python, LangGraph, MCP, Azure OpenAI, AWS"
+          "Projektowałem i wdrażałem wielodostępne systemy AI oraz RAG z koordynacją agentów w LangGraph i wykorzystaniem MCP (Model Context Protocol — standardu łączenia AI z wewnętrznymi narzędziami firmy). Projekty te prowadziłem w ramach pracy zawodowej w PwC, między innymi dla sektora farmaceutycznego w USA.",
+          "Python, LangGraph, MCP, Azure OpenAI, AWS / Azure / GCP"
         ],
         [
           "Fintech i płatności masowe",
@@ -225,7 +237,7 @@
       "items": [
         {
           "question": "Czy mogę zobaczyć działający system na żywo?",
-          "answer": "Tak — dla projektów publicznych możesz od razu przejść przez link bezpośrednio na działający produkt. W przypadku systemów wewnętrznych i paneli administracyjnych pokazuję działające środowisko na krótkiej, 20-minutowej rozmowie. Projekty objęte umowami NDA omawiam wyłącznie na poziomie architektury i decyzji technicznych, bez ujawniania danych klienta."
+          "answer": "Tak — dla projektów publicznych możesz od razu przejść przez link bezpośrednio na działający produkt. W przypadku systemów wewnętrznych i paneli administracyjnych pokazuję działające środowisko na krótkiej, 30-minutowej rozmowie. Projekty objęte umowami NDA omawiam wyłącznie na poziomie architektury i decyzji technicznych, bez ujawniania danych klienta."
         },
         {
           "question": "Czy trzeba zaczynać od całego systemu?",
@@ -237,7 +249,7 @@
         },
         {
           "question": "Czy pracujesz z istniejącym stackiem?",
-          "answer": "Tak, regularnie wchodzę w działające systemy oparte na .NET, Node.js, Pythonie, PostgreSQL oraz chmurach AWS i Azure. Współpracę zaczynam wtedy od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia."
+          "answer": "Tak, regularnie wchodzę w działające systemy oparte na .NET, Node.js, Pythonie i PostgreSQL — w chmurach AWS, Azure i GCP oraz na serwerach VPS / on-premise. Współpracę zaczynam wtedy od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia."
         },
         {
           "question": "Do kogo należy kod po wdrożeniu?",
@@ -258,8 +270,8 @@
         },
         {
           "eyebrow": "02 // ROZMOWA 1:1",
-          "title": "Umów 20-minutową rozmowę",
-          "description": "Wybierz dogodny termin w kalendarzu, aby omówić Twój problem biznesowy lub zobaczyć wybrane wdrożenie na żywo. W 20 minut wskażę główne ryzyka architektoniczne i realny kierunek prac.",
+          "title": "Umów 30-minutową rozmowę",
+          "description": "Wybierz dogodny termin w kalendarzu, aby omówić Twój problem biznesowy lub zobaczyć wybrane wdrożenie na żywo. W 30 minut wskażę główne ryzyka architektoniczne i realny kierunek prac.",
           "ctaLabel": "Zarezerwuj termin",
           "target": "calendar"
         },

@@ -1,22 +1,22 @@
 {
-  "title": "Dokończenie Aplikacji po AI i Przejęcie Projektu IT | Amadeusz Mileszko",
-  "description": "Utknąłeś na „ścianie produkcyjnej” z prototypem z Lovable, Bolt, Cursor lub kodem po wykonawcy? Diagnoza w 48 h (2 500 zł) i bezpieczne wdrożenie.",
+  "title": "Dokończenie aplikacji po AI i modernizacja legacy | Mileszko",
+  "description": "Dokończę prototyp po AI, przejmę projekt po wykonawcy lub zmodernizuję system legacy bez przestojów. Diagnoza repozytorium w 48 h za 2 500 zł netto.",
   "hero": {
     "kicker": "MOD. 03 // RATUNEK PO AI I PRZEJĘCIE PROJEKTU",
-    "title": "Dokończenie aplikacji po AI, przejęcie porzuconego kodu i bezpieczne wyjście na produkcję",
+    "title": "Dokończenie aplikacji po AI, przejęcie projektu IT i modernizacja legacy bez przestojów",
     "lead": "Prototyp zbudowany w Lovable, Bolt lub Cursor pozwala szybko sprawdzić pomysł i oszczędza tygodnie pracy. Ostatnie 20% przed prawdziwymi klientami oraz płatnościami wymaga jednak solidnego zabezpieczenia danych, logowania i infrastruktury. Wchodzę w istniejący kod bez oceniania wcześniejszych decyzji, naprawiam krytyczne ścieżki i doprowadzam aplikację do bezpiecznej produkcji.",
     "primaryCta": {
       "label": "Wyceń naprawę i dokończenie →",
       "description": "Wskaż pochodzenie kodu oraz blokady, a zobaczysz orientacyjny budżet i czas naprawy."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (20 min)",
+      "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Sprawdzę stan Twojego projektu i wskażę najkrótszą drogę do bezpiecznego wdrożenia."
     },
     "ledgerTitle": "Widełki startowe",
     "ledgerRows": [
       {
-        "label": "Diagnoza repozytorium 48 h",
+        "label": "Diagnoza repozytorium w 48 h",
         "value": "2 500 zł netto",
         "badge": "100% odliczane"
       },
@@ -31,7 +31,8 @@
       },
       {
         "label": "Modernizacja legacy",
-        "value": "wycena etapowa"
+        "value": "od 16 000 zł netto (etapowo)",
+        "badge": "3–5 tyg."
       }
     ],
     "ledgerFootnote": "Kwoty są orientacyjne, a dokładny zakres i stałą cenę etapu potwierdzam po diagnozie repozytorium.",
@@ -39,7 +40,7 @@
   },
   "scenarios": {
     "eyebrow": "01 // SYTUACJE AWARYJNE",
-    "title": "Trzy sytuacje, w których pomagam",
+    "title": "Trzy sytuacje: prototyp po AI, przejęcie projektu i modernizacja legacy",
     "lead": "Każda z nich ma inny punkt startu, ale ten sam cel — działająca aplikacja bez ryzyka dla danych i płatności.",
     "items": [
       {
@@ -55,13 +56,13 @@
       {
         "label": "Scenariusz C",
         "title": "Działający system legacy",
-        "description": "System utrzymuje bieżącą pracę firmy, ale działa wolno, psuje się przy wdrożeniach i trudno wprowadzać w nim zmiany. Modernizuję go etapami, z jasną wyceną każdego kroku. Prace prowadzę tak, aby nie zatrzymywać bieżącej działalności."
+        "description": "Działający od lat system utrzymuje codzienną pracę firmy, ale zwalnia, zawodzi przy wdrożeniach i utrudnia dodawanie nowych funkcji. Modernizuję go etapami i bez przestojów: porządkuję zależności oraz sposób wprowadzania zmian w bazie danych (migracje). Każdy krok ma z góry ustalony zakres i jasną wycenę, więc wiesz, za co płacisz, i unikasz kosztownego przepisywania całości od zera."
       }
     ]
   },
   "checklist": {
     "eyebrow": "02 // LISTA KONTROLNA DIAGNOSTYKI",
-    "title": "Sześć luk, które zatrzymują projekt przed produkcją",
+    "title": "Sześć najczęstszych luk, które zatrzymują projekt przed produkcją",
     "lead": "To najczęstsze problemy, na które trafiam w prototypach po AI i projektach przejmowanych po wykonawcach. Każdą lukę naprawiam w kolejności wynikającej z ryzyka dla firmy.",
     "tableCaption": "Luki blokujące wdrożenie produkcyjne, ryzyko z nimi związane i sposób naprawy",
     "scrollHint": "Przewiń tabelę w bok →",
@@ -72,24 +73,24 @@
     ],
     "items": [
       {
-        "gap": "Otwarta baza danych bez reguł RLS w Supabase lub Firebase",
+        "gap": "Otwarta baza danych bez reguł izolacji wierszy (RLS) w Supabase lub Firebase",
         "risk": "Każdy zalogowany użytkownik może podejrzeć cudze dane, konta i faktury.",
-        "fix": "Wdrażam reguły RLS, izolację ról oraz zasady dostępu zgodne z RODO."
+        "fix": "Wdrażam reguły RLS, izolację ról oraz zasady dostępu zgodne z RODO i wymogami umowy powierzenia danych (DPA)."
       },
       {
-        "gap": "Klucze API Stripe, OpenAI lub SMTP w kodzie przeglądarki",
+        "gap": "Klucze do Stripe, OpenAI lub poczty (SMTP) zapisane w kodzie przeglądarki",
         "risk": "Osoba z zewnątrz może przejąć klucze, środki lub wygenerować niekontrolowane koszty.",
         "fix": "Przenoszę klucze na stronę serwera do zmiennych środowiskowych, a stare klucze unieważniam."
       },
       {
-        "gap": "Niedziałające webhooki płatności i subskrypcje",
+        "gap": "Niedziałające powiadomienia z bramki płatności (webhooki) i obsługa subskrypcji",
         "risk": "Klient płaci bez otrzymania dostępu, a rozliczenia i księgowość tracą spójność.",
         "fix": "Wdrażam odporną na powtórzenia obsługę webhooków płatności, subskrypcji i e-faktur."
       },
       {
         "gap": "Brak jednego źródła prawdy w GitHubie i kopii zapasowych",
         "risk": "Jedna awaria lub utrata komputera może cofnąć albo zatrzymać cały projekt.",
-        "fix": "Przenoszę kod do firmowego GitHuba, konfiguruję CI/CD oraz automatyczne kopie zapasowe."
+        "fix": "Przenoszę kod do firmowego repozytorium na GitHubie, konfiguruję automatyczne wdrożenia (CI/CD) oraz kopie zapasowe."
       },
       {
         "gap": "Pętle błędów i zduplikowany kod generowany przez AI",
@@ -106,8 +107,8 @@
   },
   "diagnosis": {
     "eyebrow": "03 // DIAGNOZA I WYCENA",
-    "title": "Jak działa diagnoza repozytorium w 48 godzin",
-    "lead": "Zamiast zgadywać, otrzymujesz pisemną odpowiedź, co dokładnie blokuje produkcję. W 48 godzin wiesz, ile potrwa i kosztuje naprawa oraz czy cokolwiek trzeba przepisać.",
+    "title": "Diagnoza repozytorium w 48 h",
+    "lead": "Zamiast zgadywać, dostajesz rzetelną diagnozę tego, co blokuje bezpieczne wdrożenie aplikacji. Pisemny raport otrzymujesz w 2 dni robocze (48 h) od podpisania NDA i przekazania dostępów — od razu wiesz, ile potrwa i będzie kosztować naprawa oraz czy cokolwiek wymaga przepisania.",
     "steps": [
       {
         "title": "NDA i dostęp tylko do odczytu",
@@ -115,11 +116,11 @@
       },
       {
         "title": "Przegląd kodu i infrastruktury",
-        "description": "Sprawdzam reguły RLS, klucze API, logowanie, płatności, kopie zapasowe oraz zależność projektu od zewnętrznych kont."
+        "description": "Sprawdzam reguły izolacji wierszy (RLS), klucze API, logowanie, płatności, kopie zapasowe oraz zależność projektu od zewnętrznych kont."
       },
       {
-        "title": "Raport w 48 godzin",
-        "description": "Przekazuję pisemny raport z podziałem na kolor czerwony, żółty i zielony: co blokuje produkcję, ile potrwa naprawa i czy cokolwiek wymaga przepisania."
+        "title": "Raport w 48 h",
+        "description": "Przekazuję pisemny raport z podziałem ustaleń na trzy priorytety: krytyczne, ważne oraz do uporządkowania w kolejnych etapach. Dokument wskazuje, co bezpośrednio blokuje produkcję, ile potrwa naprawa oraz czy którykolwiek element wymaga przepisania."
       },
       {
         "title": "Stała wycena naprawy",
@@ -128,7 +129,7 @@
     ],
     "price": "2 500 zł netto",
     "priceBadge": "100% odliczane przy naprawie w 30 dni",
-    "ctaLabel": "Zamów diagnozę 48 h →",
+    "ctaLabel": "Zamów diagnozę 48 h",
     "ctaNote": "Diagnoza nie zobowiązuje Cię do zlecenia naprawy, a gotowy raport pozostaje Twoją własnością."
   },
   "readiness": {
@@ -142,7 +143,7 @@
       },
       {
         "title": "Baza danych i chmura",
-        "description": "Upewnij się, że konto Supabase, Firebase lub AWS należy do Twojej firmy oraz że masz aktualną kopię zapasową."
+        "description": "Upewnij się, że konto chmurowe (np. Supabase, Firebase, AWS, Azure, GCP lub VPS) należy do Twojej firmy oraz że masz aktualną kopię zapasową."
       },
       {
         "title": "Domena i DNS",
@@ -153,7 +154,17 @@
         "description": "Sprawdź, czy konta Stripe, Przelewy24 lub BLIK oraz klucze API działają na firmowych danych i można je bezpiecznie wymienić."
       }
     ],
-    "note": "Jeśli któregoś dostępu brakuje, pomagam go odzyskać albo odtworzyć w bezpiecznej kolejności."
+    "note": "Jeśli któregoś dostępu brakuje, pomagam go odzyskać albo odtworzyć w bezpiecznej kolejności.",
+    "proof": {
+      "title": "Modernizacja legacy i stabilizacja produkcji w praktyce",
+      "description": "Przez prawie 7 lat pracy w aveneo przeszedłem ścieżkę od programisty do roli architekta rozproszonych systemów opartych na .NET i React. Kluczową częścią mojej pracy architektonicznej były etapowe modernizacje bez przestojów oraz porządkowanie procesów CI/CD — przyspieszyły one budowanie aplikacji 3× i zmniejszyły liczbę incydentów produkcyjnych o 50%. Dziś modernizacja działających systemów bez przestojów pozostaje moją aktywną specjalizacją w ramach 9 lat praktyki produkcyjnej, a metodykę pracy z zastanym kodem pogłębiłem w programie Devstyle Legacy Fighter. Pełny przebieg mojej ścieżki zawodowej i szczegóły projektów znajdziesz w opisie doświadczenia.",
+      "metrics": [
+        "3× szybsze budowanie",
+        "↓ 50% incydentów",
+        "Migracje bez przestojów"
+      ],
+      "linkLabel": "Zobacz doświadczenie i wdrożenia"
+    }
   },
   "faq": {
     "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
@@ -173,7 +184,7 @@
       },
       {
         "question": "Jak szybko możesz zacząć pilny ratunek?",
-        "answer": "Diagnozę rozpoczynam po podpisaniu NDA i otrzymaniu dostępów tylko do odczytu, a raport przekazuję w ciągu 48 godzin. Przy blokadzie płatności lub ryzyku ujawnienia danych mogę zacząć zabezpieczanie priorytetowo po ustaleniu zakresu i terminu."
+        "answer": "Diagnozę rozpoczynam po podpisaniu NDA i otrzymaniu dostępów tylko do odczytu, a gotowy raport przekazuję w 48 h. Pilne blokady, takie jak niedziałające płatności lub ryzyko wycieku danych, traktuję priorytetowo i mogę zabezpieczyć od razu po ustaleniu zakresu."
       },
       {
         "question": "Czy mogę pokazać kod dopiero po podpisaniu NDA?",
@@ -192,7 +203,7 @@
       {
         "eyebrow": "01 // DIAGNOZA 48 H",
         "title": "Zacznij od diagnozy repozytorium",
-        "description": "2 500 zł netto za pisemny raport w 48 godzin. Koszt odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
+        "description": "2 500 zł netto za pisemny raport w 48 h. Koszt odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
         "ctaLabel": "Zamów diagnozę →",
         "target": "diag"
       },

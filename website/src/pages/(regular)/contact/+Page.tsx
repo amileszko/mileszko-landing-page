@@ -31,7 +31,6 @@ interface BookingContent {
   details: BookingDetail[]
   eyebrow: string
   link: {
-    description: string
     title: string
   }
   privacyNotice: string

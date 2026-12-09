@@ -8,7 +8,9 @@ import {
 import aboutMe from "../i18n/pl/aboutMe.json";
 import configurator from "../i18n/pl/configurator.json";
 import contact from "../i18n/pl/contact.json";
+import guides from "../i18n/pl/guides.json";
 import navigation from "../i18n/pl/navigation.json";
+import offer from "../i18n/pl/offer.json";
 import paths from "../i18n/pl/paths.json";
 import projects from "../i18n/pl/projects.json";
 import { buildLlmsFullTxt, buildLlmsTxt } from "./llms";
@@ -41,7 +43,9 @@ const source: LlmsSourceData = {
   configurator,
   contact,
   guideArticles,
+  guides,
   navigation,
+  offer,
   paths,
   projects,
 };
@@ -116,7 +120,7 @@ describe(
       "keeps the entity summary concise",
       () => {
         expect(content.entitySummary.length)
-          .toBeLessThanOrEqual(420);
+          .toBeLessThanOrEqual(440);
       },
     );
   },
@@ -137,9 +141,25 @@ describe(
         expect(llmsTxt)
           .toContain("## Wybrane realizacje");
         expect(llmsTxt)
-          .toContain("## Profil i kontakt");
+          .toContain("## Profil, oferta i realizacje");
         expect(llmsTxt)
-          .toContain("## Przewodniki techniczne");
+          .toContain("## Przewodniki decyzyjne");
+        expect(llmsTxt)
+          .toContain("## Bezpieczny start i gwarancje");
+        expect(llmsTxt)
+          .toContain("## Kontakt i rezerwacja");
+        expect(llmsTxt)
+          .toContain("## Weryfikacja i kwalifikacje");
+        expect(llmsTxt)
+          .toContain("Pełna wersja: [llms-full.txt]");
+        expect(llmsTxt)
+          .toContain("NIP: 2810095737");
+        expect(llmsTxt)
+          .toContain("/oferta");
+        expect(llmsTxt)
+          .toContain("/projekty");
+        expect(llmsTxt)
+          .toContain("/przewodniki");
         const mvp = servicesCatalog[0];
 
         expect(llmsTxt)
@@ -163,7 +183,7 @@ describe(
         const llmsFullTxt = buildLlmsFullTxt(content);
 
         expect(llmsFullTxt.match(/^### /gm))
-          .toHaveLength(19);
+          .toHaveLength(22);
         expect(llmsFullTxt)
           .toContain("**Cena:** od 35 000 zł netto");
         expect(llmsFullTxt)
@@ -176,6 +196,8 @@ describe(
           .toContain("**Co zrobiłem:**");
         expect(llmsFullTxt)
           .toContain("**TL;DR:**");
+        expect(llmsFullTxt)
+          .toContain("**FAQ:**");
         expect(llmsFullTxt)
           .toContain("Budżet:");
         expect(llmsFullTxt)

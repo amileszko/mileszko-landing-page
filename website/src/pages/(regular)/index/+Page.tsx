@@ -78,6 +78,7 @@ interface DirectContent {
   guarantees: { description: string, title: string }[]
   lead: string
   recommendations: React.ComponentProps<typeof VerifiedRecommendationsStrip> & {
+    githubLabel: string
     linkedinLabel: string
   }
   title: string
@@ -95,7 +96,6 @@ interface FaqContent {
 interface GuidesContent {
   allLabel: string
   eyebrow: string
-  items: { description: string, title: string }[]
   lead: string
   linkLabel: string
   title: string
@@ -257,7 +257,14 @@ const Page = (): JSX.Element => {
   const guideMetadata = t(
     "guideArticles:guideArticles",
     { returnObjects: true },
-  ) as Record<string, { article: { category: string, readingTime: string } }>;
+  ) as Record<string, {
+    article: {
+      category: string
+      description: string
+      readingTime: string
+      title: string
+    }
+  }>;
   const formatGuideMeta = (guideId: string) => {
     const meta = guideMetadata[guideId].article;
 
@@ -548,6 +555,7 @@ const Page = (): JSX.Element => {
 
           <VerifiedRecommendationsStrip
             badges={direct.recommendations.badges}
+            emptyLabel={direct.recommendations.emptyLabel}
             heading={direct.recommendations.heading}
             items={direct.recommendations.items}
             links={
@@ -556,6 +564,11 @@ const Page = (): JSX.Element => {
                   external: true,
                   href: t("paths:linkedin"),
                   label: direct.recommendations.linkedinLabel,
+                },
+                {
+                  external: true,
+                  href: t("paths:github"),
+                  label: direct.recommendations.githubLabel,
                 },
               ]
             }
@@ -577,29 +590,33 @@ const Page = (): JSX.Element => {
           "
           >
             {
-              guides.items.map((guide, index) => (
-                <LedgerCard
-                  className="h-full"
-                  key={guide.title}
-                >
-                  <div className="flex h-full flex-col gap-2">
-                    <MonoLabel>
-                      {formatGuideMeta(GUIDE_ARTICLE_IDS[index])}
-                    </MonoLabel>
-                    <H4>{guide.title}</H4>
-                    <SecondaryParagraph>
-                      {guide.description}
-                    </SecondaryParagraph>
-                    <Link
-                      className="mt-auto w-fit"
-                      href={t(`paths:guideArticles.${GUIDE_ARTICLE_IDS[index]}`)}
-                      variant="cta-link"
-                    >
-                      <ActionLabel>{guides.linkLabel}</ActionLabel>
-                    </Link>
-                  </div>
-                </LedgerCard>
-              ))
+              GUIDE_ARTICLE_IDS.map((guideId) => {
+                const article = guideMetadata[guideId].article;
+
+                return (
+                  <LedgerCard
+                    className="h-full"
+                    key={guideId}
+                  >
+                    <div className="flex h-full flex-col gap-2">
+                      <MonoLabel>
+                        {formatGuideMeta(guideId)}
+                      </MonoLabel>
+                      <H4>{article.title}</H4>
+                      <SecondaryParagraph>
+                        {article.description}
+                      </SecondaryParagraph>
+                      <Link
+                        className="mt-auto w-fit"
+                        href={t(`paths:guideArticles.${guideId}`)}
+                        variant="cta-link"
+                      >
+                        <ActionLabel>{guides.linkLabel}</ActionLabel>
+                      </Link>
+                    </div>
+                  </LedgerCard>
+                );
+              })
             }
           </div>
           <Link

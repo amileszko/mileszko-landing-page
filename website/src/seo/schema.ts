@@ -1,13 +1,17 @@
 import {
   type BlogPosting,
   type BreadcrumbList,
+  type EducationalOccupationalCredential,
   type FAQPage,
+  type ItemList,
   type OfferCatalog,
   type PersonLeaf,
   type PostalAddress,
+  type PriceSpecification,
   type ProfessionalServiceLeaf,
   type Service,
   type TechArticle,
+  type UnitPriceSpecification,
   type WebApplication,
   type WebPage,
   type WebSite,
@@ -15,6 +19,10 @@ import {
 
 import { businessProfile } from "../constants/businessProfile";
 import { type Money } from "../utils/moneyUtils";
+
+type ServiceBilling = "monthly" | "project";
+
+type WebPageType = "CollectionPage" | "ContactPage" | "ProfilePage" | "WebPage";
 
 const BUSINESS_NAME = businessProfile.serviceName;
 const KNOWS_ABOUT = businessProfile.knowsAbout;
@@ -32,6 +40,7 @@ const ADDRESS: PostalAddress = {
   "addressLocality": businessProfile.address.locality,
   "addressRegion": businessProfile.address.region,
   "postalCode": businessProfile.address.postalCode,
+  "streetAddress": businessProfile.address.streetAddress,
 };
 
 interface BreadcrumbItem {
@@ -59,14 +68,17 @@ interface GuideInput {
   image: string
   inLanguage: string
   publisherId: string
+  section?: string
   type?: "BlogPosting" | "TechArticle"
   url: string
 }
 
 interface OfferCatalogItem {
+  billing: ServiceBilling
   description: string
   name: string
   price: Money
+  serviceName: string
   url: string
 }
 
@@ -80,6 +92,7 @@ interface OwnerInput {
 
 interface ServiceInput {
   areaServed?: string[]
+  billing: ServiceBilling
   description: string
   name: string
   price: Money
@@ -95,12 +108,16 @@ interface WebApplicationInput {
 }
 
 interface WebPageInput {
+  aboutId?: string
   authorId: string
   breadcrumbId?: string
   description: string
   image: string
   inLanguage: string
+  mainEntity?: ItemList
+  mainEntityId?: string
   name: string
+  type?: WebPageType
   url: string
   websiteId: string
 }
@@ -112,19 +129,63 @@ interface WebsiteInput {
   inLanguage: string
 }
 
+const buildPriceSpecification = (
+  price: Money,
+  billing: ServiceBilling,
+): PriceSpecification | UnitPriceSpecification => billing === "monthly" ?
+  {
+    "@type": "UnitPriceSpecification",
+    "minPrice": price.value,
+    "priceCurrency": price.currency,
+    "unitCode": "MON",
+  } :
+  {
+    "@type": "PriceSpecification",
+    "minPrice": price.value,
+    "priceCurrency": price.currency,
+  };
+
 const buildOwnerSchema = (
   input: OwnerInput,
-): PersonLeaf & { "@id": string } => ({
-  "@id": `${input.baseUrl}/#owner`,
-  "@type": "Person",
-  "email": input.email,
-  "image": `${input.baseUrl}${businessProfile.ownerImagePath}`,
-  "jobTitle": input.jobTitle,
-  "knowsAbout": KNOWS_ABOUT,
-  "name": input.name,
-  "sameAs": input.profiles,
-  "url": `${input.baseUrl}${businessProfile.ownerAboutPath}`,
-});
+): PersonLeaf & { "@id": string } => {
+  const school = {
+    "@type": "CollegeOrUniversity" as const,
+    "name": businessProfile.ownerEducation.school,
+  };
+  const credentials: EducationalOccupationalCredential[] = [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "degree",
+      "name": businessProfile.ownerEducation.degree,
+      "recognizedBy": school,
+    },
+    ...businessProfile.ownerCredentials.map(credential => ({
+      "@type": "EducationalOccupationalCredential" as const,
+      "credentialCategory": "certificate",
+      "identifier": credential.credentialId,
+      "name": credential.name,
+      "recognizedBy": {
+        "@type": "Organization" as const,
+        "name": credential.issuer,
+      },
+    })),
+  ];
+
+  return {
+    "@id": `${input.baseUrl}/#owner`,
+    "@type": "Person",
+    "alumniOf": school,
+    "award": businessProfile.ownerAwards,
+    "email": input.email,
+    "hasCredential": credentials,
+    "image": `${input.baseUrl}${businessProfile.ownerImagePath}`,
+    "jobTitle": input.jobTitle,
+    "knowsAbout": KNOWS_ABOUT,
+    "name": input.name,
+    "sameAs": input.profiles,
+    "url": `${input.baseUrl}${businessProfile.ownerAboutPath}`,
+  };
+};
 
 const buildBusinessSchema = (
   input: BusinessInput,
@@ -138,6 +199,8 @@ const buildBusinessSchema = (
   })),
   "email": input.email,
   "founder": { "@id": input.ownerId },
+  "image": `${input.baseUrl}${businessProfile.defaultOgImagePath}`,
+  "logo": `${input.baseUrl}${businessProfile.logoPath}`,
   "name": BUSINESS_NAME,
   "priceRange": PRICE_RANGE,
   "taxID": TAX_ID,
@@ -182,19 +245,26 @@ const buildWebApplicationSchema = (
 
 const buildWebPageSchema = (
   input: WebPageInput,
-): WebPage & { "@id": string } => ({
-  "@id": `${input.url}#webPage`,
-  "@type": "WebPage",
-  "author": { "@id": input.authorId },
-  ...(input.breadcrumbId && { breadcrumb: { "@id": input.breadcrumbId } }),
-  "creator": { "@id": input.authorId },
-  "description": input.description,
-  "image": input.image,
-  "inLanguage": input.inLanguage,
-  "isPartOf": { "@id": input.websiteId },
-  "name": input.name,
-  "url": input.url,
-});
+): WebPage & { "@id": string } => {
+  const mainEntity = input.mainEntity ??
+    (input.mainEntityId ? { "@id": input.mainEntityId } : undefined);
+
+  return {
+    "@id": `${input.url}#webPage`,
+    "@type": input.type ?? "WebPage",
+    ...(input.aboutId && { about: { "@id": input.aboutId } }),
+    "author": { "@id": input.authorId },
+    ...(input.breadcrumbId && { breadcrumb: { "@id": input.breadcrumbId } }),
+    "creator": { "@id": input.authorId },
+    "description": input.description,
+    "image": input.image,
+    "inLanguage": input.inLanguage,
+    "isPartOf": { "@id": input.websiteId },
+    ...(mainEntity && { mainEntity }),
+    "name": input.name,
+    "url": input.url,
+  };
+};
 
 const buildBreadcrumbSchema = (
   pageUrl: string,
@@ -204,7 +274,12 @@ const buildBreadcrumbSchema = (
   "@type": "BreadcrumbList",
   "itemListElement": items.map((item, index) => ({
     "@type": "ListItem",
-    "item": { "@id": item.url },
+    "item": {
+      "@id": item.url,
+      "@type": "WebPage",
+      "name": item.name,
+      "url": item.url,
+    },
     "name": item.name,
     "position": index + 1,
   })),
@@ -218,11 +293,10 @@ const buildServiceSchema = (input: ServiceInput): Service => ({
   "offers": {
     "@type": "Offer",
     "priceCurrency": input.price.currency,
-    "priceSpecification": {
-      "@type": "PriceSpecification",
-      "minPrice": input.price.value,
-      "priceCurrency": input.price.currency,
-    },
+    "priceSpecification": buildPriceSpecification(
+      input.price,
+      input.billing,
+    ),
     "url": input.url,
   },
   "provider": { "@id": input.providerId },
@@ -256,16 +330,16 @@ const buildOfferCatalogSchema = (
       "itemOffered": {
         "@type": "Service",
         "description": item.description,
-        "name": item.name,
+        "name": item.serviceName,
         "provider": { "@id": providerId },
         "url": item.url,
       },
+      "name": item.name,
       "priceCurrency": item.price.currency,
-      "priceSpecification": {
-        "@type": "PriceSpecification",
-        "minPrice": item.price.value,
-        "priceCurrency": item.price.currency,
-      },
+      "priceSpecification": buildPriceSpecification(
+        item.price,
+        item.billing,
+      ),
       "url": item.url,
     })),
     "name": catalogName,
@@ -277,6 +351,7 @@ const buildGuideSchema = (
 ): BlogPosting | TechArticle => {
   const article = {
     "@id": `${input.url}#article`,
+    "articleSection": input.section,
     "author": { "@id": input.authorId },
     "dateModified": input.dateModified,
     "datePublished": input.datePublished,
@@ -317,5 +392,7 @@ export {
   type FaqItem,
   type GuideInput,
   type OfferCatalogItem,
+  type ServiceBilling,
   type WebApplicationInput,
+  type WebPageType,
 };

@@ -22,7 +22,7 @@
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Dodaję obsługę płatności, subskrypcji i e-faktur. Zakres obejmuje połączenie z operatorem płatności oraz podstawowe scenariusze rozliczeń."
+              "explainer": "Podłączam operatora płatności, obsługę subskrypcji, e-faktury i podstawowe scenariusze rozliczeń. Opcja niezbędna, jeśli aplikacja od pierwszego dnia ma sama przyjmować wpłaty użytkowników."
             },
             {
               "id": "ai_feature",
@@ -40,7 +40,7 @@
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Moduł AI przetwarza tekst, głos lub dokumenty. Jakość wyników zależy od dostarczonych danych oraz wymaganej kontroli nad odpowiedziami."
+              "explainer": "Wdrażam moduł AI do przetwarzania tekstu, głosu lub dokumentów, gdzie trafność zależy od Twoich danych i poziomu kontroli odpowiedzi. Przydatny, gdy chcesz skrócić ręczną pracę nad plikami i notatkami."
             },
             {
               "id": "integrations",
@@ -58,7 +58,7 @@
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Łączę aplikację z jednym lub dwoma systemami Twojej firmy. Do wdrożenia potrzebuję dokumentacji technicznej (API) albo środowiska testowego."
+              "explainer": "Jeśli chcesz wyeliminować ręczne przepisywanie danych, łączę aplikację z jednym lub dwoma systemami Twojej firmy na bazie dokumentacji API albo środowiska testowego."
             },
             {
               "id": "i18n",
@@ -71,7 +71,8 @@
               "timeline": {
                 "max": 0.5,
                 "min": 0.5
-              }
+              },
+              "explainer": "Oddzielam teksty interfejsu, komunikaty oraz formaty dat i walut od kodu, by kolejne języki dodawać bez zmian w aplikacji. Unikniesz dzięki temu przebudowy, jeśli celujesz w rynki zagraniczne."
             },
             {
               "id": "sms_push",
@@ -88,7 +89,8 @@
               "timeline": {
                 "max": 0.5,
                 "min": 0.5
-              }
+              },
+              "explainer": "Gdy pilne statusy, kody logowania lub przypomnienia muszą dotrzeć od razu, sam e-mail nie wystarcza. Integruję bramki SMS i WhatsApp oraz powiadomienia na telefon – z zarządzaniem zgodami i śledzeniem doręczeń."
             }
           ],
           "type": "multi",
@@ -106,14 +108,14 @@
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Przez 30 dni po wdrożeniu naprawiam błędy w dostarczonym zakresie. Opcja nie obejmuje stałego rozwoju aplikacji."
+              "explainer": "Przez 30 dni po wdrożeniu usuwam błędy w dostarczonym zakresie, bez prac rozwojowych. Wystarcza, jeśli po starcie utrzymujesz aplikację samodzielnie lub rozwijasz ją okazjonalnie."
             },
             {
               "id": "sla_care",
               "kind": "care",
               "label": "Stała opieka SLA, aktualizacje i dalszy rozwój",
               "note": "Opcjonalna opieka SLA: 1 500 – 3 000 zł / mies.",
-              "explainer": "Stała opieka obejmuje aktualizacje, monitorowanie działania systemu i pakiet prac rozwojowych. Zakres oraz czas reakcji ustalam z Tobą w umowie SLA."
+              "explainer": "Gdy przestój zatrzymuje Twoją sprzedaż lub planujesz ciągły rozwój po premierze, zapewniam aktualizacje, monitoring systemu i pakiet prac z gwarantowanym czasem reakcji w umowie SLA."
             }
           ],
           "type": "single",
@@ -130,7 +132,8 @@
               "price": {
                 "max": 0,
                 "min": 0
-              }
+              },
+              "explainer": "Konfiguruję serwery i bazy w centrach danych w UE z szyfrowaniem, kopiami zapasowymi oraz infrastrukturą zapisaną jako kod (IaC) — szybki start, niskie koszty utrzymania i zgodność z RODO."
             },
             {
               "id": "cloud_dpa",
@@ -144,7 +147,7 @@
                 "max": 5500,
                 "min": 3500
               },
-              "explainer": "Otrzymujesz umowę powierzenia danych (DPA), rejestr zdarzeń i pisemną gwarancję, że dane nie służą do uczenia modeli."
+              "explainer": "Przygotowuję umowę powierzenia przetwarzania danych (DPA), rejestr zdarzeń i pisemną gwarancję nietrenowania modeli. Standard wymagany przy wrażliwych danych i formalnych audytach Twoich odbiorców."
             },
             {
               "id": "private_vps",
@@ -162,7 +165,7 @@
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Aplikacja działa na wydzielonym serwerze lub w infrastrukturze Twojej firmy. To opcja dla firm z własnymi wymaganiami bezpieczeństwa."
+              "explainer": "Kiedy Twoje polityki bezpieczeństwa lub wymogi branżowe wykluczają współdzieloną chmurę, uruchamiam aplikację na wydzielonym serwerze albo wewnątrz infrastruktury Twojej firmy."
             }
           ],
           "type": "single",
@@ -184,7 +187,7 @@
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Na warsztacie startowym przekładam Twój pomysł na konkretne ekrany, kroki użytkownika i zasady działania. Otrzymujesz szczegółowy plan aplikacji, który ogranicza liczbę zmian w trakcie budowy."
+              "explainer": "Zaczynam od warsztatu (4 500 zł netto), po którym otrzymujesz plan ekranów, kroków użytkownika i zasad działania; pełną kwotę odliczam od wdrożenia w ciągu 30 dni. Dobre wejście z samym opisem pomysłu."
             },
             {
               "id": "ready_spec",
@@ -194,7 +197,7 @@
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Masz gotowe makiety lub dokładny opis, więc pomijam warsztat projektowy. Mogę od razu przejść do zaplanowania architektury i programowania."
+              "explainer": "Masz już gotowe makiety lub dokładną specyfikację, więc pomijam warsztat projektowy i od razu przechodzę do planowania architektury oraz programowania."
             }
           ],
           "type": "single",
@@ -220,12 +223,12 @@
                 "max": 2,
                 "min": 1
               },
-              "explainer": "PoC pozwala sprawdzić jeden kluczowy proces lub pomysł w praktyce. Nie obejmuje jeszcze pełnych uprawnień, raportów ani docelowych integracji."
+              "explainer": "Buduję prototyp weryfikacyjny (PoC) dla jednego kluczowego procesu, jeszcze bez rozbudowanych uprawnień, raportów i integracji — najprościej sprawdzisz tak pomysł przed większą inwestycją."
             },
             {
               "id": "mvp",
               "kind": "base",
-              "label": "Produkcyjne MVP lub portal klienta (3–5 modułów, klient, administrator, czysty interfejs B2B w cenie)",
+              "label": "Produkcyjne MVP lub portal klienta (3–5 modułów, klient, administrator, dopracowany interfejs aplikacji w cenie)",
               "opex": {
                 "max": 350,
                 "min": 150
@@ -235,15 +238,15 @@
                 "min": 35000
               },
               "timeline": {
-                "max": 5,
-                "min": 4
+                "min": 3.5,
+                "max": 5.5
               },
-              "explainer": "Interfejs w cenie buduję z gotowych, sprawdzonych komponentów B2B. Jeśli dostarczasz makiety w Figma, wdrażam je w ramach zakresu, a niestandardowe elementy wyceniam osobno."
+              "explainer": "Dostarczam gotowy system ze strefą użytkownika, panelem administracyjnym, dokumentacją, testami i wdrożeniami (CI/CD) oraz infrastrukturą zapisaną jako kod (IaC). Idealny na szybki start i rozwój etapami."
             },
             {
               "id": "platform",
               "kind": "base",
-              "label": "Rozbudowana platforma B2B dla wielu firm (6+ modułów, role, raporty)",
+              "label": "Rozbudowana platforma wielodostępna (6+ modułów, wiele ról i organizacji, raporty)",
               "opex": {
                 "max": 800,
                 "min": 350
@@ -253,10 +256,10 @@
                 "min": 55000
               },
               "timeline": {
-                "max": 9,
+                "max": 10,
                 "min": 6
               },
-              "explainer": "Platforma obsługuje wiele firm lub zespołów, rozbudowane uprawnienia oraz raporty. Taki zakres wymaga podziału prac na etapy i osobnego planu architektury."
+              "explainer": "Jeśli produkt od premiery ma obsłużyć wiele zespołów, projektuję platformę z izolacją organizacji, rolami, analityką, dokumentacją, testami i wdrożeniami (CI/CD) oraz infrastrukturą zapisaną jako kod (IaC)."
             }
           ],
           "type": "single",
@@ -318,7 +321,8 @@
               "price": {
                 "max": 0,
                 "min": 0
-              }
+              },
+              "explainer": "Gdy wiedza Twojej firmy leży w katalogach, załącznikach i nagraniach, wdrażam pobieranie, oczyszczanie i indeksowanie dokumentów, e-maili oraz transkrypcji z automatycznym odświeżaniem po zmianach."
             },
             {
               "id": "erp_crm",
@@ -336,7 +340,7 @@
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Podłączam systemy CRM, ERP, magazyn lub KSeF. Do wdrożenia potrzebuję dokumentacji technicznej (API) albo dostępu testowego."
+              "explainer": "Łączę rozwiązanie AI z Twoim CRM, ERP, magazynem lub KSeF na podstawie dokumentacji API albo dostępu testowego. Potrzebne, gdy odpowiedzi mają korzystać z bieżących danych systemowych."
             },
             {
               "id": "custom_portal",
@@ -353,7 +357,8 @@
               "timeline": {
                 "max": 1,
                 "min": 1
-              }
+              },
+              "explainer": "Buduję dedykowaną aplikację webową z logowaniem firmowym, historią rozmów i dostępem do dokumentów według działów — rozwiązanie dla wrażliwych zbiorów wymagających ścisłych uprawnień."
             }
           ],
           "type": "multi",
@@ -379,25 +384,25 @@
                 "max": 2,
                 "min": 1
               },
-              "explainer": "Automatyzuję jeden powtarzalny proces, na przykład pracę z notatkami głosowymi albo dokumentami. Otrzymujesz jeden schemat działania i prosty panel obsługi."
+              "explainer": "Automatyzuję jeden powtarzalny proces, np. pracę z notatkami głosowymi lub dokumentami, w spójnym schemacie z prostym panelem. Najszybsza droga do oszczędności czasu bez przebudowy całej firmy."
             },
             {
               "id": "rag_kb",
               "kind": "base",
               "label": "Prywatny asystent wiedzy firmowej (RAG ze wskazaniem źródeł)",
               "opex": {
-                "max": 500,
-                "min": 200
+                "min": 100,
+                "max": 500
               },
               "price": {
                 "max": 28000,
                 "min": 20000
               },
               "timeline": {
-                "max": 4,
-                "min": 3
+                "min": 3,
+                "max": 5
               },
-              "explainer": "Asystent odpowiada na pytania na podstawie dokumentów Twojej firmy i wskazuje źródła. Model nie uczy się na Twoich danych."
+              "explainer": "Tworzę prywatną bazę wiedzy (RAG) cytującą akapity z Twoich dokumentów, z testami i wdrożeniami (CI/CD), infrastrukturą zapisaną jako kod (IaC) oraz dokumentacją — pewne odpowiedzi bez domysłów."
             },
             {
               "id": "multi_workflow",
@@ -415,7 +420,7 @@
                 "max": 6,
                 "min": 4
               },
-              "explainer": "Agent łączy kilka etapów pracy i systemów. Wymaga dokładnego opisania zasad działania oraz przeprowadzenia testów bezpieczeństwa."
+              "explainer": "Tam, gdzie AI ma uruchamiać kolejne kroki w kilku systemach, projektuję wieloetapowego agenta opartego na precyzyjnych regułach działania oraz dokładnych testach bezpieczeństwa."
             }
           ],
           "type": "single",
@@ -432,12 +437,13 @@
               "price": {
                 "max": 0,
                 "min": 0
-              }
+              },
+              "explainer": "Podłączam modele w UE na bazie umowy powierzenia przetwarzania danych (DPA), bez zapisywania i uczenia na Twoich treściach. Zyskujesz wysoką trafność oraz zgodność z RODO bez własnych serwerów."
             },
             {
               "id": "pii_masking",
               "kind": "addon",
-              "label": "Chmura w UE i automatyczna anonimizacja danych osobowych i kwot",
+              "label": "Chmura w UE z automatyczną anonimizacją danych osobowych i kwot",
               "opex": {
                 "max": 150,
                 "min": 50
@@ -450,7 +456,7 @@
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Przed wysłaniem informacji do modelu automatycznie maskuję dane osobowe i kwoty. Zmniejsza to ryzyko ich przypadkowego ujawnienia."
+              "explainer": "Przed wysłaniem tekstu do modelu w UE automatycznie maskuję dane osobowe i kwoty. Dodatkowa bariera chroniąca przed przypadkowym ujawnieniem wrażliwych zapisów z umów czy dokumentów."
             },
             {
               "id": "on_prem_llm",
@@ -468,7 +474,7 @@
                 "max": 1.5,
                 "min": 1.5
               },
-              "explainer": "Model działa na prywatnym serwerze GPU, więc dane nie opuszczają infrastruktury Twojej firmy. Wiąże się to jednak z wyższym kosztem utrzymania."
+              "explainer": "Wdrażam model lokalnie na prywatnym serwerze GPU, więc żadne dane nie opuszczają Twojej infrastruktury. Koszt utrzymania jest wyższy, lecz bywa warunkiem koniecznym przy restrykcyjnych politykach."
             }
           ],
           "type": "single",
@@ -485,7 +491,8 @@
               "price": {
                 "max": 0,
                 "min": 0
-              }
+              },
+              "explainer": "Na start w jednym dziale lub małym zespole bez skoków ruchu projektuję lekką architekturę indeksowania i zapytań nastawioną na możliwie niskie miesięczne koszty chmury i modeli."
             },
             {
               "id": "team_m",
@@ -498,7 +505,8 @@
               "price": {
                 "max": 0,
                 "min": 0
-              }
+              },
+              "explainer": "Konfiguruję pamięć podręczną, kolejkowanie indeksowania i kontrolę kosztów modeli dla równoległej pracy kilku działów. Odpowiedni poziom, gdy dostęp mają wyłącznie zweryfikowani pracownicy."
             },
             {
               "id": "public_247",
@@ -511,7 +519,8 @@
               "price": {
                 "max": 4000,
                 "min": 2500
-              }
+              },
+              "explainer": "Przy publicznym asystencie w sieci lub dużej organizacji buduję skalowane środowisko z limitami zapytań, ochroną przed manipulacją oraz całodobowym nadzorem dostępności i kosztów."
             }
           ],
           "type": "single",
@@ -567,7 +576,7 @@
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Sprawdzam i naprawiam dostęp do bazy danych, klucze dostępowe (API) oraz podstawowe wymogi RODO. To warunek bezpiecznego wdrożenia."
+              "explainer": "Uszczelniam dostęp do bazy danych, wdrażam reguły izolacji wierszy (RLS), porządkuję klucze API i podstawowe wymogi RODO. To fundament każdego bezpiecznego uruchomienia aplikacji."
             },
             {
               "id": "auth_payments",
@@ -580,7 +589,8 @@
               "timeline": {
                 "max": 0.5,
                 "min": 0.5
-              }
+              },
+              "explainer": "Gdy błędy blokują sprzedaż, zakładanie kont lub bezpieczeństwo, naprawiam logowanie, sesje, role oraz płatności wraz z obsługą sygnałów od bramek i pełnym pokryciem testami automatycznymi."
             },
             {
               "id": "bugs_perf",
@@ -593,7 +603,8 @@
               "timeline": {
                 "max": 1,
                 "min": 0.5
-              }
+              },
+              "explainer": "Eliminuję powtarzające się awarie, przyspieszam zapytania do bazy i upraszczam architekturę, by kolejne zmiany nie psuły systemu. Dla aplikacji, które zacinają się podczas codziennej pracy."
             },
             {
               "id": "prod_deploy",
@@ -606,7 +617,8 @@
               "price": {
                 "max": 4000,
                 "min": 2000
-              }
+              },
+              "explainer": "Konfiguruję infrastrukturę zapisaną jako kod (IaC), testy i wdrożenia (CI/CD), kopie zapasowe oraz alarmy awarii — gdy aplikacja działa już testowo, a brakuje powtarzalnego startu na produkcji."
             }
           ],
           "type": "multi",
@@ -628,7 +640,7 @@
                 "max": 2,
                 "min": 1
               },
-              "explainer": "Kod powstał w narzędziu AI i wymaga uporządkowania przed wdrożeniem. Zaczynam od przeglądu kodu i najpoważniejszych błędów."
+              "explainer": "Zaczynam od przeglądu kodu z narzędzi AI, usuwam krytyczne błędy i porządkuję architekturę przed premierą. Właściwy krok, gdy prototyp dobrze wygląda na demo, ale nie jest gotowy na prawdziwy ruch."
             },
             {
               "id": "freelancer_sh",
@@ -641,7 +653,8 @@
               "timeline": {
                 "max": 3,
                 "min": 2
-              }
+              },
+              "explainer": "Przejmuję repozytorium po poprzednim wykonawcy, oceniam realny stan prac, domykam braki i dokładam dokumentację oraz testy i wdrożenia (CI/CD). Pozwala odzyskać kontrolę i bezpiecznie wystartować."
             },
             {
               "id": "legacy_app",
@@ -655,7 +668,7 @@
                 "max": 5,
                 "min": 3
               },
-              "explainer": "System już działa, ale wymaga naprawy lub przyspieszenia. Pracuję etapami, aby nie zatrzymywać bieżącej działalności firmy."
+              "explainer": "Stabilizuję działający system bez przestojów, dodając dokumentację oraz testy i wdrożenia (CI/CD). Pierwszy etap to zwykle 16 000–32 000 zł, kolejne wyceniam po diagnozie — gdy awarie hamują rozwój."
             }
           ],
           "type": "single",
@@ -670,12 +683,13 @@
               "kind": "context",
               "label": "Najpierw diagnoza repozytorium w 48 h",
               "note": "Diagnoza 48 h: 2 500 zł netto — 100% odliczane przy naprawie w ciągu 30 dni.",
-              "explainer": "Najpierw otrzymujesz diagnozę kodu w 48 godzin. Jej koszt odliczam od późniejszej naprawy."
+              "explainer": "Najpierw dostarczam pisemną diagnozę kodu w 48 godzin z listą ryzyk i planem prac, a jej koszt odliczam od późniejszej naprawy. Bezpieczny start, jeśli nie znasz jeszcze realnej skali problemów."
             },
             {
               "id": "full_scope",
               "kind": "context",
-              "label": "Bezpośrednia wycena pełnego wdrożenia produkcyjnego"
+              "label": "Bezpośrednia wycena pełnego wdrożenia produkcyjnego",
+              "explainer": "Jeśli masz dostęp do repozytorium i znasz główne braki, od razu przygotowuję pełny plan i kosztorys startu z konfiguracją środowiska oraz testami i wdrożeniami (CI/CD)."
             }
           ],
           "type": "single",
@@ -727,7 +741,8 @@
               "timeline": {
                 "max": 4,
                 "min": 2
-              }
+              },
+              "explainer": "Gdy rachunki rosną za szybko, wskazuję zbędne wydatki w raporcie z planem oszczędności i zmian w infrastrukturze zapisanej jako kod (IaC). Od 4 500 zł dla mniejszego systemu, z dopłatą 1 500–3 000 zł dla średniego."
             },
             {
               "id": "vendor_verify",
@@ -741,7 +756,7 @@
                 "max": 5,
                 "min": 3
               },
-              "explainer": "Sprawdzam jakość kodu oraz sposób pracy obecnego wykonawcy. Po analizie otrzymujesz listę ryzyk i rekomendacje."
+              "explainer": "Oceniam jakość kodu i sposób pracy Twojego obecnego wykonawcy, dostarczając konkretną listę ryzyk oraz rekomendacje. Pomocne, gdy terminy uciekają lub masz wątpliwości co do wycen i tempa prac."
             },
             {
               "id": "audit_360",
@@ -755,7 +770,7 @@
                 "max": 8,
                 "min": 5
               },
-              "explainer": "Audyt obejmuje kod, architekturę, bezpieczeństwo i koszty utrzymania systemu. To najszerszy zakres przed decyzją o dalszym rozwoju."
+              "explainer": "Przed decyzją o dalszym rozwoju sprawdzam całościowo kod, architekturę, bezpieczeństwo oraz koszty utrzymania Twojego systemu — to najszerszy przegląd przed dużą inwestycją lub przejęciem projektu."
             }
           ],
           "type": "single",
@@ -772,7 +787,8 @@
               "price": {
                 "max": 0,
                 "min": 0
-              }
+              },
+              "explainer": "Przeprowadzam zwięzły przegląd serwerów, bazy danych, kopii zapasowych i zużycia modeli pod kątem szybkich oszczędności. Wystarcza przy jednej głównej aplikacji, by od ręki usunąć błędy konfiguracji."
             },
             {
               "id": "scale_m",
@@ -782,7 +798,8 @@
                 "max": 3000,
                 "min": 1500
               },
-              "note": "Szacowane oszczędności: ok. 15 000 – 95 000 zł rocznie."
+              "note": "Szacowane oszczędności: ok. 15 000 – 95 000 zł rocznie.",
+              "explainer": "Badam powiązane usługi, indeksy bazy, ruch sieciowy i zużycie modeli, układając priorytety zmian pod infrastrukturę zapisaną jako kod (IaC). Opłacalne, gdy utrzymujesz kilka środowisk i walczysz o marżę."
             },
             {
               "id": "scale_l",
@@ -793,7 +810,7 @@
                 "min": 4000
               },
               "note": "Szacowane oszczędności: ok. 70 000 – 240 000+ zł rocznie.",
-              "explainer": "Opcja dla platform o miesięcznych kosztach powyżej 15 000 zł. Audyt pozwala wskazać oszczędności rzędu 70 000–240 000 zł rocznie."
+              "explainer": "Realizuję wielowarstwową analizę architektury rozproszonej, skalowania, transferów i kosztów jednostkowych z planem zmian dla Twojego zespołu. Dla wielu klastrów, gdzie błędy generują duże straty."
             }
           ],
           "type": "single",
@@ -830,27 +847,32 @@
             {
               "id": "supervision",
               "kind": "context",
-              "label": "Nadzór nad wykonawcą IT"
+              "label": "Nadzór nad wykonawcą IT",
+              "explainer": "Przy współpracy z zewnętrzną firmą IT weryfikuję kod, testy automatyczne, wyceny i realny postęp prac, reprezentując Twoje interesy na spotkaniach technicznych oraz pilnując budżetu."
             },
             {
               "id": "architecture",
               "kind": "context",
-              "label": "Architektura nowego produktu"
+              "label": "Architektura nowego produktu",
+              "explainer": "Projektuję dobór technologii, moduły, model danych, bezpieczeństwo, testy i wdrożenia (CI/CD) oraz infrastrukturę zapisaną jako kod (IaC) z planem etapów — unikasz kosztownych błędów przed programowaniem."
             },
             {
               "id": "ai_rodo",
               "kind": "context",
-              "label": "Wdrożenie AI i zgodność z RODO"
+              "label": "Wdrożenie AI i zgodność z RODO",
+              "explainer": "Oceniam opłacalność scenariuszy AI, dobieram bezpieczne modele oraz region przetwarzania i określam wytyczne przeciw wyciekom danych. Niezbędne, gdy wdrażasz AI w procesach firmy zgodnie z RODO."
             },
             {
               "id": "tech_debt",
               "kind": "context",
-              "label": "Dług techniczny i awaryjność"
+              "label": "Dług techniczny i awaryjność",
+              "explainer": "Gdy powtarzające się awarie i dług techniczny hamują Twój produkt, wskazuję źródła niestabilności i układam etapowy plan porządkowania kodu, dokumentacji oraz testów i wdrożeń (CI/CD) bez przestojów."
             },
             {
               "id": "team_support",
               "kind": "context",
-              "label": "Wsparcie zespołu programistów"
+              "label": "Wsparcie zespołu programistów",
+              "explainer": "Pomagam Twoim programistom w trudnych zadaniach, prowadzę przeglądy kodu i podnoszę standardy dokumentacji oraz testów i wdrożeń (CI/CD). Realne wsparcie dla własnego działu IT bez zatrudniania na etat."
             }
           ],
           "type": "multi",
@@ -868,7 +890,7 @@
                 "max": 1200,
                 "min": 1200
               },
-              "explainer": "Jednorazowa konsultacja z pisemną rekomendacją. Po rozmowie otrzymujesz konkretny plan dalszych decyzji."
+              "explainer": "Przed jedną kluczową decyzją o ofercie, wykonawcy lub kierunku analizuję wcześniej Twoje materiały, omawiam scenariusze podczas spotkania roboczego i przesyłam pisemne wnioski z oceną ryzyk."
             },
             {
               "id": "advisor_10h",
@@ -877,7 +899,8 @@
               "price": {
                 "max": 6500,
                 "min": 5000
-              }
+              },
+              "explainer": "Zapewniam cykliczny nadzór, udział w kluczowych spotkaniach oraz bieżącą weryfikację decyzji, dokumentacji i jakości wdrożeń. Zachowujesz ciągłość wiedzy w wielomiesięcznym projekcie bez pełnego etatu."
             },
             {
               "id": "architect_30h",
@@ -887,13 +910,13 @@
                 "max": 16000,
                 "min": 10000
               },
-              "explainer": "Bieżące wsparcie architekta dla Twojego zespołu. Obejmuje przegląd decyzji, projekty techniczne oraz pomoc przy krytycznych zmianach."
+              "explainer": "Wspieram na bieżąco Twój zespół w przeglądach decyzji, projektach technicznych oraz krytycznych zmianach w systemie. Model na czas intensywnego rozwoju, gdy złożonych wyzwań przybywa co tydzień."
             },
             {
               "id": "b2b_dedicated",
               "kind": "base",
               "label": "Stały kontrakt B2B — główny architekt (80–160 h/mies.)",
-              "explainer": "Stała współpraca B2B ze mną jako głównym architektem. Zakres prac i dostępność ustalam indywidualnie."
+              "explainer": "Dołączam na stałe do Twojego zespołu na kontrakcie B2B, biorąc odpowiedzialność za architekturę i kluczowe decyzje techniczne. Zakres oraz dostępność ustalam indywidualnie pod skalę projektu."
             }
           ],
           "type": "single",
@@ -956,7 +979,7 @@
     }
   },
   "safeStartLabels": {
-    "mvp": "Start od Etapu 1 (Blueprint): 4 500 zł netto — 100% odliczane przy budowie w ciągu 30 dni.",
+    "mvp": "Start od Etapu 1 (Blueprint i makiety): 4 500 zł netto — 100% odliczane przy budowie w ciągu 30 dni.",
     "rescue": "Start od diagnozy w 48 h: 2 500 zł netto — 100% odliczane przy naprawie w ciągu 30 dni."
   },
   "enterpriseGuardrailLabel": "od 90 000 zł netto (zakres złożony — dokładna wycena etapowa po weryfikacji)",

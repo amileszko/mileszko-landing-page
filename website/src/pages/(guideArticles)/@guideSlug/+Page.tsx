@@ -15,6 +15,8 @@ import {
   PrimaryParagraph,
   SecondaryParagraph,
   Section,
+  ServiceRelatedGuides,
+  type ServiceRelatedGuidesContent,
   SmallBlock,
   UnorderedList,
 } from "@components";
@@ -26,6 +28,7 @@ import { usePageContext } from "vike-react/usePageContext";
 import { type Data } from "./+data";
 
 interface AuthorContent {
+  aboutLabel: string
   avatarAlt: string
   bio: string
   education: string
@@ -52,6 +55,9 @@ interface GuideArticle {
   faq: FaqItem[]
   lead: string
   readingTime: string
+  relatedGuides?: {
+    articleId: string
+  }[]
   title: string
   tldr: {
     items: {
@@ -60,6 +66,7 @@ interface GuideArticle {
     }[]
     takeaways: string[]
   }
+  updatedAt?: string
 }
 
 interface GuideLabels {
@@ -102,6 +109,10 @@ const Page = (): JSX.Element => {
     "guides:sections.author",
     { returnObjects: true },
   ) as AuthorContent;
+  const relatedGuidesLabels = t(
+    "guides:sections.relatedGuides",
+    { returnObjects: true },
+  ) as Omit<ServiceRelatedGuidesContent, "items">;
   const article = guideContent.article;
   const body = content.replace(
     /^#\s+.+\n+/u,
@@ -233,7 +244,9 @@ const Page = (): JSX.Element => {
             {" // "}
             {labels.updatedLabel}
             {" "}
-            {formatDate(article.date)}
+            <time dateTime={article.updatedAt ?? article.date}>
+              {formatDate(article.updatedAt ?? article.date)}
+            </time>
           </Kicker>
           <H1>{article.title}</H1>
           <PrimaryParagraph className="text-ink-secondary">
@@ -280,6 +293,7 @@ const Page = (): JSX.Element => {
             </div>
 
             <GuideAuthorCard
+              aboutHref={t("paths:aboutMe")}
               author={author}
               githubHref={t("paths:github")}
               linkedinHref={t("paths:linkedin")}
@@ -328,6 +342,20 @@ const Page = (): JSX.Element => {
           </aside>
         </div>
       </Section>
+
+      {
+        article.relatedGuides && article.relatedGuides.length > 0 && (
+          <ServiceRelatedGuides
+            content={
+              {
+                ...relatedGuidesLabels,
+                items: article.relatedGuides,
+              }
+            }
+            surface="alt"
+          />
+        )
+      }
     </Content>
   );
 };

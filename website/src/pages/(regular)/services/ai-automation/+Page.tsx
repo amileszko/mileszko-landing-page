@@ -1,9 +1,11 @@
 import {
+  ActionLabel,
   CaseSummaryCard,
   Content,
   H3,
   IndexedCardHeader,
   LedgerCard,
+  Link,
   SecondaryParagraph,
   Section,
   SectionIntro,
@@ -46,6 +48,11 @@ interface CasesContent {
   problemLabel: string
   solutionLabel: string
   title: string
+  trackRecord: {
+    description: string
+    linkLabel: string
+    title: string
+  }
 }
 
 interface ClosingContent {
@@ -293,6 +300,22 @@ const Page = (): JSX.Element => {
               ))
             }
           </div>
+
+          <LedgerCard className="border-t-2 border-t-brand">
+            <div className="flex flex-col gap-3">
+              <H3 className="text-h4">{cases.trackRecord.title}</H3>
+              <SecondaryParagraph>
+                {cases.trackRecord.description}
+              </SecondaryParagraph>
+              <Link
+                className="w-fit"
+                href={t("paths:projectsExperience")}
+                variant="cta-link"
+              >
+                <ActionLabel>{cases.trackRecord.linkLabel}</ActionLabel>
+              </Link>
+            </div>
+          </LedgerCard>
         </div>
       </Section>
 

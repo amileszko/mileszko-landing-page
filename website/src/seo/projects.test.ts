@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildProjectsSchema } from "./projects";
+import { buildProjectsItemList } from "./projects";
 
 const baseUrl = "https://mileszko.pl";
 
@@ -8,17 +8,11 @@ describe(
   "projects schema",
   () => {
     it(
-      "builds a CollectionPage with four SoftwareApplication entries and FAQPage",
+      "builds CreativeWork items with case-study anchors and external live URLs",
       () => {
-        const graph = buildProjectsSchema({
+        const itemList = buildProjectsItemList({
           baseUrl,
-          description: "Opis strony projektów.",
-          faqItems: [
-            {
-              answer: "Tak, pokazuję systemy na rozmowie.",
-              question: "Czy mogę zobaczyć demo?",
-            },
-          ],
+          ownerId: "https://mileszko.pl/#owner",
           path: "/projekty",
           projects: [
             {
@@ -49,40 +43,47 @@ describe(
               name: "mileszko.pl",
             },
           ],
-          title: "Case Studies IT",
         });
-        const nodes = graph["@graph"] as unknown as Record<string, unknown>[];
-        const collection = nodes.find(node => node["@type"] === "CollectionPage");
-        const faq = nodes.find(node => node["@type"] === "FAQPage");
-        const itemList = collection?.mainEntity as {
-          itemListElement: {
-            item: {
-              name: string
-              url: string
-            }
-            position: number
-          }[]
-        };
+        const items = itemList.itemListElement as unknown as {
+          item: {
+            "@type": string
+            "creator": { "@id": string }
+            "image": string
+            "name": string
+            "sameAs"?: string
+            "url": string
+          }
+          position: number
+        }[];
 
-        expect(collection)
-          .toBeDefined();
-        expect(faq)
-          .toBeDefined();
-        expect(itemList.itemListElement)
+        expect(items)
           .toHaveLength(4);
-        expect(itemList.itemListElement.map(element => element.item.name))
+        expect(items.every(item => item.item["@type"] === "CreativeWork"))
+          .toBe(true);
+        expect(items.every(item =>
+          item.item.creator["@id"] === "https://mileszko.pl/#owner"))
+          .toBe(true);
+        expect(items.map(item => item.item.name))
           .toEqual([
             "Quick Quote",
             "Retrivis",
             "apetit.io",
             "mileszko.pl",
           ]);
-        expect(itemList.itemListElement[0]?.item.url)
+        expect(items[0]?.item.url)
           .toBe("https://mileszko.pl/projekty#quick-quote");
-        expect(itemList.itemListElement[1]?.item.url)
+        expect(items[0]?.item.image)
+          .toBe("https://mileszko.pl/projects/quick-quote.webp");
+        expect(items[1]?.item.url)
           .toBe("https://retrivis.com");
-        expect(JSON.stringify(graph))
-          .not.toContain("BreadcrumbList");
+        expect(items[1]?.item.sameAs)
+          .toBe("https://retrivis.com");
+        expect(items[3]?.item.url)
+          .toBe("https://mileszko.pl/projekty#mileszko-pl");
+        expect(items[3]?.item.sameAs)
+          .toBeUndefined();
+        expect(JSON.stringify(itemList))
+          .not.toContain("SoftwareApplication");
       },
     );
   },

@@ -3,7 +3,8 @@
     "country": "PL",
     "locality": "Poznań",
     "postalCode": "60-514",
-    "region": "Wielkopolskie"
+    "region": "Wielkopolskie",
+    "streetAddress": "ul. Augustyna Szamarzewskiego 21/lok. 2"
   },
   "areaServed": [
     {
@@ -13,30 +14,52 @@
     {
       "name": "Poznań",
       "type": "City"
+    },
+    {
+      "name": "Unia Europejska",
+      "type": "AdministrativeArea"
     }
   ],
+  "defaultOgImageAlt": "Amadeusz Mileszko, niezależny architekt oprogramowania – aplikacje webowe, bezpieczne AI i niższe koszty utrzymania.",
   "defaultOgImagePath": "/og-default.png",
   "knowsAbout": [
-    "SaaS",
-    "Web Applications",
-    "AI/LLM/RAG",
-    "Cloud Architecture",
-    "Cost Optimization"
+    "Tworzenie aplikacji SaaS",
+    "Wdrożenia AI",
+    "Automatyzacja procesów",
+    "Integracje systemów",
+    "Architektura chmurowa",
+    "Audyty techniczne",
+    "Doradztwo technologiczne"
   ],
+  "logoPath": "/web-app-manifest-192x192.png",
   "ownerAboutPath": "/o-mnie",
+  "ownerAwards": [
+    "Data Ninja — 3. miejsce"
+  ],
+  "ownerCredentials": [
+    {
+      "credentialId": "8ff6f92eba7d4866aad229182b158fcd",
+      "issuer": "Amazon Web Services",
+      "name": "AWS Certified Solutions Architect – Associate"
+    }
+  ],
+  "ownerEducation": {
+    "degree": "Mgr inż. informatyki — Technologie Inżynierii Oprogramowania",
+    "school": "Politechnika Poznańska"
+  },
   "ownerImagePath": "/avatar.webp",
   "priceRange": {
     "min": {
       "currency": "PLN",
-      "value": 4500
+      "value": 1200
     },
     "max": {
       "currency": "PLN",
-      "value": 100000
+      "value": 160000
     }
   },
-  "serviceName": "Amadeusz Mileszko — Tworzenie Aplikacji, Wdrożenia AI i Doradztwo Technologiczne",
+  "serviceName": "Amadeusz Mileszko — tworzenie aplikacji, wdrożenia AI i doradztwo technologiczne",
   "siteName": "Amadeusz Mileszko",
-  "taxId": "PL2810095737",
+  "taxId": "2810095737",
   "vatId": "PL2810095737"
 }

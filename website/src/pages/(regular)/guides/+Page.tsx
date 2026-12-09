@@ -34,6 +34,7 @@ interface HubContent {
     title: string
   }
   author: {
+    aboutLabel: string
     avatarAlt: string
     bio: string
     education: string
@@ -109,6 +110,7 @@ const Page = (): JSX.Element => {
             linkLabel={content.articles.linkLabel}
           />
           <GuideAuthorCard
+            aboutHref={t("paths:aboutMe")}
             author={content.author}
             githubHref={t("paths:github")}
             linkedinHref={t("paths:linkedin")}

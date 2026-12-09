@@ -1,6 +1,7 @@
 import { cn } from "@utils/classNameUtils";
 
 import { ActionLabel } from "./ActionLabel";
+import { MonoLabel } from "./Header";
 import { Link } from "./Link";
 import { Status } from "./Status";
 
@@ -15,6 +16,7 @@ interface VerifiedRecommendation {
 interface VerifiedRecommendationsStripProps {
   badges?: string[]
   className?: string
+  emptyLabel?: string
   heading?: string
   items: VerifiedRecommendation[]
   links?: {
@@ -28,6 +30,7 @@ interface VerifiedRecommendationsStripProps {
 const VerifiedRecommendationsStrip = ({
   badges = [],
   className,
+  emptyLabel,
   heading,
   items,
   links = [],
@@ -37,17 +40,26 @@ const VerifiedRecommendationsStrip = ({
     return;
   }
 
+  const hasQuotes = items.length > 0;
+
   return (
     <section className={cn("flex w-full flex-col gap-4", className)}>
       {
-        heading && (
+        hasQuotes && heading && (
           <h3 className="font-heading text-h4 font-semibold text-ink">
             {heading}
           </h3>
         )
       }
       {
-        items.length > 0 ?
+        !hasQuotes && emptyLabel && (
+          <MonoLabel className="text-ink-secondary">
+            {emptyLabel}
+          </MonoLabel>
+        )
+      }
+      {
+        hasQuotes ?
           (
             <div className="
               grid gap-4

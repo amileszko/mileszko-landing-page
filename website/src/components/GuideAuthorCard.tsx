@@ -6,6 +6,7 @@ import { Link } from "./Link";
 import { SecondaryParagraph } from "./Paragraph";
 
 interface GuideAuthorCardProps {
+  aboutHref: string
   author: GuideAuthorContent
   githubHref: string
   linkedinHref: string
@@ -13,6 +14,7 @@ interface GuideAuthorCardProps {
 }
 
 interface GuideAuthorContent {
+  aboutLabel: string
   avatarAlt: string
   bio: string
   education: string
@@ -24,6 +26,7 @@ interface GuideAuthorContent {
 }
 
 const GuideAuthorCard = ({
+  aboutHref,
   author,
   githubHref,
   linkedinHref,
@@ -60,6 +63,12 @@ const GuideAuthorCard = ({
           {author.linksLabel}
         </p>
         <div className="flex flex-wrap gap-4">
+          <Link
+            href={aboutHref}
+            variant="cta-link"
+          >
+            <ActionLabel>{author.aboutLabel}</ActionLabel>
+          </Link>
           <Link
             href={githubHref}
             rel="noopener noreferrer"

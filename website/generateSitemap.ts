@@ -61,26 +61,6 @@ if (indexNowKey) {
   );
 }
 
-const indexPath = path.join(
-  OUTPUT_DIRECTORY,
-  "index.html",
-);
-
-let html = fs.readFileSync(
-  indexPath,
-  "utf8",
-);
-
-html = html.replace(
-  "</head>",
-  "<link rel=\"sitemap\" type=\"application/xml\" href=\"/sitemap.xml\" />\n</head>",
-);
-
-fs.writeFileSync(
-  indexPath,
-  html,
-);
-
 console.log(`sitemap.xml: ${sitemapEntries.length} URLs`);
 console.log(`robots.txt: ${hostName}`);
 

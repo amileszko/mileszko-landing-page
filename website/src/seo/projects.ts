@@ -1,12 +1,5 @@
-import {
-  type CollectionPage,
-  type Graph,
-  type ItemList,
-  type ListItem,
-  type SoftwareApplication,
-} from "schema-dts";
+import { type CreativeWork, type ItemList, type ListItem } from "schema-dts";
 
-import { buildFaqSchema, type FaqItem } from "./schema";
 import { buildSiteUrl } from "./url";
 
 interface ProjectSchemaEntry {
@@ -17,61 +10,51 @@ interface ProjectSchemaEntry {
   name: string
 }
 
-interface ProjectsSchemaInput {
+interface ProjectsItemListInput {
   baseUrl: string
-  description: string
-  faqItems: FaqItem[]
+  ownerId: string
   path: string
   projects: ProjectSchemaEntry[]
-  title: string
 }
 
-const buildProjectsSchema = ({
+const buildProjectsItemList = ({
   baseUrl,
-  description,
-  faqItems,
+  ownerId,
   path,
   projects,
-  title,
-}: ProjectsSchemaInput): Graph => {
+}: ProjectsItemListInput): ItemList => {
   const pageUrl = buildSiteUrl(baseUrl, path);
   const itemListElement: ListItem[] = projects.map((project, index) => {
-    const application: SoftwareApplication = {
-      "@type": "SoftwareApplication",
-      "applicationCategory": "BusinessApplication",
+    const isExternalLiveUrl = Boolean(
+      project.liveUrl?.startsWith("http") &&
+      !project.liveUrl.startsWith(baseUrl),
+    );
+    const caseStudyUrl = `${pageUrl}#${project.id}`;
+    const work: CreativeWork = {
+      "@type": "CreativeWork",
+      "creator": { "@id": ownerId },
       "description": project.description,
       "image": buildSiteUrl(baseUrl, project.image),
       "name": project.name,
-      "operatingSystem": "Web",
-      "url": project.liveUrl ?? `${pageUrl}#${project.id}`,
+      "url": isExternalLiveUrl ? project.liveUrl : caseStudyUrl,
+      ...(isExternalLiveUrl && { sameAs: project.liveUrl }),
     };
 
     return {
       "@type": "ListItem",
-      "item": application,
+      "item": work,
       "position": index + 1,
     };
   });
-  const itemList: ItemList = {
+
+  return {
     "@type": "ItemList",
     itemListElement,
   };
-  const collectionPage: CollectionPage = {
-    "@id": `${pageUrl}#collection`,
-    "@type": "CollectionPage",
-    description,
-    "mainEntity": itemList,
-    "name": title,
-    "url": pageUrl,
-  };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      collectionPage,
-      buildFaqSchema(faqItems),
-    ],
-  };
 };
 
-export { buildProjectsSchema, type ProjectsSchemaInput };
+export {
+  buildProjectsItemList,
+  type ProjectSchemaEntry,
+  type ProjectsItemListInput,
+};

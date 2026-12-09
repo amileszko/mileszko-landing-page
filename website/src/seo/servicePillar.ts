@@ -1,74 +1,43 @@
-import { type Graph } from "schema-dts";
+import { type FAQPage, type Service } from "schema-dts";
 
 import { getServiceById, type ServiceId } from "../constants/servicesCatalog";
-import {
-  type BreadcrumbItem,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
-  buildServiceSchema,
-  type FaqItem,
-} from "./schema";
+import { buildFaqSchema, buildServiceSchema, type FaqItem } from "./schema";
 import { buildSiteUrl } from "./url";
 
-interface ServicePillarSchemaInput {
+interface ServicePillarEntities {
+  faq: FAQPage
+  service: Service
+}
+
+interface ServicePillarEntitiesInput {
   baseUrl: string
   faqItems: FaqItem[]
-  homeLabel: string
-  includeBreadcrumb?: boolean
-  offerLabel: string
-  offerPath: string
   serviceId: ServiceId
 }
 
-const buildServicePillarSchema = ({
+const buildServicePillarEntities = ({
   baseUrl,
   faqItems,
-  homeLabel,
-  includeBreadcrumb = true,
-  offerLabel,
-  offerPath,
   serviceId,
-}: ServicePillarSchemaInput): Graph => {
+}: ServicePillarEntitiesInput): ServicePillarEntities => {
   const service = getServiceById(serviceId);
   const serviceUrl = buildSiteUrl(
     baseUrl,
     service.path,
   );
   const origin = new URL(baseUrl).origin;
-  const breadcrumbItems: BreadcrumbItem[] = [
-    {
-      name: homeLabel,
-      url: buildSiteUrl(baseUrl, "/"),
-    },
-    {
-      name: offerLabel,
-      url: buildSiteUrl(baseUrl, offerPath),
-    },
-    {
-      name: service.name,
-      url: serviceUrl,
-    },
-  ];
 
   return {
-    "@context": "https://schema.org",
-    "@graph": [
-      buildServiceSchema({
-        description: service.description,
-        name: service.name,
-        price: service.priceFrom,
-        providerId: `${origin}/#business`,
-        url: serviceUrl,
-      }),
-      buildFaqSchema(faqItems),
-      ...(includeBreadcrumb ?
-        [buildBreadcrumbSchema(
-          serviceUrl,
-          breadcrumbItems,
-        )] :
-        []),
-    ],
+    faq: buildFaqSchema(faqItems),
+    service: buildServiceSchema({
+      billing: service.billing,
+      description: service.description,
+      name: service.name,
+      price: service.priceFrom,
+      providerId: `${origin}/#business`,
+      url: serviceUrl,
+    }),
   };
 };
 
-export { buildServicePillarSchema, type ServicePillarSchemaInput };
+export { buildServicePillarEntities, type ServicePillarEntitiesInput };

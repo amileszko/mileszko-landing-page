@@ -1,11 +1,11 @@
 {
-  "title": "O Mnie — Senior Full-Stack & Cloud Architect (Poznań) | Amadeusz Mileszko",
-  "description": "Senior architekt oprogramowania: 8+ lat doświadczenia komercyjnego. Aplikacje webowe B2B, chmura AWS i prywatne AI zgodne z RODO. Pełna własność kodu.",
+  "title": "O mnie — architekt oprogramowania z Poznania | Mileszko",
+  "description": "Od 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
   "sections": {
     "hero": {
       "eyebrow": "O MNIE // ARCHITEKT SYSTEMÓW",
       "title": "Amadeusz Mileszko — architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
-      "lead": "Od ponad 8 lat projektuję i wdrażam produkcyjne systemy informatyczne dla firm — mam na koncie ponad 12 uruchomionych wdrożeń oraz doświadczenie zdobyte między innymi w PwC i aveneo. Łączę kompetencje inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: ta sama osoba analizuje wymagania, podejmuje decyzje projektowe, pisze kod i odpowiada za uruchomienie systemu. Repozytorium kodu oraz konto chmurowe należą do Ciebie od pierwszego dnia współpracy.",
+      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm — mam na koncie ponad 12 uruchomionych wdrożeń oraz doświadczenie zdobyte między innymi w PwC i aveneo. Łączę kompetencje inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: ta sama osoba analizuje wymagania, podejmuje decyzje projektowe, pisze kod i odpowiada za uruchomienie systemu. Repozytorium kodu oraz konto chmurowe należą do Ciebie od pierwszego dnia współpracy.",
       "location": "Poznań • Polska i UE zdalnie",
       "primaryCta": {
         "label": "Skonfiguruj zakres i wycenę →",
@@ -17,18 +17,19 @@
         "description": "W minutę opowiadam o moim podejściu do architektury, komunikacji w projekcie oraz o tym, jak zabezpieczam własność kodu i infrastrukturę klienta.",
         "closeLabel": "Zamknij nagranie"
       },
-      "avatarAlt": "Portret Amadeusza Mileszko, architekta systemów IT",
+      "avatarAlt": "Portret: Amadeusz Mileszko, architekt oprogramowania i systemów IT",
       "identity": {
         "role": "Senior Full-Stack & Cloud Architect",
         "linksLabel": "Profile zawodowe",
         "githubLabel": "GitHub",
-        "linkedinLabel": "LinkedIn"
+        "linkedinLabel": "LinkedIn",
+        "availability": "Współpraca B2B, faktury VAT, PL/EN"
       },
       "practice": {
         "label": "ARCHITEKT PROWADZĄCY // WSPÓŁPRACA 1:1",
         "name": "Amadeusz Mileszko",
         "facts": [
-          "8+ lat praktyki produkcyjnej w PwC, aveneo i własnych produktach SaaS (12+ wdrożeń).",
+          "9 lat praktyki produkcyjnej w PwC, aveneo i własnych produktach SaaS (12+ wdrożeń).",
           "Wykształcenie kierunkowe: Mgr inż. informatyki, Politechnika Poznańska."
         ]
       }
@@ -58,9 +59,7 @@
           "title": "5. Uczciwe „nie”, jeśli czegoś nie warto budować",
           "description": "Jeśli prostsza integracja, gotowe narzędzie lub rezygnacja z kosztownego modułu lepiej realizują cel firmy, mówię o tym wprost przed startem prac. Wolę zaoszczędzić Twój budżet na etapie decyzji, niż budować rozbudowany system bez uzasadnienia biznesowego."
         }
-      ],
-      "videoTitle": "Zasady współpracy 1:1 w 60 sekund",
-      "videoDescription": "Krótkie podsumowanie tego, jak prowadzę komunikację, podejmuję decyzje architektoniczne i dbam o bezpieczne przekazanie projektu."
+      ]
     },
     "standards": {
       "eyebrow": "02 // STANDARDY TECHNOLOGICZNE",
@@ -79,7 +78,7 @@
           ]
         },
         {
-          "title": "Backend, API i integracje B2B",
+          "title": "Backend, API i integracje systemowe",
           "description": "Projektuję odporną logikę biznesową oraz udokumentowane interfejsy programistyczne do bezpiecznej wymiany danych z systemami płatności, fakturowania i klasy ERP. Jasne kontrakty między usługami zmniejszają ryzyko błędów i koszt kolejnych integracji.",
           "items": [
             "Node.js",
@@ -101,10 +100,10 @@
         },
         {
           "title": "Chmura, FinOps i jakość",
-          "description": "Infrastrukturę zapisuję jako kod i łączę z automatycznymi testami oraz monitoringiem, dzięki czemu środowiska są powtarzalne i łatwe do przekazania. Bieżąca kontrola zasobów ogranicza ryzyko nieplanowanych kosztów chmury i skraca czas diagnozy usterek.",
+          "description": "Infrastrukturę zapisuję jako kod (IaC) i wprowadzam automatyczne testy i wdrożenia (CI/CD) oraz monitoring. Dzięki temu środowiska są powtarzalne i łatwe do przekazania, a diagnoza usterek trwa krócej. Stała kontrola kosztów chmury (FinOps) chroni Cię przed nieplanowanymi rachunkami.",
           "items": [
-            "AWS (CDK, Lambda, ECS, S3, CloudFront)",
-            "Docker",
+            "AWS, Azure, GCP i VPS",
+            "Terraform / AWS CDK / Docker",
             "GitHub Actions CI/CD",
             "Playwright E2E",
             "Sentry / OpenTelemetry"
@@ -115,7 +114,7 @@
     "credentials": {
       "eyebrow": "03 // DOŚWIADCZENIE I CERTYFIKATY",
       "title": "Wykształcenie, certyfikaty i ścieżka zawodowa",
-      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz ponad 8 lat praktyki przy ponad 12 produkcyjnych systemach — od własnych produktów po projekty dla dużych organizacji.",
+      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz 9 lat praktyki przy ponad 12 produkcyjnych systemach — od własnych produktów po projekty dla dużych organizacji.",
       "education": {
         "title": "Politechnika Poznańska",
         "degree": "Mgr inż. informatyki — Technologie Inżynierii Oprogramowania",
@@ -156,32 +155,39 @@
       "career": [
         {
           "period": "2025–obecnie",
-          "title": "Founder i niezależny architekt oprogramowania",
-          "organization": "mileszko.pl + PwC",
-          "description": "Prowadzę własną praktykę architektoniczną pod marką mileszko.pl oraz pracuję przy projektach w PwC, realizując rozwiązania AI i RAG klasy korporacyjnej dla sektora farmaceutycznego w USA."
+          "title": "Niezależny architekt oprogramowania",
+          "organization": "mileszko.pl",
+          "description": "Niezależna praktyka architektoniczna dla firm i startupów. Projektuję i wdrażam aplikacje webowe, produkty SaaS, architekturę chmurową (AWS, Azure, GCP, VPS) oraz bezpieczne systemy AI zgodne z RODO — od analizy technicznej i audytu po uruchomienie produkcyjne."
+        },
+        {
+          "period": "10.2025–obecnie",
+          "title": "Senior Software Engineer / AI & Cloud",
+          "organization": "PwC",
+          "description": "Bieżąca rola w ramach stałej pracy zawodowej (PwC nie jest klientem praktyki mileszko.pl). W około 25-osobowym zespole inżynierskim rozwijam wielodostępne systemy AI klasy enterprise (RAG, LangGraph, MCP, Azure OpenAI) w środowisku chmurowym AWS i Azure dla sektora farmaceutycznego w USA."
         },
         {
           "period": "2024–2025",
-          "title": "Founder i architekt platformy",
+          "title": "Założyciel i architekt platformy",
           "organization": "Retrivis",
-          "description": "Zaprojektowałem i wdrożyłem wielodostępny SaaS w AWS z asystentem AI, indeksowaniem stron, Cognito i Stripe, zbierając ponad 50 zgłoszeń na listę oczekujących. Równolegle rozwijałem moduł RAG w osobnym repozytorium roboczym — nie został on wdrożony produkcyjnie."
-        },
-        {
-          "period": "2020–2022",
-          "title": "Co-founder i Tech Lead",
-          "organization": "apetit.io",
-          "description": "Współtworzyłem rozwiązanie QR i NFC dla branży HoReCa wdrożone w ponad 10 lokalach, odpowiadając za kierunek techniczny, architekturę i wdrożenia produkcyjne."
+          "description": "Własna wielodostępna platforma AI SaaS z automatycznym indeksowaniem dynamicznych stron i modułową architekturą wyszukiwania semantycznego (RAG). Zaprojektowałem i uruchomiłem platformę od podstaw — z obsługą kont, subskrypcji i izolacją danych organizacji — zbierając ponad 50 zapisów na listę oczekujących."
         },
         {
           "period": "2017–2024",
-          "title": "Junior → Senior .NET Developer i architekt",
+          "title": "Od młodszego programisty .NET do architekta",
           "organization": "aveneo",
-          "description": "Przez 6 lat i 10 miesięcy przeszedłem pełną ścieżkę od młodszego programisty do starszego inżyniera .NET i architekta, realizując architekturę rozproszoną, migracje mikroserwisowe oraz mentoring."
+          "description": "Prawie 7 lat projektowania rozproszonych systemów biznesowych (.NET, DDD/CQRS, event sourcing). Prowadziłem mentoring 6 osób w zespole, przeglądy kodu oraz etapowe modernizacje architektury i potoków CI/CD bez przestojów. W efekcie budowanie przebiegało 3× szybciej, a liczba incydentów produkcyjnych spadła o 50%."
+        },
+        {
+          "period": "2020–2022",
+          "title": "Współzałożyciel i lider techniczny",
+          "organization": "apetit.io",
+          "description": "Współtworzyłem system oparty na kodach QR i znacznikach NFC, wdrożony w ponad 10 lokalach. Odpowiadałem za architekturę oraz kierunek techniczny produktu, osiągając spadek odrzuceń o 30%."
         }
       ],
       "educationLabel": "Wykształcenie",
       "credentialsLabel": "Certyfikaty i wyróżnienia",
-      "careerTitle": "Ścieżka zawodowa"
+      "careerTitle": "Ścieżka zawodowa",
+      "careerNote": "Zestawienie obejmuje również doświadczenie z pracy zawodowej — PwC i aveneo nie są klientami praktyki mileszko.pl. Szczegóły techniczne wybranych wdrożeń pozostają objęte umowami o poufności (NDA)."
     },
     "fit": {
       "eyebrow": "04 // DOPASOWANIE I OCENA RYZYKA",
@@ -191,7 +197,7 @@
       "fitItems": [
         "Potrzebujesz bezpośredniej współpracy z jednym doświadczonym architektem, który odpowiada zarówno za projekt systemu, jak i za kod produkcyjny.",
         "Zależy Ci na pełnej własności kodu i konta chmurowego od pierwszego dnia, zgodności z RODO oraz przewidywalnych kosztach utrzymania.",
-        "Planujesz aplikację B2B, integrację systemową lub bezpieczne wdrożenie AI/RAG i oczekujesz rzeczowej weryfikacji zakresu przed rozpoczęciem prac."
+        "Planujesz aplikację webową, produkt SaaS, integrację systemową lub bezpieczne wdrożenie AI/RAG i oczekujesz rzeczowej weryfikacji zakresu przed rozpoczęciem prac."
       ],
       "declineTitle": "Nie pasuje, gdy:",
       "declineItems": [
@@ -218,6 +224,10 @@
         {
           "question": "Jak zacząć współpracę i ile trwa pierwszy etap?",
           "answer": "Najprościej wypełnić konfigurator wyceny lub wysłać krótki opis problemu biznesowego przez formularz kontaktowy. Pierwszym krokiem jest rozmowa wstępna oraz uporządkowanie wymagań i założeń architektonicznych tak, aby przed rozpoczęciem kodowania znać zakres, ryzyka i budżet. Czas trwania tego etapu zależy od złożoności systemu i określam go wspólnie z Tobą przed podjęciem dalszych zobowiązań."
+        },
+        {
+          "question": "Jak łączysz współpracę B2B z pracą zawodową w PwC i jak gwarantujesz dotrzymanie terminów?",
+          "answer": "Projekty w ramach mileszko.pl realizuję w stałych, z góry zarezerwowanych oknach czasowych przeznaczonych wyłącznie na współpracę B2B. Bieżącą komunikację prowadzę w ciągu dnia w godzinach pracy, a na wiadomości odpowiadam w 1 dzień roboczy. Każdy projekt dzielimy na mierzalne etapy z jasno określonym zakresem i harmonogramem, które dopasowuję do realnej dostępności jeszcze przed podpisaniem umowy. Dzięki temu moja bieżąca praca zawodowa w PwC nie ma wpływu na terminowość realizowanych etapów ani na jakość dostarczanego oprogramowania."
         }
       ],
       "faqEyebrow": "05 // PYTANIA O WSPÓŁPRACĘ"
@@ -234,11 +244,11 @@
           "target": "configurator"
         },
         {
-          "eyebrow": "02 // OFERTA",
-          "title": "Sprawdź szczegółowy zakres usług",
-          "description": "Zobacz, w jakich obszarach realizuję projekty: od aplikacji webowych i integracji B2B po chmurę AWS i bezpieczne AI.",
-          "ctaLabel": "Zobacz ofertę →",
-          "target": "offer"
+          "eyebrow": "02 // ROZMOWA 1:1 (30 MIN)",
+          "title": "Zarezerwuj 30-minutową rozmowę o projekcie",
+          "description": "Wybierz dogodny termin w kalendarzu Cal.com na 30-minutową rozmowę. Omówimy konkretne potrzeby, architekturę i możliwe podejścia techniczne — bez sprzedażowego scenariusza.",
+          "ctaLabel": "Wybierz termin w kalendarzu",
+          "target": "calendar"
         },
         {
           "eyebrow": "03 // KONTAKT",
@@ -254,7 +264,7 @@
       "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
       "linkedinLabel": "Zobacz rekomendacje na LinkedIn",
       "badges": [
-        "8+ LAT: PWC, AVENEO I WŁASNE PRODUKTY SAAS",
+        "9 LAT: PWC, AVENEO I WŁASNE PRODUKTY SAAS",
         "Mgr inż. informatyki — Politechnika Poznańska",
         "Współpraca B2B / NDA / faktury VAT"
       ],

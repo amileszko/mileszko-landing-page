@@ -148,6 +148,32 @@ const MobileNavigationMenu = ({
                     {t("navigation:services")}
                   </Link>
                   <ul className="mt-2 flex flex-col gap-1 pl-4">
+                    <li>
+                      <Link
+                        aria-current={currentPath === t("paths:offer") ? "page" : undefined}
+                        className={
+                          currentPath === t("paths:offer") ?
+                            `
+                              flex w-full items-start justify-start gap-2
+                              py-1.5 text-left text-sm font-semibold text-ink
+                              underline decoration-brand decoration-1 underline-offset-4
+                            ` :
+                            `
+                              flex w-full items-start justify-start gap-2
+                              py-1.5 text-left text-sm
+                            `
+                        }
+                        href={t("paths:offer")}
+                        onClick={
+                          () => {
+                            onCloseHandler();
+                          }
+                        }
+                        variant="navigation-link"
+                      >
+                        {t("navigation:servicesOverview")}
+                      </Link>
+                    </li>
                     {
                       services.map(service => (
                         <li key={service.name}>

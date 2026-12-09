@@ -122,6 +122,7 @@ describe(
       "marks hidden and error documents noindex",
       () => {
         for (const uri of [
+          "/amadeusz_mileszko_cv.pdf",
           "/profil",
           "/profil/index.html",
           "/404.html",

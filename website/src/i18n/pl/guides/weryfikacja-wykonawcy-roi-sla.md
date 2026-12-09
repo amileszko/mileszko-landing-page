@@ -1,8 +1,8 @@
-# Jak zweryfikować pracę software house'u oraz mierzyć SLA i ROI projektu IT
+# Weryfikacja software house'u, SLA i ROI — jak sprawdzam pracę wykonawcy i opłacalność projektu IT
 
-Kiedy trafiam do firmy B2B na niezależny przegląd projektu IT, widzę powtarzalny schemat. Zarząd albo CTO opłaca regularne faktury, ogląda uporządkowane podsumowania postępów i słyszy zapewnienia o zgodności z planem, lecz nie potrafi obiektywnie ocenić, co dzieje się w kodzie i infrastrukturze. Prawdziwy stan systemu wychodzi na jaw dopiero przy pilnej rozbudowie, poważnej awarii albo próbie przekazania aplikacji innemu zespołowi.
+Kiedy czytam oferty firm programistycznych przed podpisaniem umowy, niemal w każdej znajduję obietnice wysokiej dostępności, szybkiego wsparcia i pełnej odpowiedzialności za produkcję. Problem wychodzi na jaw przy pierwszej poważnej awarii, gdy okazuje się, że za tymi zdaniami nie stoją żadne mierzalne kryteria. Najczęstsza pułapka kryje się w zapisie o czasie reakcji. Wykonawca deklaruje odpowiedź w piętnaście minut i po kwadransie faktycznie spełnia warunek umowy, wysyłając wiadomość, że zespół analizuje zgłoszenie. System nadal nie działa, klienci nie mogą dokończyć transakcji, ale brakuje zapisu o czasie przywrócenia usługi, więc formalnie nikt nie złamał kontraktu.
 
-Bez mierzalnych kryteriów ocena pracy zewnętrznego dostawcy zamienia się w spór oparty na opiniach, w którym przewagę informacyjną ma zawsze software house. W tym przewodniku pokazuję z perspektywy praktyka, jak przejść od deklaracji do twardych danych: czym różnią się SLA, SLO i budżet błędów, ile kosztuje niezależna weryfikacja, jak ułożyć ramy pomiaru ROI oraz co dokładnie sprawdzić w repozytorium i raporcie z audytu.
+Z własnego [doświadczenia z systemem fintech 99,95% SLA](/projekty#doswiadczenie-branzowe) wiem, że rzetelność wykonawcy da się ocenić dopiero wtedy, gdy przełożę ogólne deklaracje na konkretne liczby i jasne zasady odpowiedzialności. Zanim zarekomenduję współpracę albo przejmę nadzór nad projektem, sprawdzam, jak zespół mierzy dostępność, jakie zdarzenia wyłącza z pomiaru i ile w praktyce trwa przywrócenie działania po incydencie. Zestawiam też koszt utrzymania ze stratą, jaką wywołuje każda godzina przestoju. Dopiero rozdzielenie czasu reakcji od czasu przywrócenia usługi oraz powiązanie parametrów technicznych z wynikiem finansowym pozwala mi ocenić, czy oferta broni się pod kątem ROI, zamiast dobrze wyglądać wyłącznie w umowie.
 
 ## SLA, SLO i error budget bez żargonu
 
@@ -12,18 +12,33 @@ W umowach wdrożeniowych i utrzymaniowych najczęściej miesza się trzy pojęci
 
 **Error budget**, czyli budżet błędów, to dopuszczalny margines niedoskonałości wynikający z przyjętego SLO w danym okresie rozliczeniowym. Żaden rozwijany system nie działa ze stuprocentową niezawodnością przez cały rok, ponieważ każda zmiana w kodzie, aktualizacja biblioteki czy migracja bazy niesie ryzyko. Budżet błędów równoważy tempo rozwoju ze stabilnością: dopóki usterki mieszczą się w limicie, zespół wdraża kolejne funkcje. Po wyczerpaniu limitu priorytetem stają się stabilizacja, testy i usunięcie przyczyn źródłowych. Traktuję SLA, SLO i budżet błędów jako ramę pomiaru oraz zarządzania ryzykiem, a nie obietnicę pełnej bezawaryjności.
 
+### Przykład: ile przestoju oznacza 99,9% SLA?
+
+W rozmowach o umowach utrzymaniowych różnica jednej cyfry po przecinku wygląda niepozornie, ale wystarczy, że przeliczę progi dostępności na skalę 30-dniowego miesiąca, by zobaczyć, jak szybko kurczy się margines na błędy:
+
+- 99,0% SLA to ~7,3 h przestoju,
+- 99,9% SLA to ~43 min,
+- 99,95% SLA to ~22 min,
+- 99,99% SLA to ~4,3 min.
+
+Sam procent dostępności niewiele jednak znaczy bez precyzyjnego SLI (Service Level Indicator), czyli mierzalnego wskaźnika jakości od strony użytkownika. Zamiast sprawdzać wyłącznie, czy serwer odpowiada, wolę mierzyć na przykład odsetek płatności realizowanych poniżej 400 ms bez błędu serwera. Różnica między 100% a zobowiązaniem w SLA wyznacza error budget, czyli dopuszczalną pulę błędów i przerw w danym miesiącu. Kiedy zespół go wyczerpie, wstrzymuję ryzykowne wdrożenia nowych funkcji i kieruję pracę na stabilizację. Trzecia metryka, na którą zawsze patrzę, to MTTR (Mean Time to Recovery), czyli średni czas przywrócenia usługi od wykrycia awarii do jej usunięcia.
+
+W systemie fintech z gwarancją 99,95% SLA cały miesięczny budżet na przestoje zamyka się w około 22 minutach. Jeśli MTTR wynosi choćby 35 minut, jedna poważniejsza awaria natychmiast pochłania cały error budget. Dlatego każde wymaganie SLA przeliczam na realny koszt przestoju: utracone prowizje, zablokowane transakcje, pracę zespołu wsparcia i potencjalne kary umowne. Dopiero zestawienie tej straty z wydatkami na redundancję oraz dyżury pokazuje mi, czy przejście z 99,9% na 99,95% lub 99,99% ma uzasadnienie biznesowe.
+
 ## Ile kosztuje weryfikacja wykonawcy i audyt SLA
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
-| Audyt kodu, SLA lub kosztów | Niezależny przegląd repozytorium, architektury, testów, bezpieczeństwa, zapisów SLA lub kosztów chmury wraz z raportem i listą priorytetów. | od 4 500 zł netto | 2–4 dni |
+| Weryfikacja wykonawcy i kodu | Niezależny przegląd repozytorium, architektury, testów, bezpieczeństwa i zapisów SLA wraz z raportem i listą priorytetów. | od 6 500 zł netto | 3–5 dni |
+| Audyt 360° | Kod, architektura, bezpieczeństwo, chmura i koszty w jednym raporcie. | od 9 500 zł netto | 5–8 dni |
+| Audyt kosztów chmury i AI | Analiza samych rachunków i wykorzystania infrastruktury. | od 4 500 zł netto | 2–4 dni |
 | Konsultacja decyzyjna | Robocza analiza umowy SLA, raportów wykonawcy, ryzyk technicznych albo planu przejęcia projektu zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min |
-| Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, regularna weryfikacja postępów software house'u, ocena wycen zmian i kontrola odbiorów. | od 5 000 zł netto | Współpraca ciągła |
+| Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, regularna weryfikacja postępów software house'u, ocena wycen zmian i kontrola odbiorów. | od 5 000 zł netto/mies. | Współpraca ciągła |
 | Wdrożenie poprawek po audycie | Usunięcie luk bezpieczeństwa, uporządkowanie krytycznych modułów, naprawa procesu wdrożeń albo stabilizacja produkcji. | Wycena indywidualna | Zależnie od zakresu |
 
-Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [audytu aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni, ponieważ szybko daje on zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
+Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [weryfikacji wykonawcy i kodu](/uslugi/audyt-aplikacji-i-kosztow) od 6 500 zł netto w 3–5 dni, ponieważ szybko daje ona zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
 
-Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firmie bez własnego CTO, sprawdza się [doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto. Samo wdrożenie poprawek po audycie zawsze wyceniam indywidualnie po poznaniu stanu kodu, skali długu technicznego i priorytetów biznesowych — rzetelna cena bez wglądu w repozytorium byłaby zgadywaniem. Aby wstępnie dobrać zakres niezależnego przeglądu, możesz skorzystać z [konfiguratora wyceny audytu wykonawcy](/wycena?t=audit&p=vendor_verify).
+Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firmie bez własnego CTO, sprawdza się [doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto/mies. Samo wdrożenie poprawek po audycie zawsze wyceniam indywidualnie po poznaniu stanu kodu, skali długu technicznego i priorytetów biznesowych — rzetelna cena bez wglądu w repozytorium byłaby zgadywaniem. Aby wstępnie dobrać zakres niezależnego przeglądu, możesz skorzystać z [konfiguratora wyceny audytu wykonawcy](/wycena?t=audit&p=vendor_verify).
 
 <!-- configurator-cta -->
 
@@ -41,7 +56,7 @@ Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firm
 
 W rozmowach z zarządami podkreślam, że ROI projektu IT jest ramą pomiaru, a nie gwarancją wyniku finansowego. Żaden uczciwy architekt ani software house nie zagwarantuje z góry konkretnej stopy zwrotu, bo na efekt końcowy wpływają też sprzedaż, adopcja narzędzia przez zespół oraz decyzje produktowe firmy. Dobrze dobrane metryki służą czemuś innemu: pokazują co miesiąc i co kwartał, czy budżet przekłada się na sprawne dostarczanie zmian i poprawę procesów, czy grzęźnie w łataniu usterek.
 
-Częstym błędem jest zatrzymanie kalkulacji na pierwszej fakturze za budowę i pominięcie wydatków po starcie. Utrzymanie dobrze zaprojektowanej małej aplikacji wynosi zwykle 300–1 500 zł netto miesięcznie i pokrywa chmurę, kopie zapasowe, monitoring oraz bieżące aktualizacje bezpieczeństwa. Gdy jednak kod powstał bez testów i dyscypliny architektonicznej, po wdrożeniu rośnie liczba incydentów, wydłuża się MTTR, a budżet rozwojowy zaczyna finansować ciągłe naprawy. Dopiero wspólna obserwacja wszystkich siedmiu metryk z tabeli pokazuje, czy oprogramowanie realnie pracuje na firmę.
+Częstym błędem jest zatrzymanie kalkulacji na pierwszej fakturze za budowę i pominięcie wydatków po starcie. Sama chmura po wdrożeniu kosztuje zwykle 80–350 zł netto/mies., a opcjonalne SLA z monitoringiem i aktualizacjami bezpieczeństwa 1 500–3 000 zł netto/mies. Gdy jednak kod powstał bez testów i dyscypliny architektonicznej, po wdrożeniu rośnie liczba incydentów, wydłuża się MTTR, a budżet rozwojowy zaczyna finansować ciągłe naprawy. Dopiero wspólna obserwacja wszystkich siedmiu metryk z tabeli pokazuje, czy oprogramowanie realnie pracuje na firmę.
 
 ## Jak sprawdzić pracę software house'u
 
@@ -50,11 +65,11 @@ Skuteczna weryfikacja zewnętrznego zespołu nie wymaga codziennego patrzenia pr
 1. **Dostęp do repozytorium.** Sprawdzam, czy repozytorium należy bezpośrednio do organizacji Twojej firmy oraz czy masz pełne uprawnienia właścicielskie. Jeśli kod leży wyłącznie na koncie wykonawcy, tracisz kontrolę nad aktywem finansowanym z firmowego budżetu.
 2. **Historia commitów.** Analizuję rytm i jakość zmian: czy kod trafia do repozytorium regularnie w małych, zrozumiałych paczkach poddawanych przeglądowi, czy pojawia się rzadko jako jedna ogromna zmiana przed odbiorem. Porównuję też realny przyrost funkcji z raportowanym czasem pracy, co szybko ujawnia kosztowne poprawki własnych błędów.
 3. **Testy.** Weryfikuję, czy krytyczne ścieżki — logowanie, uprawnienia, rozliczenia, integracje i przetwarzanie danych — są pokryte testami automatycznymi uruchamianymi przed wdrożeniem. Brak testów sprawia, że każda kolejna zmiana grozi usterką w działających już funkcjach i podnosi koszty utrzymania.
-4. **Środowiska.** Sprawdzam oddzielenie środowiska produkcyjnego od testowego oraz powtarzalność wdrożeń. Ręczne poprawki na serwerze produkcyjnym albo brak możliwości odtworzenia konfiguracji z repozytorium oznaczają wysokie ryzyko przestojów.
-5. **Dokumentacja.** Oceniam, czy w repozytorium jest aktualny opis architektury, instrukcja uruchomienia, lista zmiennych środowiskowych, wykaz integracji i rejestr kluczowych decyzji. Dobra dokumentacja pozwala kolejnemu inżynierowi bezpiecznie przejąć pracę nad aplikacją bez wielotygodniowego zgadywania.
+4. **Środowiska.** Sprawdzam oddzielenie środowiska produkcyjnego od testowego oraz powtarzalność wdrożeń — czy działają automatyczne potoki CI/CD, a zasoby opisuje infrastruktura zapisana jako kod (IaC). Ręczne poprawki na serwerze produkcyjnym albo brak możliwości odtworzenia konfiguracji z repozytorium oznaczają wysokie ryzyko przestojów.
+5. **Dokumentacja.** Oceniam, czy w repozytorium jest aktualny opis architektury, instrukcja uruchomienia, lista zmiennych środowiskowych, wykaz integracji i rejestr kluczowych decyzji architektonicznych (ADR). Dobra dokumentacja pozwala kolejnemu inżynierowi bezpiecznie przejąć pracę nad aplikacją bez wielotygodniowego zgadywania.
 6. **Raporty SLA.** Weryfikuję, czy raporty dostępności i błędów pochodzą wprost z automatycznego monitoringu, a nie z ręcznych podsumowań w prezentacji. Sprawdzam też zgodność klasyfikacji awarii z umową oraz to, czy przerw w działaniu nie ukrywa się jako rutynowych prac serwisowych.
 7. **Reakcja na incydenty.** Przeglądam historię zgłoszeń i logi z ostatnich awarii, oceniając czas wykrycia problemu, komunikację z firmą i analizę przyczyn źródłowych. Powtarzające się regularnie te same usterki świadczą o gaszeniu pożarów zamiast trwałej naprawy.
-8. **Plan wyjścia.** Sprawdzam, czy umowa i organizacja projektu przewidują uporządkowane przekazanie systemu: pełne dostępy do chmury, domen, kluczy konfiguracyjnych, zweryfikowane kopie zapasowe oraz sesję przekazania wiedzy. Dojrzały software house utrzymuje porządek ułatwiający przekazanie projektu, zamiast wiązać klienta blokadą dostępów.
+8. **Plan wyjścia.** Sprawdzam, czy umowa i organizacja projektu przewidują uporządkowane przekazanie systemu: pełne dostępy do chmury, domen, kluczy konfiguracyjnych, zweryfikowane kopie zapasowe oraz sesję przekazania wiedzy. Weryfikuję przy tym zgodność przetwarzania danych z RODO i umowę powierzenia danych (DPA), w tym zasady zwrotu lub usunięcia danych po zakończeniu współpracy. Dojrzały software house utrzymuje porządek ułatwiający przekazanie projektu, zamiast wiązać klienta blokadą dostępów.
 
 Przejście przez te osiem kontroli pozwala szybko odróżnić przejściowe potknięcie od głębokiego problemu jakościowego. W wielu firmach już samo uporządkowanie własności repozytorium, raportów SLA i zasad odbioru zauważalnie podnosi dyscyplinę obecnego wykonawcy.
 
@@ -72,6 +87,8 @@ Niezależny audyt ma wartość dopiero wtedy, gdy prowadzi do konkretnych decyzj
 - **Plan działań.** Uporządkowana kolejność kroków dla zarządu i zespołu technicznego: od zabezpieczenia dostępów i rozmowy z obecnym software house'em na bazie dowodów, aż po przygotowanie bezpiecznej zmiany wykonawcy.
 
 Tak przygotowany raport nie służy szukaniu winnych, lecz przywróceniu równowagi informacyjnej. Zarząd otrzymuje zwięzłą podstawę do decyzji o budżecie i umowie, a zespół techniczny — konkretną listę punktów do rozliczenia.
+
+Jeśli obecny wykonawca zawodzi i musisz przejąć od niego kod oraz utrzymanie systemu, szczegóły współpracy opisałem na stronie [dokończenie i naprawa aplikacji](/uslugi/dokonczenie-i-naprawa-aplikacji). W kolejnym kroku możesz też sięgnąć po moje teksty o [wyborze wykonawcy IT](/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac) oraz [optymalizacji kosztów chmury](/przewodniki/jak-obnizyc-koszty-chmury-aws-i-ai), w których rozwijam temat oceny ofert i kontroli budżetu infrastruktury.
 
 ## Podsumowanie
 

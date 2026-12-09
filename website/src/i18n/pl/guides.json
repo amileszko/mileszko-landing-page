@@ -1,6 +1,6 @@
 {
-  "title": "Przewodniki IT dla biznesu: koszty aplikacji, AI (RODO) i chmury | Mileszko",
-  "description": "Praktyczne przewodniki kosztowe i decyzyjne dla właścicieli firm, założycieli i CTO: ile kosztuje aplikacja webowa, prywatne AI (RAG/RODO) i audyt chmury.",
+  "title": "Przewodniki kosztowe i decyzyjne: IT, AI i chmura | Mileszko",
+  "description": "7 przewodników IT: MVP od 35 000 zł, AI/RAG od 9 000 zł, audyt od 4 500 zł, koszty chmury oraz wdrożenie prototypu z Lovable/Cursor na produkcję.",
   "sections": {
     "hero": {
       "eyebrow": "PRZEWODNIKI // KOSZTY I DECYZJE",
@@ -29,12 +29,11 @@
       "tldrTitle": "Podsumowanie dla zarządu (w 60 sekund)",
       "faqTitle": "Najczęstsze pytania",
       "authorTitle": "Autor przewodników",
-      "publishedLabel": "Opublikowano",
       "updatedLabel": "Zaktualizowano",
       "readingTimeLabel": "Czas czytania",
       "ctaEyebrow": "KOLEJNY KROK // WYCENA LUB KONSULTACJA",
       "ctaTitle": "Chcesz odnieść te wyliczenia do swojego projektu?",
-      "ctaDescription": "Wynik wyceny zobaczysz od razu, bez rozmowy i bez rejestracji. W razie pytań napisz do mnie — w dni robocze odpowiadam osobiście w ciągu 24 godzin.",
+      "ctaDescription": "Wynik wyceny zobaczysz od razu, bez rozmowy i bez rejestracji. W razie pytań napisz do mnie — odpowiadam osobiście w 1 dzień roboczy.",
       "ctaLabel": "Otwórz konfigurator wyceny",
       "ctaSecondaryLabel": "Napisz lub umów rozmowę"
     },
@@ -46,7 +45,8 @@
       "linksLabel": "Profile techniczne i weryfikacja",
       "githubLabel": "GitHub",
       "linkedinLabel": "LinkedIn",
-      "bio": "Senior architekt oprogramowania — 8+ lat praktyki przy architekturze systemów B2B, chmurze AWS i prywatnym AI zgodnym z RODO."
+      "bio": "Od 9 lat projektuję aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) oraz prywatne AI z RAG — zgodnie z RODO i umowami DPA.",
+      "aboutLabel": "O mnie i moim doświadczeniu"
     },
     "faq": {
       "eyebrow": "02 // PYTANIA O PRZEWODNIKI",
@@ -54,7 +54,7 @@
       "items": [
         {
           "question": "Na czym opierasz widełki cenowe i wyliczenia w przewodnikach?",
-          "answer": "Podane kwoty i czas realizacji wynikają z moich projektów B2B, audytów kodu oraz analizy ofert rynkowych w Polsce i UE. Zawsze oddzielam koszt samej budowy od ukrytych kosztów utrzymania, chmury i zmian po wdrożeniu, żeby łatwiej było zaplanować pełny budżet."
+          "answer": "Podane kwoty i czas realizacji wynikają z moich projektów komercyjnych, audytów kodu oraz analizy ofert rynkowych w Polsce i UE. Zawsze oddzielam koszt samej budowy od ukrytych kosztów utrzymania, chmury i zmian po wdrożeniu, żeby ułatwić Ci zaplanowanie pełnego budżetu."
         },
         {
           "question": "Czy muszę mieć zaplecze techniczne, żeby skorzystać z tych materiałów?",
@@ -62,16 +62,22 @@
         },
         {
           "question": "Czy mogę wykorzystać te przewodniki przy porównywaniu ofert software house'ów?",
-          "answer": "Tak, po to je napisałem. W materiałach wskazuję pytania, które warto zadać przed podpisaniem umowy — dotyczące własności kodu, kont chmurowych, rozliczeń za utrzymanie oraz wymogów prawnych przy wdrożeniach AI. Jeśli chcesz, żebym ocenił konkretną wycenę lub architekturę, możemy omówić ją podczas krótkiej konsultacji."
+          "answer": "Tak, właśnie po to je napisałem. W materiałach wskazuję konkretne pytania do zadania przed podpisaniem umowy — o własność kodu, konta chmurowe, rozliczenia za utrzymanie oraz wymogi RODO i umów powierzenia danych (DPA) przy wdrożeniach AI. Jeśli chcesz, żebym sprawdził konkretną wycenę lub architekturę, możemy omówić ją podczas krótkiej konsultacji."
         }
       ]
     },
     "closing": {
       "eyebrow": "NASTĘPNY KROK // BUDŻET I ZAKRES",
       "title": "Oszacuj budżet swojego projektu albo skonsultuj kluczowe decyzje przed startem",
-      "lead": "W konfiguratorze sprawdzisz orientacyjne widełki i etapy prac bez rozmowy telefonicznej. Jeśli wolisz omówić konkretny problem, wycenę wykonawcy albo wątpliwości techniczne, opisz sprawę — w dni robocze odpowiem osobiście w ciągu 24 godzin.",
+      "lead": "W konfiguratorze sprawdzisz orientacyjne widełki i etapy prac bez rozmowy telefonicznej. Jeśli wolisz omówić konkretny problem, wycenę wykonawcy albo wątpliwości techniczne, opisz sprawę — odpowiem osobiście w 1 dzień roboczy.",
       "primaryLabel": "Otwórz konfigurator wyceny",
       "secondaryLabel": "Przejdź do kontaktu"
+    },
+    "relatedGuides": {
+      "eyebrow": "02 // POKREWNE PRZEWODNIKI",
+      "title": "Przeczytaj też powiązane przewodniki decyzyjne",
+      "lead": "Decyzje o budżecie, architekturze i wyborze wykonawcy wpływają na siebie nawzajem. Kolejne przewodniki pomagają zestawić pełne koszty, ryzyka i warunki umowy przed startem prac.",
+      "linkLabel": "Przejdź do przewodnika"
     }
   }
 }

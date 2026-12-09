@@ -1,17 +1,17 @@
 {
-  "title": "Doradztwo Technologiczne, Nadzór IT i Zewnętrzny CTO | Amadeusz Mileszko",
-  "description": "Niezależny partner technologiczny i zewnętrzny CTO (Fractional CTO). Weryfikacja wycen software house'u, decyzje architektoniczne i wsparcie zespołu B2B.",
+  "title": "Doradztwo technologiczne i zewnętrzny CTO dla firm | Mileszko",
+  "description": "Niezależny partner technologiczny dla firm. Weryfikacja wycen, decyzje architektoniczne, nadzór nad wykonawcami i wsparcie zespołu na kontrakcie B2B.",
   "hero": {
     "kicker": "MOD. 05 // DORADZTWO I WSPARCIE ARCHITEKTA",
-    "title": "Doradztwo technologiczne i wsparcie Senior Architekta — Twój niezależny partner po stronie biznesu",
+    "title": "Doradztwo technologiczne i wsparcie doświadczonego architekta IT — niezależny partner dla zarządu i zespołu",
     "lead": "Software house działa według własnego modelu rozliczeń i najczęściej sprzedaje czas zespołu, dlatego po Twojej stronie stołu potrzebujesz niezależnego głosu technicznego. Weryfikuję wyceny, nadzoruję architekturę oraz bezpieczeństwo i pomagam podejmować kluczowe decyzje technologiczne. Współpracujesz bezpośrednio ze mną — bez działu sprzedaży i bez prowizji od wykonawców.",
     "primaryCta": {
       "label": "Dobierz model wsparcia online →",
       "description": "Wskaż poziom zaangażowania i główne wyzwania, aby zobaczyć orientacyjny budżet oraz miesięczny wymiar godzin."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (20 min)",
-      "description": "W 20 minut ustalimy, czy lepiej sprawdzi się jednorazowa konsultacja, stałe wsparcie czy kontrakt Principal B2B."
+      "label": "Umów bezpłatną rozmowę (30 min)",
+      "description": "W 30 minut ustalimy, czy lepiej sprawdzi się jednorazowa konsultacja, stałe wsparcie czy stały kontrakt B2B."
     },
     "ledgerTitle": "Widełki startowe",
     "ledgerRows": [
@@ -31,17 +31,17 @@
         "badge": "25–40 h/mies."
       },
       {
-        "label": "Kontrakt Principal B2B",
+        "label": "Główny architekt na kontrakcie B2B",
         "value": "wycena indywidualna",
         "badge": "80–160 h/mies."
       }
     ],
-    "ledgerFootnote": "Podane kwoty są orientacyjne — dokładny zakres, dostępność i stałą cenę potwierdzam po krótkiej rozmowie, a na zapytania odpowiadam w 24 godziny w dni robocze.",
+    "ledgerFootnote": "Podane kwoty są orientacyjne — dokładny zakres, dostępność i stałą cenę potwierdzam po krótkiej rozmowie, a na zapytania odpowiadam w 1 dzień roboczy.",
     "ledgerCtaLabel": "Dobierz model wsparcia"
   },
   "scenarios": {
     "eyebrow": "01 // SYTUACJE DECYZYJNE",
-    "title": "Kiedy wchodzę do gry",
+    "title": "Zewnętrzny CTO, nadzór nad software house'em i wsparcie architekta IT — scenariusze współpracy",
     "lead": "Wspieram firmy w czterech sytuacjach, w których decyzja techniczna ma bezpośredni wpływ na budżet, bezpieczeństwo lub tempo rozwoju.",
     "items": [
       {
@@ -61,7 +61,7 @@
       },
       {
         "label": "Scenariusz 04",
-        "title": "Wsparcie Principal B2B dla wewnętrznego zespołu",
+        "title": "Stały kontrakt B2B — główny architekt dla zespołu",
         "description": "Projektuję złożone moduły chmurowe, SaaS i AI w .NET, Node.js oraz React, podnoszę standardy CI/CD i odciążam obecnego CTO. Dołączam jako partner techniczny pracujący bezpośrednio z zespołem, a nie kolejna warstwa zarządzania."
       }
     ]
@@ -117,7 +117,7 @@
     "items": [
       {
         "title": "Kanał decyzyjny",
-        "description": "Asynchroniczny kontakt przez Slack, Teams lub e-mail. Na pytania decyzyjne odpowiadam w mniej niż 24 godziny w dni robocze."
+        "description": "Asynchroniczny kontakt przez Slack, Teams lub e-mail. Na pytania decyzyjne odpowiadam w 1 dzień roboczy."
       },
       {
         "title": "Przeglądy architektury i kodu",
@@ -137,15 +137,16 @@
   "trackRecord": {
     "eyebrow": "04 // DOŚWIADCZENIE DORADCZE",
     "title": "Doświadczenie, które pozwala weryfikować wykonawców",
-    "lead": "Rzetelna ocena architektury i wycen wymaga praktyki w wielu środowiskach produkcyjnych, a nie znajomości jednego narzędzia. Pracuję komercyjnie przy systemach produkcyjnych od ponad ośmiu lat.",
-    "description": "Projektowałem i wdrażałem systemy SaaS, rozwiązania B2B, narzędzia finansowe oraz komercyjne wdrożenia AI w .NET, TypeScript/Node.js, React/Next.js, PostgreSQL oraz AWS. Dzięki temu potrafię ocenić, czy wycena i architektura wykonawcy sprawdzą się w realnym utrzymaniu, a nie tylko na etapie oferty.",
+    "lead": "Od 2017 roku pracuję przy projektowaniu, wdrażaniu i utrzymaniu oprogramowania — to 9 lat praktyki w różnych środowiskach produkcyjnych. Praca w zespołach o odmiennej skali i strukturze pozwala mi oceniać decyzje techniczne nie z teorii, lecz na podstawie ich realnych skutków w produkcji.",
+    "description": "Przez 9 lat pracy zawodowej budowałem i rozwijałem systemy w różnych organizacjach — PwC i aveneo to miejsca mojego doświadczenia zawodowego, a nie klienci mileszko.pl. W PwC, w około 25-osobowym zespole realizującym projekty dla sektora farmaceutycznego w USA, projektowałem i wdrażałem systemy RAG oraz narzędzia do pracy z dokumentami z wykorzystaniem LangGraph i MCP. W aveneo przez prawie 7 lat pełniłem rolę architekta, prowadziłem przeglądy architektury i odpowiadałem za mentoring 6-osobowego zespołu. Na co dzień pracuję z technologiami .NET, TypeScript/Node.js, React/Next.js, PostgreSQL, AWS, Azure, GCP, Python oraz AI/RAG.",
     "stackTitle": "Technologie",
     "stack": [
       ".NET",
       "TypeScript / Node.js",
       "React / Next.js",
       "PostgreSQL",
-      "AWS / Cloud",
+      "AWS / Azure / GCP",
+      "Python",
       "AI / RAG"
     ],
     "casesTitle": "Wdrożenia komercyjne",
@@ -154,7 +155,7 @@
       "Quick Quote",
       "apetit.io"
     ],
-    "note": "8+ lat doświadczenia komercyjnego i 12+ wdrożonych systemów, w tym projektów objętych NDA."
+    "note": "Mam za sobą ponad 12 wdrożeń produkcyjnych, których szczegółów nie publikuję ze względu na umowy o poufności (NDA). PwC oraz aveneo stanowią wyłącznie moje doświadczenie z pracy zawodowej i nie są klientami mileszko.pl."
   },
   "faq": {
     "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
@@ -173,8 +174,8 @@
         "answer": "Tak. Na Twoje życzenie uczestniczę w spotkaniach technicznych i ustaleniach z wykonawcą po Twojej stronie stołu. Weryfikuję zakres, szacunki oraz ryzyka architektoniczne, wspierając Twoje decyzje bez prowadzenia negocjacji za Ciebie. Nie pobieram prowizji od wykonawców."
       },
       {
-        "question": "Czy doradzasz tylko, czy też piszesz kod?",
-        "answer": "Realizuję oba modele, zależnie od potrzeb projektu. Mogę pracować wyłącznie doradczo, prowadzić przeglądy architektury oraz code review, albo wejść jako architekt Principal B2B i zaprojektować oraz wdrożyć wybrany moduł. Zakres techniczny i wymiar godzin ustalamy wspólnie przed rozpoczęciem prac."
+        "question": "Czy tylko doradzasz, czy też piszesz kod?",
+        "answer": "To zależy od wybranego modelu współpracy. W ramach doradztwa i nadzoru skupiam się na decyzjach architektonicznych, przeglądach kodu oraz weryfikacji pracy wykonawców. Gdy zespół potrzebuje bieżącego wsparcia realizacyjnego, dołączam jako główny architekt na kontrakcie B2B — projektuję wtedy kluczowe moduły, piszę kod i biorę udział w codziennym rozwoju systemu."
       },
       {
         "question": "Jak wygląda NDA i konflikt interesów?",
@@ -205,18 +206,18 @@
         "target": "retainer"
       },
       {
-        "eyebrow": "03 // ROZMOWA 1:1",
+        "eyebrow": "03 // ROZMOWA 1:1 (30 MIN)",
         "title": "Omów model i zakres współpracy",
         "description": "Krótka rozmowa o etapie firmy, zespole i oczekiwanym wymiarze wsparcia. Konkretnie i bez sprzedażowego scenariusza.",
-        "ctaLabel": "Omów współpracę →",
-        "target": "contact"
+        "ctaLabel": "Wybierz termin rozmowy (30 min)",
+        "target": "calendar"
       }
     ]
   },
   "relatedGuides": {
     "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
     "title": "Przewodniki o architekturze, zespole i ROI IT",
-    "lead": "Artykuły wspierające decyzje techniczne i organizacyjne na etapie skalowania firmy. Dotyczą podziału architektury, kolejności rekrutacji oraz raportowania efektów IT.",
+    "lead": "Zebrane poniżej przewodniki porządkują kluczowe decyzje technologiczne — od doboru wykonawcy po rzetelną weryfikację SLA i ROI. Opisuję w nich również, jak podejść do modernizacji starszych systemów, by ograniczyć ryzyko kosztownych przestojów i nietrafionych inwestycji.",
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {

@@ -1,8 +1,8 @@
-# Software house, freelancer czy niezależny senior architekt — porównanie kosztów i ryzyk
+# Software house, freelancer czy niezależny architekt IT: porównanie kosztów i ryzyk
 
-Kiedy właściciel firmy B2B, założyciel startupu albo CTO prosi mnie o pomoc w wyborze wykonawcy IT, rozmowa niemal zawsze zaczyna się od stawek. Po latach projektowania systemów produkcyjnych i przejmowania aplikacji po nieudanych wdrożeniach widzę wyraźnie, że stawka jest słabym kryterium. Dwie oferty wyglądają podobnie na pierwszej stronie, a po kilku miesiącach dają zupełnie inny rachunek końcowy, tempo decyzji i poziom kontroli nad kodem.
+Kiedy pomagam firmom porównywać wyceny na budowę aplikacji, niemal zawsze trafiam na ten sam błąd: decyzja zapada na podstawie kwoty z pierwszej oferty, a nie całkowitego kosztu posiadania i utrzymania (TCO) w skali roku. Najniższa stawka wygląda świetnie w tabeli porównawczej, ale rzadko uwzględnia to, co naprawdę kosztuje czas i pieniądze po starcie produktu. Brak spójnej architektury, źle dobrana chmura, pominięte testy czy niejasny zakres wracają po kilku miesiącach jako wolne wdrażanie zmian, awarie na produkcji i kosztowne poprawki. Wtedy oszczędność z początku projektu bardzo szybko znika.
 
-Wybór między software house'em, freelancerem a niezależnym senior architektem to decyzja o koszcie całkowitym i podziale odpowiedzialności za ryzyko. Poniżej porównuję te trzy modele na realnych widełkach budżetowych, pokazuję ukryte koszty współpracy oraz listę punktów, które warto sprawdzić przed podpisaniem umowy.
+W swojej pracy widzę wyraźną różnicę między kupowaniem godzin programisty a zatrudnieniem kogoś, kto bierze odpowiedzialność za całość — od analizy wymagań i decyzji technicznych po wdrożenie oraz utrzymanie. Inaczej rozmawia się o budżecie, gdy celem jest konkretne narzędzie działające w firmie, tak jak w przypadku [wdrożenia Quick Quote](/projekty#quick-quote), a inaczej, gdy płacisz wyłącznie za zamykanie kolejnych zadań z listy bez spojrzenia na cały system. W ramach mojej [oferty usług](/oferta) łączę rolę architekta i wykonawcy właśnie dlatego, żeby ukryte koszty wyłapać przed napisaniem pierwszej linii kodu, a nie dopiero na fakturach za ratowanie projektu.
 
 ## Trzy modele współpracy — mocne strony i ryzyka
 
@@ -20,16 +20,31 @@ W modelu niezależnego senior architekta rozmawiasz bezpośrednio z osobą, któ
 
 | Zakres | Widełki netto | Co powinno zawierać |
 | --- | --- | --- |
-| Etap discovery / blueprint | 4 500 zł netto (3–5 dni, odliczany od wdrożenia w ciągu 30 dni) | Analiza procesu, makiety kluczowych ekranów, projekt architektury, rejestr ryzyk, podział etapów i wiążąca wycena pierwszej wersji. |
-| Budowa MVP | od 35 000 zł netto (6–10 tygodni) | Pierwsza wersja produkcyjna na jeden kluczowy proces: logowanie, role, niezbędne integracje, testy krytycznych ścieżek, chmura i dokumentacja. |
-| Rozbudowana aplikacja / portal B2B | 70 000–140 000 zł netto (3–6 miesięcy) | Wiele ról i uprawnień, złożona logika biznesowa, kilka integracji zewnętrznych, raportowanie, osobne środowiska oraz wymogi RODO. |
+| Blueprint (architektura i makiety) | 4 500 zł netto (3–5 dni, 100% odliczane od wdrożenia w ciągu 30 dni) | Analiza procesu, makiety kluczowych ekranów, projekt architektury, rejestr ryzyk, podział etapów i wiążąca wycena pierwszej wersji. |
+| Budowa MVP | od 35 000 zł netto (4–6 tygodni) | Pierwsza wersja produkcyjna na jeden kluczowy proces: logowanie, role, niezbędne integracje, testy krytycznych ścieżek, chmura i dokumentacja. |
+| Rozbudowana platforma (6+ modułów) | 55 000–78 000 zł netto (6–10 tygodni) | Wiele ról i uprawnień, złożoną logikę biznesową, kilka integracji zewnętrznych, raportowanie, osobne środowiska oraz wymogi RODO i umowę powierzenia danych (DPA). |
+| Duży system wieloetapowy | 90 000+ zł netto (3–6 miesięcy) | Wielomodułową architekturę dla kilku działów lub organizacji, zaawansowane integracje z ERP i systemami firmy, migrację danych oraz wdrożenie podzielone na odbierane etapy. |
 | Audyt kodu, bezpieczeństwa lub kosztów | od 4 500 zł netto (2–4 dni) | Niezależna ocena architektury, jakości kodu, uprawnień, luk bezpieczeństwa lub rachunków za chmurę wraz z planem działań naprawczych. |
-| Konsultacja decyzyjna | 1 200 zł netto za 90 min (stałe doradztwo od 5 000 zł netto) | Robocza analiza architektury, wycen wykonawców lub strategii rozwoju z pisemną rekomendacją; w doradztwie stały nadzór techniczny. |
-| Utrzymanie miesięczne MVP | 300–1 500 zł netto miesięcznie | Chmura, monitoring dostępności i błędów, kopie zapasowe, domeny, poczta transakcyjna oraz bieżące aktualizacje bezpieczeństwa. |
+| Konsultacja decyzyjna | 1 200 zł netto za 90 min (stałe doradztwo od 5 000 zł netto/mies.) | Robocza analiza architektury, wycen wykonawców lub strategii rozwoju z pisemną rekomendacją; w doradztwie stały nadzór techniczny. |
+| Utrzymanie miesięczne MVP | chmura 80–350 zł netto/mies.; opcjonalne SLA 1 500–3 000 zł netto/mies. | Chmura, monitoring dostępności i błędów, kopie zapasowe, domeny, poczta transakcyjna oraz bieżące aktualizacje bezpieczeństwa. |
 
-Na fakturze widać bezpośredni koszt budowy, ale całkowity budżet kształtują pozycje pomijane w pierwszych ofertach. W agencji zauważalną część wydatków pochłania narzut na zarządzanie projektem, koordynację między rolami i regularne spotkania synchronizujące. Z kolei oferta bez etapu discovery (4 500 zł netto w 3–5 dni) często wraca w formie kosztownych poprawek po starcie, bo błędy w modelu danych i uprawnieniach najtrudniej naprawiać na działającej bazie klientów.
+Na fakturze widać bezpośredni koszt budowy, ale całkowity budżet kształtują pozycje pomijane w pierwszych ofertach. W agencji zauważalną część wydatków pochłania narzut na zarządzanie projektem, koordynację między rolami i regularne spotkania synchronizujące. Z kolei oferta bez etapu Blueprint (4 500 zł netto w 3–5 dni) często wraca w formie kosztownych poprawek po starcie, bo błędy w modelu danych i uprawnieniach najtrudniej naprawiać na działającej bazie klientów.
 
-Drugim ukrytym kosztem jest brak dokumentacji, testów oraz ryzyko bus factor — sytuacja, w której wiedza o systemie istnieje tylko w głowie jednej osoby. Jeśli po budowie MVP od 35 000 zł netto albo portalu B2B za 70 000–140 000 zł netto nie da się uruchomić środowiska z instrukcji, zmiana wykonawcy zaczyna się od płatnego odtwarzania logiki. Przed porównaniem ofert warto zestawić pełny zakres prac w [konfiguratorze wyceny](/wycena), aby oceniać kompletny projekt zamiast samej kwoty na otwarcie.
+Drugim ukrytym kosztem jest brak dokumentacji, testów oraz ryzyko bus factor — sytuacja, w której wiedza o systemie istnieje tylko w głowie jednej osoby. Jeśli po budowie MVP od 35 000 zł netto, rozbudowanej platformy za 55 000–78 000 zł netto (6–10 tygodni) albo dużego systemu wieloetapowego za 90 000+ zł netto (3–6 miesięcy) nie da się uruchomić środowiska z instrukcji, zmiana wykonawcy zaczyna się od płatnego odtwarzania logiki. Jeśli planujesz pierwszą wersję produktu i chcesz przejść od pomysłu do działającego systemu bez zbędnych warstw pośrednich, sprawdź, jak realizuję [budowę aplikacji MVP](/uslugi/budowa-aplikacji-mvp).
+
+Przed porównaniem ofert warto zestawić pełny zakres prac w [konfiguratorze wyceny](/wycena), aby oceniać kompletny projekt zamiast samej kwoty na otwarcie.
+
+### Przykład: TCO trzech modeli współpracy
+
+Weźmy ten sam projekt: proste MVP aplikacji biznesowej z panelem użytkownika, integracjami i bazą danych, oceniane w horyzoncie dwunastu miesięcy.
+
+**Freelancer** często wycenia taki zakres na około 20 000 zł. Na starcie to najniższa kwota, ale w tej cenie rzadko mieści się projekt architektury, dokumentacja czy kontrola kosztów infrastruktury. Jeśli po kilku miesiącach produkt wymaga rozbudowy albo wykonawca przestaje być dostępny, pojawia się ryzyko przepisania kluczowych modułów. Jedna runda naprawcza za 25 000–35 000 zł oraz Twój czas na zarządzanie zadaniami szybko podnoszą roczne TCO powyżej 50 000 zł.
+
+**Software house** za analogiczne MVP proponuje zwykle około 60 000 zł. W budżecie finansujesz nie tylko kod, ale też pracę PM-a, spotkania koordynacyjne i narzut organizacyjny firmy. Proces bywa przewidywalny, jednak przy mniejszym projekcie płacisz za rozbudowaną strukturę, a dalsze zmiany po wdrożeniu podnoszą roczny rachunek do 75 000–90 000 zł.
+
+**Niezależny architekt** to model, w którym sam pracuję. Zaczynam od etapu Blueprint za 4 500 zł, a tę kwotę w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Budowa MVP startuje od 35 000 zł, a dobrze dobrana chmura zamyka się zwykle w 80–350 zł/mies. Opcjonalne SLA kosztuje 1 500–3 000 zł/mies., ale bierzesz je tylko wtedy, gdy realnie potrzebujesz stałego wsparcia. W pierwszym roku koszt pozostaje przewidywalny i bez niespodzianek w postaci przepisywania kodu.
+
+Dlatego przy wyborze wykonawcy zawsze liczę pełne dwanaście miesięcy: najniższa stawka z pierwszej wyceny niemal nigdy nie jest najtańsza w skali roku.
 
 <!-- configurator-cta -->
 
@@ -38,18 +53,22 @@ Drugim ukrytym kosztem jest brak dokumentacji, testów oraz ryzyko bus factor �
 | Obszar | Czerwona flaga | Dobra praktyka |
 | --- | --- | --- |
 | Repozytorium | Kod leży na prywatnym koncie wykonawcy, a klient dostaje paczkę plików dopiero na końcu prac. | Repozytorium jest założone na Twoją firmę od pierwszego dnia, a zmiany trafiają tam regularnie. |
-| Prawa autorskie | Przeniesienie praw dopiero po ostatniej fakturze lub z pominięciem skryptów i konfiguracji infrastruktury. | Umowa przenosi majątkowe prawa autorskie do każdego opłaconego etapu wraz z testami i kodem infrastruktury. |
+| Prawa autorskie | Przeniesienie praw dopiero po ostatniej fakturze lub z pominięciem skryptów i konfiguracji infrastruktury. | Umowa przenosi majątkowe prawa autorskie do każdego opłaconego etapu wraz z testami i infrastrukturą zapisaną jako kod (IaC). |
 | Konta chmurowe | System działa na wspólnym koncie dostawcy bez dostępu administracyjnego i wglądu w rachunki. | Konta chmurowe należą bezpośrednio do Twojej firmy, mają limity kosztów, a wykonawca dostaje dostęp techniczny. |
 | Domeny | Domena i konfiguracja poczty są zarejestrowane na dane agencji lub osoby prywatnej. | Rejestrator domeny, strefa DNS i poczta transakcyjna są własnością Twojej firmy z uwierzytelnianiem dwuskładnikowym. |
-| Dokumentacja | Brak opisu architektury, zmiennych środowiskowych i procedury wdrożenia poza pamięcią autora. | W repozytorium jest opis architektury, lista zależności, instrukcja uruchomienia oraz spis kluczowych decyzji. |
+| Dokumentacja | Brak opisu architektury, zmiennych środowiskowych i procedury wdrożenia poza pamięcią autora. | W repozytorium jest opis architektury, lista zależności, instrukcja uruchomienia oraz spis kluczowych decyzji architektonicznych (ADR). |
 | Przekazanie projektu | Brak opisanego procesu odbioru i wsparcia przy przekazaniu systemu innemu zespołowi. | Protokół odbioru, przetestowane kopie zapasowe oraz przekazanie pełnych dostępów i sesja wdrożeniowa dla następcy. |
 | Dostęp do osób decyzyjnych | Ustalenia techniczne przechodzą wyłącznie przez handlowca bez rozmowy z projektantem systemu. | Bezpośredni kontakt z architektem lub liderem technicznym odpowiedzialnym za wyceny, ryzyka i odbiory. |
 
 W audytach przed rozbudową lub przejęciem systemu problem własności zasobów pojawia się częściej niż krytyczne błędy w kodzie. Firma płaci za aplikację, a przy próbie zmiany partnera odkrywa brak uprawnień właścicielskich do repozytorium, chmury albo domeny. Rozstanie zamienia się wtedy w kosztowne negocjacje zamiast w rutynowe przekazanie projektu.
 
-Ryzyko bus factor dotyczy w równym stopniu freelancera, niezależnego architekta, jak i software house'u. Duża agencja nie chroni przed utratą wiedzy, jeśli nad kodem pracowała jedna osoba bez testów automatycznych i opisu środowiska. Realną ochronę daje dopiero dyscyplina inżynierska: własne repozytorium klienta, odtwarzalna infrastruktura, testy kluczowych ścieżek i aktualna dokumentacja.
+Ryzyko bus factor dotyczy w równym stopniu freelancera, niezależnego architekta, jak i software house'u. Duża agencja nie chroni przed utratą wiedzy, jeśli nad kodem pracowała jedna osoba bez testów automatycznych i opisu środowiska. Realną ochronę daje dopiero dyscyplina inżynierska: własne repozytorium Twojej firmy, infrastruktura zapisana jako kod (IaC), automatyczne wdrożenia (CI/CD), testy kluczowych ścieżek i aktualna dokumentacja.
+
+Ryzyko bus factor ograniczam od początku przez czystą dokumentację, repozytorium należące do Ciebie i standardowe narzędzia — jak dokładnie pracuję, opisuję na stronie [o mnie](/o-mnie), a gotowe realizacje znajdziesz w sekcji [projekty](/projekty).
 
 ## Jak sprawdzić wykonawcę przed podpisaniem umowy
+
+Jeżeli masz już gotowy produkt, ale rosną koszty utrzymania albo tempo zmian wyraźnie spadło, mogę sprawdzić architekturę i infrastrukturę w ramach [audytu aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow).
 
 Zanim podpiszesz umowę, sprawdź wykonawcę według konkretnych kryteriów zamiast obietnic ze slajdów:
 
@@ -57,8 +76,8 @@ Zanim podpiszesz umowę, sprawdź wykonawcę według konkretnych kryteriów zami
 2. **Zakres i lista wyłączeń.** Sprawdź, czy oferta opisuje procesy biznesowe, role, integracje, testy oraz pozycje wyłączone z wyceny. Ogólnikowy kosztorys prawie zawsze prowadzi do sporów w połowie wdrożenia.
 3. **Własność kodu i infrastruktury od startu.** Zapisz w umowie, że repozytorium, chmura i domeny należą od początku do Twojej firmy, a prawa majątkowe przechodzą po każdym opłaconym etapie.
 4. **Próbka myślenia technicznego.** Zamiast prezentacji sprzedażowej poproś o krótkie omówienie głównych ryzyk Twojego projektu: bezpieczeństwa, integracji, RODO oraz utrzymania po premierze.
-5. **Płatny etap próbny (trial).** Zamiast uruchamiać pełny budżet w ciemno, zacznij od etapu discovery za 4 500 zł netto w 3–5 dni (odliczanego od wdrożenia w ciągu 30 dni) albo od konsultacji decyzyjnej za 1 200 zł netto.
-6. **Zasady utrzymania i SLA.** Ustal przed startem czas reakcji na awarię krytyczną, zakres opieki po wdrożeniu i przewidywany budżet utrzymania (dla MVP zwykle 300–1 500 zł netto miesięcznie).
+5. **Płatny etap Blueprint.** Zamiast uruchamiać pełny budżet w ciemno, zacznij od etapu Blueprint za 4 500 zł netto w 3–5 dni (100% odliczane od wdrożenia w ciągu 30 dni) albo od konsultacji decyzyjnej za 1 200 zł netto.
+6. **Zasady utrzymania i SLA.** Ustal przed startem czas reakcji na awarię krytyczną, zakres opieki po wdrożeniu i przewidywany budżet utrzymania (dla MVP zwykle 80–350 zł netto/mies. za chmurę oraz opcjonalne SLA 1 500–3 000 zł netto/mies.).
 7. **Rytm komunikacji i podgląd prac.** Upewnij się, że będziesz regularnie widzieć działającą wersję na środowisku testowym i rozmawiać z osobą podejmującą decyzje architektoniczne.
 8. **Plan wyjścia i przekazania.** Zapytaj wprost, jak wygląda zakończenie współpracy i przekazanie systemu innemu wykonawcy lub zespołowi wewnętrznemu.
 
@@ -66,17 +85,19 @@ Zanim podpiszesz umowę, sprawdź wykonawcę według konkretnych kryteriów zami
 
 | Sytuacja | Rekomendowany model | Dlaczego |
 | --- | --- | --- |
-| Potrzebny produkt od zera | Niezależny senior architekt | Szybkie przejście od discovery (4 500 zł netto, 3–5 dni) do MVP od 35 000 zł netto w 6–10 tygodni bez narzutu pośredników. |
-| Brak CTO w firmie | Niezależny senior architekt | Łączy architekturę z wykonaniem albo wspiera zarząd konsultacją decyzyjną (1 200 zł netto) i stałym doradztwem od 5 000 zł netto. |
+| Potrzebny produkt od zera | Niezależny senior architekt | Szybkie przejście od Blueprintu (4 500 zł netto, 3–5 dni) do MVP od 35 000 zł netto w 4–6 tygodni bez narzutu pośredników. |
+| Brak CTO w firmie | Niezależny senior architekt | Łączy architekturę z wykonaniem albo wspiera zarząd konsultacją decyzyjną (1 200 zł netto) i stałym doradztwem od 5 000 zł netto/mies. |
 | Istniejący zespół | Freelancer lub doradztwo architekta | Przy wewnętrznym liderze technicznym freelancer domyka wydzielone zadania, a senior architekt porządkuje architekturę i wdrożenia. |
 | Audyt lub ratunek projektu | Niezależny senior architekt | Audyt od 4 500 zł netto w 2–4 dni daje chłodny plan napraw bez interesu w sztucznym przepisywaniu całego systemu od zera. |
 | Projekt regulowany | Software house albo architekt plus zespół | Przy wielu równoległych modułach i wymogach zgodności agencja daje skalę, a niezależny architekt zapewnia nadzór techniczny po stronie klienta. |
-| Ograniczony budżet | Niezależny senior architekt i zawężone MVP | Zamiast ciąć testy i bezpieczeństwo, lepiej zawęzić zakres na etapie discovery i uniknąć agencyjnego narzutu organizacyjnego. |
+| Ograniczony budżet | Niezależny senior architekt i zawężone MVP | Zamiast ciąć testy i bezpieczeństwo, lepiej zawęzić zakres na etapie Blueprint i uniknąć agencyjnego narzutu organizacyjnego. |
 
-Najczęstszy błąd przy wyborze modelu to dobieranie wykonawcy pod odległe plany zamiast pod obecny etap firmy. Startup lub firma B2B budująca pierwszą wersję portalu potrzebuje sprawnego discovery, trafnych decyzji architektonicznych i wdrożenia stabilnego MVP bez zbędnego narzutu. Przewaga software house'u zaczyna równoważyć wyższy koszt koordynacji dopiero przy rozbudowanej platformie wymagającej jednoczesnej pracy wielu specjalistów.
+Najczęstszy błąd przy wyborze modelu to dobieranie wykonawcy pod odległe plany zamiast pod obecny etap firmy. Startup lub firma B2B budująca pierwszą wersję portalu potrzebuje sprawnego Blueprintu, trafnych decyzji architektonicznych i wdrożenia stabilnego MVP bez zbędnego narzutu. Przewaga software house'u zaczyna równoważyć wyższy koszt koordynacji dopiero przy rozbudowanej platformie wymagającej jednoczesnej pracy wielu specjalistów.
 
 Oba podejścia można też połączyć. Część klientów korzysta z mojego [doradztwa technologicznego](/uslugi/doradztwo-technologiczne), aby wybrać software house, zweryfikować wycenę przed podpisaniem umowy i pilnować jakości architektury w trakcie prac. Firma zyskuje wtedy moc przerobową większego zespołu, zachowując po swojej stronie niezależnego partnera dbającego o własność kodu i realne koszty utrzymania.
 
+Tutaj skupiam się na samym wyborze zespołu, budżet rozpisuję w przewodniku o [kosztach aplikacji MVP](/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp), a ocenę ofert i zapisów umownych omawiam w tekście o [weryfikacji wykonawcy, SLA i ROI](/przewodniki/jak-zweryfikowac-software-house-sla-i-roi).
+
 ## Podsumowanie
 
-Dobrego wykonawcę IT poznasz po tym, jak rozmawia o ryzyku, kosztach po wdrożeniu i własności kodu, a nie po najniższej kwocie na pierwszej ofercie. Jeśli porównujesz właśnie wyceny, wahasz się między software house'em a niezależnym architektem albo chcesz zacząć od etapu discovery bez przepalania budżetu, [skontaktuj się ze mną](/kontakt) — omówimy Twoją sytuację i wybierzemy najbezpieczniejszy model współpracy.
+Dobrego wykonawcę IT poznasz po tym, jak rozmawia o ryzyku, kosztach po wdrożeniu i własności kodu, a nie po najniższej kwocie na pierwszej ofercie. Jeśli porównujesz właśnie wyceny, wahasz się między software house'em a niezależnym architektem albo chcesz zacząć od etapu Blueprint bez przepalania budżetu, [skontaktuj się ze mną](/kontakt) — omówimy Twoją sytuację i wybierzemy najbezpieczniejszy model współpracy.

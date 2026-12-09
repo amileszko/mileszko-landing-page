@@ -21,6 +21,7 @@ const EmailLegalFooter = () => {
       >
         {t("legal.privacyPolicyLinkLabel")}
       </Link>
+      .
     </Text>
   );
 };

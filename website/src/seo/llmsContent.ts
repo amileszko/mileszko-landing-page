@@ -5,6 +5,7 @@ import {
 import {
   type LlmsCaseStudy,
   type LlmsContent,
+  type LlmsGuide,
   type LlmsLink,
   type LlmsService,
 } from "./llms";
@@ -15,6 +16,10 @@ interface LlmsArticleSource {
   article: {
     date: string
     description: string
+    faq?: {
+      answer: string
+      question: string
+    }[]
     title: string
     tldr?: {
       items: {
@@ -42,19 +47,29 @@ interface LlmsSourceData {
   configurator: { description: string }
   contact: { description: string }
   guideArticles: Record<string, LlmsArticleSource>
+  guides: { description: string }
   navigation: {
     aboutMe: string
     contact: string
+    guides: string
+    offer: string
     quote: string
+    work: string
   }
+  offer: { description: string }
   paths: {
     aboutMe: string
     contact: string
     guideArticles: Record<string, string>
+    guides: string
+    offer: string
     pricingConfigurator: string
     projects: string
   }
-  projects: { sections: { projects: { items: LlmsProjectSource[] } } }
+  projects: {
+    description: string
+    sections: { projects: { items: LlmsProjectSource[] } }
+  }
 }
 
 const FEATURED_CASE_STUDY_IDS = new Set([
@@ -104,7 +119,7 @@ const buildLlmsContent = (
     .filter(project => FEATURED_CASE_STUDY_IDS.has(project.id))
     .map(project => toCaseStudy(project));
 
-  const guides: LlmsLink[] = Object.entries(source.paths.guideArticles)
+  const guides: LlmsGuide[] = Object.entries(source.paths.guideArticles)
     .map(([
       guideId,
       path,
@@ -117,8 +132,14 @@ const buildLlmsContent = (
     .map((entry) => {
       const tldr = entry.article.article.tldr;
 
+      const faqs = entry.article.article.faq ?? [];
+
       return {
         description: cleanText(entry.article.description),
+        faqs: faqs.map(faq => ({
+          answer: cleanText(faq.answer),
+          question: cleanText(faq.question),
+        })),
         title: cleanText(entry.article.article.title),
         tldr: [
           ...(tldr?.items.map(item =>
@@ -171,12 +192,37 @@ const buildLlmsContent = (
         source.paths.pricingConfigurator,
       ),
     },
+    {
+      description: cleanText(source.offer.description),
+      title: capitalize(source.navigation.offer),
+      url: buildSiteUrl(
+        hostName,
+        source.paths.offer,
+      ),
+    },
+    {
+      description: cleanText(source.projects.description),
+      title: capitalize(source.navigation.work),
+      url: buildSiteUrl(
+        hostName,
+        source.paths.projects,
+      ),
+    },
+    {
+      description: cleanText(source.guides.description),
+      title: capitalize(source.navigation.guides),
+      url: buildSiteUrl(
+        hostName,
+        source.paths.guides,
+      ),
+    },
   ];
 
   return {
     caseStudies,
     entitySummary: LLMS_ENTITY_SUMMARY,
     featuredCaseStudies,
+    fullUrl: buildSiteUrl(hostName, "/llms-full.txt"),
     guides,
     pages,
     services,

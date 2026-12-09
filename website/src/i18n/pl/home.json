@@ -1,22 +1,22 @@
 {
-  "title": "Tworzenie Aplikacji Webowych, Wdrożenia AI i Audyt IT | Amadeusz Mileszko",
-  "description": "Senior Full-Stack & Cloud Architect (Poznań / cała Polska). Buduję aplikacje webowe i MVP, wdrażam bezpieczne AI (RODO) i obniżam koszty chmury. Wycena w 60s.",
+  "title": "Architekt oprogramowania z Poznania: aplikacje i AI | Mileszko",
+  "description": "Aplikacje webowe, prywatne AI zgodne z RODO i niższe koszty chmury bez pośredników. Współpraca 1:1 z architektem (Poznań i cała Polska). Wycena w 60 s.",
   "sections": {
     "hero": {
       "kicker": "DOSTĘPNOŚĆ: 1 WOLNY TERMIN PROJEKTOWY • POZNAŃ / CAŁA POLSKA",
       "title": "Buduję aplikacje webowe, wdrażam prywatne AI i naprawiam systemy, które muszą zarabiać.",
-      "lead": "Pracujesz bezpośrednio ze mną — mam 8+ lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
+      "lead": "Pracujesz bezpośrednio ze mną — mam 9 lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
       "primaryCta": {
         "label": "Skonfiguruj i wyceń usługę →",
         "description": "Widełki cenowe i czas realizacji w 60 sekund, bez dzwonienia."
       },
       "secondaryCta": {
-        "label": "Umów bezpłatną rozmowę (20 min)",
+        "label": "Umów bezpłatną rozmowę (30 min)",
         "description": "Krótka rozmowa wstępna o wykonalności projektu i najszybszej drodze wdrożenia."
       },
       "metrics": [
         {
-          "value": "8+",
+          "value": "9",
           "label": "lat przy systemach produkcyjnych"
         },
         {
@@ -34,7 +34,7 @@
       ],
       "cockpit": {
         "authorName": "Amadeusz Mileszko",
-        "authorRole": "Principal Full-Stack & Cloud Architect",
+        "authorRole": "Senior Full-Stack & Cloud Architect",
         "trackGroupLabel": "Wybierz obszar usługi",
         "trackLabels": {
           "mvp": "Aplikacja / MVP",
@@ -47,7 +47,7 @@
         "safeStartLabel": "Bezpieczny start",
         "creditedLabel": "100% odliczane",
         "timelineLabel": "Czas realizacji",
-        "ctaLabel": "Dopasuj opcje w kalkulatorze",
+        "ctaLabel": "Dopasuj opcje w konfiguratorze",
         "videoLabel": "Wideo (60 s)",
         "videoTitle": "Poznajmy się w 60 sekund",
         "videoDescription": "Krótkie wprowadzenie: jak pracuję, komu pomagam i czego możesz się spodziewać.",
@@ -56,8 +56,8 @@
     },
     "pillars": {
       "eyebrow": "01 // ZAKRES USŁUG",
-      "title": "Z czym mogę Ci pomóc? Wybierz swój scenariusz",
-      "lead": "Oferuję pięć modeli współpracy — wybierz ten, dzięki któremu najszybciej odzyskasz kontrolę nad projektem, kosztami lub decyzjami technologicznymi.",
+      "title": "Usługi IT dla firm i startupów: aplikacje webowe, wdrożenia AI i audyt — wybierz scenariusz",
+      "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji i prywatnej bazy wiedzy na dokumentach firmy (RAG) po naprawę kodu, audyt kosztów chmury i doradztwo. Pracuję zgodnie z RODO i podpisuję umowę powierzenia przetwarzania danych (DPA). Wybierz obszar najbliższy Twojej sytuacji.",
       "tabs": [
         {
           "id": "all",
@@ -92,42 +92,42 @@
           "title": "Quick Quote",
           "category": "SaaS B2B / wyceny głosowe z AI",
           "role": "Dla klienta",
-          "problem": "Ręczne przygotowywanie kosztorysów budowlanych zajmowało wieczory i zwiększało ryzyko błędów.",
-          "solution": "Automatyczne generowanie kosztorysów z notatek głosowych z wykorzystaniem AI.",
-          "effect": "Koniec ręcznego przepisywania wycen i szybsza odpowiedź dla klientów."
+          "problem": "Ręczne przepisywanie notatek z oględzin do arkuszy kosztorysowych zabierało wykonawcom wieczory i prowadziło do pomyłek w stawkach oraz ilościach materiałów.",
+          "solution": "Zaprojektowałem aplikację, która zamienia notatkę głosową z oględzin w uporządkowaną wycenę i gotową ofertę w pliku PDF. System działa w bezserwerowej chmurze AWS, a płatności i subskrypcje użytkowników obsługuje Stripe.",
+          "effect": "Powstał działający system abonamentowy, który eliminuje ręczne przepisywanie kosztorysów, skraca czas wysyłki oferty i utrzymuje koszty chmury proporcjonalne do realnego użycia."
         },
         {
           "title": "Retrivis",
-          "category": "SaaS w AWS / asystent AI i indeksowanie",
+          "category": "SaaS AI / asystent wiedzy i indeksowanie stron",
           "role": "Produkt własny",
-          "problem": "Firmy potrzebowały asystenta AI opartego na aktualnych treściach stron bez ręcznego uzupełniania danych oraz wielodostępnej platformy z kontami i rozliczeniami.",
-          "solution": "Wielodostępny SaaS w AWS (Cognito, Stripe, Aurora PostgreSQL, Step Functions, ECS Fargate ze Scrapy/Playwright, S3, SQS) z asystentem AI i indeksowaniem stron. Osobny moduł RAG powstał w repozytorium roboczym poza produkcją.",
-          "effect": "Działająca platforma SaaS w AWS zebrała ponad 50 zgłoszeń na listę oczekujących, a osobny moduł RAG pozostał poza produkcją."
+          "problem": "Firmy potrzebowały asystenta AI odpowiadającego wyłącznie na podstawie aktualnych treści ich stron internetowych, bez ręcznego aktualizowania bazy wiedzy. Rozwiązanie wymagało cyklicznego pobierania stron, izolacji danych każdego klienta oraz pełnej obsługi kont i rozliczeń.",
+          "solution": "Zbudowałem w chmurze AWS wielodostępną platformę z asystentem AI, która automatycznie indeksuje wskazane strony internetowe i izoluje dane poszczególnych firm. System obejmuje pełne zarządzanie kontami użytkowników oraz obsługę płatności abonamentowych.",
+          "effect": "Uruchomiona, wielodostępna platforma z automatycznym indeksowaniem stron i ścisłą izolacją danych każdej organizacji zebrała ponad 50 zapisów na listę oczekujących."
         },
         {
           "title": "apetit.io",
           "category": "SaaS dla gastronomii / QR i NFC",
           "role": "Współzałożyciel i architekt",
-          "problem": "Lokale gastronomiczne potrzebowały prostego sposobu na składanie zamówień i płatności przy stoliku.",
-          "solution": "System zamówień przy stoliku i płatności QR/NFC.",
-          "effect": "Pilotaż w ponad 10 lokalach gastronomicznych."
+          "problem": "W godzinach szczytu lokale gastronomiczne traciły czas na ręczne zbieranie zamówień i rozliczanie stolików, a goście nie chcieli instalować osobnej aplikacji tylko na jedną wizytę. Restauracje potrzebowały prostego systemu samoobsługi dostępnego od razu na telefonie.",
+          "solution": "Zaprojektowałem system zamówień i płatności QR/NFC działający bezpośrednio w przeglądarce telefonu, bez konieczności instalacji aplikacji. Gość skanuje kod lub zbliża telefon przy stoliku, składa zamówienie i opłaca rachunek, a zgłoszenie trafia od razu do panelu obsługi lokalu.",
+          "effect": "System przeszedł pilotaż w ponad 10 lokalach gastronomicznych, przynosząc spadek odrzuceń o 30%."
         },
         {
           "title": "mileszko.pl",
-          "category": "Architektura bezserwerowa AWS i konfigurator",
+          "category": "Architektura bezserwerowa / konfigurator wyceny",
           "role": "Otwarta architektura",
           "problem": "Strona miała pokazywać zakres i wycenę bez drogiej infrastruktury i ręcznej obsługi.",
-          "solution": "Platforma z kalkulatorem wycen, panelem administracyjnym i automatyczną wysyłką e-maili przez AWS SES.",
-          "effect": "Utrzymanie w chmurze AWS za mniej niż 20 zł miesięcznie."
+          "solution": "Platforma z konfiguratorem wycen, panelem administracyjnym i automatyczną wysyłką e-maili przez AWS SES.",
+          "effect": "Utrzymanie całej infrastruktury poniżej 20 zł miesięcznie."
         }
       ],
       "linkLabel": "Zobacz opis wdrożenia",
-      "industriesTitle": "8+ lat pracy z systemami, które muszą działać",
+      "industriesTitle": "9 lat pracy z systemami, które muszą działać",
       "industries": [
-        "FinTech i płatności",
+        "FinTech i płatności masowe (99,95% SLA)",
         "Produkcja i IoT",
-        "Logistyka i systemy wysokiej dostępności (99,95% SLA)",
-        "E-commerce"
+        "Logistyka",
+        "Handel internetowy"
       ],
       "portfolioLabel": "Zobacz pełne opisy wdrożeń i architekturę",
       "problemLabel": "Problem",
@@ -137,7 +137,7 @@
     "direct": {
       "eyebrow": "03 // BEZPOŚREDNIA WSPÓŁPRACA",
       "title": "Dlaczego właściciele firm i CTO wybierają współpracę 1:1 ze mną zamiast software house'u?",
-      "lead": "Za projekt odpowiadam osobiście — pracuję w jasnym rytmie, a kontrolę nad kodem masz od pierwszego dnia.",
+      "lead": "Od analizy wymagań po wdrożenie produkcyjne odpowiadam za projekt osobiście — rozmawiasz bezpośrednio z architektem, który podejmuje decyzje i pisze kod. Pracuję w stałym, cotygodniowym rytmie, dzięki czemu na bieżąco widzisz działające postępy i masz pełną kontrolę nad budżetem oraz harmonogramem.",
       "guarantees": [
         {
           "title": "Kod i chmura na Twoim koncie od 1. dnia",
@@ -145,7 +145,7 @@
         },
         {
           "title": "Bezpieczny etap startowy w 100% odliczany od wdrożenia",
-          "description": "Plan architektury lub diagnoza repozytorium pozwalają zacząć od małego kroku — ich koszt odliczam od dalszego wdrożenia."
+          "description": "Plan architektury lub diagnoza repozytorium pozwalają zacząć od małego kroku i sprawdzić sposób współpracy bez dużego ryzyka. Jeśli w ciągu 30 dni zdecydujesz się na realizację projektu, całą kwotę etapu startowego odliczam od kosztu wdrożenia."
         },
         {
           "title": "Działająca wersja co tydzień — płacisz za postęp",
@@ -158,17 +158,19 @@
       ],
       "comparisonLinkLabel": "Porównaj modele współpracy",
       "videoTitle": "Poznajmy się w 60 sekund — zobacz, jak realizuję projekty",
-      "videoDescription": "Krótkie nagranie o moim sposobie pracy, odpowiedzialności i tempie wdrożeń.",
+      "videoDescription": "W minutę wyjaśniam bez technicznego żargonu, jak wygląda współpraca krok po kroku, kiedy zobaczysz pierwsze efekty i jak rozliczamy kolejne etapy. Nagranie przygotowałem dla właścicieli firm bez własnego działu IT, którzy przed pierwszą rozmową chcą zobaczyć, z kim będą pracować.",
       "recommendations": {
         "heading": "Zaufanie zbudowane na wdrożeniach",
         "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
         "items": [],
         "badges": [
-          "8+ LAT DOŚWIADCZENIA W SYSTEMACH PRODUKCYJNYCH",
-          "Mgr inż. informatyki (Politechnika Poznańska)",
-          "Współpraca B2B, umowy NDA i faktury VAT"
+          "Mgr inż. informatyki, Politechnika Poznańska",
+          "9 lat praktyki produkcyjnej (12+ wdrożeń)",
+          "Faktura VAT (PLN/EUR) i umowa NDA"
         ],
-        "linkedinLabel": "Zobacz profil na LinkedIn"
+        "linkedinLabel": "Zobacz profil na LinkedIn",
+        "emptyLabel": "Weryfikacja kompetencji i kwalifikacji",
+        "githubLabel": "Zobacz kod na GitHub"
       },
       "videoLinkLabel": "Poznaj moje doświadczenie"
     },
@@ -176,20 +178,6 @@
       "eyebrow": "04 // PRZEWODNIKI DECYZYJNE",
       "title": "Przewodniki decyzyjne i kosztowe dla zlecających projekty IT",
       "lead": "Konkretne wyliczenia budżetów oraz omówienie ryzyk RODO i architektury — napisane językiem biznesu, by ułatwić decyzję, zanim wydasz złotówkę.",
-      "items": [
-        {
-          "title": "Ile kosztuje budowa aplikacji webowej lub MVP w 2026 roku?",
-          "description": "Widełki cenowe, etapy prac, ukryte koszty utrzymania i pytania, które warto zadać przed startem."
-        },
-        {
-          "title": "Jak wdrożyć prywatne AI (RAG) na dokumentach firmy zgodnie z RODO?",
-          "description": "Dane, wybór modelu, umowy powierzenia i realne ryzyka wdrożenia AI w firmie."
-        },
-        {
-          "title": "Prototyp z narzędzi Lovable, Bolt lub Cursor — jak bezpiecznie wdrożyć go produkcyjnie?",
-          "description": "Co sprawdzić w kodzie wygenerowanym przez AI, zanim trafi do klientów, i jak zaplanować naprawę."
-        }
-      ],
       "linkLabel": "Czytaj przewodnik",
       "allLabel": "Wszystkie przewodniki i kalkulacje"
     },
@@ -198,8 +186,8 @@
       "title": "Najczęstsze pytania przed rozpoczęciem współpracy",
       "items": [
         {
-          "question": "Czy pracujesz również z właścicielami firm spoza branży IT (MŚP), którzy nie mają działu technicznego?",
-          "answer": "Tak. Większość projektów realizuję dla właścicieli firm bez własnego działu IT. Tłumaczę decyzje techniczne językiem biznesu — nie musisz znać się na kodzie, żeby odebrać działający system."
+          "question": "Czy pracujesz z właścicielami firm (MŚP) i założycielami startupów bez własnego działu IT?",
+          "answer": "Tak. Większość projektów realizuję dla właścicieli firm i założycieli startupów bez własnego działu IT. Tłumaczę decyzje techniczne językiem biznesu — nie musisz znać się na kodzie, żeby kontrolować zakres i odebrać działający system."
         },
         {
           "question": "Ile realnie kosztuje projekt i czy mogę zacząć od małego, bezpiecznego etapu próbnego?",
@@ -215,7 +203,7 @@
         },
         {
           "question": "Czy podpisujesz umowę o poufności (NDA) przed analizą pomysłu lub kodu i wystawiasz fakturę VAT?",
-          "answer": "Tak. Umowę o poufności (NDA) podpisuję przed analizą pomysłu lub kodu — możemy skorzystać z Twojego wzoru albo z mojego. Fakturę VAT wystawiam w PLN lub EUR."
+          "answer": "Tak. Umowę o poufności (NDA) podpisuję przed analizą pomysłu lub kodu — na Twoim albo moim wzorze. Gdy system przetwarza dane osobowe lub firmowe, podpisujemy też umowę powierzenia przetwarzania danych (DPA) zgodną z RODO. Fakturę VAT wystawiam w PLN lub EUR."
         },
         {
           "question": "Skąd pracujesz i czy realizujesz projekty dla firm z całej Polski?",
@@ -234,16 +222,16 @@
           "target": "configurator"
         },
         {
-          "eyebrow": "02 // ODPOWIEDŹ W 24H",
+          "eyebrow": "02 // ODPOWIEDŹ DO 24 H",
           "title": "Opisz problem w 3 zdaniach lub podeślij link do repozytorium",
-          "description": "Możesz wysłać krótki opis sprawy, link lub materiały — również po podpisaniu NDA. Odpowiadam w ciągu 24 godzin.",
+          "description": "Wyślij krótki opis sytuacji, link do repozytorium lub materiały do wglądu — również po podpisaniu umowy NDA. Odpowiadam osobiście w 1 dzień roboczy.",
           "ctaLabel": "Wyślij krótki opis →",
           "target": "contact"
         },
         {
-          "eyebrow": "03 // ROZMOWA 1:1 (20 MIN)",
+          "eyebrow": "03 // ROZMOWA 1:1 (30 MIN)",
           "title": "Bezpłatna rozmowa wstępna o wykonalności projektu i najszybszej drodze wdrożenia",
-          "description": "W 20 minut ocenimy zakres, ryzyka i kolejny krok. Bez prezentacji sprzedażowej.",
+          "description": "W 30 minut ocenimy zakres, ryzyka i kolejny krok. Bez prezentacji sprzedażowej.",
           "ctaLabel": "Wybierz termin w kalendarzu ↗",
           "target": "calendar"
         }

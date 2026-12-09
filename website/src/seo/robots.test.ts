@@ -34,15 +34,28 @@ describe(
         for (const userAgent of [
           "OAI-SearchBot",
           "ChatGPT-User",
+          "GPTBot",
           "PerplexityBot",
+          "Perplexity-User",
           "ClaudeBot",
           "Claude-SearchBot",
+          "Claude-User",
           "Google-Extended",
           "Applebot-Extended",
         ]) {
           expect(robots)
             .toContain(`User-agent: ${userAgent}\nAllow: /\nDisallow: /profil`);
         }
+      },
+    );
+
+    it(
+      "hides the CV asset that contains personal contact data",
+      () => {
+        const robots = buildRobotsTxt("https://mileszko.pl");
+
+        expect(robots)
+          .toContain("Disallow: /amadeusz_mileszko_cv.pdf");
       },
     );
   },

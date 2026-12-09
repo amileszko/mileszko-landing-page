@@ -192,6 +192,7 @@ const ContactForm = () => {
           {
             onSuccess: (data) => {
               if (data.messageDelivered) {
+                form.reset();
                 trackEvent("generate_lead");
                 setSuccess(t("contact:sections.brief.status.success"));
               }
@@ -214,6 +215,7 @@ const ContactForm = () => {
     },
     [
       clearErrors,
+      form,
       setError,
       sendContactMessage,
       t,

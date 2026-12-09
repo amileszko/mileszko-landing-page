@@ -54,6 +54,8 @@ interface ComparisonContent {
   lead: string
   rows: ComparisonRow[]
   scrollHint: string
+  soloRiskLabel: string
+  soloRiskLead: string
   title: string
 }
 
@@ -112,6 +114,8 @@ interface PackagesContent {
   entryLabel: string
   eyebrow: string
   lead: string
+  proofLabel: string
+  proofLead: string
   quoteLabel: string
   title: string
 }
@@ -377,6 +381,24 @@ const Page = (): JSX.Element => {
               ))
             }
           </div>
+
+          <div className="
+            flex flex-col gap-3 border-t border-border
+            pt-5
+            sm:flex-row sm:items-center sm:justify-between
+          "
+          >
+            <p className="max-w-2xl text-sm leading-6 text-ink-secondary">
+              {packages.proofLead}
+            </p>
+            <Link
+              className="w-fit shrink-0"
+              href={t("paths:projects")}
+              variant="cta-link"
+            >
+              <ActionLabel>{packages.proofLabel}</ActionLabel>
+            </Link>
+          </div>
         </div>
       </Section>
 
@@ -402,6 +424,24 @@ const Page = (): JSX.Element => {
             }
             scrollHint={comparison.scrollHint}
           />
+
+          <div className="
+            flex flex-col gap-3 border-t border-border
+            pt-5
+            sm:flex-row sm:items-center sm:justify-between
+          "
+          >
+            <p className="max-w-2xl text-sm leading-6 text-ink-secondary">
+              {comparison.soloRiskLead}
+            </p>
+            <Link
+              className="w-fit shrink-0"
+              href={t("paths:aboutMe")}
+              variant="cta-link"
+            >
+              <ActionLabel>{comparison.soloRiskLabel}</ActionLabel>
+            </Link>
+          </div>
         </div>
       </Section>
 

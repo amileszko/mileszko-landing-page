@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { buildOfferCatalogSchema, buildServiceSchema } from "../seo/schema";
+import {
+  buildOfferCatalogSchema,
+  buildServiceSchema,
+  type OfferCatalogItem,
+} from "../seo/schema";
 import { type Money } from "../utils/moneyUtils";
 import {
   getServiceById,
@@ -94,7 +98,7 @@ describe(
             }
             else {
               expect(tier.priceLabel)
-                .toBe("wycena etapowa");
+                .toMatch(/^wycena /u);
             }
           }
 
@@ -138,15 +142,60 @@ describe(
     );
 
     it(
-      "includes a staged legacy modernization tier on the rescue service",
+      "pairs canonical engineering and compliance keywords",
       () => {
-        const legacyTier = getServiceById("rescue").tiers.find(tier =>
-          tier.id === "legacy");
+        const mvp = getServiceById("mvp");
+        const ai = getServiceById("ai");
 
-        expect(legacyTier?.priceLabel)
-          .toBe("wycena etapowa");
+        expect(mvp.description)
+          .toContain("B2B i B2C");
+        expect(mvp.deliverables[2])
+          .toContain("(CI/CD)");
+        expect(mvp.deliverables[2])
+          .toContain("(IaC)");
+        expect(mvp.tiers[0].name)
+          .toContain("(PoC)");
+        expect(mvp.tiers[1].name)
+          .not.toContain("system B2B");
+        expect(ai.description)
+          .toContain("(RAG)");
+        expect(ai.deliverables[1])
+          .toContain("(RAG)");
+        expect(ai.deliverables[3])
+          .toContain("RODO");
+        expect(ai.deliverables[3])
+          .toContain("(DPA)");
+        expect(servicesCatalog.map(service => service.description)
+          .join(" "))
+          .not.toContain("Systemy B2B");
+      },
+    );
+
+    it(
+      "exposes the takeover, legacy, verification and principal tiers",
+      () => {
+        const rescueTiers = getServiceById("rescue").tiers;
+        const legacyTier = rescueTiers.find(tier => tier.id === "legacy");
+
+        expect(rescueTiers.map(tier => tier.id))
+          .toContain("takeover");
         expect(legacyTier?.priceFrom)
-          .toBeUndefined();
+          .toEqual({
+            currency: "PLN",
+            value: 16_000,
+          });
+        expect(legacyTier?.timeline)
+          .toBe("3–5 tyg.");
+        expect(getServiceById("audit").tiers.map(tier => tier.id))
+          .toContain("vendor-verify");
+
+        const principalTier = getServiceById("advisory").tiers.find(tier =>
+          tier.id === "principal");
+
+        expect(principalTier?.priceLabel)
+          .toBe("wycena indywidualna");
+        expect(principalTier?.timeline)
+          .toBe("80–160 h/mies.");
       },
     );
 
@@ -174,6 +223,7 @@ describe(
       "builds one Service schema per catalog entry with PLN floor prices",
       () => {
         const schemas = servicesCatalog.map(service => buildServiceSchema({
+          billing: service.billing,
           description: service.description,
           name: service.name,
           price: service.priceFrom,
@@ -199,9 +249,12 @@ describe(
             .toMatchObject({
               priceCurrency: service.priceFrom.currency,
               priceSpecification: {
-                "@type": "PriceSpecification",
+                "@type": service.billing === "monthly" ?
+                  "UnitPriceSpecification" :
+                  "PriceSpecification",
                 "minPrice": service.priceFrom.value,
                 "priceCurrency": service.priceFrom.currency,
+                ...(service.billing === "monthly" && { unitCode: "MON" }),
               },
             });
         }
@@ -209,16 +262,39 @@ describe(
     );
 
     it(
-      "builds OfferCatalog JSON-LD with one PLN offer per service",
+      "builds OfferCatalog JSON-LD with entry tiers and monthly retainers",
       () => {
+        const offers = servicesCatalog.flatMap((service) => {
+          const serviceUrl = `${baseUrl}${getServicePublicPath(service)}`;
+          const serviceOffers: OfferCatalogItem[] = [
+            {
+              billing: "project",
+              description: service.description,
+              name: service.entryTier.name,
+              price: service.entryTier.price,
+              serviceName: service.name,
+              url: serviceUrl,
+            },
+          ];
+
+          for (const tier of service.tiers) {
+            if (tier.priceFrom) {
+              serviceOffers.push({
+                billing: service.billing,
+                description: service.description,
+                name: tier.name,
+                price: tier.priceFrom,
+                serviceName: service.name,
+                url: serviceUrl,
+              });
+            }
+          }
+
+          return serviceOffers;
+        });
         const catalog = buildOfferCatalogSchema(
           "Usługi IT",
-          servicesCatalog.map(service => ({
-            description: service.description,
-            name: service.name,
-            price: service.priceFrom,
-            url: `${baseUrl}${getServicePublicPath(service)}`,
-          })),
+          offers,
           `${baseUrl}/oferta`,
         );
 
@@ -236,24 +312,50 @@ describe(
             "provider": { "@id": string }
             "url": string
           }
+          name: string
           priceCurrency: string
-          priceSpecification: { minPrice: number }
+          priceSpecification: {
+            "@type": string
+            "minPrice": number
+            "unitCode"?: string
+          }
         }[];
 
         expect(items)
-          .toHaveLength(5);
-        expect(items.map(item => item.itemOffered.name))
-          .toEqual(servicesCatalog.map(service => service.name));
+          .toHaveLength(offers.length);
+        expect(items.map(item => item.name))
+          .toEqual(offers.map(offer => offer.name));
         expect(items.map(item => item.priceSpecification.minPrice))
-          .toEqual(servicesCatalog.map(service => service.priceFrom.value));
+          .toEqual(offers.map(offer => offer.price.value));
         expect(items.map(item => item.priceCurrency))
-          .toEqual(servicesCatalog.map(service => service.priceFrom.currency));
+          .toEqual(offers.map(offer => offer.price.currency));
+        expect(items.map(item => item.itemOffered.name))
+          .toEqual(offers.map(offer => offer.serviceName));
         expect(items.every(item => item.itemOffered["@type"] === "Service"))
           .toBe(true);
         expect(items.map(item => item.itemOffered.url))
-          .toEqual(servicesCatalog.map(service =>
-            `${baseUrl}${getServicePublicPath(service)}`));
+          .toEqual(offers.map(offer => offer.url));
         expect(items.every(item => item.itemOffered.provider["@id"] === providerId))
+          .toBe(true);
+
+        const entryPrices = servicesCatalog.map(service =>
+          service.entryTier.price.value);
+
+        for (const price of entryPrices) {
+          expect(items.some(item => item.priceSpecification.minPrice === price))
+            .toBe(true);
+        }
+
+        const advisoryOffers = items.filter(item =>
+          item.itemOffered.name === servicesById.advisory.name);
+
+        expect(advisoryOffers.length)
+          .toBeGreaterThan(0);
+        expect(advisoryOffers
+          .filter(item => item.name !== servicesById.advisory.entryTier.name)
+          .every(item =>
+            item.priceSpecification["@type"] === "UnitPriceSpecification" &&
+            item.priceSpecification.unitCode === "MON"))
           .toBe(true);
       },
     );

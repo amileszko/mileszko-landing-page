@@ -1,4 +1,9 @@
-import { LLMS_SECTION_HEADINGS } from "./llmsCopy";
+import {
+  LLMS_CONTACT,
+  LLMS_GUARANTEES,
+  LLMS_SECTION_HEADINGS,
+  LLMS_VERIFICATION,
+} from "./llmsCopy";
 
 interface LlmsCaseStudy extends LlmsLink {
   effects: string[]
@@ -10,9 +15,17 @@ interface LlmsContent {
   caseStudies: LlmsCaseStudy[]
   entitySummary: string
   featuredCaseStudies: LlmsCaseStudy[]
-  guides: LlmsLink[]
+  fullUrl: string
+  guides: LlmsGuide[]
   pages: LlmsLink[]
   services: LlmsService[]
+}
+
+interface LlmsGuide extends LlmsLink {
+  faqs: {
+    answer: string
+    question: string
+  }[]
 }
 
 interface LlmsLink {
@@ -37,16 +50,26 @@ const buildTextList = (items: string[]): string => items
   .map(item => `- ${item}`)
   .join("\n");
 
+const buildGuideFaqs = (guide: LlmsGuide): string => guide.faqs
+  .map(faq => `**${faq.question}**\n\n${faq.answer}`)
+  .join("\n\n");
+
 const buildLlmsTxt = (content: LlmsContent): string => [
   "# Amadeusz Mileszko",
   "",
   `> ${content.entitySummary}`,
+  "",
+  `Pełna wersja: [llms-full.txt](${content.fullUrl})`,
   "",
   `## ${LLMS_SECTION_HEADINGS.services}`,
   "",
   content.services
     .map(service => `- [${service.title}](${service.url}): ${service.price} — ${service.description}`)
     .join("\n"),
+  "",
+  `## ${LLMS_SECTION_HEADINGS.guarantees}`,
+  "",
+  buildTextList(LLMS_GUARANTEES),
   "",
   `## ${LLMS_SECTION_HEADINGS.caseStudies}`,
   "",
@@ -59,6 +82,14 @@ const buildLlmsTxt = (content: LlmsContent): string => [
   `## ${LLMS_SECTION_HEADINGS.guides}`,
   "",
   buildLinkList(content.guides),
+  "",
+  `## ${LLMS_SECTION_HEADINGS.contact}`,
+  "",
+  buildTextList(LLMS_CONTACT),
+  "",
+  `## ${LLMS_SECTION_HEADINGS.verification}`,
+  "",
+  buildTextList(LLMS_VERIFICATION),
   "",
 ].join("\n");
 
@@ -118,6 +149,14 @@ const buildLlmsFullTxt = (content: LlmsContent): string => {
           buildTextList(guide.tldr),
         ] :
         []),
+      ...(guide.faqs.length > 0 ?
+        [
+          "",
+          "**FAQ:**",
+          "",
+          buildGuideFaqs(guide),
+        ] :
+        []),
     ].join("\n"))
     .join("\n\n");
 
@@ -129,6 +168,10 @@ const buildLlmsFullTxt = (content: LlmsContent): string => {
     `## ${LLMS_SECTION_HEADINGS.services}`,
     "",
     services,
+    "",
+    `## ${LLMS_SECTION_HEADINGS.guarantees}`,
+    "",
+    buildTextList(LLMS_GUARANTEES),
     "",
     `## ${LLMS_SECTION_HEADINGS.caseStudies}`,
     "",
@@ -142,6 +185,14 @@ const buildLlmsFullTxt = (content: LlmsContent): string => {
     "",
     guides,
     "",
+    `## ${LLMS_SECTION_HEADINGS.contact}`,
+    "",
+    buildTextList(LLMS_CONTACT),
+    "",
+    `## ${LLMS_SECTION_HEADINGS.verification}`,
+    "",
+    buildTextList(LLMS_VERIFICATION),
+    "",
   ].join("\n");
 };
 
@@ -150,6 +201,7 @@ export {
   buildLlmsTxt,
   type LlmsCaseStudy,
   type LlmsContent,
+  type LlmsGuide,
   type LlmsLink,
   type LlmsService,
 };

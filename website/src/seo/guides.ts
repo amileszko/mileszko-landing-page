@@ -1,45 +1,53 @@
-import {
-  type CollectionPage,
-  type Graph,
-  type ItemList,
-  type ListItem,
-  type TechArticle,
-} from "schema-dts";
+import { type ItemList, type ListItem } from "schema-dts";
 
-import { buildFaqSchema, type FaqItem } from "./schema";
+import { buildGuideSchema } from "./schema";
 import { buildSiteUrl } from "./url";
 
 interface GuideListEntry {
+  category: string
+  date: string
   description: string
   path: string
   title: string
+  updatedAt?: string
 }
 
-interface GuidesHubSchemaInput {
+interface GuidesItemListInput {
+  authorId: string
   baseUrl: string
-  description: string
-  faqItems: FaqItem[]
   guides: GuideListEntry[]
-  path: string
-  title: string
+  image: string
+  inLanguage: string
+  publisherId: string
 }
 
-const buildGuidesHubSchema = ({
+const buildGuidesItemList = ({
+  authorId,
   baseUrl,
-  description,
-  faqItems,
   guides,
-  path,
-  title,
-}: GuidesHubSchemaInput): Graph => {
-  const pageUrl = buildSiteUrl(baseUrl, path);
+  image,
+  inLanguage,
+  publisherId,
+}: GuidesItemListInput): ItemList => {
   const itemListElement: ListItem[] = guides.map((guide, index) => {
-    const article: TechArticle = {
-      "@type": "TechArticle",
-      "description": guide.description,
-      "headline": guide.title,
-      "url": buildSiteUrl(baseUrl, guide.path),
-    };
+    const pageUrl = buildSiteUrl(baseUrl, guide.path);
+    const datePublished = new Date(`${guide.date}T00:00:00.000Z`)
+      .toISOString();
+    const dateModified = new Date(`${guide.updatedAt ?? guide.date}T00:00:00.000Z`)
+      .toISOString();
+    const article = buildGuideSchema({
+      authorId,
+      dateModified,
+      datePublished,
+      description: guide.description,
+      headline: guide.title,
+      image,
+      inLanguage,
+      publisherId,
+      section: guide.category,
+      type: "TechArticle",
+      url: pageUrl,
+    });
 
     return {
       "@type": "ListItem",
@@ -47,26 +55,11 @@ const buildGuidesHubSchema = ({
       "position": index + 1,
     };
   });
-  const itemList: ItemList = {
+
+  return {
     "@type": "ItemList",
     itemListElement,
   };
-  const collectionPage: CollectionPage = {
-    "@id": `${pageUrl}#collection`,
-    "@type": "CollectionPage",
-    "description": description,
-    "mainEntity": itemList,
-    "name": title,
-    "url": pageUrl,
-  };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      collectionPage,
-      buildFaqSchema(faqItems),
-    ],
-  };
 };
 
-export { buildGuidesHubSchema, type GuideListEntry };
+export { buildGuidesItemList, type GuideListEntry, type GuidesItemListInput };

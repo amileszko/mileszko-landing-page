@@ -12,9 +12,9 @@
     "weeks": "tyg."
   },
   "advisory": {
-    "consultTimeline": "termin w 48 h",
-    "customQuote": "Wycena indywidualna w 24 h",
-    "customTimeline": "wycena w 24 h",
+    "consultTimeline": "termin w 2 dni robocze",
+    "customQuote": "Wycena indywidualna w 1 dzień roboczy",
+    "customTimeline": "wycena w 1 dzień roboczy",
     "retainerTimeline": "stała współpraca miesięczna"
   },
   "configurator": {

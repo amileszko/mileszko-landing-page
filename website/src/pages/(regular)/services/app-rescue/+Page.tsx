@@ -76,6 +76,12 @@ interface ReadinessContent {
   }[]
   lead: string
   note: string
+  proof: {
+    description: string
+    linkLabel: string
+    metrics: string[]
+    title: string
+  }
   title: string
 }
 
@@ -283,6 +289,32 @@ const Page = (): JSX.Element => {
               ))
             }
           </div>
+
+          <LedgerCard className="border-t-2 border-t-brand">
+            <div className="flex flex-col gap-3">
+              <H3 className="text-h4">{readiness.proof.title}</H3>
+              <SecondaryParagraph>
+                {readiness.proof.description}
+              </SecondaryParagraph>
+              <ul className="flex flex-wrap gap-2">
+                {
+                  readiness.proof.metrics.map(metric => (
+                    <li key={metric}>
+                      <Badge tone="signal">{metric}</Badge>
+                    </li>
+                  ))
+                }
+              </ul>
+              <Link
+                className="w-fit"
+                href={t("paths:projectsExperience")}
+                variant="cta-link"
+              >
+                <ActionLabel>{readiness.proof.linkLabel}</ActionLabel>
+              </Link>
+            </div>
+          </LedgerCard>
+
           <p className="max-w-3xl text-xs leading-5 text-ink-muted">
             {readiness.note}
           </p>

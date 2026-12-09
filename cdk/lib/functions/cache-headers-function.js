@@ -70,6 +70,7 @@ function isImageExtension(extension) {
 function isRobotsBlockedUri(uri) {
   return [
     "/404.html",
+    "/amadeusz_mileszko_cv.pdf",
     "/profil",
     "/profil/index.html",
   ].includes(uri);

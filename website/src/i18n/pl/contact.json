@@ -1,11 +1,11 @@
 {
   "title": "Kontakt i konsultacja IT (Poznań / online) | Amadeusz Mileszko",
-  "description": "Opisz projekt, udostępnij repozytorium po podpisaniu NDA lub umów krótką rozmowę online. W ciągu 24 godzin odpowiem z konkretną oceną i planem działania.",
+  "description": "Opisz projekt, udostępnij repozytorium po podpisaniu NDA lub umów 30-minutową rozmowę przez Google Meet. Odpowiem z planem działania w 1 dzień roboczy.",
   "sections": {
     "hero": {
-      "eyebrow": "KONTAKT // ODPOWIEDŹ W CIĄGU 24 H",
-      "title": "Skonsultuj swój system — odpowiem z planem działania w 24 h",
-      "lead": "Masz specyfikację, repozytorium do przeglądu, zapytanie ofertowe albo chcesz najpierw podpisać NDA? Wyślij zgłoszenie lub zarezerwuj krótką rozmowę. Każde zapytanie analizuję osobiście w dni robocze.",
+      "eyebrow": "KONTAKT // ODPOWIEDŹ W 1 DZIEŃ ROBOCZY",
+      "title": "Skonsultuj projekt — przygotuję konkretny plan działania w 1 dzień roboczy",
+      "lead": "Masz specyfikację, repozytorium do przeglądu, zapytanie ofertowe albo chcesz najpierw podpisać NDA? Wyślij zgłoszenie lub zarezerwuj krótką rozmowę. Każde zapytanie analizuję osobiście.",
       "triage": {
         "label": "Wycena bez rozmowy",
         "description": "Chcesz najpierw samodzielnie policzyć orientacyjne widełki cenowe i czas realizacji? Konfigurator przeprowadzi Cię przez pytania i od razu pokaże wynik.",
@@ -36,7 +36,7 @@
         },
         "description": {
           "label": "Opis problemu lub celu",
-          "placeholder": "Co blokuje projekt i jaki efekt chcesz osiągnąć? Podaj technologie, skalę i ograniczenia — im konkretniej, tym lepiej.",
+          "placeholder": "Opisz własnymi słowami, co chcesz osiągnąć i jak wygląda obecna sytuacja. Technologie lub budżet dopisz tylko wtedy, gdy już je znasz.",
           "validation": {
             "required": "Opisz krótko projekt lub problem.",
             "maxLength": "Opis może mieć maksymalnie {{max}} znaków."
@@ -46,7 +46,7 @@
           "label": "Preferowany model współpracy",
           "placeholder": "Wybierz model współpracy",
           "options": [
-            "Budowa aplikacji, portalu B2B lub MVP",
+            "Budowa aplikacji webowej, SaaS, portalu klienta lub MVP",
             "Bezpieczne wdrożenie AI i automatyzacja procesów",
             "Dokończenie aplikacji po AI lub modernizacja systemu",
             "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
@@ -71,27 +71,27 @@
         }
       },
       "status": {
-        "success": "Dziękuję za zgłoszenie. Odpowiem w ciągu 24 godzin w dni robocze z konkretną oceną i propozycją dalszych kroków.",
+        "success": "Dziękuję za zgłoszenie. Odpowiem osobiście w 1 dzień roboczy z konkretną oceną i propozycją dalszych kroków.",
         "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz bezpośrednio na mój adres e-mail."
       },
       "submit": {
         "title": "Wyślij zgłoszenie",
-        "description": "Odpowiadam w ciągu 24 godzin w dni robocze."
+        "description": "Odpowiadam osobiście w 1 dzień roboczy."
       },
       "privacyNotice": "Administratorem Twoich danych osobowych jest <strong>Amadeusz Mileszko</strong> (Poznań, NIP: 2810095737). Dane z formularza i załączników przetwarzam w celu analizy zgłoszenia, udzielenia odpowiedzi, przygotowania wyceny lub zawarcia umowy NDA albo umowy współpracy (art. 6 ust. 1 lit. b lub lit. f RODO). Kopia techniczna zgłoszenia w chmurze AWS jest usuwana po 365 dniach. Szczegóły dotyczące odbiorców danych, przekazywania danych poza EOG oraz przysługujących Ci praw znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>."
     },
     "booking": {
       "eyebrow": "02 // REZERWACJA ROZMOWY",
       "title": "Zarezerwuj termin rozmowy",
-      "description": "Krótka rozmowa online przez Google Meet lub Teams. Zbiorę kontekst techniczny, pomogę doprecyzować zakres i zaproponuję konkretne kolejne kroki.",
+      "description": "Krótka, 30-minutowa rozmowa online przez Google Meet. Omówimy cel projektu, doprecyzujemy zakres i ustalimy konkretne kolejne kroki.",
       "details": [
         {
           "label": "Czas",
-          "value": "20–30 minut"
+          "value": "30 minut"
         },
         {
           "label": "Komunikator",
-          "value": "Google Meet lub Teams"
+          "value": "Google Meet"
         },
         {
           "label": "Warunki",
@@ -99,8 +99,7 @@
         }
       ],
       "link": {
-        "title": "Wybierz termin rozmowy",
-        "description": "Otworzy się kalendarz rezerwacji."
+        "title": "Wybierz termin rozmowy"
       },
       "privacyNotice": "Kliknięcie przycisku otworzy zewnętrzny kalendarz rezerwacji obsługiwany przez <strong>Cal.com, Inc.</strong> Zasady przetwarzania danych przy rezerwacji rozmowy opisuje <privacyPolicyLink>Polityka prywatności</privacyPolicyLink>."
     },
@@ -141,7 +140,7 @@
       "items": [
         {
           "question": "Jak szybko odpowiadasz?",
-          "answer": "Na zgłoszenia z formularza i wiadomości e-mail odpowiadam w ciągu 24 godzin w dni robocze. Rozmowę zwykle da się umówić już na kolejny dzień roboczy."
+          "answer": "Na zgłoszenia z formularza i wiadomości e-mail odpowiadam osobiście w 1 dzień roboczy. Krótką rozmowę online zwykle umówisz już na kolejny dzień roboczy."
         },
         {
           "question": "Czy podpisujesz NDA przed dostępem do kodu?",
@@ -153,7 +152,7 @@
         },
         {
           "question": "Czy spotykasz się stacjonarnie w Poznaniu?",
-          "answer": "Tak, spotkania stacjonarne w Poznaniu umawiam indywidualnie. Na co dzień pracuję zdalnie i łączę się przez Google Meet lub Teams."
+          "answer": "Tak, spotkania stacjonarne w Poznaniu umawiam indywidualnie, a na co dzień pracuję zdalnie i łączę się przez Google Meet."
         },
         {
           "question": "Co, jeśli nie wiem jeszcze, jakiej usługi potrzebuję?",

@@ -1,11 +1,11 @@
 {
   "title": "Amadeusz Mileszko — Profil techniczny (Principal / Staff / B2B)",
-  "description": "Nieindeksowany profil techniczny Amadeusza Mileszko: 9 lat doświadczenia (2017–2026) w architekturze full-stack, chmurze AWS i produkcyjnych wdrożeniach AI/RAG.",
+  "description": "Amadeusz Mileszko — profil techniczny. 9 lat (2017–2026): architektura full-stack, Cloud & AI (AWS, Azure, GCP) i systemy RAG. Role Principal/Staff i B2B.",
   "sections": {
     "hero": {
       "eyebrow": "PROFIL TECHNICZNY // WSPÓŁPRACA B2B",
-      "title": "Amadeusz Mileszko — architekt oprogramowania, Senior Full-Stack i specjalista AI/AWS",
-      "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową AWS oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie — zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
+      "title": "Amadeusz Mileszko — architekt oprogramowania i systemów, Senior Full-Stack Engineer oraz specjalista Cloud & AI",
+      "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową (AWS, Azure, GCP) oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie — zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
       "unlistedNote": "Strona nieindeksowana w wyszukiwarkach — przygotowana bezpośrednio dla rekruterów ról Principal/Staff oraz liderów technicznych B2B.",
       "primaryCta": {
         "label": "Pobierz CV (PDF)",
@@ -22,7 +22,7 @@
     "summary": {
       "eyebrow": "PODSUMOWANIE PROFILU",
       "title": "Najważniejsze informacje w skrócie",
-      "lead": "Pracuję na styku architektury systemów, rozwoju aplikacji webowych, chmury AWS oraz produkcyjnych wdrożeń AI. Działam samodzielnie i zespołowo, przejmując odpowiedzialność za decyzje projektowe oraz jakość kodu.",
+      "lead": "Pracuję na styku projektowania systemów, rozwoju aplikacji webowych, architektury chmurowej (AWS, Azure, GCP) oraz produkcyjnych wdrożeń AI. Działam samodzielnie i zespołowo, przejmując odpowiedzialność za decyzje projektowe oraz jakość kodu.",
       "facts": [
         {
           "label": "Doświadczenie",
@@ -30,15 +30,15 @@
         },
         {
           "label": "Specjalizacja",
-          "value": "Architektura systemów, Full-Stack (.NET, TypeScript, Python), AWS, AI i agenci MCP"
+          "value": "Projektowanie systemów, Full-Stack .NET/TypeScript/Python, architektura chmurowa (AWS, Azure, GCP), AI i agenci MCP"
         },
         {
           "label": "Edukacja",
-          "value": "Mgr inż. i inż. informatyki, Politechnika Poznańska (2014–2019)"
+          "value": "Mgr inż. informatyki — Politechnika Poznańska (2014–2019)"
         },
         {
-          "label": "PRAKTYKA PRODUKCYJNA",
-          "value": "12+ wdrożeń: architektura multi-tenant na AWS Serverless/ECS zgodna z RODO."
+          "label": "Praktyka produkcyjna",
+          "value": "12+ wdrożeń produkcyjnych, m.in. w .NET, React i AWS. Nowsze projekty to systemy multi-tenant na AWS Serverless/ECS zgodne z RODO."
         },
         {
           "label": "Lokalizacja",
@@ -70,7 +70,7 @@
             "LangGraph",
             "RAG",
             "React",
-            "AWS / Azure",
+            "AWS / Azure / GCP",
             "Azure OpenAI"
           ]
         },
@@ -79,7 +79,7 @@
           "role": "Founder & Independent Software Architect",
           "period": "06.2025 – obecnie",
           "location": "Poznań / zdalnie",
-          "description": "Prowadzę niezależną praktykę architektoniczną i konsultingową B2B. Projektuję aplikacje webowe, integracje i infrastrukturę w AWS, realizuję audyty kosztów chmury oraz utrzymuję własną bezserwerową platformę z konfiguratorem wycen.",
+          "description": "Prowadzę niezależną praktykę architektoniczną i konsultingową dla firm i startupów (kontrakty B2B). Projektuję aplikacje webowe, produkty SaaS, integracje oraz architekturę chmurową (AWS, Azure, GCP, VPS), realizuję audyty kosztów chmury (FinOps) i utrzymuję własną bezserwerową platformę z konfiguratorem wycen.",
           "highlights": [
             "Prowadzę audyty kosztów chmury, które typowo przynoszą 40–80% oszczędności na infrastrukturze bez spadku wydajności.",
             "Zaprojektowałem i utrzymuję własną platformę z konfiguratorem wycen w architekturze bezserwerowej AWS za poniżej 20 zł miesięcznie.",
@@ -103,7 +103,7 @@
           "highlights": [
             "Uruchomiłem produkcyjną architekturę wielodostępną w AWS (ECS Fargate, Step Functions, Aurora PostgreSQL, Cognito, Stripe) z cyklicznym pobieraniem i indeksowaniem treści stron.",
             "Zebrałem ponad 50 zgłoszeń na listę oczekujących podczas rynkowej walidacji produktu.",
-            "Poza produkcją rozwijałem osobny moduł RAG — moduł ten nie został wdrożony produkcyjnie."
+            "W ramach architektury Retrivis zaprojektowałem i zbudowałem wydzielony serwis wyszukiwania semantycznego i RAG (Python, LangChain, Qdrant, Temporal), przygotowany do integracji z platformą oraz jako referencyjny silnik dla dedykowanych wdrożeń firmowych."
           ],
           "tech": [
             "AWS CDK",
@@ -159,7 +159,7 @@
       "education": {
         "label": "Wykształcenie",
         "school": "Politechnika Poznańska",
-        "degree": "Mgr inż. i inż. informatyki",
+        "degree": "Mgr inż. informatyki",
         "period": "2014–2019",
         "detail": "Studia inżynierskie i magisterskie na kierunku informatyka ze specjalizacją Technologie Inżynierii Oprogramowania."
       },

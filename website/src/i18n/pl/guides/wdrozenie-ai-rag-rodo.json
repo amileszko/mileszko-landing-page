@@ -1,24 +1,22 @@
 {
-  "title": "Prywatne AI i baza wiedzy RAG w firmie — koszt i RODO | Mileszko",
-  "description": "Ile kosztuje prywatne wdrożenie AI i bazy wiedzy RAG? Pilotaż od 9 000 zł netto, pełne wdrożenie od 20 000 zł, lista kontrolna RODO i AI Act oraz koszty.",
+  "title": "Wdrożenie AI i RAG w firmie: koszty, czas i RODO | Mileszko",
+  "description": "Prywatne AI w firmie: pilotaż od 9 000 zł, pełne wdrożenie RAG od 20 000 zł. Omawiam miesięczne koszty utrzymania, harmonogram prac oraz RODO i DPA.",
   "article": {
     "category": "Prywatne AI i RODO",
     "date": "2026-12-07",
-    "description": "Praktyczny przewodnik po wdrożeniu prywatnego AI i RAG w firmie B2B: widełki od 9 000 zł netto, koszty utrzymania, lista RODO i AI Act oraz plan startu.",
-    "readingTime": "13 min czytania",
-    "title": "Ile kosztuje prywatne wdrożenie AI i bazy wiedzy RAG zgodnie z RODO",
-    "lead": "Kiedy wdrażam prywatne AI i firmowe bazy wiedzy RAG, o powodzeniu projektu rzadko decyduje wybór najdroższego modelu — kluczowe są porządek w dokumentach, izolacja danych w UE oraz rzetelna kontrola uprawnień. W tym przewodniku pokazuję realne widełki pilotażu i pełnego wdrożenia, listę punktów do sprawdzenia pod kątem RODO i AI Act oraz sposoby na ograniczenie kosztów tokenów. Dzięki temu zaplanujesz bezpieczny start bez budowania własnego zespołu uczenia maszynowego.",
-    "linkLabel": "Czytaj przewodnik →",
-    "link": "$t(paths:guideArticles.wdrozenie-ai-rag-rodo)",
+    "description": "Prywatne AI w firmie: pilotaż od 9 000 zł, pełne wdrożenie RAG od 20 000 zł. Omawiam miesięczne koszty utrzymania, harmonogram prac oraz RODO i DPA.",
+    "readingTime": "11 min czytania",
+    "title": "Prywatne AI i RAG w firmie: realne koszty wdrożenia, czas i RODO",
+    "lead": "Skuteczność prywatnej bazy wiedzy na dokumentach firmy (RAG) zależy przede wszystkim od jakości źródeł, izolacji danych w UE, umów powierzenia (DPA) oraz kontroli uprawnień — nie od ceny samego modelu. Rozpisuję realne widełki pilotażu, pełnego wdrożenia i utrzymania tokenów, co ułatwi Ci ocenę wymogów RODO i AI Act bez zatrudniania własnego zespołu ML.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Pilotaż od 9 000 zł netto, pełne wdrożenie RAG od 20 000 zł netto; utrzymanie infrastruktury 300–2 500 zł netto miesięcznie poza kosztem tokenów"
+          "value": "Pilotaż wyceniam od 9 000 zł, a pełne wdrożenie RAG od 20 000 zł; stałe utrzymanie to zwykle 100–500 zł/mies. w chmurze UE (z tokenami) lub 600–1 800 zł/mies. przy modelu lokalnym na GPU."
         },
         {
           "label": "Czas",
-          "value": "Pilotaż jednego procesu 1–2 tygodnie, pełniejsze wdrożenie firmowe 2–6 tygodni (konsultacja decyzyjna 90 min, audyt AI 2–4 dni)"
+          "value": "Audyt wstępny zajmuje 2–4 dni, działający pilotaż dostarczam w 1–2 tygodnie, a pełne wdrożenie RAG trwa zwykle 3–5 tygodni."
         },
         {
           "label": "Największe ryzyko",
@@ -50,15 +48,27 @@
       },
       {
         "question": "Ile wynosi miesięczny koszt utrzymania prywatnego AI i bazy wiedzy RAG po starcie?",
-        "answer": "Stałe utrzymanie infrastruktury AI i RAG — obejmujące serwery, bazę wektorową, kopie zapasowe oraz monitoring — wynosi zwykle 300–2 500 zł netto miesięcznie, zależnie od poziomu izolacji i obciążenia. Poza tą kwotą firma płaci zmienny koszt tokenów i wywołań modeli, który zależy od liczby zapytań oraz długości analizowanych dokumentów. Rozsądne przycinanie kontekstu, pamięć podręczna i dobór modelu do trudności pytania pozwalają utrzymać te rachunki na przewidywalnym poziomie."
+        "answer": "Miesięczne koszty utrzymania zależą głównie od wybranej architektury. W chmurze na terenie UE łączny koszt infrastruktury i zużycia tokenów wynosi zwykle 100–500 zł/mies., natomiast model lokalny uruchomiony na serwerze z GPU to wydatek 600–1 800 zł/mies. Właściwy wariant dobieram na etapie analizy do skali zapytań oraz wymogów bezpieczeństwa firmy."
       },
       {
         "question": "Kiedy lepiej zacząć od konsultacji lub pilotażu, a kiedy od razu od pełnego wdrożenia?",
-        "answer": "W większości firm najlepiej sprawdza się podejście etapowe: konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją) porządkuje założenia, a pilotaż jednego procesu od 9 000 zł netto w 1–2 tygodnie weryfikuje jakość odpowiedzi na realnych dokumentach. Pełne wdrożenie od 20 000 zł netto w 2–6 tygodni ma sens wtedy, gdy proces jest już sprawdzony i wymaga integracji z firmowym logowaniem, dziedziczenia uprawnień oraz automatycznej synchronizacji źródeł dla kilku działów. Jeśli masz już działający system AI, ale budzi wątpliwości kosztowe lub bezpieczeństwa, lepszym krokiem jest audyt od 4 500 zł netto w 2–4 dni."
+        "answer": "Wybierz 90-minutową konsultację decyzyjną za 1 200 zł netto, gdy chcesz najpierw wytypować właściwy proces, ocenić ryzyko RODO albo porównać oferty wykonawców. Po pilotaż jednego procesu od 9 000 zł netto (1–2 tygodnie) sięgnij wtedy, gdy jakość firmowych dokumentów jest jeszcze niesprawdzona i chcesz potwierdzić dokładność odpowiedzi oraz zwrot z inwestycji (ROI) przed większym budżetem. Od razu do pełnego wdrożenia RAG od 20 000 zł netto (3–5 tygodni) warto przejść dopiero wtedy, gdy źródła wiedzy są uporządkowane, a system musi obsłużyć wiele ról użytkowników, integracje firmowe i pełny audyt dostępu."
       },
       {
         "question": "Czy do prowadzenia i rozwijania firmowej bazy wiedzy RAG potrzebuję własnego zespołu ML?",
-        "answer": "Nie ma takiej potrzeby w zdecydowanej większości firm B2B, ponieważ nowoczesne wdrożenie RAG nie wymaga trenowania własnych modeli od podstaw. Po stronie firmy wystarczy wyznaczony właściciel procesu, który dba o aktualność dokumentów, usuwa nieaktualne procedury i zbiera uwagi użytkowników. Kwestie techniczne, takie jak aktualizacje modeli, monitoring czy rozbudowa integracji, można powierzyć zewnętrznemu architektowi w ramach okresowych przeglądów albo stałego doradztwa od 5 000 zł netto."
+        "answer": "Nie — nie potrzebujesz własnego zespołu inżynierów uczenia maszynowego (ML). Codzienna aktualizacja dokumentów i weryfikacja jakości odpowiedzi pozostaje po stronie właściciela procesu w Twojej firmie przez prosty panel administracyjny, bez pisania kodu. Jeśli po starcie potrzebujesz wsparcia przy rozwoju architektury, optymalizacji kosztów tokenów oraz ustaleniach z Inspektorem Ochrony Danych (IOD) i zespołem prawnym, mogę przejąć ten zakres w ramach opcjonalnego doradztwa od 5 000 zł netto/mies."
+      }
+    ],
+    "updatedAt": "2026-12-08",
+    "relatedGuides": [
+      {
+        "articleId": "optymalizacja-kosztow-chmury"
+      },
+      {
+        "articleId": "koszt-aplikacji-mvp"
+      },
+      {
+        "articleId": "wybor-wykonawcy-it"
       }
     ]
   }

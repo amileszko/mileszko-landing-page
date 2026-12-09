@@ -1,24 +1,22 @@
 {
-  "title": "Weryfikacja software house'u, SLA i ROI projektu IT | Mileszko",
-  "description": "Jak zweryfikować pracę software house'u, zapisać SLA i mierzyć ROI projektu IT? Niezależny audyt od 4 500 zł netto w 2–4 dni i konsultacja za 1 200 zł netto.",
+  "title": "Weryfikacja wykonawcy, SLA i ROI w projekcie IT | Mileszko",
+  "description": "Weryfikuję wykonawcę IT w 3–5 dni od 6 500 zł netto, a Audyt 360° prowadzę od 9 500 zł netto. Pokazuję, jak zapisać SLA i SLI oraz mierzyć ROI.",
   "article": {
     "category": "Chmura i wykonawcy",
     "date": "2026-12-07",
-    "description": "Przewodnik dla firm B2B i CTO: SLA, SLO i budżet błędów, metryki ROI, 8 kontroli software house'u i raport z audytu od 4 500 zł netto w 2–4 dni.",
-    "readingTime": "13 min czytania",
-    "title": "Jak zweryfikować pracę software house'u oraz mierzyć SLA i ROI projektu IT",
-    "lead": "Regularne faktury i dopracowane prezentacje ze spotkań nie mówią jeszcze, czy oprogramowanie powstaje w dobrej jakości i realnie pracuje na cele firmy. W tym przewodniku pokazuję, jak bez żargonu ułożyć SLA, SLO i budżet błędów, jakimi metrykami mierzyć ROI oraz co konkretnie sprawdzić w pracy software house'u. Dostajesz tabele kosztów i wskaźników, listę ośmiu kontroli oraz strukturę rzetelnego raportu z audytu.",
-    "linkLabel": "Czytaj przewodnik →",
-    "link": "$t(paths:guideArticles.weryfikacja-wykonawcy-roi-sla)",
+    "description": "Weryfikuję wykonawcę IT w 3–5 dni od 6 500 zł netto, a Audyt 360° prowadzę od 9 500 zł netto. Pokazuję, jak zapisać SLA i SLI oraz mierzyć ROI.",
+    "readingTime": "10 min czytania",
+    "title": "Weryfikacja software house'u, SLA i ROI — jak sprawdzam pracę wykonawcy i opłacalność projektu IT",
+    "lead": "Regularne faktury i sprawne prezentacje ze spotkań statusowych nie gwarantują, że kod jest bezpieczny, utrzymywalny i realnie buduje wartość biznesową. Przekładam SLA, SLO i budżet błędów na proste zasady umowne, podaję osiem twardych kontroli w pracy wykonawcy oraz konkretny sposób pomiaru zwrotu z inwestycji (ROI).",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Audyt kodu, SLA lub kosztów od 4 500 zł netto, konsultacja decyzyjna 1 200 zł netto, stałe doradztwo od 5 000 zł netto, utrzymanie małej aplikacji zwykle 300–1 500 zł netto miesięcznie"
+          "value": "Weryfikację wykonawcy realizuję w 3–5 dni od 6 500 zł netto, pogłębiony Audyt 360° w 5–8 dni od 9 500 zł netto, a audyt kosztów w 2–4 dni od 4 500 zł netto. Prowadzę też stałe doradztwo od 5 000 zł netto/mies. oraz 90-minutową konsultację decyzyjną za 1 200 zł netto."
         },
         {
           "label": "Czas",
-          "value": "Audyt wykonawcy i SLA 2–4 dni, konsultacja decyzyjna 90 min z pisemną rekomendacją, wdrożenie poprawek wyceniane i planowane indywidualnie"
+          "value": "Weryfikacja wykonawcy 3–5 dni, Audyt 360° 5–8 dni, audyt kosztów 2–4 dni, konsultacja decyzyjna 90 min."
         },
         {
           "label": "Największe ryzyko",
@@ -26,7 +24,7 @@
         },
         {
           "label": "Pierwszy krok",
-          "value": "Niezależny audyt repozytorium i zapisów SLA od 4 500 zł netto albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto przed kolejnym etapem umowy"
+          "value": "Niezależny audyt repozytorium i zapisów SLA od 6 500 zł netto (3–5 dni) albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto przed kolejnym etapem umowy"
         }
       ],
       "takeaways": [
@@ -42,11 +40,11 @@
     "faq": [
       {
         "question": "Jaka jest różnica między SLA, SLO a budżetem błędów w projekcie IT?",
-        "answer": "SLA to formalna umowa z wykonawcą określająca gwarantowane warunki działania, czas reakcji na awarie oraz konsekwencje ich niedotrzymania. SLO to surowszy cel wewnętrzny zespołu technicznego, który ostrzega o pogorszeniu jakości zanim dojdzie do naruszenia kontraktu. Budżet błędów wyznacza dopuszczalny margines usterek w okresie rozliczeniowym — po jego wyczerpaniu zespół wstrzymuje nowe funkcje i skupia się na stabilizacji systemu."
+        "answer": "SLA traktuję jako formalną umowę z wykonawcą, która określa gwarantowane parametry usługi, czas reakcji i konsekwencje naruszeń. SLO to surowszy cel wewnętrzny zespołu, który ustawiam z zapasem, aby wykryć spadek jakości przed złamaniem kontraktu. Oba opieram na SLI, czyli konkretnym mierzonym wskaźniku z produkcji, na przykład odsetku udanych płatności obsłużonych poniżej 400 ms. Całość spina error budget wyznaczający dopuszczalny margines usterek oraz MTTR, czyli średni czas przywrócenia działania po awarii — gdy error budget się wyczerpuje, rekomenduję wstrzymanie nowych funkcji i skupienie zespołu na stabilizacji."
       },
       {
         "question": "Ile kosztuje niezależna weryfikacja software house'u i jak długo trwa?",
-        "answer": "Niezależny audyt kodu, bezpieczeństwa, zapisów SLA lub kosztów kosztuje od 4 500 zł netto i zajmuje 2–4 dni, bez wstrzymywania bieżącej pracy wykonawcy. Jeśli potrzebujesz szybkiej analizy umowy, raportów albo ryzyk przed ważną rozmową, dostępna jest 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją. Przy potrzebie stałego nadzoru technicznego po stronie firmy sprawdza się doradztwo od 5 000 zł netto, a wdrożenie poprawek po audycie wyceniam zawsze indywidualnie."
+        "answer": "Niezależną weryfikację wykonawcy wyceniam od 6 500 zł netto i dostarczam w 3–5 dni bez zatrzymywania pracy zespołu. Przy rozbudowanych systemach lub przed przejęciem kodu prowadzę pogłębiony Audyt 360° od 9 500 zł netto, który zajmuje 5–8 dni. Jeśli chcesz sprawdzić same wydatki na chmurę i architekturę, realizuję audyt kosztów od 4 500 zł netto w 2–4 dni."
       },
       {
         "question": "Jak sprawdzić jakość pracy software house'u, gdy nie mam własnego działu IT?",
@@ -54,11 +52,23 @@
       },
       {
         "question": "Jak mierzyć ROI projektu IT i dlaczego nie warto oczekiwać jego gwarancji?",
-        "answer": "ROI jest ramą pomiaru łączącą mierzalny efekt biznesowy z pełnym kosztem posiadania systemu, tempem dostarczania zmian, liczbą incydentów, czasem przywracania usługi MTTR oraz bieżącym utrzymaniem, które dla małej aplikacji wynosi zwykle 300–1 500 zł netto miesięcznie. Żaden uczciwy wykonawca nie zagwarantuje konkretnej stopy zwrotu, ponieważ wpływają na nią także sprzedaż, wdrożenie procesów w firmie i decyzje produktowe. Regularne mierzenie tych wskaźników pozwala jednak szybko wykryć, czy budżet buduje wartość, czy ucieka w poprawki."
+        "answer": "ROI traktuję jako ramę pomiaru łączącą efekt biznesowy z całkowitym kosztem systemu, tempem dostarczania zmian, liczbą incydentów i czasem przywracania usługi MTTR. W rachunku zawsze rozdzielam utrzymanie na czystą chmurę (80–350 zł/mies.) oraz opcjonalne wsparcie SLA (1 500–3 000 zł netto/mies.), żeby oddzielić koszt infrastruktury od obsługi. Nie daję gwarancji konkretnej stopy zwrotu, ponieważ wynik zależy także od sprzedaży i procesów w firmie, ale regularny pomiar szybko pokazuje, czy budżet IT buduje wartość."
       },
       {
         "question": "Co powinien zawierać rzetelny raport z audytu pracy wykonawcy?",
         "answer": "Dobry raport łączy perspektywę zarządczą i techniczną, opisując jasno zakres przeglądu, zastosowaną metodologię oraz konkretne znaleziska poparte przykładami z kodu, środowisk lub umowy SLA. Powinien przekładać wykryte uchybienia na ryzyka biznesowe, nadawać im priorytety i wskazywać konkretne rekomendacje naprawcze. Kluczowym uzupełnieniem jest szacunek kosztów uporządkowania priorytetowych obszarów oraz uporządkowany plan działań dla zarządu i zespołu technicznego."
+      }
+    ],
+    "updatedAt": "2026-12-08",
+    "relatedGuides": [
+      {
+        "articleId": "wybor-wykonawcy-it"
+      },
+      {
+        "articleId": "optymalizacja-kosztow-chmury"
+      },
+      {
+        "articleId": "modernizacja-legacy-dlug"
       }
     ]
   }

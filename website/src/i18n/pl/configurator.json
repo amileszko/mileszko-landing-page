@@ -1,10 +1,10 @@
 {
-  "title": "Kalkulator Wyceny Aplikacji Webowej, AI i Audytu IT Online | Amadeusz Mileszko",
-  "description": "Skonfiguruj zakres aplikacji webowej, wdrożenia prywatnego AI (RODO), naprawy prototypu po AI lub audytu chmury. Sprawdź widełki cenowe, czas i koszt utrzymania bez dzwonienia.",
+  "title": "Kalkulator wyceny aplikacji, wdrożeń AI i audytu IT | Mileszko",
+  "description": "Wyceń aplikację webową, wdrożenie AI z RODO, naprawę systemu lub audyt IT. Sprawdź widełki cenowe, czas realizacji i koszt utrzymania bez dzwonienia.",
   "hero": {
     "badge": "BEZ ZOBOWIĄZAŃ",
-    "eyebrow": "SPECYFIKACJA ONLINE // WYCENA B2B",
-    "title": "Skonfiguruj usługę i sprawdź orientacyjną wycenę online",
+    "eyebrow": "SPECYFIKACJA ONLINE // KONFIGURATOR WYCENY",
+    "title": "Skonfiguruj zakres i sprawdź wycenę aplikacji webowej, wdrożeń AI i audytu IT",
     "lead": "Wybierz obszar, określ zakres i od razu sprawdź orientacyjne widełki cenowe, czas realizacji oraz koszt utrzymania. Bez podawania adresu e-mail na początku."
   },
   "trackSelector": {
@@ -23,7 +23,7 @@
     "title": "Twoja konfiguracja",
     "investment": "Orientacyjna inwestycja",
     "timeline": "Szacowany czas realizacji",
-    "opex": "Szacowany koszt utrzymania (OPEX)",
+    "opex": "Szacowany miesięczny koszt utrzymania (OPEX)",
     "safeStart": "Bezpieczny start",
     "copyLink": "Kopiuj link do wyceny",
     "copied": "Skopiowano link",
@@ -49,15 +49,17 @@
     "emailRequired": "Podaj adres e-mail.",
     "emailInvalid": "Podaj poprawny adres e-mail.",
     "submitError": "Nie udało się wysłać konfiguracji. Spróbuj ponownie.",
-    "success": "Konfiguracja została wysłana. Sprawdź skrzynkę e-mail."
+    "success": "Konfiguracja została wysłana. Sprawdź skrzynkę e-mail.",
+    "successHint": "Jeśli chcesz szybciej omówić wybrany zakres, możesz od razu zarezerwować 30-minutową rozmowę.",
+    "successCalendarLabel": "Wybierz termin w kalendarzu"
   },
   "trust": {
     "eyebrow": "01 // ZASADY WYCENY",
     "title": "Co warto wiedzieć",
     "items": [
       {
-        "title": "Potwierdzenie w 24 h",
-        "description": "Wycena ma charakter orientacyjny, a dokładna oferta jest potwierdzana osobiście w ciągu 24 h."
+        "title": "Odpowiedź w 1 dzień roboczy",
+        "description": "Wycena jest orientacyjna, a dokładną ofertę potwierdzam osobiście w 1 dzień roboczy."
       },
       {
         "title": "Bez zobowiązań",
@@ -65,7 +67,7 @@
       },
       {
         "title": "Pełna własność kodu i chmury",
-        "description": "Kod źródłowy oraz infrastruktura chmurowa od pierwszego dnia znajdują się bezpośrednio na koncie klienta."
+        "description": "Kod źródłowy i infrastruktura chmurowa od pierwszego dnia są bezpośrednio na Twoim koncie."
       }
     ]
   },
@@ -91,7 +93,7 @@
       },
       {
         "question": "Co się dzieje po wysłaniu konfiguracji?",
-        "answer": "Otrzymujesz kopię specyfikacji na e-mail. W ciągu 24 godzin odpisuję z osobistą weryfikacją zakresu i wskazuję kolejny krok."
+        "answer": "Otrzymujesz kopię specyfikacji na e-mail. W 1 dzień roboczy odpisuję z osobistą weryfikacją zakresu i propozycją kolejnego kroku."
       }
     ]
   }

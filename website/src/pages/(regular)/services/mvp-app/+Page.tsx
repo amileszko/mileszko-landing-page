@@ -1,9 +1,11 @@
 import {
+  ActionLabel,
   CaseSummaryCard,
   Content,
   H3,
   IndexedCardHeader,
   LedgerCard,
+  Link,
   SecondaryParagraph,
   Section,
   SectionIntro,
@@ -80,6 +82,8 @@ interface CostsContent {
   lead: string
   leanItems: string[]
   leanTitle: string
+  techLinkLabel: string
+  techNote: string
   title: string
 }
 
@@ -224,6 +228,24 @@ const Page = (): JSX.Element => {
                 </ul>
               </div>
             </LedgerCard>
+          </div>
+
+          <div className="
+            flex flex-col gap-3 border-t border-border
+            pt-5
+            sm:flex-row sm:items-center sm:justify-between
+          "
+          >
+            <p className="max-w-3xl text-sm leading-6 text-ink-secondary">
+              {costs.techNote}
+            </p>
+            <Link
+              className="w-fit shrink-0"
+              href={t("paths:aboutMeStandards")}
+              variant="cta-link"
+            >
+              <ActionLabel>{costs.techLinkLabel}</ActionLabel>
+            </Link>
           </div>
         </div>
       </Section>
