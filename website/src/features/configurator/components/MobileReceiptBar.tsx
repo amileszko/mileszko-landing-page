@@ -136,6 +136,7 @@ const MobileReceiptBar = ({
                 </Close>
               </div>
               <ConfiguratorReceipt
+                mode="full"
                 onRemoveLineItem={onRemoveLineItem}
                 onToggleSafeStart={onToggleSafeStart}
                 showTab={false}

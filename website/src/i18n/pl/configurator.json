@@ -1,5 +1,5 @@
 {
-  "title": "Kalkulator wyceny aplikacji, wdrożeń AI i audytu IT | Mileszko",
+  "title": "Kalkulator wyceny aplikacji, wdrożeń AI i audytu IT | Amadeusz Mileszko",
   "description": "Wyceń aplikację webową, wdrożenie AI z RODO, naprawę systemu lub audyt IT. Sprawdź widełki cenowe, czas realizacji i koszt utrzymania bez dzwonienia.",
   "hero": {
     "badge": "BEZ ZOBOWIĄZAŃ",
@@ -43,7 +43,13 @@
     "attachmentsWarning": "Nie załączaj plików zawierających rzeczywiste bazy danych osobowych klientów lub dane szczególnych kategorii (np. medyczne) — użyj danych testowych lub zanonimizowanych.",
     "submit": "Wyślij konfigurację",
     "submitting": "Wysyłanie…",
-    "disclaimer": "Wycena jest orientacyjna i nie stanowi oferty handlowej."
+    "disclaimer": "Wycena jest orientacyjna i nie stanowi oferty handlowej.",
+    "jumpToSubmit": "Odbierz specyfikację na e-mail",
+    "showMoreItems_one": "Pokaż {{count}} pozostałą pozycję",
+    "showMoreItems_few": "Pokaż {{count}} pozostałe pozycje",
+    "showMoreItems_many": "Pokaż {{count}} pozostałych pozycji",
+    "showMoreItems_other": "Pokaż {{count}} pozostałych pozycji",
+    "collapseItems": "Zwiń listę pozycji"
   },
   "form": {
     "emailRequired": "Podaj adres e-mail.",
@@ -96,5 +102,10 @@
         "answer": "Otrzymujesz kopię specyfikacji na e-mail. W 1 dzień roboczy odpisuję z osobistą weryfikacją zakresu i propozycją kolejnego kroku."
       }
     ]
+  },
+  "submitStep": {
+    "eyebrow": "WYŚLIJ I ODBIERZ SPECYFIKACJĘ",
+    "title": "Podaj e-mail — otrzymasz kopię specyfikacji i osobistą weryfikację zakresu",
+    "lead": "Wystarczy Twój adres e-mail; opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć NDA — przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Doradztwo technologiczne i zewnętrzny CTO dla firm | Mileszko",
+  "title": "Doradztwo technologiczne i zewnętrzny CTO dla firm | Amadeusz Mileszko",
   "description": "Niezależny partner technologiczny dla firm. Weryfikacja wycen, decyzje architektoniczne, nadzór nad wykonawcami i wsparcie zespołu na kontrakcie B2B.",
   "hero": {
     "kicker": "MOD. 05 // DORADZTWO I WSPARCIE ARCHITEKTA",
@@ -62,7 +62,7 @@
       {
         "label": "Scenariusz 04",
         "title": "Stały kontrakt B2B — główny architekt dla zespołu",
-        "description": "Projektuję złożone moduły chmurowe, SaaS i AI w .NET, Node.js oraz React, podnoszę standardy CI/CD i odciążam obecnego CTO. Dołączam jako partner techniczny pracujący bezpośrednio z zespołem, a nie kolejna warstwa zarządzania."
+        "description": "Projektuję złożone moduły webowe, chmurowe, SaaS i AI dopasowane do stosu technologicznego Twojego zespołu, podnoszę standardy architektury oraz CI/CD i odciążam obecnego CTO. Dołączam jako główny architekt pracujący bezpośrednio w kodzie razem z inżynierami, a nie kolejna warstwa zarządzania."
       }
     ]
   },
@@ -138,7 +138,7 @@
     "eyebrow": "04 // DOŚWIADCZENIE DORADCZE",
     "title": "Doświadczenie, które pozwala weryfikować wykonawców",
     "lead": "Od 2017 roku pracuję przy projektowaniu, wdrażaniu i utrzymaniu oprogramowania — to 9 lat praktyki w różnych środowiskach produkcyjnych. Praca w zespołach o odmiennej skali i strukturze pozwala mi oceniać decyzje techniczne nie z teorii, lecz na podstawie ich realnych skutków w produkcji.",
-    "description": "Przez 9 lat pracy zawodowej budowałem i rozwijałem systemy w różnych organizacjach — PwC i aveneo to miejsca mojego doświadczenia zawodowego, a nie klienci mileszko.pl. W PwC, w około 25-osobowym zespole realizującym projekty dla sektora farmaceutycznego w USA, projektowałem i wdrażałem systemy RAG oraz narzędzia do pracy z dokumentami z wykorzystaniem LangGraph i MCP. W aveneo przez prawie 7 lat pełniłem rolę architekta, prowadziłem przeglądy architektury i odpowiadałem za mentoring 6-osobowego zespołu. Na co dzień pracuję z technologiami .NET, TypeScript/Node.js, React/Next.js, PostgreSQL, AWS, Azure, GCP, Python oraz AI/RAG.",
+    "description": "Przez 9 lat projektowałem i rozwijałem systemy produkcyjne w organizacjach o bardzo różnej skali — od własnych platform SaaS po złożone środowiska wielochmurowe. Obecnie w około 25-osobowym zespole globalnej organizacji doradczo-technologicznej rozwijam wielodostępne systemy AI, bazy wiedzy RAG oraz narzędzia do przetwarzania dokumentów z wykorzystaniem LangGraph i MCP dla regulowanego sektora farmaceutycznego w USA. Wcześniej w komercyjnej firmie tworzącej oprogramowanie (software house) przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych — prowadziłem tam przeglądy architektury oraz odpowiadałem za mentoring 6-osobowego zespołu. Szeroka praktyka w różnych architekturach i chmurach pozwala mi rzetelnie oceniać wyceny, kompromisy techniczne i ryzyka niezależnie od wybranego ekosystemu.",
     "stackTitle": "Technologie",
     "stack": [
       ".NET",
@@ -155,7 +155,7 @@
       "Quick Quote",
       "apetit.io"
     ],
-    "note": "Mam za sobą ponad 12 wdrożeń produkcyjnych, których szczegółów nie publikuję ze względu na umowy o poufności (NDA). PwC oraz aveneo stanowią wyłącznie moje doświadczenie z pracy zawodowej i nie są klientami mileszko.pl."
+    "note": "Mój dorobek obejmuje ponad 12 wdrożeń produkcyjnych — łączących niezależne realizacje dla firm, własne produkty SaaS oraz systemy rozwijane w ramach organizacji enterprise i software house'ów. Szczegóły techniczne, nazwy podmiotów i dane biznesowe niepublicznych projektów pozostają chronione umowami o poufności (NDA)."
   },
   "faq": {
     "eyebrow": "06 // PYTANIA I ODPOWIEDZI",

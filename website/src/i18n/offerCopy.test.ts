@@ -9,7 +9,7 @@ describe(
       "keeps the SERP metadata inside the target ranges",
       () => {
         expect(offer.title.length)
-          .toBeLessThanOrEqual(62);
+          .toBeLessThanOrEqual(72);
         expect(offer.description.length)
           .toBeGreaterThanOrEqual(140);
         expect(offer.description.length)
@@ -27,7 +27,7 @@ describe(
         expect(offer.sections.hero.title)
           .not.toContain("B2B");
         expect(offer.title)
-          .toMatch(/\| Mileszko$/);
+          .toMatch(/\| Amadeusz Mileszko$/);
         expect(offer.sections.packages.title)
           .toContain("cennik usług IT");
         expect(offer.sections.comparison.title)

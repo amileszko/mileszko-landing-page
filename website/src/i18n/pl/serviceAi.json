@@ -1,5 +1,5 @@
 {
-  "title": "Wdrożenia AI dla firm: prywatna baza RAG i RODO | Mileszko",
+  "title": "Wdrożenia AI dla firm: prywatna baza RAG i RODO | Amadeusz Mileszko",
   "description": "Prywatne AI i baza wiedzy RAG zgodne z RODO, bez trenowania modeli na danych firmy. Automatyzacja dokumentów i pilotaż od 9 000 zł. Wycena w 60 s.",
   "hero": {
     "kicker": "MOD. 02 // WDROŻENIA AI W FIRMIE",
@@ -181,7 +181,7 @@
     "effectLabel": "Efekt",
     "trackRecord": {
       "title": "Doświadczenie korporacyjne w systemach RAG i dokumentach",
-      "description": "W bieżącej pracy zawodowej w PwC rozwijam i wdrażam produkcyjne systemy RAG, przetwarzanie dokumentów oraz orkiestrację agentów AI z użyciem LangGraph i MCP, między innymi dla sektora farmaceutycznego w USA. Wzmianka o PwC opisuje moje osobiste doświadczenie zawodowe — nie jest to klient mileszko.pl. Szczegóły architektoniczne, nazwy projektów i dane biznesowe tych realizacji pozostają objęte umowami o poufności (NDA).",
+      "description": "W ramach bieżącej pracy w około 25-osobowym zespole inżynierskim globalnej organizacji doradczo-technologicznej projektuję i wdrażam wielodostępne systemy AI klasy enterprise, przetwarzanie dokumentów oraz bazy wiedzy RAG z orkiestracją agentów w LangGraph i protokołem MCP (AWS, Azure, Azure OpenAI) dla regulowanego sektora farmaceutycznego w USA. Szczegóły architektoniczne, nazwy projektów i dane biznesowe tych realizacji pozostają objęte umowami o poufności (NDA).",
       "linkLabel": "Zobacz pełne doświadczenie branżowe"
     }
   },

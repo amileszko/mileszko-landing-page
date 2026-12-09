@@ -196,7 +196,7 @@ const Page = (): JSX.Element => {
           />
           <div className="
             grid gap-4
-            lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]
+            lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start
           "
           >
             <ol className="flex flex-col divide-y divide-border">
@@ -231,10 +231,10 @@ const Page = (): JSX.Element => {
               }
             </ol>
             <LedgerCard
-              className="h-full"
+              className="self-start"
               highlight
             >
-              <div className="flex h-full flex-col gap-4">
+              <div className="flex flex-col gap-4">
                 <p className="font-mono text-h3 font-semibold tracking-tight text-brand">
                   {diagnosis.price}
                 </p>
@@ -246,7 +246,11 @@ const Page = (): JSX.Element => {
                 >
                   <ActionLabel>{diagnosis.ctaLabel}</ActionLabel>
                 </Link>
-                <p className="mt-auto text-xs leading-5 text-ink-muted">
+                <p className="
+                  border-t border-border pt-3 text-xs leading-5
+                  text-ink-muted
+                "
+                >
                   {diagnosis.ctaNote}
                 </p>
               </div>

@@ -288,11 +288,16 @@ const Page = (): JSX.Element => {
         >
           <div className="flex min-w-0 flex-col gap-5">
             <p className="
-              w-fit rounded-sm border border-border bg-surface
-              px-3 py-1.5 font-mono text-xs font-semibold
-              tracking-wider text-ink-secondary uppercase
+              flex w-fit items-center gap-2 rounded-sm
+              border border-border bg-surface px-3 py-1.5
+              font-mono text-xs font-semibold tracking-wider text-ink-secondary
+              uppercase
             "
             >
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 rounded-full bg-success-500"
+              />
               {hero.kicker}
             </p>
             <H1>{hero.title}</H1>
@@ -502,10 +507,14 @@ const Page = (): JSX.Element => {
                 {
                   direct.guarantees.map((guarantee, index) => (
                     <div
-                      className="
-                        flex gap-3 border-b border-border pb-4
-                        last:border-b-0 last:pb-0
-                      "
+                      className={
+                        `
+                          flex gap-3 pb-4
+                          ${index === direct.guarantees.length - 1 ?
+                      "" :
+                      "border-b border-border"}
+                        `
+                      }
                       key={guarantee.title}
                     >
                       <span className="font-mono text-xs text-brand">

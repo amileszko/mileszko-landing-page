@@ -1,7 +1,7 @@
 import { cn } from "@utils/classNameUtils";
 
 interface ActionArrowProps extends React.ComponentProps<"span"> {
-  direction?: "back" | "external" | "forward" | "up"
+  direction?: "back" | "down" | "external" | "forward" | "up"
 }
 
 const ActionArrow = ({
@@ -11,12 +11,14 @@ const ActionArrow = ({
 }: ActionArrowProps) => {
   const glyph = {
     back: "←",
+    down: "↓",
     external: "↗",
     forward: "→",
     up: "↑",
   }[direction];
   const motion = {
     back: "group-hover/btn:-translate-x-0.5",
+    down: "group-hover/btn:translate-y-0.5",
     external: `
       group-hover/btn:translate-x-0.5
       group-hover/btn:-translate-y-0.5

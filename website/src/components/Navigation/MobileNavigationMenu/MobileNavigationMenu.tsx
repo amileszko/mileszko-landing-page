@@ -128,13 +128,14 @@ const MobileNavigationMenu = ({
                     className={
                       isServicesActive ?
                         `
-                          block w-full justify-start text-left text-base
-                          font-semibold text-ink underline decoration-brand decoration-1
-                          underline-offset-4
+                          flex w-full items-center justify-start rounded-sm
+                          border border-brand-border bg-brand-soft/80 px-2.5 py-2
+                          text-left text-base font-semibold text-ink
                         ` :
                         `
-                          block w-full justify-start text-left text-base
-                          font-semibold text-ink
+                          flex w-full items-center justify-start rounded-sm
+                          border border-transparent px-2.5 py-2 text-left
+                          text-base font-semibold text-ink
                         `
                     }
                     href={t("paths:offer")}
@@ -148,19 +149,21 @@ const MobileNavigationMenu = ({
                     {t("navigation:services")}
                   </Link>
                   <ul className="mt-2 flex flex-col gap-1 pl-4">
-                    <li>
+                    <li className="border-b border-border pb-1">
                       <Link
                         aria-current={currentPath === t("paths:offer") ? "page" : undefined}
                         className={
                           currentPath === t("paths:offer") ?
                             `
                               flex w-full items-start justify-start gap-2
-                              py-1.5 text-left text-sm font-semibold text-ink
-                              underline decoration-brand decoration-1 underline-offset-4
+                              rounded-r-sm border-l-2 border-brand bg-brand-soft/75 py-1.5
+                              pr-3 pl-2.5 text-left text-sm font-semibold
+                              text-ink
                             ` :
                             `
                               flex w-full items-start justify-start gap-2
-                              py-1.5 text-left text-sm
+                              rounded-r-sm border-l-2 border-transparent py-1.5 pr-3
+                              pl-2.5 text-left text-sm
                             `
                         }
                         href={t("paths:offer")}
@@ -183,11 +186,14 @@ const MobileNavigationMenu = ({
                               currentPath === service.path ?
                                 `
                                   flex w-full items-start justify-start gap-2
-                                  py-1.5 text-left text-sm font-semibold text-ink
+                                  rounded-r-sm border-l-2 border-brand bg-brand-soft/75 py-1.5
+                                  pr-3 pl-2.5 text-left text-sm font-semibold
+                                  text-ink
                                 ` :
                                 `
                                   flex w-full items-start justify-start gap-2
-                                  py-1.5 text-left text-sm
+                                  rounded-r-sm border-l-2 border-transparent py-1.5 pr-3
+                                  pl-2.5 text-left text-sm
                                 `
                             }
                             href={service.path}
@@ -209,7 +215,7 @@ const MobileNavigationMenu = ({
                             </span>
                             <span className={
                               currentPath === service.path ?
-                                "text-ink underline decoration-brand decoration-1 underline-offset-4" :
+                                "font-semibold text-ink" :
                                 `
                                   text-ink-secondary
                                   group-hover/btn:text-brand
@@ -227,7 +233,12 @@ const MobileNavigationMenu = ({
 
                 {
                   links.map((link) => {
-                    const isActive = link.path.split(/[?#]/)[0] === currentPath;
+                    const linkPath = link.path.split(/[?#]/)[0];
+                    const isActive = linkPath === currentPath ||
+                      (
+                        linkPath === t("paths:guides") &&
+                        currentPath.startsWith(`${linkPath}/`)
+                      );
 
                     return (
                       <li className="border-b border-border" key={link.name}>
@@ -236,13 +247,14 @@ const MobileNavigationMenu = ({
                           className={
                             isActive ?
                               `
-                                block w-full py-3 text-left text-base
-                                font-semibold text-ink underline decoration-brand decoration-1
-                                underline-offset-4
+                                my-1.5 flex w-full items-center justify-start
+                                rounded-sm border border-brand-border bg-brand-soft/80 px-2.5
+                                py-2 text-left text-base font-semibold text-ink
                               ` :
                               `
-                                block w-full py-3 text-left text-base
-                                font-medium
+                                flex w-full items-center justify-start rounded-sm
+                                border border-transparent px-2.5 py-3 text-left
+                                text-base font-medium text-ink-secondary
                               `
                           }
                           href={link.path}

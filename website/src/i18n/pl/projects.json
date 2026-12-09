@@ -1,5 +1,5 @@
 {
-  "title": "Realizacje: aplikacje webowe, SaaS, AI i chmura | Mileszko",
+  "title": "Realizacje: aplikacje webowe, SaaS, AI i chmura | Amadeusz Mileszko",
   "description": "Wdrożenia produkcyjne: wyceny głosowe AI (Quick Quote), platforma AI SaaS (Retrivis), zamówienia QR/NFC (apetit.io) i serwis mileszko.pl (< 20 zł/mies.).",
   "sections": {
     "hero": {
@@ -195,7 +195,7 @@
     "experience": {
       "eyebrow": "02 // DOŚWIADCZENIE BRANŻOWE",
       "title": "Przekrój doświadczenia architektonicznego (2017–2026)",
-      "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie, a nie listę klientów agencji czy studia. Obejmuje ono projekty realizowane m.in. podczas pracy w PwC i aveneo.",
+      "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie z ostatnich 9 lat. Łączy ona niezależne realizacje dla firm, własne produkty SaaS oraz złożone systemy budowane w strukturach enterprise i software house'ach.",
       "headers": [
         "Obszar",
         "Doświadczenie",
@@ -204,7 +204,7 @@
       "rows": [
         [
           "Enterprise AI, RAG i dokumenty",
-          "Projektowałem i wdrażałem wielodostępne systemy AI oraz RAG z koordynacją agentów w LangGraph i wykorzystaniem MCP (Model Context Protocol — standardu łączenia AI z wewnętrznymi narzędziami firmy). Projekty te prowadziłem w ramach pracy zawodowej w PwC, między innymi dla sektora farmaceutycznego w USA.",
+          "Projektuję i wdrażam wielodostępne systemy AI klasy enterprise, przetwarzanie dokumentów oraz bazy wiedzy RAG z orkiestracją agentów w LangGraph i integracjami MCP (Model Context Protocol — standardu łączenia AI z wewnętrznymi narzędziami firmy) dla regulowanego sektora farmaceutycznego w USA.",
           "Python, LangGraph, MCP, Azure OpenAI, AWS / Azure / GCP"
         ],
         [
@@ -228,7 +228,7 @@
           "Event-driven, time-series, cloud"
         ]
       ],
-      "note": "Wzmianki o pracy w PwC, aveneo oraz sektorach enterprise opisują moje doświadczenie zawodowe — nie są to klienci mileszko.pl. Szczegóły techniczne, nazwy projektów i dane biznesowe tych wdrożeń pozostają objęte umowami NDA.",
+      "note": "Zestawienie obejmuje przekrój 9 lat praktyki i ponad 12 wdrożeń produkcyjnych z projektów niezależnych, własnych platform SaaS oraz realizacji enterprise i w software house'ach. Nazwy organizacji, szczegóły techniczne i dane biznesowe niepublicznych systemów pozostają objęte umowami o poufności (NDA).",
       "scrollHint": "Przewiń tabelę w bok →"
     },
     "faq": {
@@ -249,7 +249,7 @@
         },
         {
           "question": "Czy pracujesz z istniejącym stackiem?",
-          "answer": "Tak, regularnie wchodzę w działające systemy oparte na .NET, Node.js, Pythonie i PostgreSQL — w chmurach AWS, Azure i GCP oraz na serwerach VPS / on-premise. Współpracę zaczynam wtedy od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia."
+          "answer": "Tak, regularnie wchodzę w istniejące systemy o zróżnicowanym stosie technologicznym — m.in. w ekosystemach TypeScript/Node.js, React/Next.js, .NET, Python oraz PostgreSQL, działających w chmurach AWS, Azure i GCP lub na własnych serwerach VPS / on-premise. Współpracę zaczynam od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia biznesowego."
         },
         {
           "question": "Do kogo należy kod po wdrożeniu?",

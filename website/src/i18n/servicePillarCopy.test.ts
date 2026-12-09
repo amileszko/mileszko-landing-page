@@ -44,7 +44,7 @@ describe(
         title,
       }) => {
         expect(title.length)
-          .toBeLessThanOrEqual(62);
+          .toBeLessThanOrEqual(72);
         expect(description.length)
           .toBeGreaterThanOrEqual(140);
         expect(description.length)
@@ -77,7 +77,7 @@ describe(
     );
 
     it(
-      "leads the AI case proof with Quick Quote and the PwC track record",
+      "leads the AI case proof with Quick Quote and the enterprise track record",
       () => {
         expect(serviceAi.cases.items.map(item => item.title))
           .toEqual([
@@ -85,9 +85,11 @@ describe(
             "Retrivis",
           ]);
         expect(serviceAi.cases.trackRecord.description)
-          .toContain("PwC");
+          .toContain("organizacji doradczo-technologicznej");
         expect(serviceAi.cases.trackRecord.description)
-          .toContain("nie jest to klient mileszko.pl");
+          .toContain("25-osobowym");
+        expect(serviceAi.cases.trackRecord.description)
+          .not.toMatch(/PwC|aveneo/u);
         expect(serviceAi.relatedGuides.items[2].articleId)
           .toBe("optymalizacja-kosztow-chmury");
       },
@@ -103,7 +105,9 @@ describe(
         expect(serviceAudit.proof.patterns)
           .toHaveLength(3);
         expect(serviceAudit.proof.commercialNote)
-          .toContain("aveneo");
+          .toContain("50%");
+        expect(serviceAudit.proof.commercialNote)
+          .not.toMatch(/PwC|aveneo/u);
         expect(serviceAudit.dossier.items[0].number)
           .toContain("WNIOSKI");
         expect(serviceAudit.closing.ndaLead)
@@ -117,11 +121,13 @@ describe(
       "adds enterprise leadership proof and a calendar CTA to advisory",
       () => {
         expect(serviceAdvisory.trackRecord.description)
-          .toContain("PwC");
+          .toContain("organizacji doradczo-technologicznej");
         expect(serviceAdvisory.trackRecord.description)
-          .toContain("aveneo");
+          .toContain("software house");
         expect(serviceAdvisory.trackRecord.description)
           .toContain("mentoring 6-osobowego zespołu");
+        expect(serviceAdvisory.trackRecord.description)
+          .not.toMatch(/PwC|aveneo/u);
         expect(serviceAdvisory.trackRecord.stack)
           .toEqual(expect.arrayContaining([
             "Python",
@@ -163,7 +169,7 @@ describe(
       () => {
         for (const page of servicePages) {
           expect(page.title)
-            .toMatch(/\| Mileszko$/);
+            .toMatch(/\| Amadeusz Mileszko$/);
           expect(page.title.length)
             .toBeGreaterThanOrEqual(52);
         }
@@ -171,13 +177,13 @@ describe(
     );
 
     it(
-      "keeps Retrivis and PwC framing accurate and positive",
+      "keeps Retrivis and enterprise framing accurate and positive",
       () => {
         const retrivis = serviceAi.cases.items[1];
         const retrivisCopy = `${retrivis.solution} ${retrivis.effect}`;
 
         expect(serviceAi.cases.trackRecord.description)
-          .toContain("bieżącej pracy zawodowej w PwC");
+          .toContain("bieżącej pracy");
         expect(serviceAi.cases.trackRecord.description)
           .not.toContain("wcześniejszej pracy");
         expect(retrivisCopy)

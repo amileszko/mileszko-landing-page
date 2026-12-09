@@ -1,5 +1,5 @@
 {
-  "title": "Dedykowane aplikacje webowe, portale i SaaS MVP | Mileszko",
+  "title": "Dedykowane aplikacje webowe, portale i SaaS MVP | Amadeusz Mileszko",
   "description": "Projektuję aplikacje webowe, portale klienta, systemy i SaaS MVP dla firm i startupów w 4–6 tygodni. Stały budżet etapu, kod i chmura należą do Ciebie.",
   "hero": {
     "kicker": "MOD. 01 // BUDOWA APLIKACJI I MVP",
@@ -115,7 +115,7 @@
       "Etapowaniu prac: najpierw wdrażam proces, który przynosi efekt, a dopiero potem kolejne moduły.",
       "Automatycznym testom i wdrożeniom (CI/CD) obejmującym cały przepływ użytkownika (end-to-end), uruchamianym od pierwszego dnia na Twojej infrastrukturze."
     ],
-    "techNote": "Systemy buduję w sprawdzonych technologiach produkcyjnych: TypeScript, React, Node.js lub .NET i PostgreSQL. Infrastrukturę dobieram do projektu (chmura AWS, Azure, GCP lub dedykowany VPS) i zapisuję jako kod (IaC: AWS CDK, Terraform lub Docker) z automatycznymi wdrożeniami (CI/CD), dzięki czemu cały system łatwo przejmie Twój zespół.",
+    "techNote": "Technologie dobieram do specyfiki produktu oraz istniejącego ekosystemu Twojej firmy — jako sprawdzone, łatwo przekazywalne fundamenty stosuję m.in. TypeScript/Node.js, React, Python, .NET i PostgreSQL. Infrastrukturę dopasowuję do skali projektu (chmura AWS, Azure, GCP lub własny VPS / on-premise) i zapisuję jako kod (IaC: Terraform, AWS CDK lub Docker) z automatycznymi testami i wdrożeniami (CI/CD), dzięki czemu system bez problemu przejmie Twój zespół.",
     "techLinkLabel": "Zobacz moje standardy technologiczne"
   },
   "cases": {

@@ -65,6 +65,26 @@ const openReceipt = async (page: Page): Promise<Locator> => {
   return page.locator("aside");
 };
 
+const openSubmitForm = async (
+  page: Page,
+  receipt: Locator,
+): Promise<Locator> => {
+  if (isMobileViewport(page)) {
+    return receipt;
+  }
+
+  await receipt.getByRole("button", { name: /Odbierz specyfikację/ })
+    .click();
+  await page.waitForTimeout(400);
+
+  const form = page.locator("#wyslij-konfiguracje");
+
+  await expect(form)
+    .toBeInViewport();
+
+  return form;
+};
+
 test(
   "configurates, copies a share link and submits the server-trusted configuration",
   async ({ context, page }) => {
@@ -133,23 +153,25 @@ test(
     await expect(receipt.getByText("Skopiowano link"))
       .toBeVisible();
 
-    await receipt.getByLabel("Twój e-mail")
+    const form = await openSubmitForm(page, receipt);
+
+    await form.getByLabel("Twój e-mail")
       .fill("niepoprawny");
-    await receipt.getByRole("button", { name: "Wyślij konfigurację" })
+    await form.getByRole("button", { name: "Wyślij konfigurację" })
       .click();
-    await expect(receipt.getByText("Podaj poprawny adres e-mail."))
+    await expect(form.getByText("Podaj poprawny adres e-mail."))
       .toBeVisible();
     expect(requestBody)
       .toBe("");
 
-    await receipt.getByLabel("Twój e-mail")
+    await form.getByLabel("Twój e-mail")
       .fill("klient@example.com");
-    await receipt.getByLabel("Komentarz (opcjonalnie)")
+    await form.getByLabel("Komentarz (opcjonalnie)")
       .fill("Proszę o kontakt w sprawie wdrożenia.");
-    await nativeClick(receipt.getByLabel("Chcę omówić NDA"));
-    await receipt.getByRole("button", { name: "Wyślij konfigurację" })
+    await nativeClick(form.getByLabel("Chcę omówić NDA"));
+    await form.getByRole("button", { name: "Wyślij konfigurację" })
       .click();
-    await expect(receipt.getByText("Konfiguracja została wysłana"))
+    await expect(form.getByText("Konfiguracja została wysłana"))
       .toBeVisible();
 
     expect(requestBody)
@@ -208,7 +230,10 @@ test(
 
     await expect(inlineReceipt)
       .toBeVisible();
-    await expect(inlineReceipt.getByRole("button", { name: "Wyślij konfigurację" }))
+    await expect(
+      page.locator("#wyslij-konfiguracje")
+        .getByRole("button", { name: "Wyślij konfigurację" }),
+    )
       .toBeVisible();
     await expect(page.getByRole("button", { name: /Podsumowanie/ }))
       .toBeHidden();
@@ -356,17 +381,169 @@ test(
     await acceptCookies(page);
 
     const receipt = await openReceipt(page);
+    const form = await openSubmitForm(page, receipt);
 
-    await receipt.getByLabel("Twój e-mail")
+    await form.getByLabel("Twój e-mail")
       .fill("klient@example.com");
-    await receipt.getByRole("button", { name: "Wyślij konfigurację" })
+    await form.getByRole("button", { name: "Wyślij konfigurację" })
       .click();
 
-    await expect(receipt.getByText("Konfiguracja została wysłana"))
+    await expect(form.getByText("Konfiguracja została wysłana"))
       .toBeVisible();
     expect(requestBody)
       .toContain("configuration");
     expect(requestBody)
       .toContain("klient@example.com");
+  },
+);
+
+test(
+  "keeps the desktop summary sticky and fully visible above the submission step",
+  async ({ page }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 1440) < 1024,
+      "desktop-only check",
+    );
+    await blockTracking(page);
+    await page.goto(configuratorUrl);
+    await acceptCookies(page);
+
+    const aside = page.locator("aside");
+
+    await expect(aside)
+      .toBeVisible();
+
+    const base = await aside.evaluate(element => ({
+      maxHeight: globalThis.getComputedStyle(element).maxHeight,
+      overflowY: globalThis.getComputedStyle(element).overflowY,
+      position: globalThis.getComputedStyle(element).position,
+      top: globalThis.getComputedStyle(element).top,
+    }));
+
+    expect(base.position)
+      .toBe("sticky");
+    expect(base.top)
+      .toBe("96px");
+    expect(base.overflowY)
+      .toBe("visible");
+    expect(base.maxHeight)
+      .toBe("none");
+
+    await nativeClick(page.getByRole(
+      "checkbox",
+      { name: /Indywidualny panel WWW/ },
+    ));
+
+    await page.evaluate(() => {
+      globalThis.scrollTo(0, 500);
+    });
+    await page.waitForTimeout(300);
+
+    const box = await aside.boundingBox();
+    const viewportHeight = page.viewportSize()?.height ?? 900;
+
+    expect(box?.y ?? 0)
+      .toBeGreaterThanOrEqual(95);
+    expect((box?.y ?? 0) + (box?.height ?? 0))
+      .toBeLessThanOrEqual(viewportHeight);
+
+    const form = await openSubmitForm(page, aside);
+    const email = form.getByLabel("Twój e-mail");
+
+    await expect(email)
+      .toBeFocused();
+
+    const metrics = await aside.evaluate(element => ({
+      clientHeight: element.clientHeight,
+      scrollHeight: element.scrollHeight,
+    }));
+
+    expect(metrics.scrollHeight)
+      .toBeLessThanOrEqual(metrics.clientHeight + 1);
+  },
+);
+
+test(
+  "collapses a full MVP selection to two preview rows and keeps the summary in view",
+  async ({ page }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 1440) < 1024,
+      "desktop-only check",
+    );
+    await blockTracking(page);
+    await page.goto("/wycena?t=mvp");
+    await acceptCookies(page);
+
+    await nativeClick(page.getByRole(
+      "radio",
+      { name: /Izolowany serwer/ },
+    ));
+    for (const name of [
+      /Płatności online/,
+      /Moduł AI \(głos/,
+      /Integracja z systemami firmy/,
+      /Wersja wielojęzyczna/,
+      /Powiadomienia SMS/,
+    ]) {
+      await nativeClick(page.getByRole("checkbox", { name }));
+    }
+    await page.waitForTimeout(300);
+
+    const aside = page.locator("aside");
+    const lineItems = aside.locator("ul")
+      .first()
+      .locator("li");
+    const toggle = aside.getByRole("button", {
+      name: /Pokaż \d+ pozostałych pozycji|Zwiń listę pozycji/,
+    });
+
+    await expect(toggle)
+      .toHaveAttribute("aria-expanded", "false");
+    await expect(toggle)
+      .toContainText("Pokaż 6 pozostałych pozycji");
+    await expect(lineItems)
+      .toHaveCount(2);
+    await expect(aside.getByText(/Powiadomienia SMS/))
+      .toBeVisible();
+    await expect(aside.getByText(/Orientacyjna inwestycja/i))
+      .toBeVisible();
+    const previewLabels = await lineItems.allTextContents();
+
+    await expect(aside.getByRole("button", { name: /Odbierz specyfikację/ }))
+      .toBeVisible();
+
+    await page.evaluate(() => {
+      globalThis.scrollTo(0, 500);
+    });
+    await page.waitForTimeout(300);
+
+    const collapsedBox = await aside.boundingBox();
+    const viewportHeight = page.viewportSize()?.height ?? 900;
+
+    expect(collapsedBox?.y ?? 0)
+      .toBeGreaterThanOrEqual(95);
+    expect((collapsedBox?.y ?? 0) + (collapsedBox?.height ?? 0))
+      .toBeLessThanOrEqual(viewportHeight);
+
+    await toggle.click();
+
+    await expect(toggle)
+      .toHaveAttribute("aria-expanded", "true");
+    await expect(aside.getByRole("button", { name: "Zwiń listę pozycji" }))
+      .toBeVisible();
+    await expect(lineItems)
+      .toHaveCount(8);
+    await expect(lineItems.nth(0))
+      .toContainText(previewLabels[0] ?? "");
+    await expect(lineItems.nth(1))
+      .toContainText(previewLabels[1] ?? "");
+
+    await aside.getByRole("button", { name: "Zwiń listę pozycji" })
+      .click();
+
+    await expect(lineItems)
+      .toHaveCount(2);
+    await expect(toggle)
+      .toHaveAttribute("aria-expanded", "false");
   },
 );

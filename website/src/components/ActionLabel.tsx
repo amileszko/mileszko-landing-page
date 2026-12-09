@@ -6,7 +6,7 @@ const TRAILING_ARROW_PATTERN = /^(.*?)([\s\u{A0}]*)([→↗←])$/u;
 interface ActionLabelProps {
   addArrow?: boolean
   children: string
-  direction?: "back" | "external" | "forward" | "up"
+  direction?: "back" | "down" | "external" | "forward" | "up"
 }
 
 const ActionLabel = ({

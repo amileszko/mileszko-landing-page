@@ -108,7 +108,7 @@ const ServicesDropdown = ({
 
   return (
     <li
-      className="relative"
+      className="relative flex items-center"
       onPointerEnter={
         (event) => {
           if (event.pointerType === "mouse") {
@@ -134,17 +134,19 @@ const ServicesDropdown = ({
           cn(
             `
               relative flex cursor-pointer items-center gap-1
-              py-2 text-sm transition-colors outline-none
-              hover:text-brand
+              rounded-sm border px-2.5 py-1.5 text-sm
+              transition-colors outline-none
               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             `,
             isServicesActive ?
               `
-                font-semibold text-ink
-                after:absolute after:right-0 after:bottom-2 after:left-0 after:h-px
-                after:bg-brand
+                border-brand-border bg-brand-soft/80 font-semibold text-ink
+                hover:text-brand
               ` :
-              "font-medium text-ink-secondary",
+              `
+                border-transparent font-medium text-ink-secondary
+                hover:bg-surface-muted/70 hover:text-brand
+              `,
           )
         }
         onClick={
@@ -212,12 +214,15 @@ const ServicesDropdown = ({
               className={
                 cn(
                   `
-                    block border-b border-border px-3 py-2.5
-                    text-sm font-semibold text-ink transition-colors outline-none
+                    block rounded-sm border-b border-l-2 border-border
+                    px-3 py-2.5 text-sm font-semibold text-ink
+                    transition-colors outline-none
                     hover:bg-surface-muted
                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
                   `,
-                  currentPath === t("paths:offer") && "bg-brand-soft/60",
+                  currentPath === t("paths:offer") ?
+                    "rounded-r-sm border-l-brand bg-brand-soft/75" :
+                    "border-l-transparent",
                 )
               }
               href={t("paths:offer")}
@@ -236,12 +241,14 @@ const ServicesDropdown = ({
                   className={
                     cn(
                       `
-                        flex items-start gap-3 px-3 py-2.5
-                        transition-colors outline-none
+                        flex items-start gap-3 rounded-sm border-l-2
+                        px-3 py-2.5 transition-colors outline-none
                         hover:bg-surface-muted
                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
                       `,
-                      currentPath === service.path && "bg-brand-soft/60 font-semibold",
+                      currentPath === service.path ?
+                        "rounded-r-sm border-l-brand bg-brand-soft/75 font-semibold" :
+                        "border-l-transparent",
                     )
                   }
                   href={service.path}
@@ -261,7 +268,12 @@ const ServicesDropdown = ({
                   >
                     {service.code}
                   </span>
-                  <span className="text-sm text-ink-secondary">
+                  <span className={
+                    currentPath === service.path ?
+                      "text-sm font-semibold text-ink" :
+                      "text-sm text-ink-secondary"
+                  }
+                  >
                     {service.name}
                   </span>
                 </a>
@@ -324,26 +336,36 @@ const DesktopNavigationMenu = ({
 
             {
               links.map((link) => {
-                const isActive = link.path.split(/[?#]/)[0] === currentPath;
+                const linkPath = link.path.split(/[?#]/)[0];
+                const isActive = linkPath === currentPath ||
+                  (
+                    linkPath === t("paths:guides") &&
+                    currentPath.startsWith(`${linkPath}/`)
+                  );
 
                 return (
-                  <NavigationMenuItem key={link.name} value={link.name}>
+                  <NavigationMenuItem
+                    className="flex items-center"
+                    key={link.name}
+                    value={link.name}
+                  >
                     <NavigationMenuLink asChild href={link.path}>
                       <Link
                         aria-current={isActive ? "page" : undefined}
                         className={
                           cn(
-                            "py-2 text-sm font-medium",
+                            `
+                              inline-flex items-center rounded-sm border px-2.5
+                              py-1.5 text-sm transition-colors
+                            `,
                             isActive ?
                               `
-                                font-semibold text-ink
-                                after:absolute after:right-0 after:bottom-2 after:left-0 after:h-px
-                                after:bg-brand
-                                hover:no-underline
+                                border-brand-border bg-brand-soft/80 font-semibold text-ink
+                                hover:text-brand hover:no-underline
                               ` :
                               `
-                                text-ink-secondary
-                                hover:text-brand
+                                border-transparent font-medium text-ink-secondary
+                                hover:bg-surface-muted/70 hover:text-brand
                               `,
                           )
                         }

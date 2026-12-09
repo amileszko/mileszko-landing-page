@@ -21,6 +21,7 @@ const contentFiles = [
   path.join(root, "website/src/constants/servicesCatalog.json"),
   path.join(root, "api/src/configurator/catalog.pl.json"),
   path.join(root, "api/src/emails/i18n/pl.json"),
+  path.join(root, "website/src/seo/llmsCopy.ts"),
 ];
 
 const readFile = (file: string): string => fs.readFileSync(
@@ -88,6 +89,71 @@ describe(
     );
 
     it(
+      "keeps employer names off every public surface",
+      () => {
+        const publicFiles = contentFiles.filter(file =>
+          !file.endsWith("profile.json"));
+
+        for (const file of publicFiles) {
+          expect(
+            readFile(file),
+            `${path.relative(root, file)} employer name`,
+          )
+            .not.toMatch(/\b(?:PwC|aveneo)\b/iu);
+        }
+      },
+    );
+
+    it(
+      "bans single-slot scarcity and stack-locked narrative titles",
+      () => {
+        const stackLocked = [
+          "programisty .NET",
+          "inżyniera .NET",
+          "Senior .NET Developer",
+          "opartych na .NET i React",
+          "w .NET, Node.js oraz React",
+        ];
+
+        for (const file of contentFiles) {
+          const text = readFile(file);
+
+          expect(
+            text,
+            `${path.relative(root, file)} single-slot scarcity`,
+          )
+            .not.toMatch(/\b1 wolny termin/iu);
+
+          for (const phrase of stackLocked) {
+            expect(
+              text,
+              `${path.relative(root, file)} stack-locked phrase: ${phrase}`,
+            )
+              .not.toContain(phrase);
+          }
+        }
+      },
+    );
+
+    it(
+      "keeps 9 lat as the sole public tenure metric",
+      () => {
+        for (const file of contentFiles) {
+          expect(
+            readFile(file),
+            `${path.relative(root, file)} competing tenure`,
+          )
+            .not.toMatch(/\b(?:prawie\s+)?7\s+lat/iu);
+          expect(
+            readFile(file),
+            `${path.relative(root, file)} sub-tenure parenthetical`,
+          )
+            .not.toContain("6 lat 10 miesięcy");
+        }
+      },
+    );
+
+    it(
       "keeps every indexable title and description in range",
       () => {
         for (const file of [
@@ -100,7 +166,7 @@ describe(
             page.title.length,
             `${path.relative(root, file)} title`,
           )
-            .toBeLessThanOrEqual(62);
+            .toBeLessThanOrEqual(72);
           expect(
             page.title,
             `${path.relative(root, file)} title suffix`,

@@ -92,7 +92,7 @@ Przy [Quick Quote](/projekty#quick-quote) zbudowałem przepływ, w którym nagra
 
 W [Retrivis](/projekty#retrivis), który zebrał ponad 50 zapisów, uruchomiłem wielodostępną platformę z automatycznym indeksowaniem stron internetowych i ścisłą izolacją danych między organizacjami. Obok warstwy SaaS zbudowałem wydzielony silnik wyszukiwania semantycznego i RAG (Python, LangChain, Qdrant, Temporal), przygotowany do integracji z platformą oraz jako gotowa baza dla dedykowanych wdrożeń u klientów. Taka rozdzielona architektura potwierdziła, że fundamentem wiarygodnego AI są najpierw porządek w indeksie, twardy rozdział danych i kontrola jakości wyszukiwania.
 
-Trzecie źródło tej wiedzy to moje [doświadczenie branżowe](/projekty#doswiadczenie-branzowe) w PwC, gdzie rozwijam rozwiązania oparte na RAG, LangGraph i MCP dla sektora farmaceutycznego w USA. W tak mocno regulowanym środowisku każda odpowiedź musi mieć czytelne źródło, a każdy krok pracy narzędzia podlega kontroli. Przenoszę dziś te same zasady do mniejszych firm: prostsza architektura, jasne granice dostępu i mierzalny efekt zamiast kosztownych eksperymentów.
+Trzecie źródło tej wiedzy to moje [doświadczenie branżowe](/projekty#doswiadczenie-branzowe) w globalnej organizacji doradczo-technologicznej, gdzie w około 25-osobowym zespole inżynierskim rozwijam rozwiązania enterprise oparte na RAG, LangGraph i MCP dla regulowanego sektora farmaceutycznego w USA. W tak rygorystycznym środowisku każda odpowiedź musi mieć czytelne źródło, a każdy krok pracy narzędzia podlega kontroli. Przenoszę dziś te same zasady do mniejszych firm: prostsza architektura, jasne granice dostępu i mierzalny efekt zamiast kosztownych eksperymentów.
 
 ## Jak ograniczyć koszty tokenów i utrzymania
 

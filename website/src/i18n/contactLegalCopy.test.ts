@@ -13,7 +13,7 @@ describe(
       "keeps contact and policy SERP metadata inside the target ranges",
       () => {
         expect(contact.title.length)
-          .toBeLessThanOrEqual(62);
+          .toBeLessThanOrEqual(72);
         expect(contact.description.length)
           .toBeGreaterThanOrEqual(140);
         expect(contact.description.length)
@@ -24,7 +24,7 @@ describe(
           cookiesPolicy,
         ]) {
           expect(page.title.length)
-            .toBeLessThanOrEqual(62);
+            .toBeLessThanOrEqual(72);
           expect(page.description.length)
             .toBeGreaterThanOrEqual(140);
           expect(page.description.length)
@@ -68,7 +68,7 @@ describe(
     );
 
     it(
-      "separates the profile AWS practice from all 12+ deployments",
+      "keeps the profile practice multi-tenant and education accurate",
       () => {
         const facts = profile.sections.summary.facts;
 
@@ -79,7 +79,7 @@ describe(
         expect(facts[3].value)
           .toContain("12+ wdrożeń produkcyjnych");
         expect(facts[3].value)
-          .toContain("Nowsze projekty");
+          .toContain("wielodostępne");
         expect(profile.sections.credentials.education.degree)
           .toBe("Mgr inż. informatyki");
       },

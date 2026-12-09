@@ -1,9 +1,9 @@
 {
-  "title": "Architekt oprogramowania z Poznania: aplikacje i AI | Mileszko",
+  "title": "Architekt oprogramowania z Poznania: aplikacje i AI | Amadeusz Mileszko",
   "description": "Aplikacje webowe, prywatne AI zgodne z RODO i niższe koszty chmury bez pośredników. Współpraca 1:1 z architektem (Poznań i cała Polska). Wycena w 60 s.",
   "sections": {
     "hero": {
-      "kicker": "DOSTĘPNOŚĆ: 1 WOLNY TERMIN PROJEKTOWY • POZNAŃ / CAŁA POLSKA",
+      "kicker": "OTWARTE TERMINY: WDROŻENIA, AUDYTY I DORADZTWO • POZNAŃ / CAŁA POLSKA",
       "title": "Buduję aplikacje webowe, wdrażam prywatne AI i naprawiam systemy, które muszą zarabiać.",
       "lead": "Pracujesz bezpośrednio ze mną — mam 9 lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
       "primaryCta": {
@@ -116,9 +116,9 @@
           "title": "mileszko.pl",
           "category": "Architektura bezserwerowa / konfigurator wyceny",
           "role": "Otwarta architektura",
-          "problem": "Strona miała pokazywać zakres i wycenę bez drogiej infrastruktury i ręcznej obsługi.",
-          "solution": "Platforma z konfiguratorem wycen, panelem administracyjnym i automatyczną wysyłką e-maili przez AWS SES.",
-          "effect": "Utrzymanie całej infrastruktury poniżej 20 zł miesięcznie."
+          "problem": "Potrzebowałem platformy, która w 60 sekund pokaże zakres i wycenę bez rozmów sprzedażowych i ręcznego przepisywania zapytań. Zależało mi na własności kodu, bez uzależnienia od zewnętrznego SaaS i bez rachunków za serwery działające na pusto.",
+          "solution": "Zbudowałem w bezserwerowej chmurze AWS platformę z deterministycznym konfiguratorem wyceny weryfikowanym po stronie serwera, ze stanem zapisywanym w linku URL. System obsługuje też załączniki, chroniony panel administracyjny oraz automatyczne podsumowania e-mail.",
+          "effect": "Miesięczny koszt utrzymania (OPEX) wynosi poniżej 20 zł, natychmiastowa specyfikacja działa 24/7, a serwis to otwarty wzorzec FinOps."
         }
       ],
       "linkLabel": "Zobacz opis wdrożenia",

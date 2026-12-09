@@ -10,14 +10,25 @@ import {
 } from "vitest";
 
 import configuratorCopy from "../../../i18n/pl/configurator.json";
-import { type OptionDefinition, TRACK_CATALOG } from "../index";
 import {
+  type ConfiguratorSummary,
+  DEFAULT_CONFIGURATOR_STATES,
+  type OptionDefinition,
+  TRACK_CATALOG,
+} from "../index";
+import {
+  ConfiguratorReceipt,
   DossierStepCard,
   ExplainerPopover,
   OptionGroup,
   OptionTile,
   TrackSelectorStrip,
 } from "./index";
+
+vi.mock(
+  "vike-react/usePageContext",
+  () => ({ usePageContext: () => ({ locale: "pl" }) }),
+);
 
 const i18n = createInstance();
 
@@ -202,6 +213,75 @@ describe(
           .toHaveLength(3);
         expect(configuratorCopy.faq.items)
           .toHaveLength(5);
+      },
+    );
+  },
+);
+
+const buildReceiptSummary = (count: number): ConfiguratorSummary => ({
+  contextItems: [],
+  guardrailApplied: false,
+  lineItems: Array.from(
+    { length: count },
+    (_, index) => ({
+      id: index === 1 ? "mvp" : `item-${index}`,
+      label: index === 1 ? "Produkcyjne MVP" : `Pozycja ${index}`,
+      priceDeltaLabel: `${index + 1} 000 zł`,
+    }),
+  ),
+  moduleCode: "MOD. 01",
+  moduleTitle: "Budowa aplikacji webowych",
+  timelineLabel: "4–6 tyg.",
+  totalLabel: "35 000 zł netto",
+  track: "mvp",
+});
+
+const renderReceipt = (count: number): string =>
+  render(
+    <ConfiguratorReceipt
+      onRemoveLineItem={vi.fn()}
+      onToggleSafeStart={vi.fn()}
+      state={DEFAULT_CONFIGURATOR_STATES.mvp}
+      summary={buildReceiptSummary(count)}
+    />,
+  );
+
+describe(
+  "configurator receipt line-item collapse",
+  () => {
+    it(
+      "renders every item and no toggle up to four items",
+      () => {
+        const html = renderReceipt(4);
+
+        expect(html)
+          .toContain("Pozycja 0");
+        expect(html)
+          .toContain("Pozycja 3");
+        expect(html)
+          .not.toContain("Pokaż");
+        expect(html)
+          .not.toContain("aria-expanded=\"false\"");
+      },
+    );
+
+    it(
+      "collapses eight items to the base tier, recent items and a plural toggle",
+      () => {
+        const html = renderReceipt(8);
+
+        expect(html)
+          .toContain("Produkcyjne MVP");
+        expect(html)
+          .toContain("Pozycja 7");
+        expect(html)
+          .not.toContain("Pozycja 5");
+        expect(html)
+          .toContain("Pokaż 6 pozostałych pozycji");
+        expect(html)
+          .toContain("aria-expanded=\"false\"");
+        expect(html)
+          .toContain("35 000 zł netto");
       },
     );
   },

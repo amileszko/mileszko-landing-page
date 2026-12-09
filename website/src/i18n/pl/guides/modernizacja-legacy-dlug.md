@@ -49,13 +49,13 @@ Przy dużym, wieloletnim monolicie, gdzie 48 h nie wystarcza na pełną ocenę a
 
 <!-- configurator-cta -->
 
-### Co potwierdza modernizacja w aveneo
+### Komercyjna praktyka modernizacji systemów produkcyjnych bez przestojów
 
-Etapowa przebudowa zastanych systemów nie jest dla mnie ani teorią, ani zamkniętym rozdziałem — to aktywna specjalizacja oparta na 9 latach ciągłej praktyki produkcyjnej. Przez prawie 7 lat w aveneo przeszedłem drogę od młodszego programisty do starszego inżyniera .NET i architekta oprogramowania. Obok projektowania nowych, rozproszonych systemów biznesowych w ekosystemie .NET i React, kluczową częścią mojej pracy architektonicznej było prowadzenie modernizacji architektury oraz automatycznych testów i wdrożeń (CI/CD) w aplikacjach, z których użytkownicy korzystali bez przerwy. Zamiast zatrzymywać rozwój biznesu na wielomiesięczne przepisywanie od zera, dzieliłem zmiany na bezpieczne kroki i przeprowadzałem migracje bez przestojów — tę samą metodykę stosuję w modernizacjach realizowanych dziś.
+Etapowa przebudowa zastanych systemów nie jest dla mnie ani teorią, ani zamkniętym rozdziałem — to aktywna specjalizacja oparta na 9 latach ciągłej praktyki produkcyjnej. W jej ramach przeszedłem w komercyjnej firmie wytwarzającej oprogramowanie drogę od młodszego programisty do architekta systemów. Obok projektowania rozproszonych systemów biznesowych i mentoringu 6-osobowego zespołu inżynierów prowadziłem tam etapowe modernizacje architektury oraz automatycznych testów i wdrożeń (CI/CD) w aplikacjach, z których użytkownicy korzystali bez przerwy. Zamiast zatrzymywać rozwój biznesu na wielomiesięczne przepisywanie od zera, dzieliłem zmiany na bezpieczne kroki i przeprowadzałem migracje bez przestojów — tę samą metodykę stosuję w modernizacjach realizowanych dziś.
 
 Największą różnicę dało połączenie porządków w architekturze z automatyzacją budowania i wdrażania. Rozbicie splątanych zależności, dopisanie testów w krytycznych miejscach oraz usprawnienie potoków CI/CD sprawiło, że budowanie aplikacji przyspieszyło 3×, a liczba incydentów produkcyjnych spadła o 50%. Zespół przestał traktować każde wydanie jak ryzykowne wydarzenie, a odzyskany czas wrócił do pracy nad funkcjami dla odbiorców.
 
-Metodykę bezpiecznego wydzielania modułów i pracy z zastanym kodem uporządkowałem dodatkowo w programie Devstyle Legacy Fighter. Kontekst tych lat i innych projektów opisałem w podsumowaniu mojego [doświadczenia](/projekty#doswiadczenie-branzowe) (aveneo to moje doświadczenie zawodowe, nie klient mileszko.pl), a zasady, na których opieram dzisiejsze modernizacje, zebrałem na liście [standardów](/o-mnie#standardy-technologiczne).
+Metodykę bezpiecznego wydzielania modułów i pracy z zastanym kodem uporządkowałem dodatkowo w programie Devstyle Legacy Fighter. Mój 9-letni dorobek łączy niezależne wdrożenia dla firm i startupów, własne produkty SaaS oraz projekty w organizacjach enterprise i firmach programistycznych objęte umowami o poufności (NDA). Ich kontekst opisałem w podsumowaniu [doświadczenia](/projekty#doswiadczenie-branzowe), a zasady, na których opieram dzisiejsze modernizacje, zebrałem na liście [standardów](/o-mnie#standardy-technologiczne).
 
 ## Naprawiać, dzielić czy przepisywać — jak wybrać
 

@@ -38,7 +38,7 @@
         },
         {
           "label": "Praktyka produkcyjna",
-          "value": "12+ wdrożeń produkcyjnych, m.in. w .NET, React i AWS. Nowsze projekty to systemy multi-tenant na AWS Serverless/ECS zgodne z RODO."
+          "value": "12+ wdrożeń produkcyjnych dla firm, startupów i sektora enterprise — od rozproszonych aplikacji biznesowych po wielodostępne (multi-tenant) systemy chmurowe i AI zgodne z RODO."
         },
         {
           "label": "Lokalizacja",
@@ -116,10 +116,10 @@
         },
         {
           "organization": "aveneo",
-          "role": "Junior → Senior .NET Developer & Software Architect",
-          "period": "05.2017 – 02.2024 (6 lat 10 miesięcy)",
+          "role": "Junior → Senior Software Engineer & Systems Architect",
+          "period": "05.2017 – 02.2024",
           "location": "Poznań / hybrydowo",
-          "description": "Przez 6 lat i 10 miesięcy przeszedłem drogę od młodszego programisty do starszego inżyniera .NET i architekta. Odpowiadałem za projektowanie systemów rozproszonych, migracje architektury oraz podnoszenie niezawodności i tempa pracy zespołów.",
+          "description": "Przeszedłem pełną ścieżkę od młodszego programisty do starszego inżyniera oprogramowania i architekta systemów. Odpowiadałem za projektowanie rozproszonych systemów biznesowych, etapowe migracje architektury oraz podnoszenie niezawodności i tempa pracy zespołów inżynierskich.",
           "highlights": [
             "Projektowałem systemy w oparciu o DDD, CQRS i event sourcing oraz prowadziłem migrację monolitycznych modułów do architektury mikroserwisowej.",
             "Uporządkowałem architekturę i potoki CI/CD, co przyspieszyło buildy 3× oraz obniżyło liczbę incydentów produkcyjnych o 50%.",

@@ -1,11 +1,11 @@
 {
-  "title": "O mnie — architekt oprogramowania z Poznania | Mileszko",
+  "title": "O mnie — architekt oprogramowania z Poznania | Amadeusz Mileszko",
   "description": "Od 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
   "sections": {
     "hero": {
       "eyebrow": "O MNIE // ARCHITEKT SYSTEMÓW",
       "title": "Amadeusz Mileszko — architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
-      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm — mam na koncie ponad 12 uruchomionych wdrożeń oraz doświadczenie zdobyte między innymi w PwC i aveneo. Łączę kompetencje inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: ta sama osoba analizuje wymagania, podejmuje decyzje projektowe, pisze kod i odpowiada za uruchomienie systemu. Repozytorium kodu oraz konto chmurowe należą do Ciebie od pierwszego dnia współpracy.",
+      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm i startupów. Mój dorobek obejmuje ponad 12 uruchomionych wdrożeń — od niezależnych projektów i własnych produktów SaaS po złożone systemy korporacyjne oraz realizacje w software house'ach objęte umowami o poufności (NDA). Łączę rzemiosło inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: osobiście analizuję wymagania, podejmuję decyzje projektowe, piszę kod i odpowiadam za start produkcji, a repozytorium oraz konto chmurowe należą do Ciebie od pierwszego dnia.",
       "location": "Poznań • Polska i UE zdalnie",
       "primaryCta": {
         "label": "Skonfiguruj zakres i wycenę →",
@@ -29,7 +29,7 @@
         "label": "ARCHITEKT PROWADZĄCY // WSPÓŁPRACA 1:1",
         "name": "Amadeusz Mileszko",
         "facts": [
-          "9 lat praktyki produkcyjnej w PwC, aveneo i własnych produktach SaaS (12+ wdrożeń).",
+          "9 lat praktyki produkcyjnej w systemach dla firm, korporacji i własnych produktach SaaS (12+ wdrożeń).",
           "Wykształcenie kierunkowe: Mgr inż. informatyki, Politechnika Poznańska."
         ]
       }
@@ -162,8 +162,8 @@
         {
           "period": "10.2025–obecnie",
           "title": "Senior Software Engineer / AI & Cloud",
-          "organization": "PwC",
-          "description": "Bieżąca rola w ramach stałej pracy zawodowej (PwC nie jest klientem praktyki mileszko.pl). W około 25-osobowym zespole inżynierskim rozwijam wielodostępne systemy AI klasy enterprise (RAG, LangGraph, MCP, Azure OpenAI) w środowisku chmurowym AWS i Azure dla sektora farmaceutycznego w USA."
+          "organization": "Globalna organizacja doradczo-technologiczna",
+          "description": "W około 25-osobowym zespole inżynierskim rozwijam wielodostępne platformy AI klasy enterprise oraz systemy analizy dokumentów (RAG, LangGraph, MCP, Azure OpenAI) w środowisku chmurowym AWS i Azure dla regulowanego sektora farmaceutycznego w USA."
         },
         {
           "period": "2024–2025",
@@ -173,9 +173,9 @@
         },
         {
           "period": "2017–2024",
-          "title": "Od młodszego programisty .NET do architekta",
-          "organization": "aveneo",
-          "description": "Prawie 7 lat projektowania rozproszonych systemów biznesowych (.NET, DDD/CQRS, event sourcing). Prowadziłem mentoring 6 osób w zespole, przeglądy kodu oraz etapowe modernizacje architektury i potoków CI/CD bez przestojów. W efekcie budowanie przebiegało 3× szybciej, a liczba incydentów produkcyjnych spadła o 50%."
+          "title": "Od młodszego programisty do architekta systemów",
+          "organization": "Software house — systemy biznesowe",
+          "description": "Projektowałem i rozwijałem rozproszone systemy biznesowe z wykorzystaniem DDD, CQRS oraz architektury zdarzeniowej (event sourcing), stopniowo przejmując odpowiedzialność za decyzje architektoniczne. Prowadziłem mentoring 6-osobowego zespołu, przeglądy kodu oraz etapowe modernizacje architektury i potoków CI/CD bez przestojów — przyspieszając budowanie 3× i obniżając liczbę incydentów produkcyjnych o 50%."
         },
         {
           "period": "2020–2022",
@@ -187,7 +187,7 @@
       "educationLabel": "Wykształcenie",
       "credentialsLabel": "Certyfikaty i wyróżnienia",
       "careerTitle": "Ścieżka zawodowa",
-      "careerNote": "Zestawienie obejmuje również doświadczenie z pracy zawodowej — PwC i aveneo nie są klientami praktyki mileszko.pl. Szczegóły techniczne wybranych wdrożeń pozostają objęte umowami o poufności (NDA)."
+      "careerNote": "Mój 9-letni dorobek i ponad 12 wdrożeń produkcyjnych łączą niezależne realizacje dla firm, własne produkty SaaS (Retrivis, apetit.io) oraz projekty prowadzone w ramach współpracy z organizacjami enterprise i software house'ami. Szczegóły techniczne i dane biznesowe wybranych wdrożeń pozostają objęte umowami o poufności (NDA)."
     },
     "fit": {
       "eyebrow": "04 // DOPASOWANIE I OCENA RYZYKA",
@@ -215,7 +215,7 @@
         },
         {
           "question": "Czy pracujesz z wewnętrznym zespołem IT lub innymi dostawcami?",
-          "answer": "Tak, łączę niezależne realizacje ze współpracą w ramach szerszych organizacji, co praktykowałem zarówno w aveneo, jak i w projektach przy PwC. Mogę zaprojektować architekturę, wdrożyć wydzielony moduł lub przygotować stabilny fundament wraz z dokumentacją, który następnie przejmie i rozwinie Twój wewnętrzny zespół."
+          "answer": "Tak. Na co dzień łączę niezależne realizacje z pracą w wieloosobowych zespołach inżynierskich — od mniejszych zespołów produktowych po rozproszone struktury enterprise. Mogę zaprojektować architekturę, wdrożyć wydzielony moduł lub przygotować stabilny fundament z dokumentacją i automatycznymi wdrożeniami (CI/CD), który później bez tarcia przejmie i rozwinie Twój wewnętrzny dział IT albo zewnętrzny dostawca."
         },
         {
           "question": "Jak zabezpieczasz poufność danych (NDA, RODO) i własność kodu?",
@@ -226,8 +226,8 @@
           "answer": "Najprościej wypełnić konfigurator wyceny lub wysłać krótki opis problemu biznesowego przez formularz kontaktowy. Pierwszym krokiem jest rozmowa wstępna oraz uporządkowanie wymagań i założeń architektonicznych tak, aby przed rozpoczęciem kodowania znać zakres, ryzyka i budżet. Czas trwania tego etapu zależy od złożoności systemu i określam go wspólnie z Tobą przed podjęciem dalszych zobowiązań."
         },
         {
-          "question": "Jak łączysz współpracę B2B z pracą zawodową w PwC i jak gwarantujesz dotrzymanie terminów?",
-          "answer": "Projekty w ramach mileszko.pl realizuję w stałych, z góry zarezerwowanych oknach czasowych przeznaczonych wyłącznie na współpracę B2B. Bieżącą komunikację prowadzę w ciągu dnia w godzinach pracy, a na wiadomości odpowiadam w 1 dzień roboczy. Każdy projekt dzielimy na mierzalne etapy z jasno określonym zakresem i harmonogramem, które dopasowuję do realnej dostępności jeszcze przed podpisaniem umowy. Dzięki temu moja bieżąca praca zawodowa w PwC nie ma wpływu na terminowość realizowanych etapów ani na jakość dostarczanego oprogramowania."
+          "question": "Jak organizujesz czas przy równoległych projektach i jak gwarantujesz dotrzymanie terminów?",
+          "answer": "Każdy projekt prowadzę w stałych, z góry zarezerwowanych oknach czasowych — liczbę równoległych zobowiązań dopasowuję do realnej przepustowości jeszcze przed podpisaniem umowy. Bieżącą komunikację utrzymuję w ciągu dnia w godzinach pracy, a na wiadomości odpowiadam osobiście w 1 dzień roboczy. Zakres dzielimy na mierzalne, tygodniowe etapy z jasnym harmonogramem i pokazem działających postępów, dzięki czemu terminowość oraz jakość wdrożenia są przewidywalne od pierwszego tygodnia."
         }
       ],
       "faqEyebrow": "05 // PYTANIA O WSPÓŁPRACĘ"
@@ -264,7 +264,7 @@
       "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
       "linkedinLabel": "Zobacz rekomendacje na LinkedIn",
       "badges": [
-        "9 LAT: PWC, AVENEO I WŁASNE PRODUKTY SAAS",
+        "9 lat praktyki: 12+ wdrożeń i własne produkty SaaS",
         "Mgr inż. informatyki — Politechnika Poznańska",
         "Współpraca B2B / NDA / faktury VAT"
       ],

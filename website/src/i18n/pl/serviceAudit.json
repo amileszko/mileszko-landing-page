@@ -1,5 +1,5 @@
 {
-  "title": "Audyt kodu, bezpieczeństwa i kosztów chmury | Mileszko",
+  "title": "Audyt kodu, bezpieczeństwa i kosztów chmury | Amadeusz Mileszko",
   "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) oraz kosztów chmury i AI. Raport z priorytetami napraw i wyceną oszczędności w 2–8 dni, od 4 500 zł.",
   "hero": {
     "kicker": "MOD. 04 // AUDYT KODU, BEZPIECZEŃSTWA I KOSZTÓW",
@@ -129,7 +129,7 @@
       "Niepotrzebny transfer danych między strefami przez bramy NAT.",
       "Powtarzalne, niebuforowane zapytania do modeli językowych (LLM)."
     ],
-    "commercialNote": "W komercyjnych modernizacjach, między innymi w aveneo, uporządkowanie architektury i procesów wdrażania przyspieszyło budowanie 3× oraz ograniczyło liczbę incydentów produkcyjnych o 50%."
+    "commercialNote": "W komercyjnych modernizacjach systemów produkcyjnych uporządkowanie architektury oraz potoków CI/CD przyspieszyło budowanie aplikacji 3× i ograniczyło liczbę incydentów na produkcji o 50%."
   },
   "independence": {
     "eyebrow": "04 // NIEZALEŻNOŚĆ AUDYTU",

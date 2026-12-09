@@ -39,7 +39,7 @@ describe(
       "keeps the SERP metadata inside the target ranges",
       () => {
         expect(home.title.length)
-          .toBeLessThanOrEqual(62);
+          .toBeLessThanOrEqual(72);
         expect(home.description.length)
           .toBeGreaterThanOrEqual(140);
         expect(home.description.length)
@@ -59,7 +59,7 @@ describe(
       "keeps the funnel inclusive, cloud-neutral and free of retired disclaimers",
       () => {
         expect(home.title)
-          .toMatch(/\| Mileszko$/);
+          .toMatch(/\| Amadeusz Mileszko$/);
         expect(home.sections.pillars.title)
           .toContain("firm i startupów");
         expect(home.sections.pillars.title)
@@ -80,6 +80,24 @@ describe(
           .not.toContain("w dni robocze");
         expect(home.sections.faq.items[4].answer)
           .toContain("(DPA)");
+      },
+    );
+
+    it(
+      "frames availability openly and balances the mileszko.pl case card",
+      () => {
+        const mileszko = home.sections.cases.items[3];
+
+        expect(home.sections.hero.kicker)
+          .not.toMatch(/\b1 wolny termin/iu);
+        expect(home.sections.hero.kicker)
+          .toContain("OTWARTE TERMINY");
+        expect(
+          mileszko.problem.length +
+          mileszko.solution.length +
+          mileszko.effect.length,
+        )
+          .toBeGreaterThanOrEqual(520);
       },
     );
 

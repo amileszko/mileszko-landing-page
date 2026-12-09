@@ -47,7 +47,7 @@ describe(
       "keeps the hub metadata and author labels inside the target ranges",
       () => {
         expect(guides.title.length)
-          .toBeLessThanOrEqual(62);
+          .toBeLessThanOrEqual(72);
         expect(guides.description.length)
           .toBeGreaterThanOrEqual(140);
         expect(guides.description.length)
@@ -67,7 +67,7 @@ describe(
         const guide = readGuide(guideId);
 
         expect(guide.title.length)
-          .toBeLessThanOrEqual(62);
+          .toBeLessThanOrEqual(72);
         expect(guide.description.length)
           .toBeGreaterThanOrEqual(140);
         expect(guide.description.length)

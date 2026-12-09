@@ -16,7 +16,7 @@ describe(
           aboutMe,
         ]) {
           expect(page.title.length)
-            .toBeLessThanOrEqual(62);
+            .toBeLessThanOrEqual(72);
           expect(page.description.length)
             .toBeGreaterThanOrEqual(140);
           expect(page.description.length)
@@ -66,7 +66,7 @@ describe(
     );
 
     it(
-      "splits the PwC career entry and adds the availability FAQ",
+      "anonymizes the enterprise career entry and adds the availability FAQ",
       () => {
         const career = aboutMe.sections.credentials.career;
 
@@ -75,16 +75,18 @@ describe(
         expect(career[0].organization)
           .toBe("mileszko.pl");
         expect(career[1].organization)
-          .toBe("PwC");
+          .toBe("Globalna organizacja doradczo-technologiczna");
         expect(career[1].description)
-          .toContain("nie jest klientem");
+          .not.toMatch(/PwC|aveneo/u);
+        expect(career[1].description)
+          .toContain("25-osobowym");
         expect(aboutMe.sections.credentials.careerNote)
           .toContain("NDA");
         expect(aboutMe.sections.fit.faqs.some(faq =>
-          faq.question.includes("PwC")))
+          faq.question.includes("równoległych projektach")))
           .toBe(true);
         expect(aboutMe.sections.recommendations.badges[0])
-          .toContain("9 LAT");
+          .toContain("9 lat");
         expect(aboutMe.sections.principles)
           .not.toHaveProperty("videoTitle");
         expect(aboutMe.sections.closing.actions[1].target)
@@ -96,9 +98,9 @@ describe(
       "brands both pages and keeps Retrivis free of disclaimers",
       () => {
         expect(projects.title)
-          .toMatch(/\| Mileszko$/);
+          .toMatch(/\| Amadeusz Mileszko$/);
         expect(aboutMe.title)
-          .toMatch(/\| Mileszko$/);
+          .toMatch(/\| Amadeusz Mileszko$/);
         expect(JSON.stringify(projects))
           .not.toMatch(/poza środowiskiem produkcyjnym|nie został wdrożony/u);
         expect(projects.sections.hero.filters[1].label)
@@ -109,7 +111,7 @@ describe(
     );
 
     it(
-      "fixes the PwC period and opens the standards to multi-cloud",
+      "keeps the enterprise period and opens the standards to multi-cloud",
       () => {
         const career = aboutMe.sections.credentials.career;
 
@@ -125,6 +127,24 @@ describe(
           .toContain("AWS, Azure, GCP i VPS");
         expect(aboutMe.sections.standards.pillars[3].description)
           .toContain("(IaC)");
+      },
+    );
+
+    it(
+      "removes employer names from every public authority surface",
+      () => {
+        expect(JSON.stringify(aboutMe))
+          .not.toMatch(/PwC|aveneo/u);
+        expect(JSON.stringify(projects))
+          .not.toMatch(/PwC|aveneo/u);
+        const lastFaq = aboutMe.sections.fit.faqs[
+          aboutMe.sections.fit.faqs.length - 1
+        ];
+
+        expect(lastFaq.answer)
+          .not.toMatch(/PwC|aveneo/u);
+        expect(aboutMe.sections.credentials.careerNote)
+          .not.toMatch(/PwC|aveneo/u);
       },
     );
 

@@ -34,6 +34,7 @@ import {
 } from "../../../features/configurator";
 import {
   ConfiguratorReceipt,
+  ConfiguratorSubmitForm,
   DossierStepCard,
   MobileReceiptBar,
   OptionGroup,
@@ -110,14 +111,16 @@ const Page = (): JSX.Element => {
     { returnObjects: true },
   ) as FaqItem[];
   const inlineReceiptRef = useRef<HTMLElement>(null);
+  const submitCardRef = useRef<HTMLDivElement>(null);
   const [isBarHidden, setIsBarHidden] = useState(false);
 
   useEffect(
     () => {
       const inlineReceipt = inlineReceiptRef.current;
+      const submitCard = submitCardRef.current;
       const footer = document.querySelector("footer");
 
-      if (!inlineReceipt || !footer) {
+      if (!inlineReceipt || !submitCard || !footer) {
         return;
       }
 
@@ -142,6 +145,7 @@ const Page = (): JSX.Element => {
       );
 
       observer.observe(inlineReceipt);
+      observer.observe(submitCard);
       observer.observe(footer);
 
       return () => {
@@ -150,6 +154,25 @@ const Page = (): JSX.Element => {
     },
     [],
   );
+
+  const handleJumpToSubmit = () => {
+    const submitCard = submitCardRef.current;
+
+    if (!submitCard) {
+      return;
+    }
+
+    const prefersReducedMotion = globalThis.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    submitCard.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "center",
+    });
+    submitCard.querySelector<HTMLInputElement>('input[name="email"]')
+      ?.focus({ preventScroll: true });
+  };
 
   const updateState = (
     update: (current: ConfiguratorState) => ConfiguratorState,
@@ -230,7 +253,7 @@ const Page = (): JSX.Element => {
         <Section density="compact" surface="alt">
           <div className="
             grid w-full min-w-0 gap-8
-            lg:grid-cols-[minmax(0,1fr)_24rem]
+            lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start
             xl:grid-cols-[minmax(0,1fr)_26rem]
           "
           >
@@ -311,16 +334,46 @@ const Page = (): JSX.Element => {
                   </DossierStepCard>
                 ))
               }
+
+              <div
+                className="
+                  scroll-mt-24 rounded-sm border-2 border-brand bg-cockpit
+                  p-5 text-cockpit-ink
+                  sm:p-6
+                "
+                id="wyslij-konfiguracje"
+                ref={submitCardRef}
+              >
+                <p className="
+                  font-mono text-xs font-semibold tracking-wider text-brand-bright
+                  uppercase
+                "
+                >
+                  {`KROK 0${track.steps.length + 1} // `}
+                  {t("configurator:submitStep.eyebrow")}
+                </p>
+                <h2 className="mt-1.5 font-heading text-h3 font-semibold text-cockpit-ink">
+                  {t("configurator:submitStep.title")}
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-cockpit-muted">
+                  {t("configurator:submitStep.lead")}
+                </p>
+                <ConfiguratorSubmitForm
+                  className="mt-5"
+                  state={state}
+                />
+              </div>
             </div>
 
             <aside
               className="
                 min-w-0
-                lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto
+                lg:sticky lg:top-24 lg:self-start
               "
               ref={inlineReceiptRef}
             >
               <ConfiguratorReceipt
+                onJumpToSubmit={handleJumpToSubmit}
                 onRemoveLineItem={handleRemoveLineItem}
                 onToggleSafeStart={handleToggleSafeStart}
                 state={state}

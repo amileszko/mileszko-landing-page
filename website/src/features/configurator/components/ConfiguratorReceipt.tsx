@@ -1,40 +1,26 @@
-import {
-  ActionLabel,
-  Button,
-  ButtonLoadingIndicator,
-  CockpitPanel,
-  Input,
-  Link,
-  TextArea,
-  TextLink,
-} from "@components";
-import { FileUpload } from "@components/FileUpload";
-import { Check, Copy, Paperclip, X } from "lucide-react";
-import { useId, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { ActionLabel, Button, CockpitPanel } from "@components";
+import { cn } from "@utils/classNameUtils";
+import { Check, ChevronDown, Copy, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
-import {
-  MAX_ATTACHMENT_SIZE_MB,
-  MAX_ATTACHMENTS,
-  MAX_DESCRIPTION_LENGTH,
-} from "../../../constants/contact";
-import { trackBookCallClick, trackEvent } from "../../../utils/gtmUtils";
-import {
-  serializeContactMessageFormData,
-  useSendContactMessageMutation,
-} from "../../contact/api";
+import { trackEvent } from "../../../utils/gtmUtils";
 import { TRACK_COOPERATION } from "../cooperation";
 import {
   buildConfiguratorResumePath,
   type ConfiguratorState,
   type ConfiguratorSummary,
   SAFE_START_LABELS,
+  TRACK_CATALOG,
 } from "../index";
 import { canRemoveLineItem } from "../state";
+import { ConfiguratorSubmitForm } from "./ConfiguratorSubmitForm";
 
 interface ConfiguratorReceiptProps {
   className?: string
+  mode?: "full" | "summary"
+  onJumpToSubmit?: () => void
   onRemoveLineItem: (optionId: string) => void
   onToggleSafeStart: () => void
   showTab?: boolean
@@ -42,61 +28,117 @@ interface ConfiguratorReceiptProps {
   summary: ConfiguratorSummary
 }
 
-type CopyStatus = "copied" | "error" | "idle";
-type FormStatus = "error" | "idle" | "success";
-
-interface StatusNotice {
-  copy: CopyStatus
-  form: FormStatus
-  stateKey: string
-}
-
 const ConfiguratorReceipt = ({
   className,
+  mode = "summary",
+  onJumpToSubmit,
   onRemoveLineItem,
   onToggleSafeStart,
   showTab = true,
   state,
   summary,
 }: ConfiguratorReceiptProps) => {
-  type EmailError = "emailInvalid" | "emailRequired";
+  type CopyStatus = "copied" | "error" | "idle";
+
+  const COLLAPSE_THRESHOLD = 4;
+  const VISIBLE_COLLAPSED_COUNT = 2;
   const { locale } = usePageContext();
   const { t } = useTranslation(
     undefined,
     { lng: locale },
   );
-  const {
-    isPending,
-    mutateAsync: sendContactMessage,
-  } = useSendContactMessageMutation();
-  const [email, setEmail] = useState("");
-  const [emailError, setEmailError] = useState<EmailError>();
-  const [note, setNote] = useState("");
-  const [nda, setNda] = useState(false);
-  const [files, setFiles] = useState<File[]>([]);
-  const [showAttachments, setShowAttachments] = useState(false);
-  const stateKey = JSON.stringify(state);
-  const [notice, setNotice] = useState<StatusNotice>({
-    copy: "idle",
-    form: "idle",
-    stateKey,
-  });
-  const attachmentsId = useId();
-  const emailErrorId = useId();
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isContextExpanded, setIsContextExpanded] = useState(false);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
+  const lineItemsListId = useId();
+  const previousIdsRef = useRef<string[]>([]);
+  const trackRef = useRef(state.t);
   const cooperation = TRACK_COOPERATION[state.t];
-  const copyStatus = notice.stateKey === stateKey ? notice.copy : "idle";
-  const formStatus = notice.stateKey === stateKey ? notice.form : "idle";
+  const lineItemIdsKey = summary.lineItems
+    .map(item => item.id)
+    .join("|");
 
-  const setNoticeForState = (
-    patch: Partial<Pick<StatusNotice, "copy" | "form">>,
-  ): void => {
-    setNotice(current => ({
-      copy: current.stateKey === stateKey ? current.copy : "idle",
-      form: current.stateKey === stateKey ? current.form : "idle",
-      ...patch,
-      stateKey,
-    }));
-  };
+  useEffect(
+    () => {
+      const currentIds = lineItemIdsKey === "" ?
+        [] :
+        lineItemIdsKey.split("|");
+
+      if (trackRef.current !== state.t) {
+        trackRef.current = state.t;
+        previousIdsRef.current = currentIds;
+        setRecentIds([]);
+        setIsExpanded(false);
+        setIsContextExpanded(false);
+        return;
+      }
+
+      const previousIds = previousIdsRef.current;
+      const addedIds = currentIds.filter(id => !previousIds.includes(id));
+
+      previousIdsRef.current = currentIds;
+      setRecentIds((current) => {
+        const next = [
+          ...[...addedIds].reverse(),
+          ...current.filter(id => currentIds.includes(id)),
+        ]
+          .filter((id, index, array) => array.indexOf(id) === index)
+          .slice(0, 4);
+
+        return next.length === current.length &&
+          next.every((id, index) => id === current[index]) ?
+          current :
+          next;
+      });
+    },
+    [lineItemIdsKey, state.t],
+  );
+
+  const baseItem = summary.lineItems.find(item =>
+    Object.values(TRACK_CATALOG[state.t].fields)
+      .some(field => field.options?.some(option =>
+        option.id === item.id && option.kind === "base"))) ??
+        summary.lineItems[0];
+  const previewIds = new Set<string>([baseItem.id]);
+
+  for (const id of recentIds) {
+    if (previewIds.size >= VISIBLE_COLLAPSED_COUNT) {
+      break;
+    }
+
+    if (summary.lineItems.some(item => item.id === id)) {
+      previewIds.add(id);
+    }
+  }
+
+  for (
+    let index = summary.lineItems.length - 1;
+    index >= 0 && previewIds.size < VISIBLE_COLLAPSED_COUNT;
+    index--
+  ) {
+    previewIds.add(summary.lineItems[index].id);
+  }
+
+  const previewItems = summary.lineItems.filter(item =>
+    previewIds.has(item.id));
+  const shouldCollapse = mode === "summary" &&
+    summary.lineItems.length > COLLAPSE_THRESHOLD;
+  const expandedItems = [
+    ...previewItems,
+    ...summary.lineItems.filter(item => !previewIds.has(item.id)),
+  ];
+  const visibleItems = shouldCollapse ?
+    (isExpanded ? expandedItems : previewItems) :
+    summary.lineItems;
+  const hiddenCount = summary.lineItems.length - previewItems.length;
+  const shouldCapContext = mode === "summary" &&
+    summary.contextItems.length > 5;
+  const visibleContextItems = shouldCapContext && !isContextExpanded ?
+    summary.contextItems.slice(0, 4) :
+    summary.contextItems;
+  const hiddenContextCount = summary.contextItems.length -
+    visibleContextItems.length;
 
   const safeStartLabel = state.t === "mvp" ?
     SAFE_START_LABELS.mvp :
@@ -113,7 +155,7 @@ const ConfiguratorReceipt = ({
       );
 
       await navigator.clipboard.writeText(url.href);
-      setNoticeForState({ copy: "copied" });
+      setCopyStatus("copied");
       trackEvent(
         "configurator_share_copy",
         {
@@ -123,69 +165,7 @@ const ConfiguratorReceipt = ({
       );
     }
     catch {
-      setNoticeForState({ copy: "error" });
-    }
-  };
-
-  const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setNoticeForState({ form: "idle" });
-
-    const emailInput = event.currentTarget.elements.namedItem("email");
-
-    if (!(emailInput instanceof HTMLInputElement)) {
-      return;
-    }
-
-    const trimmedEmail = email.trim();
-
-    if (trimmedEmail === "") {
-      setEmailError("emailRequired");
-      emailInput.focus();
-      return;
-    }
-
-    if (!emailInput.validity.valid) {
-      setEmailError("emailInvalid");
-      emailInput.focus();
-      return;
-    }
-
-    setEmailError(undefined);
-
-    try {
-      const result = await sendContactMessage({
-        body: {
-          attachments: files,
-          configuration: JSON.stringify(state),
-          cooperation,
-          description: note.trim() || undefined,
-          email: trimmedEmail,
-          nda: nda ? "Tak" : undefined,
-        },
-        bodySerializer: serializeContactMessageFormData,
-      });
-
-      if (result.messageDelivered) {
-        setNoticeForState({ form: "success" });
-        setNote("");
-        setFiles([]);
-        setNda(false);
-        setShowAttachments(false);
-        trackEvent(
-          "generate_lead",
-          {
-            cooperation,
-            form_type: "configurator",
-          },
-        );
-      }
-      else {
-        setNoticeForState({ form: "error" });
-      }
-    }
-    catch {
-      setNoticeForState({ form: "error" });
+      setCopyStatus("error");
     }
   };
 
@@ -207,13 +187,16 @@ const ConfiguratorReceipt = ({
         </h2>
       </div>
 
-      <ul className="mt-4 flex flex-col">
+      <ul
+        className="mt-4 flex flex-col"
+        id={lineItemsListId}
+      >
         {
-          summary.lineItems.map(item => (
+          visibleItems.map(item => (
             <li
               className="
                 flex items-start justify-between gap-3 border-b
-                border-cockpit-border py-2.5
+                border-cockpit-border py-2
                 last:border-b-0
               "
               key={item.id}
@@ -253,6 +236,50 @@ const ConfiguratorReceipt = ({
       </ul>
 
       {
+        shouldCollapse && (
+          <button
+            aria-controls={lineItemsListId}
+            aria-expanded={isExpanded}
+            className="
+              mt-2 flex w-full cursor-pointer items-center
+              justify-between gap-2 rounded-sm border border-cockpit-border
+              bg-cockpit-card/80 px-3 py-1.5 font-mono text-xs
+              font-medium text-brand-bright transition-colors
+              hover:border-brand-bright
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-bright
+            "
+            onClick={
+              () => {
+                setIsExpanded(current => !current);
+              }
+            }
+            type="button"
+          >
+            <span>
+              {
+                isExpanded ?
+                  t("configurator:receipt.collapseItems") :
+                  t(
+                    "configurator:receipt.showMoreItems",
+                    { count: hiddenCount },
+                  )
+              }
+            </span>
+            <ChevronDown
+              aria-hidden="true"
+              className={
+                cn(
+                  "size-3.5 transition-transform",
+                  isExpanded && "rotate-180",
+                )
+              }
+              strokeWidth={2}
+            />
+          </button>
+        )
+      }
+
+      {
         summary.contextItems.length > 0 && (
           <div className="mt-4">
             <p className="font-mono text-xs tracking-wider text-cockpit-muted uppercase">
@@ -260,7 +287,7 @@ const ConfiguratorReceipt = ({
             </p>
             <ul className="mt-2 flex flex-wrap gap-2">
               {
-                summary.contextItems.map(item => (
+                visibleContextItems.map(item => (
                   <li
                     className="
                       rounded-sm border border-cockpit-border bg-cockpit-card px-2.5
@@ -271,6 +298,37 @@ const ConfiguratorReceipt = ({
                     {item}
                   </li>
                 ))
+              }
+              {
+                shouldCapContext && (
+                  <li>
+                    <button
+                      aria-expanded={isContextExpanded}
+                      aria-label={
+                        isContextExpanded ?
+                          t("configurator:receipt.collapseItems") :
+                          t(
+                            "configurator:receipt.showMoreItems",
+                            { count: hiddenContextCount },
+                          )
+                      }
+                      className="
+                        rounded-sm border border-cockpit-border bg-cockpit-card px-2.5
+                        py-1 text-xs font-semibold text-brand-bright transition-colors
+                        hover:border-brand-bright
+                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-bright
+                      "
+                      onClick={
+                        () => {
+                          setIsContextExpanded(current => !current);
+                        }
+                      }
+                      type="button"
+                    >
+                      {isContextExpanded ? "−" : `+${hiddenContextCount}`}
+                    </button>
+                  </li>
+                )
               }
             </ul>
           </div>
@@ -369,219 +427,37 @@ const ConfiguratorReceipt = ({
         </p>
       </div>
 
-      <form
-        className="mt-6 flex flex-col gap-3"
-        noValidate
-        onSubmit={handleSubmit}
-      >
-        <label className="
-          flex flex-col gap-1.5 text-xs font-medium
-          text-cockpit-muted
-        "
-        >
-          {t("configurator:receipt.emailLabel")}
-          <Input
-            aria-describedby={emailError ? emailErrorId : undefined}
-            aria-invalid={emailError ? true : undefined}
-            autoComplete="email"
+      {
+        mode === "summary" && onJumpToSubmit && (
+          <Button
             className="
-              border-cockpit-border bg-cockpit-card text-cockpit-ink
-              placeholder:text-cockpit-muted
-              hover:border-brand-bright
-              focus-visible:border-brand-bright
+              mt-3 hidden w-full
+              lg:inline-flex
             "
-            name="email"
-            onChange={
-              (event) => {
-                setEmail(event.target.value);
-                setEmailError(undefined);
-              }
-            }
-            placeholder={t("configurator:receipt.emailPlaceholder")}
-            required
-            type="email"
-            value={email}
+            onClick={onJumpToSubmit}
+            size="md"
+            type="button"
+            variant="cta-primary"
+          >
+            <ActionLabel direction="down">
+              {t("configurator:receipt.jumpToSubmit")}
+            </ActionLabel>
+          </Button>
+        )
+      }
+
+      <p className="mt-3 text-xs leading-5 text-cockpit-muted">
+        {t("configurator:receipt.disclaimer")}
+      </p>
+
+      {
+        mode === "full" && (
+          <ConfiguratorSubmitForm
+            className="mt-4"
+            state={state}
           />
-          {
-            emailError && (
-              <p
-                className="text-xs text-error-200"
-                id={emailErrorId}
-                role="alert"
-              >
-                {t(`configurator:form.${emailError}`)}
-              </p>
-            )
-          }
-        </label>
-
-        <label className="
-          flex flex-col gap-1.5 text-xs font-medium
-          text-cockpit-muted
-        "
-        >
-          {t("configurator:receipt.noteLabel")}
-          <TextArea
-            className="
-              min-h-24 border-cockpit-border bg-cockpit-card text-cockpit-ink
-              placeholder:text-cockpit-muted
-              hover:border-brand-bright
-              focus-visible:border-brand-bright
-            "
-            maxLength={MAX_DESCRIPTION_LENGTH}
-            name="description"
-            onChange={
-              (event) => {
-                setNote(event.target.value);
-              }
-            }
-            placeholder={t("configurator:receipt.notePlaceholder")}
-            value={note}
-          />
-        </label>
-
-        <button
-          aria-controls={attachmentsId}
-          aria-expanded={showAttachments}
-          className="
-            flex w-fit cursor-pointer items-center gap-2
-            text-xs font-semibold text-cockpit-ink underline underline-offset-4
-            hover:text-brand-bright
-            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-bright
-          "
-          onClick={
-            () => {
-              setShowAttachments(current => !current);
-            }
-          }
-          type="button"
-        >
-          <Paperclip aria-hidden="true" className="size-4" strokeWidth={2} />
-          {t("configurator:receipt.attachmentsToggle")}
-        </button>
-
-        {
-          showAttachments && (
-            <div id={attachmentsId}>
-              <FileUpload
-                description={
-                  t(
-                    "configurator:receipt.attachmentsDescription",
-                    {
-                      maxFiles: MAX_ATTACHMENTS,
-                      maxSizeMb: MAX_ATTACHMENT_SIZE_MB,
-                    },
-                  )
-                }
-                maxFiles={MAX_ATTACHMENTS}
-                onFilesChange={setFiles}
-                placeholder={t("configurator:receipt.attachmentsPlaceholder")}
-                surface="cockpit"
-                value={files}
-              />
-              <p className="mt-3 text-xs leading-5 text-cockpit-muted">
-                {t("configurator:receipt.attachmentsWarning")}
-              </p>
-            </div>
-          )
-        }
-
-        <label className="
-          flex cursor-pointer items-center gap-3 text-xs
-          text-cockpit-muted
-        "
-        >
-          <input
-            checked={nda}
-            className="size-4 accent-brand-bright"
-            onChange={
-              (event) => {
-                setNda(event.target.checked);
-              }
-            }
-            type="checkbox"
-          />
-          {t("configurator:receipt.ndaLabel")}
-        </label>
-
-        <Button
-          isLoading={isPending}
-          size="lg"
-          type="submit"
-          variant="cta-primary"
-        >
-          <ActionLabel>{t("configurator:receipt.submit")}</ActionLabel>
-          <ButtonLoadingIndicator />
-        </Button>
-
-        {
-          formStatus === "success" && (
-            <div
-              className="
-                rounded-sm border border-brand-bright/40 bg-brand/20 px-3
-                py-2 text-xs text-brand-bright
-              "
-              role="status"
-            >
-              <p>{t("configurator:form.success")}</p>
-              <p className="mt-1 text-cockpit-muted">
-                {t("configurator:form.successHint")}
-              </p>
-              <Link
-                className="mt-2 w-fit"
-                href={t("paths:calendar")}
-                onClick={
-                  () => {
-                    trackBookCallClick("configurator-success");
-                  }
-                }
-                rel="noopener noreferrer"
-                target="_blank"
-                variant="cta-cockpit-link"
-              >
-                <ActionLabel direction="external">
-                  {t("configurator:form.successCalendarLabel")}
-                </ActionLabel>
-              </Link>
-            </div>
-          )
-        }
-
-        {
-          formStatus === "error" && (
-            <p
-              className="
-                rounded-sm border border-error-400/50 bg-error-900/40 px-3
-                py-2 text-xs text-error-200
-              "
-              role="alert"
-            >
-              {t("configurator:form.submitError")}
-            </p>
-          )
-        }
-
-        <p className="text-xs leading-5 text-cockpit-muted">
-          {t("configurator:receipt.disclaimer")}
-        </p>
-
-        <p className="text-xs leading-5 text-cockpit-muted">
-          <Trans
-            components={
-              {
-                privacyPolicyLink: (
-                  <TextLink
-                    href={t("paths:privacyPolicy")}
-                    tone="cockpit"
-                  />
-                ),
-              }
-            }
-            i18nKey="contact:sections.brief.privacyNotice"
-            t={t}
-          />
-        </p>
-      </form>
+        )
+      }
     </CockpitPanel>
   );
 };

@@ -9,9 +9,9 @@ describe(
       "keeps the SERP title branded and inside the target range",
       () => {
         expect(configurator.title.length)
-          .toBeLessThanOrEqual(62);
+          .toBeLessThanOrEqual(72);
         expect(configurator.title)
-          .toMatch(/\| Mileszko$/);
+          .toMatch(/\| Amadeusz Mileszko$/);
         expect(configurator.title)
           .toContain("Kalkulator wyceny");
         expect(configurator.description.length)
