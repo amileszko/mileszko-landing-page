@@ -108,7 +108,7 @@ const Footer = (): JSX.Element => {
           >
             <div className="flex max-w-sm flex-col gap-4">
               <Link
-                aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} — ${t("navigation:logo.label")}`}
+                aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} – ${t("navigation:logo.label")}`}
                 className="group w-fit gap-2 py-1"
                 href={t("paths:home")}
                 variant="brand-link"

@@ -7,7 +7,7 @@
     "description": "Prywatne AI w firmie: pilotaż od 9 000 zł, pełne wdrożenie RAG od 20 000 zł. Omawiam miesięczne koszty utrzymania, harmonogram prac oraz RODO i DPA.",
     "readingTime": "11 min czytania",
     "title": "Prywatne AI i RAG w firmie: realne koszty wdrożenia, czas i RODO",
-    "lead": "Skuteczność prywatnej bazy wiedzy na dokumentach firmy (RAG) zależy przede wszystkim od jakości źródeł, izolacji danych w UE, umów powierzenia (DPA) oraz kontroli uprawnień — nie od ceny samego modelu. Rozpisuję realne widełki pilotażu, pełnego wdrożenia i utrzymania tokenów, co ułatwi Ci ocenę wymogów RODO i AI Act bez zatrudniania własnego zespołu ML.",
+    "lead": "Skuteczność prywatnej bazy wiedzy na dokumentach firmy (RAG) zależy przede wszystkim od jakości źródeł, izolacji danych w UE, umów powierzenia (DPA) oraz kontroli uprawnień – nie od ceny samego modelu. Rozpisuję realne widełki pilotażu, pełnego wdrożenia i utrzymania tokenów, co ułatwi Ci ocenę wymogów RODO i AI Act bez zatrudniania własnego zespołu ML.",
     "tldr": {
       "items": [
         {
@@ -44,7 +44,7 @@
       },
       {
         "question": "Czy samo techniczne wdrożenie prywatnego RAG zapewnia zgodność z RODO i AI Act?",
-        "answer": "Nie — dobrze zaprojektowana architektura jest warunkiem koniecznym, ale nie zastępuje oceny prawnej. Po stronie technicznej wdrażam izolację danych w UE, kontrolę uprawnień, retencję logów oraz cytowanie źródeł i przygotowuję schemat przepływu danych. Podstawy przetwarzania, umowy powierzenia, ewentualną ocenę skutków (DPIA) oraz obowiązki wynikające z AI Act powinien zawsze zatwierdzić prawnik lub inspektor ochrony danych."
+        "answer": "Nie – dobrze zaprojektowana architektura jest warunkiem koniecznym, ale nie zastępuje oceny prawnej. Po stronie technicznej wdrażam izolację danych w UE, kontrolę uprawnień, retencję logów oraz cytowanie źródeł i przygotowuję schemat przepływu danych. Podstawy przetwarzania, umowy powierzenia, ewentualną ocenę skutków (DPIA) oraz obowiązki wynikające z AI Act powinien zawsze zatwierdzić prawnik lub inspektor ochrony danych."
       },
       {
         "question": "Ile wynosi miesięczny koszt utrzymania prywatnego AI i bazy wiedzy RAG po starcie?",
@@ -56,7 +56,7 @@
       },
       {
         "question": "Czy do prowadzenia i rozwijania firmowej bazy wiedzy RAG potrzebuję własnego zespołu ML?",
-        "answer": "Nie — nie potrzebujesz własnego zespołu inżynierów uczenia maszynowego (ML). Codzienna aktualizacja dokumentów i weryfikacja jakości odpowiedzi pozostaje po stronie właściciela procesu w Twojej firmie przez prosty panel administracyjny, bez pisania kodu. Jeśli po starcie potrzebujesz wsparcia przy rozwoju architektury, optymalizacji kosztów tokenów oraz ustaleniach z Inspektorem Ochrony Danych (IOD) i zespołem prawnym, mogę przejąć ten zakres w ramach opcjonalnego doradztwa od 5 000 zł netto/mies."
+        "answer": "Nie – nie potrzebujesz własnego zespołu inżynierów uczenia maszynowego (ML). Codzienna aktualizacja dokumentów i weryfikacja jakości odpowiedzi pozostaje po stronie właściciela procesu w Twojej firmie przez prosty panel administracyjny, bez pisania kodu. Jeśli po starcie potrzebujesz wsparcia przy rozwoju architektury, optymalizacji kosztów tokenów oraz ustaleniach z Inspektorem Ochrony Danych (IOD) i zespołem prawnym, mogę przejąć ten zakres w ramach opcjonalnego doradztwa od 5 000 zł netto/mies."
       }
     ],
     "updatedAt": "2026-12-08",

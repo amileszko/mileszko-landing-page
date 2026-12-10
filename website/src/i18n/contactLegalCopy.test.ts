@@ -73,7 +73,7 @@ describe(
         const facts = profile.sections.summary.facts;
 
         expect(facts[2].value)
-          .toBe("Mgr inż. informatyki — Politechnika Poznańska (2014–2019)");
+          .toBe("Mgr inż. informatyki – Politechnika Poznańska (2014–2019)");
         expect(facts[3].label)
           .toBe("Praktyka produkcyjna");
         expect(facts[3].value)

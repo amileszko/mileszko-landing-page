@@ -3,7 +3,7 @@
     {
       "id": "mvp",
       "name": "Budowa aplikacji webowych i SaaS MVP",
-      "description": "Aplikacje webowe, portale klienta i produkty SaaS (B2B i B2C) dla firm i startupów — od architektury po wdrożenie produkcyjne.",
+      "description": "Aplikacje webowe, portale klienta i produkty SaaS (B2B i B2C) dla firm i startupów – od architektury po wdrożenie produkcyjne.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -30,7 +30,7 @@
       "tiers": [
         {
           "id": "poc",
-          "name": "Prototyp weryfikacyjny (PoC) — kluczowy proces, 1–2 moduły",
+          "name": "Prototyp weryfikacyjny (PoC) – kluczowy proces, 1–2 moduły",
           "priceFrom": {
             "currency": "PLN",
             "value": 12000
@@ -39,7 +39,7 @@
         },
         {
           "id": "mvp",
-          "name": "Produkcyjne MVP — aplikacja webowa, portal klienta lub SaaS",
+          "name": "Produkcyjne MVP – aplikacja webowa, portal klienta lub SaaS",
           "priceFrom": {
             "currency": "PLN",
             "value": 35000

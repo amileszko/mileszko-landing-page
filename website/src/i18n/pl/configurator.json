@@ -40,7 +40,6 @@
     "attachmentsToggle": "Dodaj pliki lub szkic (opcjonalnie)",
     "attachmentsDescription": "PDF, DOC, DOCX, TXT, MD lub obrazy. Do {{maxFiles}} plików, maksymalnie {{maxSizeMb}} MB każdy.",
     "attachmentsPlaceholder": "Przeciągnij tutaj pliki lub wybierz je z dysku.",
-    "attachmentsWarning": "Nie załączaj plików zawierających rzeczywiste bazy danych osobowych klientów lub dane szczególnych kategorii (np. medyczne) — użyj danych testowych lub zanonimizowanych.",
     "submit": "Wyślij konfigurację",
     "submitting": "Wysyłanie…",
     "disclaimer": "Wycena jest orientacyjna i nie stanowi oferty handlowej.",
@@ -105,7 +104,7 @@
   },
   "submitStep": {
     "eyebrow": "WYŚLIJ I ODBIERZ SPECYFIKACJĘ",
-    "title": "Podaj e-mail — otrzymasz kopię specyfikacji i osobistą weryfikację zakresu",
-    "lead": "Wystarczy Twój adres e-mail; opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć NDA — przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
+    "title": "Podaj e-mail – otrzymasz kopię specyfikacji i osobistą weryfikację zakresu",
+    "lead": "Wystarczy Twój adres e-mail; opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć NDA – przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
   }
 }

@@ -5,9 +5,9 @@
     "hero": {
       "kicker": "OTWARTE TERMINY: WDROŻENIA, AUDYTY I DORADZTWO • POZNAŃ / CAŁA POLSKA",
       "title": "Buduję aplikacje webowe, wdrażam prywatne AI i naprawiam systemy, które muszą zarabiać.",
-      "lead": "Pracujesz bezpośrednio ze mną — mam 9 lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
+      "lead": "Pracujesz bezpośrednio ze mną – mam 9 lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
       "primaryCta": {
-        "label": "Skonfiguruj i wyceń usługę →",
+        "label": "Skonfiguruj i wyceń usługę",
         "description": "Widełki cenowe i czas realizacji w 60 sekund, bez dzwonienia."
       },
       "secondaryCta": {
@@ -29,7 +29,7 @@
         },
         {
           "value": "0",
-          "label": "pośredników — kontakt 1:1"
+          "label": "pośredników – kontakt 1:1"
         }
       ],
       "cockpit": {
@@ -56,7 +56,7 @@
     },
     "pillars": {
       "eyebrow": "01 // ZAKRES USŁUG",
-      "title": "Usługi IT dla firm i startupów: aplikacje webowe, wdrożenia AI i audyt — wybierz scenariusz",
+      "title": "Usługi IT dla firm i startupów: aplikacje webowe, wdrożenia AI i audyt – wybierz scenariusz",
       "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji i prywatnej bazy wiedzy na dokumentach firmy (RAG) po naprawę kodu, audyt kosztów chmury i doradztwo. Pracuję zgodnie z RODO i podpisuję umowę powierzenia przetwarzania danych (DPA). Wybierz obszar najbliższy Twojej sytuacji.",
       "tabs": [
         {
@@ -86,7 +86,7 @@
     "cases": {
       "eyebrow": "02 // WDROŻENIA PRODUKCYJNE",
       "title": "Systemy, które zaprojektowałem i wdrożyłem produkcyjnie",
-      "lead": "Prawdziwe wdrożenia pod moim nazwiskiem — architektura, kod i mierzalny efekt biznesowy.",
+      "lead": "Prawdziwe wdrożenia pod moim nazwiskiem – architektura, kod i mierzalny efekt biznesowy.",
       "items": [
         {
           "title": "Quick Quote",
@@ -137,7 +137,7 @@
     "direct": {
       "eyebrow": "03 // BEZPOŚREDNIA WSPÓŁPRACA",
       "title": "Dlaczego właściciele firm i CTO wybierają współpracę 1:1 ze mną zamiast software house'u?",
-      "lead": "Od analizy wymagań po wdrożenie produkcyjne odpowiadam za projekt osobiście — rozmawiasz bezpośrednio z architektem, który podejmuje decyzje i pisze kod. Pracuję w stałym, cotygodniowym rytmie, dzięki czemu na bieżąco widzisz działające postępy i masz pełną kontrolę nad budżetem oraz harmonogramem.",
+      "lead": "Od analizy wymagań po wdrożenie produkcyjne odpowiadam za projekt osobiście – rozmawiasz bezpośrednio z architektem, który podejmuje decyzje i pisze kod. Pracuję w stałym, cotygodniowym rytmie, dzięki czemu na bieżąco widzisz działające postępy i masz pełną kontrolę nad budżetem oraz harmonogramem.",
       "guarantees": [
         {
           "title": "Kod i chmura na Twoim koncie od 1. dnia",
@@ -148,7 +148,7 @@
           "description": "Plan architektury lub diagnoza repozytorium pozwalają zacząć od małego kroku i sprawdzić sposób współpracy bez dużego ryzyka. Jeśli w ciągu 30 dni zdecydujesz się na realizację projektu, całą kwotę etapu startowego odliczam od kosztu wdrożenia."
         },
         {
-          "title": "Działająca wersja co tydzień — płacisz za postęp",
+          "title": "Działająca wersja co tydzień – płacisz za postęp",
           "description": "Każdy tydzień kończę pokazem działającej funkcji, a nie raportem z listy zadań."
         },
         {
@@ -157,7 +157,7 @@
         }
       ],
       "comparisonLinkLabel": "Porównaj modele współpracy",
-      "videoTitle": "Poznajmy się w 60 sekund — zobacz, jak realizuję projekty",
+      "videoTitle": "Poznajmy się w 60 sekund – zobacz, jak realizuję projekty",
       "videoDescription": "W minutę wyjaśniam bez technicznego żargonu, jak wygląda współpraca krok po kroku, kiedy zobaczysz pierwsze efekty i jak rozliczamy kolejne etapy. Nagranie przygotowałem dla właścicieli firm bez własnego działu IT, którzy przed pierwszą rozmową chcą zobaczyć, z kim będą pracować.",
       "recommendations": {
         "heading": "Zaufanie zbudowane na wdrożeniach",
@@ -177,7 +177,7 @@
     "guides": {
       "eyebrow": "04 // PRZEWODNIKI DECYZYJNE",
       "title": "Przewodniki decyzyjne i kosztowe dla zlecających projekty IT",
-      "lead": "Konkretne wyliczenia budżetów oraz omówienie ryzyk RODO i architektury — napisane językiem biznesu, by ułatwić decyzję, zanim wydasz złotówkę.",
+      "lead": "Konkretne wyliczenia budżetów oraz omówienie ryzyk RODO i architektury – napisane językiem biznesu, by ułatwić decyzję, zanim wydasz złotówkę.",
       "linkLabel": "Czytaj przewodnik",
       "allLabel": "Wszystkie przewodniki i kalkulacje"
     },
@@ -187,11 +187,11 @@
       "items": [
         {
           "question": "Czy pracujesz z właścicielami firm (MŚP) i założycielami startupów bez własnego działu IT?",
-          "answer": "Tak. Większość projektów realizuję dla właścicieli firm i założycieli startupów bez własnego działu IT. Tłumaczę decyzje techniczne językiem biznesu — nie musisz znać się na kodzie, żeby kontrolować zakres i odebrać działający system."
+          "answer": "Tak. Większość projektów realizuję dla właścicieli firm i założycieli startupów bez własnego działu IT. Tłumaczę decyzje techniczne językiem biznesu – nie musisz znać się na kodzie, żeby kontrolować zakres i odebrać działający system."
         },
         {
           "question": "Ile realnie kosztuje projekt i czy mogę zacząć od małego, bezpiecznego etapu próbnego?",
-          "answer": "Orientacyjny zakres i widełki cenowe sprawdzisz w konfiguratorze. Możesz zacząć od planu architektury i makiet za 4 500 zł netto albo od diagnozy repozytorium za 2 500 zł netto — koszt tych etapów odliczam od późniejszego wdrożenia w ciągu 30 dni."
+          "answer": "Orientacyjny zakres i widełki cenowe sprawdzisz w konfiguratorze. Możesz zacząć od planu architektury i makiet za 4 500 zł netto albo od diagnozy repozytorium za 2 500 zł netto – koszt tych etapów odliczam od późniejszego wdrożenia w ciągu 30 dni."
         },
         {
           "question": "Kto jest właścicielem kodu źródłowego, bazy danych i konta chmurowego?",
@@ -199,11 +199,11 @@
         },
         {
           "question": "Czym różni się współpraca 1:1 z Tobą od zatrudnienia software house'u lub agencji no-code/AI?",
-          "answer": "Pracujesz bezpośrednio ze mną, bez handlowców i przekazywania projektu początkującym programistom. Osobiście projektuję architekturę, piszę kod i odpowiadam za efekt — nie jestem agencją no-code ani pośrednikiem."
+          "answer": "Pracujesz bezpośrednio ze mną, bez handlowców i przekazywania projektu początkującym programistom. Osobiście projektuję architekturę, piszę kod i odpowiadam za efekt – nie jestem agencją no-code ani pośrednikiem."
         },
         {
           "question": "Czy podpisujesz umowę o poufności (NDA) przed analizą pomysłu lub kodu i wystawiasz fakturę VAT?",
-          "answer": "Tak. Umowę o poufności (NDA) podpisuję przed analizą pomysłu lub kodu — na Twoim albo moim wzorze. Gdy system przetwarza dane osobowe lub firmowe, podpisujemy też umowę powierzenia przetwarzania danych (DPA) zgodną z RODO. Fakturę VAT wystawiam w PLN lub EUR."
+          "answer": "Tak. Umowę o poufności (NDA) podpisuję przed analizą pomysłu lub kodu – na Twoim albo moim wzorze. Gdy system przetwarza dane osobowe lub firmowe, podpisujemy też umowę powierzenia przetwarzania danych (DPA) zgodną z RODO. Fakturę VAT wystawiam w PLN lub EUR."
         },
         {
           "question": "Skąd pracujesz i czy realizujesz projekty dla firm z całej Polski?",
@@ -218,21 +218,21 @@
           "eyebrow": "01 // SAMODZIELNIE ONLINE",
           "title": "Skonfiguruj usługę i odbierz specyfikację na e-mail bez dzwonienia",
           "description": "Wybierz opcje, sprawdź widełki cenowe i czas realizacji, a kopię specyfikacji wyślij na swój adres e-mail.",
-          "ctaLabel": "Otwórz konfigurator wyceny →",
+          "ctaLabel": "Otwórz konfigurator wyceny",
           "target": "configurator"
         },
         {
           "eyebrow": "02 // ODPOWIEDŹ DO 24 H",
           "title": "Opisz problem w 3 zdaniach lub podeślij link do repozytorium",
-          "description": "Wyślij krótki opis sytuacji, link do repozytorium lub materiały do wglądu — również po podpisaniu umowy NDA. Odpowiadam osobiście w 1 dzień roboczy.",
-          "ctaLabel": "Wyślij krótki opis →",
+          "description": "Wyślij krótki opis sytuacji, link do repozytorium lub materiały do wglądu – również po podpisaniu umowy NDA. Odpowiadam osobiście w 1 dzień roboczy.",
+          "ctaLabel": "Wyślij krótki opis",
           "target": "contact"
         },
         {
           "eyebrow": "03 // ROZMOWA 1:1 (30 MIN)",
           "title": "Bezpłatna rozmowa wstępna o wykonalności projektu i najszybszej drodze wdrożenia",
           "description": "W 30 minut ocenimy zakres, ryzyka i kolejny krok. Bez prezentacji sprzedażowej.",
-          "ctaLabel": "Wybierz termin w kalendarzu ↗",
+          "ctaLabel": "Wybierz termin w kalendarzu",
           "target": "calendar"
         }
       ],

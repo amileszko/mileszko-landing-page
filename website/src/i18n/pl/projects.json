@@ -4,7 +4,7 @@
   "sections": {
     "hero": {
       "eyebrow": "REALIZACJE // WDROŻENIA PRODUKCYJNE",
-      "title": "Wdrożenia produkcyjne i case studies — problem biznesowy, architektura i mierzalny efekt",
+      "title": "Wdrożenia produkcyjne i case studies – problem biznesowy, architektura i mierzalny efekt",
       "lead": "Pokazuję cztery systemy, które działają produkcyjnie lub zostały wdrożone w realnym środowisku, bo dopiero produkcja oddziela działające narzędzie od prezentacyjnego demo. Każdy opis rozbijam na trzy konkrety: problem biznesowy, decyzje architektoniczne i zweryfikowany efekt. Bez marketingowych obietnic i bez pomijania ograniczeń.",
       "metrics": [
         {
@@ -57,14 +57,14 @@
     "projects": {
       "eyebrow": "01 // WDROŻENIA PRODUKCYJNE",
       "title": "Wybrane wdrożenia i systemy referencyjne",
-      "lead": "Poniżej opisuję cztery projekty z mojego portfolio — od systemów głosowych AI po architekturę chmurową o minimalnym koszcie utrzymania. Przy każdym możesz przełączyć widok między interfejsem a schematem architektury.",
+      "lead": "Poniżej opisuję cztery projekty z mojego portfolio – od systemów głosowych AI po architekturę chmurową o minimalnym koszcie utrzymania. Przy każdym możesz przełączyć widok między interfejsem a schematem architektury.",
       "caseLabel": "CASE",
       "viewLabels": {
         "ui": "Widok aplikacji (UI)",
         "architecture": "Schemat architektury"
       },
       "liveLabel": "Zobacz produkt",
-      "ctaLabel": "Wyceń podobny system →",
+      "ctaLabel": "Wyceń podobny system",
       "outcomeLabels": {
         "problem": "Problem klienta",
         "architecture": "Architektura i wdrożenie",
@@ -204,7 +204,7 @@
       "rows": [
         [
           "Enterprise AI, RAG i dokumenty",
-          "Projektuję i wdrażam wielodostępne systemy AI klasy enterprise, przetwarzanie dokumentów oraz bazy wiedzy RAG z orkiestracją agentów w LangGraph i integracjami MCP (Model Context Protocol — standardu łączenia AI z wewnętrznymi narzędziami firmy) dla regulowanego sektora farmaceutycznego w USA.",
+          "Projektuję i wdrażam wielodostępne systemy AI klasy enterprise, przetwarzanie dokumentów oraz bazy wiedzy RAG z orkiestracją agentów w LangGraph i integracjami MCP (Model Context Protocol – standardu łączenia AI z wewnętrznymi narzędziami firmy) dla regulowanego sektora farmaceutycznego w USA.",
           "Python, LangGraph, MCP, Azure OpenAI, AWS / Azure / GCP"
         ],
         [
@@ -229,7 +229,7 @@
         ]
       ],
       "note": "Zestawienie obejmuje przekrój 9 lat praktyki i ponad 12 wdrożeń produkcyjnych z projektów niezależnych, własnych platform SaaS oraz realizacji enterprise i w software house'ach. Nazwy organizacji, szczegóły techniczne i dane biznesowe niepublicznych systemów pozostają objęte umowami o poufności (NDA).",
-      "scrollHint": "Przewiń tabelę w bok →"
+      "scrollHint": "Przewiń tabelę w bok"
     },
     "faq": {
       "eyebrow": "03 // PYTANIA I ODPOWIEDZI",
@@ -237,7 +237,7 @@
       "items": [
         {
           "question": "Czy mogę zobaczyć działający system na żywo?",
-          "answer": "Tak — dla projektów publicznych możesz od razu przejść przez link bezpośrednio na działający produkt. W przypadku systemów wewnętrznych i paneli administracyjnych pokazuję działające środowisko na krótkiej, 30-minutowej rozmowie. Projekty objęte umowami NDA omawiam wyłącznie na poziomie architektury i decyzji technicznych, bez ujawniania danych klienta."
+          "answer": "Tak – dla projektów publicznych możesz od razu przejść przez link bezpośrednio na działający produkt. W przypadku systemów wewnętrznych i paneli administracyjnych pokazuję działające środowisko na krótkiej, 30-minutowej rozmowie. Projekty objęte umowami NDA omawiam wyłącznie na poziomie architektury i decyzji technicznych, bez ujawniania danych klienta."
         },
         {
           "question": "Czy trzeba zaczynać od całego systemu?",
@@ -249,7 +249,7 @@
         },
         {
           "question": "Czy pracujesz z istniejącym stackiem?",
-          "answer": "Tak, regularnie wchodzę w istniejące systemy o zróżnicowanym stosie technologicznym — m.in. w ekosystemach TypeScript/Node.js, React/Next.js, .NET, Python oraz PostgreSQL, działających w chmurach AWS, Azure i GCP lub na własnych serwerach VPS / on-premise. Współpracę zaczynam od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia biznesowego."
+          "answer": "Tak, regularnie wchodzę w istniejące systemy o zróżnicowanym stosie technologicznym – m.in. w ekosystemach TypeScript/Node.js, React/Next.js, .NET, Python oraz PostgreSQL, działających w chmurach AWS, Azure i GCP lub na własnych serwerach VPS / on-premise. Współpracę zaczynam od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia biznesowego."
         },
         {
           "question": "Do kogo należy kod po wdrożeniu?",

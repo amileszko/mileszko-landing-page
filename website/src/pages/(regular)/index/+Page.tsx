@@ -209,7 +209,7 @@ const PillarCard = ({
           <span className="text-xs text-ink-muted">{safeStartLabel}</span>
           <span className="text-sm text-ink">
             {service.entryTier.name}
-            {" — "}
+            {" – "}
             <span className="font-mono text-xs whitespace-nowrap text-ink-secondary">
               {service.entryTier.priceLabel}
             </span>
@@ -705,7 +705,12 @@ const Page = (): JSX.Element => {
                           "cta-cockpit-secondary"
                       }
                     >
-                      <ActionLabel>{action.ctaLabel}</ActionLabel>
+                      <ActionLabel
+                        addArrow
+                        direction={isExternal ? "external" : "forward"}
+                      >
+                        {action.ctaLabel}
+                      </ActionLabel>
                     </Link>
                   </div>
                 );

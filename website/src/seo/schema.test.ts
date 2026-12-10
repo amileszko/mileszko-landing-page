@@ -69,14 +69,14 @@ describe(
             "name": "Politechnika Poznańska",
           });
         expect(owner.award)
-          .toEqual(["Data Ninja — 3. miejsce"]);
+          .toEqual(["Data Ninja – 3. miejsce"]);
         const credentials = (Array.isArray(owner.hasCredential) ?
           owner.hasCredential :
           []) as { name?: string }[];
 
         expect(credentials.map(credential => credential.name))
           .toEqual([
-            "Mgr inż. informatyki — Technologie Inżynierii Oprogramowania",
+            "Mgr inż. informatyki – Technologie Inżynierii Oprogramowania",
             "AWS Certified Solutions Architect – Associate",
           ]);
         expect(business)

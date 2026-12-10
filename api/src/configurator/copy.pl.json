@@ -19,6 +19,6 @@
   },
   "configurator": {
     "subjectPrefix": "[Wycena z konfiguratora]",
-    "inboxFallback": "Zgłoszenie z konfiguratora wyceny bez dodatkowego opisu — szczegóły w specyfikacji powyżej."
+    "inboxFallback": "Zgłoszenie z konfiguratora wyceny bez dodatkowego opisu – szczegóły w specyfikacji powyżej."
   }
 }

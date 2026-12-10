@@ -7,12 +7,12 @@
     "description": "Blueprint 4 500 zł, MVP od 35 000 zł: liczę pełne TCO software house'u, freelancera i architekta IT. Pokazuję, jak zabezpieczyć własność kodu i budżet.",
     "readingTime": "10 min czytania",
     "title": "Software house, freelancer czy niezależny architekt IT: porównanie kosztów i ryzyk",
-    "lead": "Stawka godzinowa mówi niewiele o realnym koszcie projektu — o wyniku przesądzają całkowity koszt posiadania i utrzymania (TCO), jasna odpowiedzialność za architekturę oraz kontrola nad kodem i chmurą. Porównuję software house, freelancera i bezpośrednią współpracę 1:1 na konkretnych widełkach i ryzykach, dzięki czemu świadomie dobierzesz model pracy przed podpisaniem umowy.",
+    "lead": "Stawka godzinowa mówi niewiele o realnym koszcie projektu – o wyniku przesądzają całkowity koszt posiadania i utrzymania (TCO), jasna odpowiedzialność za architekturę oraz kontrola nad kodem i chmurą. Porównuję software house, freelancera i bezpośrednią współpracę 1:1 na konkretnych widełkach i ryzykach, dzięki czemu świadomie dobierzesz model pracy przed podpisaniem umowy.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Blueprint wyceniam na 4 500 zł netto, produkcyjne MVP od 35 000 zł netto (4–6 tyg.), platformę 6+ modułów na 55 000–78 000 zł netto (6–10 tyg.), a duże systemy wieloetapowe na 90 000+ zł netto (3–6 mies.); po wdrożeniu czysta chmura to 80–350 zł/mies., a opcjonalne SLA 1 500–3 000 zł netto/mies."
+          "value": "Blueprint wyceniam na 4 500 zł netto, produkcyjne MVP od 35 000 zł netto (4–6 tyg.), platformę 6+ modułów na 55 000 – 78 000 zł netto (6–10 tyg.), a duże systemy wieloetapowe na 90 000+ zł netto (3–6 mies.); po wdrożeniu czysta chmura to 80–350 zł/mies., a opcjonalne SLA 1 500 – 3 000 zł netto/mies."
         },
         {
           "label": "Czas",
@@ -24,11 +24,11 @@
         },
         {
           "label": "Pierwszy krok",
-          "value": "Jeśli planujesz budowę od zera, zacznij od Blueprintu za 4 500 zł netto — całą tę kwotę w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Gdy porównujesz już gotowe oferty z rynku, umów 90-minutową konsultację decyzyjną za 1 200 zł netto z pisemną rekomendacją przed podpisaniem umowy."
+          "value": "Jeśli planujesz budowę od zera, zacznij od Blueprintu za 4 500 zł netto – całą tę kwotę w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Gdy porównujesz już gotowe oferty z rynku, umów 90-minutową konsultację decyzyjną za 1 200 zł netto z pisemną rekomendacją przed podpisaniem umowy."
         }
       ],
       "takeaways": [
-        "Porównuj całkowity koszt projektu, a nie samą stawkę — narzut na zarządzanie, brak testów, poprawki architektury i słaba dokumentacja potrafią szybko odwrócić początkowe oszczędności.",
+        "Porównuj całkowity koszt projektu, a nie samą stawkę – narzut na zarządzanie, brak testów, poprawki architektury i słaba dokumentacja potrafią szybko odwrócić początkowe oszczędności.",
         "Repozytorium kodu, konta chmurowe, domeny oraz prawa autorskie do kolejnych etapów powinny należeć bezpośrednio do Twojej firmy od pierwszego dnia współpracy.",
         "Niezależny senior architekt najlepiej sprawdza się przy MVP, braku CTO, audycie i ratowaniu projektu, a software house zyskuje przewagę dopiero przy kilku równoległych zespołach."
       ]
@@ -44,7 +44,7 @@
       },
       {
         "question": "Dlaczego nie warto wybierać wykonawcy IT wyłącznie na podstawie najniższej wyceny?",
-        "answer": "Najniższa wycena rzadko wynika z większej sprawności wykonawcy — zwykle oznacza pominięcie testów automatycznych, osobnego środowiska testowego, dokumentacji i zabezpieczeń RODO. Te braki wracają po uruchomieniu jako drogie poprawki architektury albo zawyżone rachunki za źle dobraną infrastrukturę. W moich projektach zawsze rozdzielam koszt utrzymania po wdrożeniu na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne SLA ze stałą opieką serwisową za 1 500–3 000 zł netto/mies."
+        "answer": "Najniższa wycena rzadko wynika z większej sprawności wykonawcy – zwykle oznacza pominięcie testów automatycznych, osobnego środowiska testowego, dokumentacji i zabezpieczeń RODO. Te braki wracają po uruchomieniu jako drogie poprawki architektury albo zawyżone rachunki za źle dobraną infrastrukturę. W moich projektach zawsze rozdzielam koszt utrzymania po wdrożeniu na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne SLA ze stałą opieką serwisową za 1 500 – 3 000 zł netto/mies."
       },
       {
         "question": "Jak zabezpieczyć pełną własność kodu, chmury i uchronić się przed ryzykiem bus factor?",

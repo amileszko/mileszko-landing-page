@@ -11,6 +11,9 @@
   "alert": {
     "closeButtonTitle": "Zamknij"
   },
+  "attachments": {
+    "warning": "Nie załączaj plików zawierających rzeczywiste bazy danych osobowych klientów lub dane szczególnych kategorii (np. medyczne) – użyj danych testowych lub zanonimizowanych."
+  },
   "fileUpload": {
     "selectFiles": "Wybierz pliki",
     "selectedFiles": "Wybrane pliki",

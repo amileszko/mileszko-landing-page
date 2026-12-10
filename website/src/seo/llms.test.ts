@@ -163,7 +163,7 @@ describe(
         const mvp = servicesCatalog[0];
 
         expect(llmsTxt)
-          .toContain(`- [${mvp.name}](${hostName}${getServicePublicPath(mvp)}): ${mvp.priceFromLabel} —`);
+          .toContain(`- [${mvp.name}](${hostName}${getServicePublicPath(mvp)}): ${mvp.priceFromLabel} –`);
         expect(llmsTxt)
           .not.toContain("undefined");
         expect(llmsTxt)

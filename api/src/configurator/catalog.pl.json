@@ -128,12 +128,12 @@
             {
               "id": "cloud_eu",
               "kind": "included",
-              "label": "Chmura w UE — standard RODO",
+              "label": "Chmura w UE – standard RODO",
               "price": {
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Konfiguruję serwery i bazy w centrach danych w UE z szyfrowaniem, kopiami zapasowymi oraz infrastrukturą zapisaną jako kod (IaC) — szybki start, niskie koszty utrzymania i zgodność z RODO."
+              "explainer": "Konfiguruję serwery i bazy w centrach danych w UE z szyfrowaniem, kopiami zapasowymi oraz infrastrukturą zapisaną jako kod (IaC) – szybki start, niskie koszty utrzymania i zgodność z RODO."
             },
             {
               "id": "cloud_dpa",
@@ -210,7 +210,7 @@
             {
               "id": "poc",
               "kind": "base",
-              "label": "Prototyp PoC — weryfikacja koncepcji (1–2 procesy, 1 rola)",
+              "label": "Prototyp PoC – weryfikacja koncepcji (1–2 procesy, 1 rola)",
               "opex": {
                 "max": 180,
                 "min": 80
@@ -223,7 +223,7 @@
                 "max": 2,
                 "min": 1
               },
-              "explainer": "Buduję prototyp weryfikacyjny (PoC) dla jednego kluczowego procesu, jeszcze bez rozbudowanych uprawnień, raportów i integracji — najprościej sprawdzisz tak pomysł przed większą inwestycją."
+              "explainer": "Buduję prototyp weryfikacyjny (PoC) dla jednego kluczowego procesu, jeszcze bez rozbudowanych uprawnień, raportów i integracji – najprościej sprawdzisz tak pomysł przed większą inwestycją."
             },
             {
               "id": "mvp",
@@ -358,7 +358,7 @@
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Buduję dedykowaną aplikację webową z logowaniem firmowym, historią rozmów i dostępem do dokumentów według działów — rozwiązanie dla wrażliwych zbiorów wymagających ścisłych uprawnień."
+              "explainer": "Buduję dedykowaną aplikację webową z logowaniem firmowym, historią rozmów i dostępem do dokumentów według działów – rozwiązanie dla wrażliwych zbiorów wymagających ścisłych uprawnień."
             }
           ],
           "type": "multi",
@@ -402,7 +402,7 @@
                 "min": 3,
                 "max": 5
               },
-              "explainer": "Tworzę prywatną bazę wiedzy (RAG) cytującą akapity z Twoich dokumentów, z testami i wdrożeniami (CI/CD), infrastrukturą zapisaną jako kod (IaC) oraz dokumentacją — pewne odpowiedzi bez domysłów."
+              "explainer": "Tworzę prywatną bazę wiedzy (RAG) cytującą akapity z Twoich dokumentów, z testami i wdrożeniami (CI/CD), infrastrukturą zapisaną jako kod (IaC) oraz dokumentacją – pewne odpowiedzi bez domysłów."
             },
             {
               "id": "multi_workflow",
@@ -618,7 +618,7 @@
                 "max": 4000,
                 "min": 2000
               },
-              "explainer": "Konfiguruję infrastrukturę zapisaną jako kod (IaC), testy i wdrożenia (CI/CD), kopie zapasowe oraz alarmy awarii — gdy aplikacja działa już testowo, a brakuje powtarzalnego startu na produkcji."
+              "explainer": "Konfiguruję infrastrukturę zapisaną jako kod (IaC), testy i wdrożenia (CI/CD), kopie zapasowe oraz alarmy awarii – gdy aplikacja działa już testowo, a brakuje powtarzalnego startu na produkcji."
             }
           ],
           "type": "multi",
@@ -668,7 +668,7 @@
                 "max": 5,
                 "min": 3
               },
-              "explainer": "Stabilizuję działający system bez przestojów, dodając dokumentację oraz testy i wdrożenia (CI/CD). Pierwszy etap to zwykle 16 000–32 000 zł, kolejne wyceniam po diagnozie — gdy awarie hamują rozwój."
+              "explainer": "Stabilizuję działający system bez przestojów, dodając dokumentację oraz testy i wdrożenia (CI/CD). Pierwszy etap to zwykle 16 000 – 32 000 zł, kolejne wyceniam po diagnozie – gdy awarie hamują rozwój."
             }
           ],
           "type": "single",
@@ -682,7 +682,7 @@
               "id": "diag_first",
               "kind": "context",
               "label": "Najpierw diagnoza repozytorium w 48 h",
-              "note": "Diagnoza 48 h: 2 500 zł netto — 100% odliczane przy naprawie w ciągu 30 dni.",
+              "note": "Diagnoza 48 h: 2 500 zł netto – 100% odliczane przy naprawie w ciągu 30 dni.",
               "explainer": "Najpierw dostarczam pisemną diagnozę kodu w 48 godzin z listą ryzyk i planem prac, a jej koszt odliczam od późniejszej naprawy. Bezpieczny start, jeśli nie znasz jeszcze realnej skali problemów."
             },
             {
@@ -742,7 +742,7 @@
                 "max": 4,
                 "min": 2
               },
-              "explainer": "Gdy rachunki rosną za szybko, wskazuję zbędne wydatki w raporcie z planem oszczędności i zmian w infrastrukturze zapisanej jako kod (IaC). Od 4 500 zł dla mniejszego systemu, z dopłatą 1 500–3 000 zł dla średniego."
+              "explainer": "Gdy rachunki rosną za szybko, wskazuję zbędne wydatki w raporcie z planem oszczędności i zmian w infrastrukturze zapisanej jako kod (IaC). Od 4 500 zł dla mniejszego systemu, z dopłatą 1 500 – 3 000 zł dla średniego."
             },
             {
               "id": "vendor_verify",
@@ -770,7 +770,7 @@
                 "max": 8,
                 "min": 5
               },
-              "explainer": "Przed decyzją o dalszym rozwoju sprawdzam całościowo kod, architekturę, bezpieczeństwo oraz koszty utrzymania Twojego systemu — to najszerszy przegląd przed dużą inwestycją lub przejęciem projektu."
+              "explainer": "Przed decyzją o dalszym rozwoju sprawdzam całościowo kod, architekturę, bezpieczeństwo oraz koszty utrzymania Twojego systemu – to najszerszy przegląd przed dużą inwestycją lub przejęciem projektu."
             }
           ],
           "type": "single",
@@ -854,7 +854,7 @@
               "id": "architecture",
               "kind": "context",
               "label": "Architektura nowego produktu",
-              "explainer": "Projektuję dobór technologii, moduły, model danych, bezpieczeństwo, testy i wdrożenia (CI/CD) oraz infrastrukturę zapisaną jako kod (IaC) z planem etapów — unikasz kosztownych błędów przed programowaniem."
+              "explainer": "Projektuję dobór technologii, moduły, model danych, bezpieczeństwo, testy i wdrożenia (CI/CD) oraz infrastrukturę zapisaną jako kod (IaC) z planem etapów – unikasz kosztownych błędów przed programowaniem."
             },
             {
               "id": "ai_rodo",
@@ -915,7 +915,7 @@
             {
               "id": "b2b_dedicated",
               "kind": "base",
-              "label": "Stały kontrakt B2B — główny architekt (80–160 h/mies.)",
+              "label": "Stały kontrakt B2B – główny architekt (80–160 h/mies.)",
               "explainer": "Dołączam na stałe do Twojego zespołu na kontrakcie B2B, biorąc odpowiedzialność za architekturę i kluczowe decyzje techniczne. Zakres oraz dostępność ustalam indywidualnie pod skalę projektu."
             }
           ],
@@ -979,9 +979,9 @@
     }
   },
   "safeStartLabels": {
-    "mvp": "Start od Etapu 1 (Blueprint i makiety): 4 500 zł netto — 100% odliczane przy budowie w ciągu 30 dni.",
-    "rescue": "Start od diagnozy w 48 h: 2 500 zł netto — 100% odliczane przy naprawie w ciągu 30 dni."
+    "mvp": "Start od Etapu 1 (Blueprint i makiety): 4 500 zł netto – 100% odliczane przy budowie w ciągu 30 dni.",
+    "rescue": "Start od diagnozy w 48 h: 2 500 zł netto – 100% odliczane przy naprawie w ciągu 30 dni."
   },
-  "enterpriseGuardrailLabel": "od 90 000 zł netto (zakres złożony — dokładna wycena etapowa po weryfikacji)",
+  "enterpriseGuardrailLabel": "od 90 000 zł netto (zakres złożony – dokładna wycena etapowa po weryfikacji)",
   "trackUrlKey": "t"
 }

@@ -170,7 +170,7 @@ const HeroCockpitCard = ({
             </p>
             <p className="mt-1 text-xs leading-5 font-medium text-cockpit-ink">
               {service.entryTier.name}
-              {" — "}
+              {" – "}
               <span className="font-mono whitespace-nowrap text-cockpit-muted">
                 {service.entryTier.priceLabel}
               </span>

@@ -28,7 +28,7 @@
         }
       ],
       "takeaways": [
-        "Po audycie konfiguracji i kosztów chmury (FinOps) typowe oszczędności wynoszą 25–60%, a w połączeniu z optymalizacją architektury lub przejściem na model bezserwerowy sięgają 40–80% (do 80%) — dokładny wynik zawsze potwierdzam analizą faktur i metryk.",
+        "Po audycie konfiguracji i kosztów chmury (FinOps) typowe oszczędności wynoszą 25–60%, a w połączeniu z optymalizacją architektury lub przejściem na model bezserwerowy sięgają 40–80% (do 80%) – dokładny wynik zawsze potwierdzam analizą faktur i metryk.",
         "Najpierw porządkuj martwe zasoby, retencję logów, zapytania bazodanowe i dobór modeli AI, a dopiero potem rozważaj długoterminowe rezerwacje albo zmianę dostawcy chmury.",
         "Bezpieczna optymalizacja opiera się na danych z co najmniej 30 dni, testach przed wdrożeniem na produkcję, alertach anomalii oraz krótkim comiesięcznym przeglądzie wydatków."
       ]
@@ -48,7 +48,7 @@
       },
       {
         "question": "Jak wyceniane jest wdrożenie rekomendacji po audycie kosztów?",
-        "answer": "Wdrożenie rekomendacji po audycie wyceniam indywidualnie na podstawie priorytetów z raportu — innych nakładów wymagają szybkie poprawki konfiguracji i retencji logów, a innych przebudowa zapytań bazodanowych czy optymalizacja wywołań modeli językowych (LLM). Po audycie kosztów (od 4 500 zł netto) lub Audycie 360° (od 9 500 zł netto) zmiany może wdrożyć Twój własny zespół albo możemy zrealizować je razem jako osobny etap o stałym zakresie. Jeśli dodatkowo potrzebujesz bieżącej kontroli wydatków chmury (FinOps), prowadzę stałe doradztwo od 5 000 zł netto/mies."
+        "answer": "Wdrożenie rekomendacji po audycie wyceniam indywidualnie na podstawie priorytetów z raportu – innych nakładów wymagają szybkie poprawki konfiguracji i retencji logów, a innych przebudowa zapytań bazodanowych czy optymalizacja wywołań modeli językowych (LLM). Po audycie kosztów (od 4 500 zł netto) lub Audycie 360° (od 9 500 zł netto) zmiany może wdrożyć Twój własny zespół albo możemy zrealizować je razem jako osobny etap o stałym zakresie. Jeśli dodatkowo potrzebujesz bieżącej kontroli wydatków chmury (FinOps), prowadzę stałe doradztwo od 5 000 zł netto/mies."
       },
       {
         "question": "Czy obniżenie kosztów chmury i modeli AI nie pogorszy wydajności ani stabilności systemu?",

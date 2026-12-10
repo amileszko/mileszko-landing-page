@@ -6,7 +6,7 @@
     "date": "2026-12-07",
     "description": "Weryfikuję wykonawcę IT w 3–5 dni od 6 500 zł netto, a Audyt 360° prowadzę od 9 500 zł netto. Pokazuję, jak zapisać SLA i SLI oraz mierzyć ROI.",
     "readingTime": "10 min czytania",
-    "title": "Weryfikacja software house'u, SLA i ROI — jak sprawdzam pracę wykonawcy i opłacalność projektu IT",
+    "title": "Weryfikacja software house'u, SLA i ROI – jak sprawdzam pracę wykonawcy i opłacalność projektu IT",
     "lead": "Regularne faktury i sprawne prezentacje ze spotkań statusowych nie gwarantują, że kod jest bezpieczny, utrzymywalny i realnie buduje wartość biznesową. Przekładam SLA, SLO i budżet błędów na proste zasady umowne, podaję osiem twardych kontroli w pracy wykonawcy oraz konkretny sposób pomiaru zwrotu z inwestycji (ROI).",
     "tldr": {
       "items": [
@@ -40,7 +40,7 @@
     "faq": [
       {
         "question": "Jaka jest różnica między SLA, SLO a budżetem błędów w projekcie IT?",
-        "answer": "SLA traktuję jako formalną umowę z wykonawcą, która określa gwarantowane parametry usługi, czas reakcji i konsekwencje naruszeń. SLO to surowszy cel wewnętrzny zespołu, który ustawiam z zapasem, aby wykryć spadek jakości przed złamaniem kontraktu. Oba opieram na SLI, czyli konkretnym mierzonym wskaźniku z produkcji, na przykład odsetku udanych płatności obsłużonych poniżej 400 ms. Całość spina error budget wyznaczający dopuszczalny margines usterek oraz MTTR, czyli średni czas przywrócenia działania po awarii — gdy error budget się wyczerpuje, rekomenduję wstrzymanie nowych funkcji i skupienie zespołu na stabilizacji."
+        "answer": "SLA traktuję jako formalną umowę z wykonawcą, która określa gwarantowane parametry usługi, czas reakcji i konsekwencje naruszeń. SLO to surowszy cel wewnętrzny zespołu, który ustawiam z zapasem, aby wykryć spadek jakości przed złamaniem kontraktu. Oba opieram na SLI, czyli konkretnym mierzonym wskaźniku z produkcji, na przykład odsetku udanych płatności obsłużonych poniżej 400 ms. Całość spina error budget wyznaczający dopuszczalny margines usterek oraz MTTR, czyli średni czas przywrócenia działania po awarii – gdy error budget się wyczerpuje, rekomenduję wstrzymanie nowych funkcji i skupienie zespołu na stabilizacji."
       },
       {
         "question": "Ile kosztuje niezależna weryfikacja software house'u i jak długo trwa?",
@@ -52,7 +52,7 @@
       },
       {
         "question": "Jak mierzyć ROI projektu IT i dlaczego nie warto oczekiwać jego gwarancji?",
-        "answer": "ROI traktuję jako ramę pomiaru łączącą efekt biznesowy z całkowitym kosztem systemu, tempem dostarczania zmian, liczbą incydentów i czasem przywracania usługi MTTR. W rachunku zawsze rozdzielam utrzymanie na czystą chmurę (80–350 zł/mies.) oraz opcjonalne wsparcie SLA (1 500–3 000 zł netto/mies.), żeby oddzielić koszt infrastruktury od obsługi. Nie daję gwarancji konkretnej stopy zwrotu, ponieważ wynik zależy także od sprzedaży i procesów w firmie, ale regularny pomiar szybko pokazuje, czy budżet IT buduje wartość."
+        "answer": "ROI traktuję jako ramę pomiaru łączącą efekt biznesowy z całkowitym kosztem systemu, tempem dostarczania zmian, liczbą incydentów i czasem przywracania usługi MTTR. W rachunku zawsze rozdzielam utrzymanie na czystą chmurę (80–350 zł/mies.) oraz opcjonalne wsparcie SLA (1 500 – 3 000 zł netto/mies.), żeby oddzielić koszt infrastruktury od obsługi. Nie daję gwarancji konkretnej stopy zwrotu, ponieważ wynik zależy także od sprzedaży i procesów w firmie, ale regularny pomiar szybko pokazuje, czy budżet IT buduje wartość."
       },
       {
         "question": "Co powinien zawierać rzetelny raport z audytu pracy wykonawcy?",

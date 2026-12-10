@@ -145,7 +145,7 @@ const renderConfiguratorLedgerHtml = (
             ${renderNotesHtml(summary)}
             <p style="margin:20px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.6;color:#5F6B69;">${escapeHtml(emailCopy.ledger.disclaimer)}</p>
             <p style="margin:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;">
-              <a href="${escapeHtml(summary.resumeUrl)}" style="color:#0F766E;text-decoration:underline;">${escapeHtml(emailCopy.ledger.openLink)}</a>
+              <a href="${escapeHtml(summary.resumeUrl)}" style="color:#0F766E;text-decoration:underline;">${escapeHtml(emailCopy.ledger.openLink)} &rarr;</a>
             </p>
           </td>
         </tr>

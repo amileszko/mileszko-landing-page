@@ -34,7 +34,7 @@
   "logoPath": "/web-app-manifest-192x192.png",
   "ownerAboutPath": "/o-mnie",
   "ownerAwards": [
-    "Data Ninja — 3. miejsce"
+    "Data Ninja – 3. miejsce"
   ],
   "ownerCredentials": [
     {
@@ -44,7 +44,7 @@
     }
   ],
   "ownerEducation": {
-    "degree": "Mgr inż. informatyki — Technologie Inżynierii Oprogramowania",
+    "degree": "Mgr inż. informatyki – Technologie Inżynierii Oprogramowania",
     "school": "Politechnika Poznańska"
   },
   "ownerImagePath": "/avatar.webp",
@@ -58,7 +58,7 @@
       "value": 160000
     }
   },
-  "serviceName": "Amadeusz Mileszko — tworzenie aplikacji, wdrożenia AI i doradztwo technologiczne",
+  "serviceName": "Amadeusz Mileszko – tworzenie aplikacji, wdrożenia AI i doradztwo technologiczne",
   "siteName": "Amadeusz Mileszko",
   "taxId": "2810095737",
   "vatId": "PL2810095737"

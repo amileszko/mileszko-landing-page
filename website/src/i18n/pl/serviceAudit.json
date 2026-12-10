@@ -3,10 +3,10 @@
   "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) oraz kosztów chmury i AI. Raport z priorytetami napraw i wyceną oszczędności w 2–8 dni, od 4 500 zł.",
   "hero": {
     "kicker": "MOD. 04 // AUDYT KODU, BEZPIECZEŃSTWA I KOSZTÓW",
-    "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów utrzymania systemu — konkrety na liczbach w kilka dni",
+    "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów utrzymania systemu – konkrety na liczbach w kilka dni",
     "lead": "Zanim zapłacisz kolejną fakturę wykonawcy, przejmiesz projekt lub zaakceptujesz rosnące rachunki za serwery, sprawdź twarde fakty. Audyt pokazuje, gdzie leżą realne ryzyka techniczne oraz ile możesz zaoszczędzić w skali roku. Oceniam kod, bezpieczeństwo, architekturę i koszty utrzymania bez konfliktu interesów. Otrzymujesz niezależny raport z priorytetami, który może wdrożyć obecny zespół.",
     "primaryCta": {
-      "label": "Skonfiguruj zakres audytu online →",
+      "label": "Skonfiguruj zakres audytu online",
       "description": "Wybierz cel oraz skalę systemu, a zobaczysz orientacyjny budżet i czas realizacji audytu."
     },
     "secondaryCta": {
@@ -35,12 +35,12 @@
         "value": "1–3 miesiące"
       }
     ],
-    "ledgerFootnote": "Kwoty są orientacyjne — dokładny zakres i stałą cenę potwierdzam po krótkiej weryfikacji systemu oraz celu audytu.",
+    "ledgerFootnote": "Kwoty są orientacyjne – dokładny zakres i stałą cenę potwierdzam po krótkiej weryfikacji systemu oraz celu audytu.",
     "ledgerCtaLabel": "Skonfiguruj audyt"
   },
   "situations": {
     "eyebrow": "01 // SCENARIUSZE AUDYTU",
-    "title": "Audyt kodu, koszty chmury i weryfikacja wykonawcy — najczęstsze powody",
+    "title": "Audyt kodu, koszty chmury i weryfikacja wykonawcy – najczęstsze powody",
     "lead": "Audyt ma sens wtedy, gdy jedna decyzja lub jedna faktura może kosztować więcej niż całe jego wykonanie.",
     "items": [
       {
@@ -51,7 +51,7 @@
       {
         "label": "Sytuacja 02",
         "title": "Weryfikacja pracy obecnego wykonawcy",
-        "description": "Przeprowadzam niezależną ocenę przed odbiorem końcowym lub zmianą dostawcy. Weryfikuję testy, dokumentację, uprawnienia, bezpieczeństwo oraz zasadność wycen kolejnych zmian. Nie oceniam ludzi — dostarczam wyłącznie mierzalne fakty o kodzie i procesie."
+        "description": "Przeprowadzam niezależną ocenę przed odbiorem końcowym lub zmianą dostawcy. Weryfikuję testy, dokumentację, uprawnienia, bezpieczeństwo oraz zasadność wycen kolejnych zmian. Nie oceniam ludzi – dostarczam wyłącznie mierzalne fakty o kodzie i procesie."
       },
       {
         "label": "Sytuacja 03",
@@ -95,7 +95,7 @@
   },
   "proof": {
     "eyebrow": "03 // PRZYKŁADY I EFEKTY",
-    "title": "Efekty audytu w liczbach — optymalizacja kosztów chmury i FinOps w praktyce",
+    "title": "Efekty audytu w liczbach – optymalizacja kosztów chmury i FinOps w praktyce",
     "lead": "Sam utrzymuję produkcyjną platformę w chmurze, więc wiem z praktyki, gdzie powstają zbędne opłaty. Poniższe liczby to przykłady z moich wdrożeń, a nie gwarancja identycznego wyniku w każdym projekcie.",
     "metrics": [
       {
@@ -111,7 +111,7 @@
         "label": "Szybsze budowanie i wdrożenia bez przestoju"
       }
     ],
-    "caseTitle": "mileszko.pl — architektura bezserwerowa AWS",
+    "caseTitle": "mileszko.pl – architektura bezserwerowa AWS",
     "caseDescription": "Strona z konfiguratorem wycen, panelem administracyjnym oraz automatyczną wysyłką e-maili działa produkcyjnie w AWS. Wykorzystuje usługi CloudFront, Lambda ARM64, DynamoDB, S3, Cognito i SES. Jej miesięczne utrzymanie kosztuje mniej niż 20 zł.",
     "stackTitle": "Elementy infrastruktury",
     "stack": [
@@ -139,7 +139,7 @@
       "Raport jest Twoją własnością i możesz przekazać go obecnemu wykonawcy, inwestorowi lub nowemu zespołowi.",
       "Na życzenie pomagam wdrożyć poprawki, ale wyłącznie jako osobny zakres wyceniany po Twojej decyzji.",
       "Pracuję wyłącznie w trybie odczytu, po podpisaniu NDA i bez zatrzymywania środowiska produkcyjnego.",
-      "Nie oceniam ludzi ani intencji — weryfikuję wyłącznie kod, konfigurację, proces i koszty."
+      "Nie oceniam ludzi ani intencji – weryfikuję wyłącznie kod, konfigurację, proces i koszty."
     ]
   },
   "faq": {
@@ -160,7 +160,7 @@
       },
       {
         "question": "Jak zareaguje mój obecny software house?",
-        "answer": "Raport opiera się wyłącznie na mierzalnych faktach z kodu, architektury i infrastruktury, a nie na ocenach personalnych. Nie zakładam z góry złej woli obecnego wykonawcy — celem przeglądu jest ustalenie stanu faktycznego, ryzyk i priorytetów naprawczych. Dzięki rzeczowej formie dokument ułatwia konstruktywną rozmowę z zespołem i podjęcie świadomej decyzji o dalszej współpracy."
+        "answer": "Raport opiera się wyłącznie na mierzalnych faktach z kodu, architektury i infrastruktury, a nie na ocenach personalnych. Nie zakładam z góry złej woli obecnego wykonawcy – celem przeglądu jest ustalenie stanu faktycznego, ryzyk i priorytetów naprawczych. Dzięki rzeczowej formie dokument ułatwia konstruktywną rozmowę z zespołem i podjęcie świadomej decyzji o dalszej współpracy."
       },
       {
         "question": "Czy możesz wdrożyć optymalizacje po audycie?",
@@ -180,21 +180,21 @@
         "eyebrow": "01 // KOSZTY CHMURY",
         "title": "Sprawdź, gdzie przepłacasz",
         "description": "Audyt kosztów AWS, Azure, GCP, Vercel, Supabase lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
-        "ctaLabel": "Wyceń audyt kosztów →",
+        "ctaLabel": "Wyceń audyt kosztów",
         "target": "cost"
       },
       {
         "eyebrow": "02 // WERYFIKACJA",
         "title": "Zweryfikuj wykonawcę i kod",
         "description": "Niezależna ocena jakości kodu, testów, dokumentacji, uprawnień oraz zasadności wycen przed odbiorem lub zmianą dostawcy.",
-        "ctaLabel": "Wyceń weryfikację →",
+        "ctaLabel": "Wyceń weryfikację",
         "target": "vendor"
       },
       {
         "eyebrow": "03 // AUDYT 360°",
         "title": "Zamów pełne due diligence",
         "description": "Kod, architektura, bezpieczeństwo i koszty w jednym raporcie. Pełny zakres dla inwestora, zakupu spółki lub klienta korporacyjnego.",
-        "ctaLabel": "Wyceń audyt 360° →",
+        "ctaLabel": "Wyceń audyt 360°",
         "target": "audit360"
       }
     ],
@@ -222,7 +222,7 @@
     "eyebrow": "MOD. 05 // STAŁE WSPARCIE",
     "title": "Stały nadzór architekta po zakończeniu audytu",
     "description": "Audyt daje punktowy obraz stanu kodu i kosztów w konkretnym momencie. Stałe doradztwo technologiczne zapewnia bieżący nadzór nad wykonawcą, podejmowanie decyzji architektonicznych oraz regularne wsparcie CTO.",
-    "advisoryLabel": "Zobacz doradztwo technologiczne →",
-    "contactLabel": "Omów audyt pod NDA →"
+    "advisoryLabel": "Zobacz doradztwo technologiczne",
+    "contactLabel": "Omów audyt pod NDA"
   }
 }

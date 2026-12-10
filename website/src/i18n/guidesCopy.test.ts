@@ -126,17 +126,17 @@ describe(
         const markdown = readMarkdown("koszt-aplikacji-mvp");
 
         expect(markdown)
-          .toContain("12 000–18 000 zł");
+          .toContain("12 000 – 18 000 zł");
         expect(markdown)
           .toContain("4–6 tygodni");
         expect(markdown)
-          .toContain("55 000–78 000 zł");
+          .toContain("55 000 – 78 000 zł");
         expect(markdown)
           .toContain("90 000+ zł");
         expect(markdown)
           .toContain("80–350 zł netto miesięcznie");
         expect(markdown)
-          .toContain("1 500–3 000 zł netto miesięcznie");
+          .toContain("1 500 – 3 000 zł netto miesięcznie");
       },
     );
 
@@ -221,7 +221,7 @@ describe(
         expect(ai.article.faq[3].answer)
           .toContain("20 000 zł");
         expect(ai.article.faq[4].answer)
-          .toMatch(/^Nie —/u);
+          .toMatch(/^Nie –/u);
         expect(mvp.article.faq[3].answer)
           .toContain("35 000 zł");
         expect(mvp.article.faq[4].answer)

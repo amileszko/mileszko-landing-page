@@ -13,19 +13,19 @@
   "type": "Typ",
   "agreement": {
     "title": "Zgoda",
-    "description": "<strong>Szanuję Twoją prywatność — to Ty decydujesz o analityce.</strong><br/><br/>Administratorem serwisu jest <strong>Amadeusz Mileszko</strong>. Używam niezbędnego pliku cookie, aby zapamiętać Twój wybór dotyczący prywatności. Wyłącznie za Twoją zgodą uruchamiam <strong>Google Tag Manager i Google Analytics 4</strong>, aby na podstawie spseudonimizowanych danych statystycznych sprawdzać, które treści i podstrony są przydatne dla odwiedzających. Nie wyświetlam reklam ani nie prowadzę profilowania marketingowego.<br/><br/>Możesz zaakceptować wszystkie pliki cookies, wybrać tylko niezbędne lub dostosować ustawienia. Zgodę wycofasz w każdej chwili za pomocą przycisku ustawień plików cookie w stopce strony. Szczegóły znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink> oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
+    "description": "<strong>Szanuję Twoją prywatność – to Ty decydujesz o analityce.</strong><br/><br/>Administratorem serwisu jest <strong>Amadeusz Mileszko</strong>. Używam niezbędnego pliku cookie, aby zapamiętać Twój wybór dotyczący prywatności. Wyłącznie za Twoją zgodą uruchamiam <strong>Google Tag Manager i Google Analytics 4</strong>, aby na podstawie spseudonimizowanych danych statystycznych sprawdzać, które treści i podstrony są przydatne dla odwiedzających. Nie wyświetlam reklam ani nie prowadzę profilowania marketingowego.<br/><br/>Możesz zaakceptować wszystkie pliki cookies, wybrać tylko niezbędne lub dostosować ustawienia. Zgodę wycofasz w każdej chwili za pomocą przycisku ustawień plików cookie w stopce strony. Szczegóły znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink> oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
   },
   "details": {
     "title": "Szczegóły"
   },
   "about": {
     "title": "O plikach cookies",
-    "description": "<strong>Jak działają pliki cookies na tej stronie?</strong><br/><br/>Pliki cookies to niewielkie informacje tekstowe zapisywane w Twojej przeglądarce. Niezbędne pliki cookies są stosowane na podstawie art. 399 ust. 3 Prawa komunikacji elektronicznej (PKE) — służą wyłącznie do zapamiętania Twojej decyzji w tym banerze.<br/><br/>Statystyczne pliki cookies (Google Analytics 4) są całkowicie opcjonalne i są uruchamiane dopiero po wyrażeniu zgody (art. 399 ust. 1–2 PKE oraz art. 6 ust. 1 lit. a RODO). Pełny wykaz plików i dostawców znajdziesz w zakładce „Szczegóły” oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
+    "description": "<strong>Jak działają pliki cookies na tej stronie?</strong><br/><br/>Pliki cookies to niewielkie informacje tekstowe zapisywane w Twojej przeglądarce. Niezbędne pliki cookies są stosowane na podstawie art. 399 ust. 3 Prawa komunikacji elektronicznej (PKE) – służą wyłącznie do zapamiętania Twojej decyzji w tym banerze.<br/><br/>Statystyczne pliki cookies (Google Analytics 4) są całkowicie opcjonalne i są uruchamiane dopiero po wyrażeniu zgody (art. 399 ust. 1–2 PKE oraz art. 6 ust. 1 lit. a RODO). Pełny wykaz plików i dostawców znajdziesz w zakładce „Szczegóły” oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
   },
   "categories": {
     "necessary": {
       "name": "Niezbędne",
-      "description": "Wymagane do prawidłowego działania serwisu — przechowują wyłącznie Twój wybór dotyczący zgody na pliki cookies, aby baner nie pojawiał się przy każdym przejściu między podstronami."
+      "description": "Wymagane do prawidłowego działania serwisu – przechowują wyłącznie Twój wybór dotyczący zgody na pliki cookies, aby baner nie pojawiał się przy każdym przejściu między podstronami."
     },
     "statistics": {
       "name": "Statystyczne",

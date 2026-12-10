@@ -6,13 +6,13 @@
     "date": "2026-12-07",
     "description": "Diagnoza systemu legacy w 48 h to 2 500 zł netto (100% odliczam od wdrożenia). Modernizuję etapowo od 16 000 zł, a Audyt 360° wyceniam od 9 500 zł.",
     "readingTime": "11 min czytania",
-    "title": "Modernizacja systemu legacy i spłata długu technicznego — kiedy naprawiać etapami, a kiedy przepisać od zera",
-    "lead": "Starszy system nie wymaga przepisania tylko dlatego, że ma kilka lat — sygnałem alarmowym są rosnące koszty prostych zmian, awarie po wdrożeniach i wiedza skupiona u jednej osoby. Poniżej sprowadzam wybór między etapową modernizacją, porządkowaniem monolitu a przepisaniem od zera do konkretnych widełek, procesu zmian bez przestoju i twardych metryk efektu.",
+    "title": "Modernizacja systemu legacy i spłata długu technicznego – kiedy naprawiać etapami, a kiedy przepisać od zera",
+    "lead": "Starszy system nie wymaga przepisania tylko dlatego, że ma kilka lat – sygnałem alarmowym są rosnące koszty prostych zmian, awarie po wdrożeniach i wiedza skupiona u jednej osoby. Poniżej sprowadzam wybór między etapową modernizacją, porządkowaniem monolitu a przepisaniem od zera do konkretnych widełek, procesu zmian bez przestoju i twardych metryk efektu.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Zaczynam od diagnozy repozytorium za 2 500 zł netto (100% kwoty odliczam przy modernizacji rozpoczętej w ciągu 30 dni), a większe systemy sprawdzam w ramach Audytu 360° od 9 500 zł netto. Etapową modernizację wyceniam od 16 000 zł netto, stałe doradztwo prowadzę od 5 000 zł netto/mies., a utrzymanie po wdrożeniu rozdzielam na czystą chmurę (80–350 zł/mies.) i opcjonalne SLA (1 500–3 000 zł netto/mies.)."
+          "value": "Zaczynam od diagnozy repozytorium za 2 500 zł netto (100% kwoty odliczam przy modernizacji rozpoczętej w ciągu 30 dni), a większe systemy sprawdzam w ramach Audytu 360° od 9 500 zł netto. Etapową modernizację wyceniam od 16 000 zł netto, stałe doradztwo prowadzę od 5 000 zł netto/mies., a utrzymanie po wdrożeniu rozdzielam na czystą chmurę (80–350 zł/mies.) i opcjonalne SLA (1 500 – 3 000 zł netto/mies.)."
         },
         {
           "label": "Czas",
@@ -28,7 +28,7 @@
         }
       ],
       "takeaways": [
-        "Przepisywanie działającego systemu od zera niemal zawsze zatrzymuje rozwój biznesu i grozi utratą nieudokumentowanych reguł — bezpieczniejszą drogą jest modernizacja etapami.",
+        "Przepisywanie działającego systemu od zera niemal zawsze zatrzymuje rozwój biznesu i grozi utratą nieudokumentowanych reguł – bezpieczniejszą drogą jest modernizacja etapami.",
         "Przed podziałem monolitu najpierw zabezpiecz kluczowe procesy testami i uporządkuj granice modułów wewnątrz aplikacji, bo pocięcie splątanego kodu przenosi chaos do sieci.",
         "Skuteczność modernizacji weryfikuj twardymi metrykami: czasem buildu, częstotliwością wdrożeń, lead time, liczbą incydentów, MTTR, pokryciem testami i kosztem chmury."
       ]
@@ -44,11 +44,11 @@
       },
       {
         "question": "Ile kosztuje diagnoza i modernizacja systemu legacy oraz od czego zależą widełki?",
-        "answer": "Każdą współpracę zaczynam od diagnozy kodu za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz modernizację w ciągu 30 dni. Dla rozbudowanych monolitów proponuję pogłębiony Audyt 360° od 9 500 zł netto realizowany w 5–8 dni. Właściwą modernizację wyceniam i prowadzę etapowo od 16 000 zł netto, dzięki czemu kontrolujesz budżet i zakres przed każdym kolejnym krokiem. Po wdrożeniu koszt utrzymania rozdzielam na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne SLA (1 500–3 000 zł netto/mies.), a przy stałym nadzorze nad zespołem prowadzę doradztwo od 5 000 zł netto/mies."
+        "answer": "Każdą współpracę zaczynam od diagnozy kodu za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz modernizację w ciągu 30 dni. Dla rozbudowanych monolitów proponuję pogłębiony Audyt 360° od 9 500 zł netto realizowany w 5–8 dni. Właściwą modernizację wyceniam i prowadzę etapowo od 16 000 zł netto, dzięki czemu kontrolujesz budżet i zakres przed każdym kolejnym krokiem. Po wdrożeniu koszt utrzymania rozdzielam na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne SLA (1 500 – 3 000 zł netto/mies.), a przy stałym nadzorze nad zespołem prowadzę doradztwo od 5 000 zł netto/mies."
       },
       {
         "question": "Czy każdą modernizację systemu legacy da się przeprowadzić całkowicie bez przestoju?",
-        "answer": "Większość zmian modernizacyjnych da się przeprowadzić bez przestoju — w praktyce rozbijam je na małe kroki z użyciem przełączników funkcji (feature flags), wstecznie kompatybilnych migracji bazy danych oraz automatycznych testów i wdrożeń (CI/CD). Wyjątkiem są mocno sprzężone schematy bazodanowe lub krytyczne przełączenia infrastruktury, przy których najbezpieczniejszym wyjściem jest krótkie, zapowiedziane okno serwisowe poza godzinami pracy użytkowników. Plan przełączenia i ścieżkę szybkiego wycofania ustalamy zawsze przed startem etapu, żeby firma zachowała ciągłość działania."
+        "answer": "Większość zmian modernizacyjnych da się przeprowadzić bez przestoju – w praktyce rozbijam je na małe kroki z użyciem przełączników funkcji (feature flags), wstecznie kompatybilnych migracji bazy danych oraz automatycznych testów i wdrożeń (CI/CD). Wyjątkiem są mocno sprzężone schematy bazodanowe lub krytyczne przełączenia infrastruktury, przy których najbezpieczniejszym wyjściem jest krótkie, zapowiedziane okno serwisowe poza godzinami pracy użytkowników. Plan przełączenia i ścieżkę szybkiego wycofania ustalamy zawsze przed startem etapu, żeby firma zachowała ciągłość działania."
       },
       {
         "question": "Kiedy podzielić monolit na osobne usługi, a kiedy lepiej uporządkować go w środku?",

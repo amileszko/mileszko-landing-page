@@ -3,10 +3,10 @@
   "description": "Prywatne AI i baza wiedzy RAG zgodne z RODO, bez trenowania modeli na danych firmy. Automatyzacja dokumentów i pilotaż od 9 000 zł. Wycena w 60 s.",
   "hero": {
     "kicker": "MOD. 02 // WDROŻENIA AI W FIRMIE",
-    "title": "Bezpieczne wdrożenia AI w firmie — prywatna baza wiedzy i automatyzacja procesów zgodna z RODO",
+    "title": "Bezpieczne wdrożenia AI w firmie – prywatna baza wiedzy i automatyzacja procesów zgodna z RODO",
     "lead": "Pomagam firmom zastąpić chaotyczne wklejanie plików do publicznych czatów prywatnym asystentem AI, który pracuje wyłącznie na wskazanych dokumentach. Projektuję rozwiązania podające dokładne źródła odpowiedzi i działające pod ścisłą kontrolą uprawnień. Ograniczasz ryzyko wycieku danych oraz skracasz czas poświęcany na powtarzalną pracę z dokumentami.",
     "primaryCta": {
-      "label": "Skonfiguruj wdrożenie AI →",
+      "label": "Skonfiguruj wdrożenie AI",
       "description": "Wybierz proces, źródła danych i poziom poufności, a otrzymasz orientacyjny budżet oraz czas wdrożenia."
     },
     "secondaryCta": {
@@ -30,7 +30,7 @@
         "value": "zwykle 100–500 zł / mies."
       }
     ],
-    "ledgerFootnote": "Podane kwoty mają charakter orientacyjny — dokładny zakres oraz stały budżet etapu potwierdzam po krótkiej weryfikacji procesu i danych.",
+    "ledgerFootnote": "Podane kwoty mają charakter orientacyjny – dokładny zakres oraz stały budżet etapu potwierdzam po krótkiej weryfikacji procesu i danych.",
     "ledgerCtaLabel": "Skonfiguruj wdrożenie AI"
   },
   "useCases": {
@@ -54,7 +54,7 @@
   },
   "matrix": {
     "eyebrow": "02 // MACIERZ DECYZYJNA",
-    "title": "Bezpieczeństwo danych i RODO we wdrożeniach AI — trzy poziomy ochrony",
+    "title": "Bezpieczeństwo danych i RODO we wdrożeniach AI – trzy poziomy ochrony",
     "lead": "Architekturę bezpieczeństwa dobierasz do wrażliwości dokumentów i wymogów prawnych, a nie rynkowej mody. Każdy poziom wyznacza inne zasady przepływu danych oraz inny koszt wdrożenia i miesięcznego utrzymania.",
     "diagramTitle": "Droga danych w prywatnym wdrożeniu AI",
     "diagramDescription": "Dokumenty i dane z systemów firmowych trafiają do bramki uprawnień oraz opcjonalnej anonimizacji, następnie do wybranego modelu, a odpowiedź wraca z cytatem źródła i wpisem w dzienniku audytowym.",
@@ -125,7 +125,7 @@
       }
     ],
     "bestForLabel": "Kiedy wybierasz",
-    "footnote": "Kwoty dla poziomów 2 i 3 stanowią orientacyjny dodatek do ceny wdrożenia, a nie pełny koszt usługi — ostateczna wycena zależy od liczby dokumentów, zapytań oraz wybranego modelu."
+    "footnote": "Kwoty dla poziomów 2 i 3 stanowią orientacyjny dodatek do ceny wdrożenia, a nie pełny koszt usługi – ostateczna wycena zależy od liczby dokumentów, zapytań oraz wybranego modelu."
   },
   "economics": {
     "eyebrow": "03 // KOSZTY I RODO",
@@ -151,7 +151,7 @@
       "Ustawiam twarde limity wydatków oraz alerty po przekroczeniu progu.",
       "Buforuję powtarzalne zapytania i kieruję prostsze zadania do tańszych modeli.",
       "Monitoruję zużycie tokenów oraz koszt obsługi pojedynczego procesu.",
-      "Wdrażam system etapami — najpierw jeden proces, a kolejne po potwierdzeniu wyników."
+      "Wdrażam system etapami – najpierw jeden proces, a kolejne po potwierdzeniu wyników."
     ],
     "note": "Podane kwoty miesięczne są orientacyjne i zależą od liczby zapytań, długości dokumentów oraz wybranego modelu."
   },
@@ -202,8 +202,8 @@
         "answer": "Tak. Uprawnienia definiuję według ról, działów lub konkretnych zbiorów dokumentów. Handlowiec nie widzi dokumentów kadr ani zarządu, a każde zapytanie i dostęp można zapisać w dzienniku audytowym."
       },
       {
-        "question": "Chmura z umową DPA czy lokalny serwer GPU — co wybrać?",
-        "answer": "Dla większości firm chmura UE z umową DPA jest szybsza we wdrożeniu i tańsza w utrzymaniu. Przy bardziej wrażliwych plikach można dodać automatyczną anonimizację danych osobowych i kwot przed zapytaniem. Lokalny serwer GPU wybierają firmy, które nie mogą wysyłać dokumentów poza własną infrastrukturę — oznacza to jednak wyższy koszt startowy i miesięczny."
+        "question": "Chmura z umową DPA czy lokalny serwer GPU – co wybrać?",
+        "answer": "Dla większości firm chmura UE z umową DPA jest szybsza we wdrożeniu i tańsza w utrzymaniu. Przy bardziej wrażliwych plikach można dodać automatyczną anonimizację danych osobowych i kwot przed zapytaniem. Lokalny serwer GPU wybierają firmy, które nie mogą wysyłać dokumentów poza własną infrastrukturę – oznacza to jednak wyższy koszt startowy i miesięczny."
       },
       {
         "question": "Czy wdrożenie jest zgodne z RODO i AI Act?",
@@ -211,7 +211,7 @@
       },
       {
         "question": "Czy muszę zaczynać od pełnego wdrożenia?",
-        "answer": "Nie — najbezpieczniejszy start to pilotaż jednego procesu od 9 000 zł netto realizowany w 1–2 tygodnie. Pilotaż jest niezależnym etapem i nie podlega odliczeniu od późniejszego wdrożenia firmowej bazy wiedzy RAG ani agenta AI. Na podstawie realnych wyników i kosztów tokenów decydujesz o rozbudowie systemu. Po wdrożeniu zapewniam 30 dni gwarancji na błędy w dostarczonym zakresie, bez nowych funkcji."
+        "answer": "Nie – najbezpieczniejszy start to pilotaż jednego procesu od 9 000 zł netto realizowany w 1–2 tygodnie. Pilotaż jest niezależnym etapem i nie podlega odliczeniu od późniejszego wdrożenia firmowej bazy wiedzy RAG ani agenta AI. Na podstawie realnych wyników i kosztów tokenów decydujesz o rozbudowie systemu. Po wdrożeniu zapewniam 30 dni gwarancji na błędy w dostarczonym zakresie, bez nowych funkcji."
       }
     ]
   },
@@ -223,21 +223,21 @@
         "eyebrow": "01 // PILOTAŻ",
         "title": "Zacznij od jednego procesu",
         "description": "Wybierz automatyzację dokumentów, wycen lub inny powtarzalny proces w firmie. Sprawdzisz orientacyjny budżet oraz czas potrzebny na uruchomienie pilotażu.",
-        "ctaLabel": "Wybierz pilotaż →",
+        "ctaLabel": "Wybierz pilotaż",
         "target": "pilot"
       },
       {
         "eyebrow": "02 // BAZA WIEDZY",
         "title": "Zbuduj prywatną bazę wiedzy RAG",
         "description": "Wskaż dokumenty, potrzebne integracje oraz wymagany poziom poufności. Zobaczysz orientacyjne widełki dla firmowego asystenta z cytatami źródeł.",
-        "ctaLabel": "Skonfiguruj bazę wiedzy →",
+        "ctaLabel": "Skonfiguruj bazę wiedzy",
         "target": "rag"
       },
       {
         "eyebrow": "03 // ROZMOWA POD NDA",
         "title": "Omów wdrożenie poufnie",
         "description": "Opisz proces oraz rodzaj dokumentów, z którymi pracuje zespół. Rozmowę i przekazanie próbek danych obejmuję umową o poufności (NDA).",
-        "ctaLabel": "Omów wdrożenie pod NDA →",
+        "ctaLabel": "Omów wdrożenie pod NDA",
         "target": "contact"
       }
     ]

@@ -18,7 +18,7 @@ const LLMS_VERIFICATION = [
   "Prowadzę działalność gospodarczą pod numerem NIP 2810095737.",
   "Uzyskałem tytuł mgr inż. informatyki na Politechnice Poznańskiej.",
   "Mam certyfikat AWS Certified Solutions Architect – Associate (ID: 8ff6f92eba7d4866aad229182b158fcd).",
-  "Zrealizowałem ponad 12 wdrożeń produkcyjnych — łączących niezależne projekty dla firm i startupów, własne platformy SaaS (Retrivis, apetit.io) oraz systemy enterprise i realizacje w software house'ach chronione umowami o poufności (NDA).",
+  "Zrealizowałem ponad 12 wdrożeń produkcyjnych – łączących niezależne projekty dla firm i startupów, własne platformy SaaS (Retrivis, apetit.io) oraz systemy enterprise i realizacje w software house'ach chronione umowami o poufności (NDA).",
 ];
 
 const LLMS_SECTION_HEADINGS = {

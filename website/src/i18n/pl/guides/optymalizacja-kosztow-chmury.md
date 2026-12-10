@@ -6,7 +6,7 @@ Większość tych wydatków wynika z projektowania na zapas, a nie z rzeczywiste
 
 ## Skąd naprawdę biorą się koszty chmury
 
-Faktura od dostawcy chmury to zbiór niezależnych liczników, których nie widać z poziomu samej aplikacji. Najbardziej oczywista jest moc obliczeniowa (compute) — maszyny wirtualne, kontenery i funkcje bezserwerowe. Obok nich pracują zarządzane bazy danych z replikami odczytowymi, pamięć masowa (storage) pełna starych migawek oraz usługi równoważenia ruchu naliczające opłaty za samą gotowość i wolumen połączeń.
+Faktura od dostawcy chmury to zbiór niezależnych liczników, których nie widać z poziomu samej aplikacji. Najbardziej oczywista jest moc obliczeniowa (compute) – maszyny wirtualne, kontenery i funkcje bezserwerowe. Obok nich pracują zarządzane bazy danych z replikami odczytowymi, pamięć masowa (storage) pełna starych migawek oraz usługi równoważenia ruchu naliczające opłaty za samą gotowość i wolumen połączeń.
 
 Drugą warstwą zaskakującą zarządy i zespoły są sieć oraz obserwowalność. Ruch wychodzący z chmury (egress, czyli dane wysyłane poza infrastrukturę dostawcy), transfer między strefami dostępności i bramy NAT (płatne przejścia dla ruchu wewnętrznego) potrafią pochłonąć sporą część faktury. Podobnie działają logi i monitoring: domyślna konfiguracja zapisuje każdy komunikat bez daty usunięcia, a narzędzia analityczne rozliczają zarówno przyjmowanie danych, jak i ich przechowywanie oraz zapytania.
 
@@ -14,7 +14,7 @@ Trzecim źródłem wzrostu stały się tokeny AI oraz licencje oprogramowania ku
 
 ## Ile kosztuje audyt i optymalizacja kosztów
 
-Zanim podejmiesz decyzję o zmianach w infrastrukturze, warto rozdzielić diagnozę od wdrożenia oraz stałego nadzoru. Skuteczna optymalizacja i kontrola kosztów chmury (FinOps) oraz tokenów AI zaczyna się od pomiaru — poniżej zestawiam widełki współpracy:
+Zanim podejmiesz decyzję o zmianach w infrastrukturze, warto rozdzielić diagnozę od wdrożenia oraz stałego nadzoru. Skuteczna optymalizacja i kontrola kosztów chmury (FinOps) oraz tokenów AI zaczyna się od pomiaru – poniżej zestawiam widełki współpracy:
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
@@ -24,9 +24,9 @@ Zanim podejmiesz decyzję o zmianach w infrastrukturze, warto rozdzielić diagno
 | Stałe doradztwo technologiczne | Regularny nadzór architektoniczny i kosztowy nad pracą zespołu lub wykonawcy, przeglądy zmian i kontrola higieny chmury. | od 5 000 zł netto/mies. | stała współpraca |
 | Wdrożenie rekomendacji | Realizacja zmian w infrastrukturze, zapytaniach bazodanowych, logach, sieci i wywołaniach AI zgodnie z planem po audycie. | wycena indywidualna | zależnie od zakresu po audycie |
 
-Po audycie typowe szybkie oszczędności mieszczą się w przedziale 25–60%, a przy mocno przewymiarowanych środowiskach lub migracji do architektury bezserwerowej sięgają do 80% w obszarach takich jak nieużywane zasoby, źle dobrane instancje, retencja logów, egress, bazy danych i tokeny AI. Nigdy jednak nie obiecuję konkretnego procentu przed zajrzeniem do rachunku i metryk — dobrze utrzymane środowisko ma mniejszy margines szybkich cięć niż infrastruktura rozwijana latami bez nadzoru. Dlatego punktem wyjścia jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow), który w 2–4 dni zamienia domysły w konkretną listę zmian.
+Po audycie typowe szybkie oszczędności mieszczą się w przedziale 25–60%, a przy mocno przewymiarowanych środowiskach lub migracji do architektury bezserwerowej sięgają do 80% w obszarach takich jak nieużywane zasoby, źle dobrane instancje, retencja logów, egress, bazy danych i tokeny AI. Nigdy jednak nie obiecuję konkretnego procentu przed zajrzeniem do rachunku i metryk – dobrze utrzymane środowisko ma mniejszy margines szybkich cięć niż infrastruktura rozwijana latami bez nadzoru. Dlatego punktem wyjścia jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow), który w 2–4 dni zamienia domysły w konkretną listę zmian.
 
-Wdrożenie rekomendacji wyceniam zawsze indywidualnie po poznaniu zakresu prac, dobierając kolejność zmian tak, aby jak najszybciej obniżyć miesięczne koszty utrzymania (OPEX). Czym innym jest wyłączenie odpiętych dysków i skrócenie retencji logów — zwłaszcza gdy projekt wykorzystuje infrastrukturę zapisaną jako kod (IaC) — a czym innym optymalizacja wolnych zapytań w bazie, dodanie pamięci podręcznej czy przebudowa wywołań modeli AI. Jeśli chcesz wstępnie określić zakres przed rozmową, zaznacz interesujące Cię obszary w [konfiguratorze wyceny audytu kosztów](/wycena?t=audit&p=cost_opt).
+Wdrożenie rekomendacji wyceniam zawsze indywidualnie po poznaniu zakresu prac, dobierając kolejność zmian tak, aby jak najszybciej obniżyć miesięczne koszty utrzymania (OPEX). Czym innym jest wyłączenie odpiętych dysków i skrócenie retencji logów – zwłaszcza gdy projekt wykorzystuje infrastrukturę zapisaną jako kod (IaC) – a czym innym optymalizacja wolnych zapytań w bazie, dodanie pamięci podręcznej czy przebudowa wywołań modeli AI. Jeśli chcesz wstępnie określić zakres przed rozmową, zaznacz interesujące Cię obszary w [konfiguratorze wyceny audytu kosztów](/wycena?t=audit&p=cost_opt).
 
 ### Przykład: rachunek przed i po optymalizacji
 
@@ -41,7 +41,7 @@ Aby pokazać skalę możliwych zmian, posłużę się typowym scenariuszem aplik
 
 Po uporządkowaniu konfiguracji ten sam system kosztuje znacznie mniej. Zmniejszenie i dopasowanie maszyn wraz z automatycznym skalowaniem obniża compute do 1 900 zł, a przegląd instancji i indeksów ścina koszt baz do 900 zł. Przełączenie komunikacji na wewnętrzne endpointy zmniejsza opłaty sieciowe do 300 zł, ograniczenie retencji sprowadza logi do 250 zł, a wyłączanie środowisk testowych po godzinach pracy zamyka tę pozycję w przedziale 0–150 zł. Po dodaniu pamięci podręcznej i routingu prostszych zapytań do tańszych modeli rachunek za LLM spada do 450 zł.
 
-Nowa faktura wynosi około 3 800–3 950 zł. Daje to oszczędność na poziomie około 51–53% miesięcznie, czyli około 49–51 tys. zł rocznie. Zawsze podkreślam, że to wyłącznie poglądowy przykład, a nie gwarancja takiego samego wyniku. Rzeczywista skala oszczędności zależy od punktu startowego, profilu ruchu, architektury aplikacji i zakresu zmian, na które zespół może sobie pozwolić bez ryzyka dla stabilności usług.
+Nowa faktura wynosi około 3 800 – 3 950 zł. Daje to oszczędność na poziomie około 51–53% miesięcznie, czyli około 49–51 tys. zł rocznie. Zawsze podkreślam, że to wyłącznie poglądowy przykład, a nie gwarancja takiego samego wyniku. Rzeczywista skala oszczędności zależy od punktu startowego, profilu ruchu, architektury aplikacji i zakresu zmian, na które zespół może sobie pozwolić bez ryzyka dla stabilności usług.
 
 <!-- configurator-cta -->
 
@@ -62,7 +62,7 @@ W audytach systemów produkcyjnych straty skupiają się niemal zawsze w ośmiu 
 
 Te obszary wzajemnie się napędzają. Przewymiarowana baza często współistnieje z brakiem pamięci podręcznej i zbędnym ruchem sieciowym, a rozgadane logi podbijają równolegle rachunek za monitoring i pamięć masową. Dlatego doraźne przycięcie jednej pozycji bez spojrzenia na całość daje zwykle tylko część możliwego efektu.
 
-Osobnego podejścia wymagają modele językowe. W klasycznej chmurze płacisz głównie za zarezerwowaną pojemność, a w AI za każde wywołanie i długość przesłanego kontekstu. Kierowanie prostszych zadań do mniejszych, wielokrotnie tańszych modeli, skrócenie poleceń systemowych, pamięć podręczna dla powtarzalnych zapytań oraz limity zużycia na użytkownika często przynoszą najszybszy spadek kosztów — po rzetelnym sprawdzeniu jakości odpowiedzi na własnych danych.
+Osobnego podejścia wymagają modele językowe. W klasycznej chmurze płacisz głównie za zarezerwowaną pojemność, a w AI za każde wywołanie i długość przesłanego kontekstu. Kierowanie prostszych zadań do mniejszych, wielokrotnie tańszych modeli, skrócenie poleceń systemowych, pamięć podręczna dla powtarzalnych zapytań oraz limity zużycia na użytkownika często przynoszą najszybszy spadek kosztów – po rzetelnym sprawdzeniu jakości odpowiedzi na własnych danych.
 
 ## Jak przeprowadzić audyt kosztów krok po kroku
 
@@ -100,4 +100,4 @@ Gdy w firmie brakuje osoby pilnującej styku między decyzjami programistów a f
 
 ## Podsumowanie
 
-Rosnący rachunek za AWS, Azure, GCP czy modele AI rzadko wymaga rezygnacji z wydajności albo kosztownej migracji. Zdecydowana większość oszczędności wynika z pomiaru, usunięcia marnotrawstwa i dopasowania infrastruktury oraz wywołań LLM do realnego użycia. Jeśli chcesz sprawdzić, gdzie w Twojej firmie uciekają pieniądze i ułożyć bezpieczny plan zmian, [skontaktuj się ze mną](/kontakt) — omówimy obecny stan środowiska i wybierzemy właściwy pierwszy krok, od konsultacji decyzyjnej po pełny audyt kosztów.
+Rosnący rachunek za AWS, Azure, GCP czy modele AI rzadko wymaga rezygnacji z wydajności albo kosztownej migracji. Zdecydowana większość oszczędności wynika z pomiaru, usunięcia marnotrawstwa i dopasowania infrastruktury oraz wywołań LLM do realnego użycia. Jeśli chcesz sprawdzić, gdzie w Twojej firmie uciekają pieniądze i ułożyć bezpieczny plan zmian, [skontaktuj się ze mną](/kontakt) – omówimy obecny stan środowiska i wybierzemy właściwy pierwszy krok, od konsultacji decyzyjnej po pełny audyt kosztów.

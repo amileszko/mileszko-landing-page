@@ -301,5 +301,59 @@ describe(
           .not.toContain("Certyfikat AWS");
       },
     );
+
+    it(
+      "keeps arrow glyphs out of the copy",
+      () => {
+        const arrowAtEnd = /[→↗←]\s*$/u;
+
+        const walk = (value: unknown): string[] => {
+          if (typeof value === "string") {
+            return arrowAtEnd.test(value) ? [value] : [];
+          }
+          if (Array.isArray(value)) {
+            return value.flatMap(walk);
+          }
+          if (value && typeof value === "object") {
+            return Object.values(value).flatMap(walk);
+          }
+          return [];
+        };
+
+        const offenders = contentFiles
+          .filter(file => file.endsWith(".json"))
+          .flatMap(file => walk(readJson(file))
+            .map(value => `${path.basename(file)}: ${value}`));
+
+        // arrows belong to ActionLabel/ActionArrow or the email template,
+        // never to the copy
+        expect(offenders).toEqual([]);
+      },
+    );
+
+    it(
+      "uses one myślnik glyph across the copy",
+      () => {
+        const extraFiles = [
+          path.join(root, "website/src/constants/businessProfile.json"),
+          path.join(root, "website/src/constants/projectSchematics.json"),
+        ];
+
+        const dashFiles = [
+          ...contentFiles.filter(file => /\.(?:json|md|ts)$/u.test(file)),
+          ...extraFiles,
+        ];
+
+        // PWN (Wolański): pick one character for the myślnik and keep it for
+        // the whole publication. The site standard is the półpauza, spaced.
+        //
+        // Ranges: money and dates are written with spaces (they carry their
+        // own thousand separators or dots), short counts stay tight - that
+        // matches formatOptionPriceLabel in the configurator engine. PWN
+        // permits both forms as long as the choice is deliberate.
+        const emDash = dashFiles.filter(file => readFile(file).includes("—"));
+        expect(emDash.map(file => path.basename(file))).toEqual([]);
+      },
+    );
   },
 );

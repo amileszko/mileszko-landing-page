@@ -12,7 +12,7 @@
       "items": [
         {
           "label": "Budżet",
-          "value": "Zaczynam od diagnozy za 2 500 zł netto (100% kwoty odliczam przy naprawie rozpoczętej w ciągu 30 dni); naprawa i utwardzenie kosztują od 6 500 zł, przejęcie po wykonawcy od 10 000 zł, a przebudowa na MVP od 35 000 zł — po starcie sama chmura to 80–350 zł/mies., a opcjonalne SLA 1 500–3 000 zł netto/mies."
+          "value": "Zaczynam od diagnozy za 2 500 zł netto (100% kwoty odliczam przy naprawie rozpoczętej w ciągu 30 dni); naprawa i utwardzenie kosztują od 6 500 zł, przejęcie po wykonawcy od 10 000 zł, a przebudowa na MVP od 35 000 zł – po starcie sama chmura to 80–350 zł/mies., a opcjonalne SLA 1 500 – 3 000 zł netto/mies."
         },
         {
           "label": "Czas",
@@ -29,7 +29,7 @@
       ],
       "takeaways": [
         "Spójnie wyglądający interfejs z Lovable, Bolt lub Cursor nie gwarantuje izolacji danych w bazie, ochrony kluczy API ani poprawnej obsługi płatności po stronie serwera.",
-        "Nie każdy prototyp po AI warto łatać za wszelką cenę — krótka diagnoza repozytorium w 48 h pokazuje, czy szybciej i bezpieczniej naprawić kod, czy przepisać rdzeń od podstaw.",
+        "Nie każdy prototyp po AI warto łatać za wszelką cenę – krótka diagnoza repozytorium w 48 h pokazuje, czy szybciej i bezpieczniej naprawić kod, czy przepisać rdzeń od podstaw.",
         "Bezpieczna premiera wymaga zamrożenia demo, zamknięcia luk bezpieczeństwa według priorytetu, dodania testów, rozdzielenia środowisk oraz uruchomienia monitoringu i kopii zapasowych."
       ]
     },
@@ -44,7 +44,7 @@
       },
       {
         "question": "Ile kosztuje i jak długo trwa doprowadzenie aplikacji po AI do produkcji?",
-        "answer": "Każdy projekt zaczynam od diagnozy repozytorium za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz naprawę w ciągu 30 dni. Na tej podstawie realizuję wybrany wariant: naprawa i utwardzenie kosztują od 6 500 zł netto (1–2 tygodnie), przejęcie projektu po poprzednim wykonawcy od 10 000 zł netto (2–3 tygodnie), a przebudowa na MVP od 35 000 zł netto (4–6 tygodni). Po uruchomieniu czysta chmura to zwykle 80–350 zł/mies., a opcjonalne SLA ze stałym wsparciem wyceniam na 1 500–3 000 zł netto/mies."
+        "answer": "Każdy projekt zaczynam od diagnozy repozytorium za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz naprawę w ciągu 30 dni. Na tej podstawie realizuję wybrany wariant: naprawa i utwardzenie kosztują od 6 500 zł netto (1–2 tygodnie), przejęcie projektu po poprzednim wykonawcy od 10 000 zł netto (2–3 tygodnie), a przebudowa na MVP od 35 000 zł netto (4–6 tygodni). Po uruchomieniu czysta chmura to zwykle 80–350 zł/mies., a opcjonalne SLA ze stałym wsparciem wyceniam na 1 500 – 3 000 zł netto/mies."
       },
       {
         "question": "Kiedy lepiej naprawiać kod po AI, a kiedy przepisać system od zera?",
@@ -56,7 +56,7 @@
       },
       {
         "question": "Czy przed naprawą mogę najpierw skonsultować kierunek albo zlecić sam audyt?",
-        "answer": "Tak — przed naprawą możesz wybrać 90-minutową konsultację decyzyjną za 1 200 zł netto (z pisemną rekomendacją), diagnozę repozytorium w 48 h za 2 500 zł netto albo niezależny audyt bezpieczeństwa i kosztów od 4 500 zł netto (2–4 dni). Kwotę diagnozy w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni, więc nie płacisz za wstępną ocenę dwukrotnie. Po uruchomieniu aplikacji na produkcji mogę dodatkowo wspierać rozwój w ramach opcjonalnego doradztwa technologicznego od 5 000 zł netto/mies."
+        "answer": "Tak – przed naprawą możesz wybrać 90-minutową konsultację decyzyjną za 1 200 zł netto (z pisemną rekomendacją), diagnozę repozytorium w 48 h za 2 500 zł netto albo niezależny audyt bezpieczeństwa i kosztów od 4 500 zł netto (2–4 dni). Kwotę diagnozy w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni, więc nie płacisz za wstępną ocenę dwukrotnie. Po uruchomieniu aplikacji na produkcji mogę dodatkowo wspierać rozwój w ramach opcjonalnego doradztwa technologicznego od 5 000 zł netto/mies."
       }
     ],
     "updatedAt": "2026-12-08",

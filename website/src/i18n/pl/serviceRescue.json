@@ -6,7 +6,7 @@
     "title": "Dokończenie aplikacji po AI, przejęcie projektu IT i modernizacja legacy bez przestojów",
     "lead": "Prototyp zbudowany w Lovable, Bolt lub Cursor pozwala szybko sprawdzić pomysł i oszczędza tygodnie pracy. Ostatnie 20% przed prawdziwymi klientami oraz płatnościami wymaga jednak solidnego zabezpieczenia danych, logowania i infrastruktury. Wchodzę w istniejący kod bez oceniania wcześniejszych decyzji, naprawiam krytyczne ścieżki i doprowadzam aplikację do bezpiecznej produkcji.",
     "primaryCta": {
-      "label": "Wyceń naprawę i dokończenie →",
+      "label": "Wyceń naprawę i dokończenie",
       "description": "Wskaż pochodzenie kodu oraz blokady, a zobaczysz orientacyjny budżet i czas naprawy."
     },
     "secondaryCta": {
@@ -41,7 +41,7 @@
   "scenarios": {
     "eyebrow": "01 // SYTUACJE AWARYJNE",
     "title": "Trzy sytuacje: prototyp po AI, przejęcie projektu i modernizacja legacy",
-    "lead": "Każda z nich ma inny punkt startu, ale ten sam cel — działająca aplikacja bez ryzyka dla danych i płatności.",
+    "lead": "Każda z nich ma inny punkt startu, ale ten sam cel – działająca aplikacja bez ryzyka dla danych i płatności.",
     "items": [
       {
         "label": "Scenariusz A",
@@ -65,7 +65,7 @@
     "title": "Sześć najczęstszych luk, które zatrzymują projekt przed produkcją",
     "lead": "To najczęstsze problemy, na które trafiam w prototypach po AI i projektach przejmowanych po wykonawcach. Każdą lukę naprawiam w kolejności wynikającej z ryzyka dla firmy.",
     "tableCaption": "Luki blokujące wdrożenie produkcyjne, ryzyko z nimi związane i sposób naprawy",
-    "scrollHint": "Przewiń tabelę w bok →",
+    "scrollHint": "Przewiń tabelę w bok",
     "headers": [
       "Luka",
       "Ryzyko",
@@ -108,7 +108,7 @@
   "diagnosis": {
     "eyebrow": "03 // DIAGNOZA I WYCENA",
     "title": "Diagnoza repozytorium w 48 h",
-    "lead": "Zamiast zgadywać, dostajesz rzetelną diagnozę tego, co blokuje bezpieczne wdrożenie aplikacji. Pisemny raport otrzymujesz w 2 dni robocze (48 h) od podpisania NDA i przekazania dostępów — od razu wiesz, ile potrwa i będzie kosztować naprawa oraz czy cokolwiek wymaga przepisania.",
+    "lead": "Zamiast zgadywać, dostajesz rzetelną diagnozę tego, co blokuje bezpieczne wdrożenie aplikacji. Pisemny raport otrzymujesz w 2 dni robocze (48 h) od podpisania NDA i przekazania dostępów – od razu wiesz, ile potrwa i będzie kosztować naprawa oraz czy cokolwiek wymaga przepisania.",
     "steps": [
       {
         "title": "NDA i dostęp tylko do odczytu",
@@ -157,7 +157,7 @@
     "note": "Jeśli któregoś dostępu brakuje, pomagam go odzyskać albo odtworzyć w bezpiecznej kolejności.",
     "proof": {
       "title": "Modernizacja legacy i stabilizacja produkcji w praktyce",
-      "description": "W ramach 9 lat ciągłej praktyki produkcyjnej przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych w komercyjnej firmie tworzącej oprogramowanie (software house), gdzie odpowiadałem także za mentoring 6-osobowego zespołu i przeglądy kodu. Kluczową częścią tej pracy były etapowe modernizacje architektury oraz porządkowanie potoków CI/CD w działających aplikacjach — przyspieszyły one budowanie 3× i ograniczyły liczbę incydentów produkcyjnych o 50%. Dziś bezpieczna modernizacja systemów bez przestojów pozostaje moją aktywną specjalizacją, wspartą dodatkowo programem Devstyle Legacy Fighter. Pełny przebieg ścieżki zawodowej i szczegóły wdrożeń znajdziesz w opisie doświadczenia.",
+      "description": "W ramach 9 lat ciągłej praktyki produkcyjnej przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych w komercyjnej firmie tworzącej oprogramowanie (software house), gdzie odpowiadałem także za mentoring 6-osobowego zespołu i przeglądy kodu. Kluczową częścią tej pracy były etapowe modernizacje architektury oraz porządkowanie potoków CI/CD w działających aplikacjach – przyspieszyły one budowanie 3× i ograniczyły liczbę incydentów produkcyjnych o 50%. Dziś bezpieczna modernizacja systemów bez przestojów pozostaje moją aktywną specjalizacją, wspartą dodatkowo programem Devstyle Legacy Fighter. Pełny przebieg ścieżki zawodowej i szczegóły wdrożeń znajdziesz w opisie doświadczenia.",
       "metrics": [
         "3× szybsze budowanie",
         "↓ 50% incydentów",
@@ -204,21 +204,21 @@
         "eyebrow": "01 // DIAGNOZA 48 H",
         "title": "Zacznij od diagnozy repozytorium",
         "description": "2 500 zł netto za pisemny raport w 48 h. Koszt odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
-        "ctaLabel": "Zamów diagnozę →",
+        "ctaLabel": "Zamów diagnozę",
         "target": "diag"
       },
       {
         "eyebrow": "02 // PRZEJĘCIE PROJEKTU",
         "title": "Przejmij projekt po wykonawcy",
         "description": "Wskaż pochodzenie kodu i blokady, a zobaczysz orientacyjny budżet oraz czas uporządkowania projektu.",
-        "ctaLabel": "Wyceń przejęcie →",
+        "ctaLabel": "Wyceń przejęcie",
         "target": "takeover"
       },
       {
         "eyebrow": "03 // ROZMOWA POD NDA",
         "title": "Pokaż kod poufnie",
         "description": "Opisz sytuację i rodzaj projektu. Rozmowę oraz przekazanie repozytorium obejmuję umową o poufności.",
-        "ctaLabel": "Omów projekt pod NDA →",
+        "ctaLabel": "Omów projekt pod NDA",
         "target": "contact"
       }
     ]

@@ -327,7 +327,7 @@ const Page = (): JSX.Element => {
                 href={t("paths:contact")}
                 variant="cta-secondary"
               >
-                <ActionLabel>{crossLink.contactLabel}</ActionLabel>
+                <ActionLabel addArrow>{crossLink.contactLabel}</ActionLabel>
               </Link>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { cn } from "@utils/classNameUtils";
+import { ActionArrow } from "./ActionArrow";
 
 interface TableProps extends React.ComponentProps<"div"> {
   alwaysShowScrollHint?: boolean
@@ -39,7 +40,10 @@ const Table = ({
             )
           }
           >
-            {scrollHint}
+            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+              {scrollHint}
+              <ActionArrow />
+            </span>
           </p>
         )
       }

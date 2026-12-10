@@ -4,7 +4,7 @@
   "sections": {
     "hero": {
       "eyebrow": "KONTAKT // ODPOWIEDŹ W 1 DZIEŃ ROBOCZY",
-      "title": "Skonsultuj projekt — przygotuję konkretny plan działania w 1 dzień roboczy",
+      "title": "Skonsultuj projekt – przygotuję konkretny plan działania w 1 dzień roboczy",
       "lead": "Masz specyfikację, repozytorium do przeglądu, zapytanie ofertowe albo chcesz najpierw podpisać NDA? Wyślij zgłoszenie lub zarezerwuj krótką rozmowę. Każde zapytanie analizuję osobiście.",
       "triage": {
         "label": "Wycena bez rozmowy",
@@ -51,7 +51,7 @@
             "Dokończenie aplikacji po AI lub modernizacja systemu",
             "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
             "Doradztwo technologiczne lub wsparcie architekta",
-            "Inny temat — chcę najpierw ustalić zakres"
+            "Inny temat – chcę najpierw ustalić zakres"
           ],
           "validation": {
             "required": "Wybierz jeden z modeli współpracy."
@@ -60,11 +60,11 @@
         "attachments": {
           "label": "Załączniki (opcjonalnie)",
           "placeholder": "Dodaj specyfikację, schemat architektury, fragment kodu lub dokumenty.",
-          "description": "Maksymalnie {{maxFiles}} pliki, każdy do {{maxSizeMb}} MB (PDF, DOC, DOCX, TXT, MD, obrazy). Nie załączaj plików zawierających rzeczywiste bazy danych osobowych klientów lub dane szczególnych kategorii (np. medyczne) — użyj danych testowych lub zanonimizowanych."
+          "description": "Maksymalnie {{maxFiles}} pliki, każdy do {{maxSizeMb}} MB (PDF, DOC, DOCX, TXT, MD, obrazy)."
         },
         "nda": {
           "label": "Dane do NDA (opcjonalnie)",
-          "placeholder": "Potrzebujesz NDA? Podaj dane firmy lub zaznacz to tutaj — podpiszę umowę przed zapoznaniem się ze szczegółami.",
+          "placeholder": "Potrzebujesz NDA? Podaj dane firmy lub zaznacz to tutaj – podpiszę umowę przed zapoznaniem się ze szczegółami.",
           "validation": {
             "maxLength": "Dane do NDA mogą mieć maksymalnie {{max}} znaków."
           }

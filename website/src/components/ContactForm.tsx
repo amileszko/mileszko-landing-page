@@ -311,13 +311,13 @@ const ContactForm = () => {
               <FormControl>
                 <FileUpload
                   description={
-                    t(
+                    `${t(
                       "contact:sections.brief.fields.attachments.description",
                       {
                         maxFiles: MAX_ATTACHMENTS,
                         maxSizeMb: MAX_ATTACHMENT_SIZE_MB,
                       },
-                    )
+                    )} ${t("common:attachments.warning")}`
                   }
                   onFilesChange={field.onChange}
                   placeholder={t("contact:sections.brief.fields.attachments.placeholder")}

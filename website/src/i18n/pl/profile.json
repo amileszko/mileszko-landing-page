@@ -1,12 +1,12 @@
 {
-  "title": "Amadeusz Mileszko — Profil techniczny (Principal / Staff / B2B)",
-  "description": "Amadeusz Mileszko — profil techniczny. 9 lat (2017–2026): architektura full-stack, Cloud & AI (AWS, Azure, GCP) i systemy RAG. Role Principal/Staff i B2B.",
+  "title": "Amadeusz Mileszko – Profil techniczny (Principal / Staff / B2B)",
+  "description": "Amadeusz Mileszko – profil techniczny. 9 lat (2017–2026): architektura full-stack, Cloud & AI (AWS, Azure, GCP) i systemy RAG. Role Principal/Staff i B2B.",
   "sections": {
     "hero": {
       "eyebrow": "PROFIL TECHNICZNY // WSPÓŁPRACA B2B",
-      "title": "Amadeusz Mileszko — architekt oprogramowania i systemów, Senior Full-Stack Engineer oraz specjalista Cloud & AI",
-      "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową (AWS, Azure, GCP) oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie — zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
-      "unlistedNote": "Strona nieindeksowana w wyszukiwarkach — przygotowana bezpośrednio dla rekruterów ról Principal/Staff oraz liderów technicznych B2B.",
+      "title": "Amadeusz Mileszko – architekt oprogramowania i systemów, Senior Full-Stack Engineer oraz specjalista Cloud & AI",
+      "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową (AWS, Azure, GCP) oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie – zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
+      "unlistedNote": "Strona nieindeksowana w wyszukiwarkach – przygotowana bezpośrednio dla rekruterów ról Principal/Staff oraz liderów technicznych B2B.",
       "primaryCta": {
         "label": "Pobierz CV (PDF)",
         "description": "Zwięzłe zestawienie doświadczenia, technologii i kwalifikacji gotowe do przekazania zespołowi."
@@ -34,15 +34,15 @@
         },
         {
           "label": "Edukacja",
-          "value": "Mgr inż. informatyki — Politechnika Poznańska (2014–2019)"
+          "value": "Mgr inż. informatyki – Politechnika Poznańska (2014–2019)"
         },
         {
           "label": "Praktyka produkcyjna",
-          "value": "12+ wdrożeń produkcyjnych dla firm, startupów i sektora enterprise — od rozproszonych aplikacji biznesowych po wielodostępne (multi-tenant) systemy chmurowe i AI zgodne z RODO."
+          "value": "12+ wdrożeń produkcyjnych dla firm, startupów i sektora enterprise – od rozproszonych aplikacji biznesowych po wielodostępne (multi-tenant) systemy chmurowe i AI zgodne z RODO."
         },
         {
           "label": "Lokalizacja",
-          "value": "Poznań — zdalnie (Polska, UE, rynki międzynarodowe)"
+          "value": "Poznań – zdalnie (Polska, UE, rynki międzynarodowe)"
         },
         {
           "label": "Współpraca",
@@ -53,7 +53,7 @@
     "experience": {
       "eyebrow": "01 // DOŚWIADCZENIE ZAWODOWE",
       "title": "Przebieg kariery i zrealizowane systemy",
-      "lead": "Poniżej zestawiam pięć głównych ról z lat 2017–2026 — od systemów enterprise i modernizacji w dużej skali po własne produkty SaaS i niezależną praktykę architektoniczną.",
+      "lead": "Poniżej zestawiam pięć głównych ról z lat 2017–2026 – od systemów enterprise i modernizacji w dużej skali po własne produkty SaaS i niezależną praktykę architektoniczną.",
       "items": [
         {
           "organization": "PwC",
@@ -139,7 +139,7 @@
           "role": "Co-founder & Tech Lead",
           "period": "08.2020 – 12.2022",
           "location": "Poznań / zdalnie",
-          "description": "Współtworzyłem wielodostępną platformę SaaS dla gastronomii umożliwiającą przeglądanie menu, składanie zamówień do stolika i rozliczanie rachunków przez kody QR oraz znaczniki NFC — bezpośrednio w przeglądarce telefonu, bez instalowania aplikacji.",
+          "description": "Współtworzyłem wielodostępną platformę SaaS dla gastronomii umożliwiającą przeglądanie menu, składanie zamówień do stolika i rozliczanie rachunków przez kody QR oraz znaczniki NFC – bezpośrednio w przeglądarce telefonu, bez instalowania aplikacji.",
           "highlights": [
             "Zaprojektowałem architekturę platformy i poprowadziłem pilotaż produkcyjny w ponad 10 lokalach gastronomicznych.",
             "Uprościłem ścieżkę składania zamówienia w przeglądarce, co obniżyło współczynnik odrzuceń (bounce rate) o 30%."
@@ -175,7 +175,7 @@
         },
         {
           "type": "award",
-          "title": "Data Ninja — 3. miejsce",
+          "title": "Data Ninja – 3. miejsce",
           "issuer": "Data Ninja Machine Learning Competition",
           "period": "",
           "credentialId": "",
@@ -191,7 +191,7 @@
         },
         {
           "type": "certification",
-          "title": "Devstyle DNA — Droga Nowoczesnego Architekta",
+          "title": "Devstyle DNA – Droga Nowoczesnego Architekta",
           "issuer": "Devstyle",
           "period": "12.2020",
           "credentialId": "",

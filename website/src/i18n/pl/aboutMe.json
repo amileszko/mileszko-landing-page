@@ -1,19 +1,19 @@
 {
-  "title": "O mnie — architekt oprogramowania z Poznania | Amadeusz Mileszko",
+  "title": "O mnie – architekt oprogramowania z Poznania | Amadeusz Mileszko",
   "description": "Od 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
   "sections": {
     "hero": {
       "eyebrow": "O MNIE // ARCHITEKT SYSTEMÓW",
-      "title": "Amadeusz Mileszko — architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
-      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm i startupów. Mój dorobek obejmuje ponad 12 uruchomionych wdrożeń — od niezależnych projektów i własnych produktów SaaS po złożone systemy korporacyjne oraz realizacje w software house'ach objęte umowami o poufności (NDA). Łączę rzemiosło inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: osobiście analizuję wymagania, podejmuję decyzje projektowe, piszę kod i odpowiadam za start produkcji, a repozytorium oraz konto chmurowe należą do Ciebie od pierwszego dnia.",
+      "title": "Amadeusz Mileszko – architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
+      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm i startupów. Mój dorobek obejmuje ponad 12 uruchomionych wdrożeń – od niezależnych projektów i własnych produktów SaaS po złożone systemy korporacyjne oraz realizacje w software house'ach objęte umowami o poufności (NDA). Łączę rzemiosło inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: osobiście analizuję wymagania, podejmuję decyzje projektowe, piszę kod i odpowiadam za start produkcji, a repozytorium oraz konto chmurowe należą do Ciebie od pierwszego dnia.",
       "location": "Poznań • Polska i UE zdalnie",
       "primaryCta": {
-        "label": "Skonfiguruj zakres i wycenę →",
+        "label": "Skonfiguruj zakres i wycenę",
         "description": "Uporządkuj zakres projektu i sprawdź wstępne widełki budżetowe przed pierwszą rozmową."
       },
       "video": {
         "triggerLabel": "Obejrzyj 60 s nagranie",
-        "title": "Jak pracuję w modelu 1:1 — krótkie wprowadzenie",
+        "title": "Jak pracuję w modelu 1:1 – krótkie wprowadzenie",
         "description": "W minutę opowiadam o moim podejściu do architektury, komunikacji w projekcie oraz o tym, jak zabezpieczam własność kodu i infrastrukturę klienta.",
         "closeLabel": "Zamknij nagranie"
       },
@@ -37,7 +37,7 @@
     "principles": {
       "eyebrow": "01 // ZASADY WSPÓŁPRACY",
       "title": "Jak myślę o architekturze i współpracy",
-      "lead": "Pięć zasad, według których realizuję każdy projekt — od aplikacji webowych i integracji B2B po architekturę chmurową i rozwiązania AI.",
+      "lead": "Pięć zasad, według których realizuję każdy projekt – od aplikacji webowych i integracji B2B po architekturę chmurową i rozwiązania AI.",
       "items": [
         {
           "title": "1. Rozmawiasz z osobą, która naprawdę pisze Twój kod",
@@ -114,10 +114,10 @@
     "credentials": {
       "eyebrow": "03 // DOŚWIADCZENIE I CERTYFIKATY",
       "title": "Wykształcenie, certyfikaty i ścieżka zawodowa",
-      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz 9 lat praktyki przy ponad 12 produkcyjnych systemach — od własnych produktów po projekty dla dużych organizacji.",
+      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz 9 lat praktyki przy ponad 12 produkcyjnych systemach – od własnych produktów po projekty dla dużych organizacji.",
       "education": {
         "title": "Politechnika Poznańska",
-        "degree": "Mgr inż. informatyki — Technologie Inżynierii Oprogramowania",
+        "degree": "Mgr inż. informatyki – Technologie Inżynierii Oprogramowania",
         "period": "2014–2019",
         "description": "Kierunkowe studia inżynierskie i magisterskie ze specjalizacją w technologiach inżynierii oprogramowania, dające solidne podstawy projektowania i wytwarzania systemów informatycznych."
       },
@@ -131,7 +131,7 @@
           "type": "certification"
         },
         {
-          "title": "Data Ninja — 3. miejsce",
+          "title": "Data Ninja – 3. miejsce",
           "issuer": "Konkurs uczenia maszynowego",
           "date": "wyróżnienie",
           "detail": "Trzecie miejsce w konkursie Data Ninja Machine Learning Competition, potwierdzające praktyczne umiejętności w pracy z danymi i modelami uczenia maszynowego.",
@@ -145,7 +145,7 @@
           "type": "certification"
         },
         {
-          "title": "DNA — Droga Nowoczesnego Architekta",
+          "title": "DNA – Droga Nowoczesnego Architekta",
           "issuer": "Devstyle",
           "date": "grudzień 2020",
           "detail": "Program architektoniczny poświęcony projektowaniu systemów informatycznych, analizie kompromisów technologicznych oraz dopasowaniu architektury do potrzeb biznesu.",
@@ -157,7 +157,7 @@
           "period": "2025–obecnie",
           "title": "Niezależny architekt oprogramowania",
           "organization": "mileszko.pl",
-          "description": "Niezależna praktyka architektoniczna dla firm i startupów. Projektuję i wdrażam aplikacje webowe, produkty SaaS, architekturę chmurową (AWS, Azure, GCP, VPS) oraz bezpieczne systemy AI zgodne z RODO — od analizy technicznej i audytu po uruchomienie produkcyjne."
+          "description": "Niezależna praktyka architektoniczna dla firm i startupów. Projektuję i wdrażam aplikacje webowe, produkty SaaS, architekturę chmurową (AWS, Azure, GCP, VPS) oraz bezpieczne systemy AI zgodne z RODO – od analizy technicznej i audytu po uruchomienie produkcyjne."
         },
         {
           "period": "10.2025–obecnie",
@@ -169,13 +169,13 @@
           "period": "2024–2025",
           "title": "Założyciel i architekt platformy",
           "organization": "Retrivis",
-          "description": "Własna wielodostępna platforma AI SaaS z automatycznym indeksowaniem dynamicznych stron i modułową architekturą wyszukiwania semantycznego (RAG). Zaprojektowałem i uruchomiłem platformę od podstaw — z obsługą kont, subskrypcji i izolacją danych organizacji — zbierając ponad 50 zapisów na listę oczekujących."
+          "description": "Własna wielodostępna platforma AI SaaS z automatycznym indeksowaniem dynamicznych stron i modułową architekturą wyszukiwania semantycznego (RAG). Zaprojektowałem i uruchomiłem platformę od podstaw – z obsługą kont, subskrypcji i izolacją danych organizacji – zbierając ponad 50 zapisów na listę oczekujących."
         },
         {
           "period": "2017–2024",
           "title": "Od młodszego programisty do architekta systemów",
-          "organization": "Software house — systemy biznesowe",
-          "description": "Projektowałem i rozwijałem rozproszone systemy biznesowe z wykorzystaniem DDD, CQRS oraz architektury zdarzeniowej (event sourcing), stopniowo przejmując odpowiedzialność za decyzje architektoniczne. Prowadziłem mentoring 6-osobowego zespołu, przeglądy kodu oraz etapowe modernizacje architektury i potoków CI/CD bez przestojów — przyspieszając budowanie 3× i obniżając liczbę incydentów produkcyjnych o 50%."
+          "organization": "Software house – systemy biznesowe",
+          "description": "Projektowałem i rozwijałem rozproszone systemy biznesowe z wykorzystaniem DDD, CQRS oraz architektury zdarzeniowej (event sourcing), stopniowo przejmując odpowiedzialność za decyzje architektoniczne. Prowadziłem mentoring 6-osobowego zespołu, przeglądy kodu oraz etapowe modernizacje architektury i potoków CI/CD bez przestojów – przyspieszając budowanie 3× i obniżając liczbę incydentów produkcyjnych o 50%."
         },
         {
           "period": "2020–2022",
@@ -206,16 +206,16 @@
         "Po Twojej stronie nie ma osoby decyzyjnej dostępnej do regularnego omawiania priorytetów i wymagań biznesowych."
       ],
       "busFactorTitle": "Uczciwie o ryzyku jednej osoby",
-      "busFactorDescription": "Pracuję samodzielnie — nie mam zespołu zastępczego i nie obiecuję wsparcia 24/7. Ryzyko ciągłości projektu ograniczam w sposób techniczny: wybieram standardowe, szeroko znane technologie, prowadzę czytelną dokumentację, zapisuję infrastrukturę jako kod (IaC) i od pierwszego dnia pracuję w Twoim repozytorium oraz na Twoim koncie chmurowym. Dzięki temu w dowolnym momencie projekt może płynnie przejąć inny doświadczony inżynier lub Twój wewnętrzny dział IT.",
+      "busFactorDescription": "Pracuję samodzielnie – nie mam zespołu zastępczego i nie obiecuję wsparcia 24/7. Ryzyko ciągłości projektu ograniczam w sposób techniczny: wybieram standardowe, szeroko znane technologie, prowadzę czytelną dokumentację, zapisuję infrastrukturę jako kod (IaC) i od pierwszego dnia pracuję w Twoim repozytorium oraz na Twoim koncie chmurowym. Dzięki temu w dowolnym momencie projekt może płynnie przejąć inny doświadczony inżynier lub Twój wewnętrzny dział IT.",
       "faqTitle": "Najczęstsze pytania o współpracę",
       "faqs": [
         {
           "question": "Co się stanie, jeśli zachorujesz albo nie będziesz mógł kontynuować projektu?",
-          "answer": "Mówię o tym wprost: pracuję w modelu solo i nie utrzymuję zespołu zastępczego. Ryzyko ograniczam konstrukcją projektu — cały kod, historia zmian, infrastruktura jako kod (IaC) oraz dokumentacja od pierwszego dnia znajdują się w Twoim repozytorium i na Twojej chmurze. Ponieważ korzystam ze standardowych technologii, inny doświadczony programista może przejąć system bez blokad dostępu i bez odtwarzania wiedzy od zera."
+          "answer": "Mówię o tym wprost: pracuję w modelu solo i nie utrzymuję zespołu zastępczego. Ryzyko ograniczam konstrukcją projektu – cały kod, historia zmian, infrastruktura jako kod (IaC) oraz dokumentacja od pierwszego dnia znajdują się w Twoim repozytorium i na Twojej chmurze. Ponieważ korzystam ze standardowych technologii, inny doświadczony programista może przejąć system bez blokad dostępu i bez odtwarzania wiedzy od zera."
         },
         {
           "question": "Czy pracujesz z wewnętrznym zespołem IT lub innymi dostawcami?",
-          "answer": "Tak. Na co dzień łączę niezależne realizacje z pracą w wieloosobowych zespołach inżynierskich — od mniejszych zespołów produktowych po rozproszone struktury enterprise. Mogę zaprojektować architekturę, wdrożyć wydzielony moduł lub przygotować stabilny fundament z dokumentacją i automatycznymi wdrożeniami (CI/CD), który później bez tarcia przejmie i rozwinie Twój wewnętrzny dział IT albo zewnętrzny dostawca."
+          "answer": "Tak. Na co dzień łączę niezależne realizacje z pracą w wieloosobowych zespołach inżynierskich – od mniejszych zespołów produktowych po rozproszone struktury enterprise. Mogę zaprojektować architekturę, wdrożyć wydzielony moduł lub przygotować stabilny fundament z dokumentacją i automatycznymi wdrożeniami (CI/CD), który później bez tarcia przejmie i rozwinie Twój wewnętrzny dział IT albo zewnętrzny dostawca."
         },
         {
           "question": "Jak zabezpieczasz poufność danych (NDA, RODO) i własność kodu?",
@@ -227,7 +227,7 @@
         },
         {
           "question": "Jak organizujesz czas przy równoległych projektach i jak gwarantujesz dotrzymanie terminów?",
-          "answer": "Każdy projekt prowadzę w stałych, z góry zarezerwowanych oknach czasowych — liczbę równoległych zobowiązań dopasowuję do realnej przepustowości jeszcze przed podpisaniem umowy. Bieżącą komunikację utrzymuję w ciągu dnia w godzinach pracy, a na wiadomości odpowiadam osobiście w 1 dzień roboczy. Zakres dzielimy na mierzalne, tygodniowe etapy z jasnym harmonogramem i pokazem działających postępów, dzięki czemu terminowość oraz jakość wdrożenia są przewidywalne od pierwszego tygodnia."
+          "answer": "Każdy projekt prowadzę w stałych, z góry zarezerwowanych oknach czasowych – liczbę równoległych zobowiązań dopasowuję do realnej przepustowości jeszcze przed podpisaniem umowy. Bieżącą komunikację utrzymuję w ciągu dnia w godzinach pracy, a na wiadomości odpowiadam osobiście w 1 dzień roboczy. Zakres dzielimy na mierzalne, tygodniowe etapy z jasnym harmonogramem i pokazem działających postępów, dzięki czemu terminowość oraz jakość wdrożenia są przewidywalne od pierwszego tygodnia."
         }
       ],
       "faqEyebrow": "05 // PYTANIA O WSPÓŁPRACĘ"
@@ -240,21 +240,21 @@
           "eyebrow": "01 // WYCENA",
           "title": "Skonfiguruj zakres i budżet",
           "description": "Przejdź przez konfigurator wyceny, aby doprecyzować założenia projektu i otrzymać wstępne widełki kosztowe.",
-          "ctaLabel": "Przejdź do wyceny →",
+          "ctaLabel": "Przejdź do wyceny",
           "target": "configurator"
         },
         {
           "eyebrow": "02 // ROZMOWA 1:1 (30 MIN)",
           "title": "Zarezerwuj 30-minutową rozmowę o projekcie",
-          "description": "Wybierz dogodny termin w kalendarzu Cal.com na 30-minutową rozmowę. Omówimy konkretne potrzeby, architekturę i możliwe podejścia techniczne — bez sprzedażowego scenariusza.",
+          "description": "Wybierz dogodny termin w kalendarzu Cal.com na 30-minutową rozmowę. Omówimy konkretne potrzeby, architekturę i możliwe podejścia techniczne – bez sprzedażowego scenariusza.",
           "ctaLabel": "Wybierz termin w kalendarzu",
           "target": "calendar"
         },
         {
           "eyebrow": "03 // KONTAKT",
           "title": "Porozmawiaj bezpośrednio o projekcie",
-          "description": "Opisz krótko wyzwanie biznesowe lub zadaj pytanie techniczne — odpowiem osobiście i zaproponuję konkretny kolejny krok.",
-          "ctaLabel": "Przejdź do kontaktu →",
+          "description": "Opisz krótko wyzwanie biznesowe lub zadaj pytanie techniczne – odpowiem osobiście i zaproponuję konkretny kolejny krok.",
+          "ctaLabel": "Przejdź do kontaktu",
           "target": "contact"
         }
       ]
@@ -265,7 +265,7 @@
       "linkedinLabel": "Zobacz rekomendacje na LinkedIn",
       "badges": [
         "9 lat praktyki: 12+ wdrożeń i własne produkty SaaS",
-        "Mgr inż. informatyki — Politechnika Poznańska",
+        "Mgr inż. informatyki – Politechnika Poznańska",
         "Współpraca B2B / NDA / faktury VAT"
       ],
       "items": []

@@ -233,7 +233,7 @@ const ConfiguratorSubmitForm = ({
               value={files}
             />
             <p className="mt-3 text-xs leading-5 text-cockpit-muted">
-              {t("configurator:receipt.attachmentsWarning")}
+              {t("common:attachments.warning")}
             </p>
           </div>
         )

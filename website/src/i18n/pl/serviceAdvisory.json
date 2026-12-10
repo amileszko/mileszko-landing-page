@@ -3,10 +3,10 @@
   "description": "Niezależny partner technologiczny dla firm. Weryfikacja wycen, decyzje architektoniczne, nadzór nad wykonawcami i wsparcie zespołu na kontrakcie B2B.",
   "hero": {
     "kicker": "MOD. 05 // DORADZTWO I WSPARCIE ARCHITEKTA",
-    "title": "Doradztwo technologiczne i wsparcie doświadczonego architekta IT — niezależny partner dla zarządu i zespołu",
-    "lead": "Software house działa według własnego modelu rozliczeń i najczęściej sprzedaje czas zespołu, dlatego po Twojej stronie stołu potrzebujesz niezależnego głosu technicznego. Weryfikuję wyceny, nadzoruję architekturę oraz bezpieczeństwo i pomagam podejmować kluczowe decyzje technologiczne. Współpracujesz bezpośrednio ze mną — bez działu sprzedaży i bez prowizji od wykonawców.",
+    "title": "Doradztwo technologiczne i wsparcie doświadczonego architekta IT – niezależny partner dla zarządu i zespołu",
+    "lead": "Software house działa według własnego modelu rozliczeń i najczęściej sprzedaje czas zespołu, dlatego po Twojej stronie stołu potrzebujesz niezależnego głosu technicznego. Weryfikuję wyceny, nadzoruję architekturę oraz bezpieczeństwo i pomagam podejmować kluczowe decyzje technologiczne. Współpracujesz bezpośrednio ze mną – bez działu sprzedaży i bez prowizji od wykonawców.",
     "primaryCta": {
-      "label": "Dobierz model wsparcia online →",
+      "label": "Dobierz model wsparcia online",
       "description": "Wskaż poziom zaangażowania i główne wyzwania, aby zobaczyć orientacyjny budżet oraz miesięczny wymiar godzin."
     },
     "secondaryCta": {
@@ -36,12 +36,12 @@
         "badge": "80–160 h/mies."
       }
     ],
-    "ledgerFootnote": "Podane kwoty są orientacyjne — dokładny zakres, dostępność i stałą cenę potwierdzam po krótkiej rozmowie, a na zapytania odpowiadam w 1 dzień roboczy.",
+    "ledgerFootnote": "Podane kwoty są orientacyjne – dokładny zakres, dostępność i stałą cenę potwierdzam po krótkiej rozmowie, a na zapytania odpowiadam w 1 dzień roboczy.",
     "ledgerCtaLabel": "Dobierz model wsparcia"
   },
   "scenarios": {
     "eyebrow": "01 // SYTUACJE DECYZYJNE",
-    "title": "Zewnętrzny CTO, nadzór nad software house'em i wsparcie architekta IT — scenariusze współpracy",
+    "title": "Zewnętrzny CTO, nadzór nad software house'em i wsparcie architekta IT – scenariusze współpracy",
     "lead": "Wspieram firmy w czterech sytuacjach, w których decyzja techniczna ma bezpośredni wpływ na budżet, bezpieczeństwo lub tempo rozwoju.",
     "items": [
       {
@@ -52,7 +52,7 @@
       {
         "label": "Scenariusz 02",
         "title": "Jednorazowa konsultacja decyzyjna",
-        "description": "Za 1 200 zł netto otrzymujesz 90 minut konkretnej rozmowy 1:1 oraz pisemne podsumowanie decyzji. W tym czasie pomagam wybrać stos technologiczny, ocenić opłacalność wdrożenia AI lub rozstrzygnąć spór architektoniczny — bez zobowiązania do dalszej współpracy."
+        "description": "Za 1 200 zł netto otrzymujesz 90 minut konkretnej rozmowy 1:1 oraz pisemne podsumowanie decyzji. W tym czasie pomagam wybrać stos technologiczny, ocenić opłacalność wdrożenia AI lub rozstrzygnąć spór architektoniczny – bez zobowiązania do dalszej współpracy."
       },
       {
         "label": "Scenariusz 03",
@@ -61,7 +61,7 @@
       },
       {
         "label": "Scenariusz 04",
-        "title": "Stały kontrakt B2B — główny architekt dla zespołu",
+        "title": "Stały kontrakt B2B – główny architekt dla zespołu",
         "description": "Projektuję złożone moduły webowe, chmurowe, SaaS i AI dopasowane do stosu technologicznego Twojego zespołu, podnoszę standardy architektury oraz CI/CD i odciążam obecnego CTO. Dołączam jako główny architekt pracujący bezpośrednio w kodzie razem z inżynierami, a nie kolejna warstwa zarządzania."
       }
     ]
@@ -137,8 +137,8 @@
   "trackRecord": {
     "eyebrow": "04 // DOŚWIADCZENIE DORADCZE",
     "title": "Doświadczenie, które pozwala weryfikować wykonawców",
-    "lead": "Od 2017 roku pracuję przy projektowaniu, wdrażaniu i utrzymaniu oprogramowania — to 9 lat praktyki w różnych środowiskach produkcyjnych. Praca w zespołach o odmiennej skali i strukturze pozwala mi oceniać decyzje techniczne nie z teorii, lecz na podstawie ich realnych skutków w produkcji.",
-    "description": "Przez 9 lat projektowałem i rozwijałem systemy produkcyjne w organizacjach o bardzo różnej skali — od własnych platform SaaS po złożone środowiska wielochmurowe. Obecnie w około 25-osobowym zespole globalnej organizacji doradczo-technologicznej rozwijam wielodostępne systemy AI, bazy wiedzy RAG oraz narzędzia do przetwarzania dokumentów z wykorzystaniem LangGraph i MCP dla regulowanego sektora farmaceutycznego w USA. Wcześniej w komercyjnej firmie tworzącej oprogramowanie (software house) przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych — prowadziłem tam przeglądy architektury oraz odpowiadałem za mentoring 6-osobowego zespołu. Szeroka praktyka w różnych architekturach i chmurach pozwala mi rzetelnie oceniać wyceny, kompromisy techniczne i ryzyka niezależnie od wybranego ekosystemu.",
+    "lead": "Od 2017 roku pracuję przy projektowaniu, wdrażaniu i utrzymaniu oprogramowania – to 9 lat praktyki w różnych środowiskach produkcyjnych. Praca w zespołach o odmiennej skali i strukturze pozwala mi oceniać decyzje techniczne nie z teorii, lecz na podstawie ich realnych skutków w produkcji.",
+    "description": "Przez 9 lat projektowałem i rozwijałem systemy produkcyjne w organizacjach o bardzo różnej skali – od własnych platform SaaS po złożone środowiska wielochmurowe. Obecnie w około 25-osobowym zespole globalnej organizacji doradczo-technologicznej rozwijam wielodostępne systemy AI, bazy wiedzy RAG oraz narzędzia do przetwarzania dokumentów z wykorzystaniem LangGraph i MCP dla regulowanego sektora farmaceutycznego w USA. Wcześniej w komercyjnej firmie tworzącej oprogramowanie (software house) przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych – prowadziłem tam przeglądy architektury oraz odpowiadałem za mentoring 6-osobowego zespołu. Szeroka praktyka w różnych architekturach i chmurach pozwala mi rzetelnie oceniać wyceny, kompromisy techniczne i ryzyka niezależnie od wybranego ekosystemu.",
     "stackTitle": "Technologie",
     "stack": [
       ".NET",
@@ -155,7 +155,7 @@
       "Quick Quote",
       "apetit.io"
     ],
-    "note": "Mój dorobek obejmuje ponad 12 wdrożeń produkcyjnych — łączących niezależne realizacje dla firm, własne produkty SaaS oraz systemy rozwijane w ramach organizacji enterprise i software house'ów. Szczegóły techniczne, nazwy podmiotów i dane biznesowe niepublicznych projektów pozostają chronione umowami o poufności (NDA)."
+    "note": "Mój dorobek obejmuje ponad 12 wdrożeń produkcyjnych – łączących niezależne realizacje dla firm, własne produkty SaaS oraz systemy rozwijane w ramach organizacji enterprise i software house'ów. Szczegóły techniczne, nazwy podmiotów i dane biznesowe niepublicznych projektów pozostają chronione umowami o poufności (NDA)."
   },
   "faq": {
     "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
@@ -175,7 +175,7 @@
       },
       {
         "question": "Czy tylko doradzasz, czy też piszesz kod?",
-        "answer": "To zależy od wybranego modelu współpracy. W ramach doradztwa i nadzoru skupiam się na decyzjach architektonicznych, przeglądach kodu oraz weryfikacji pracy wykonawców. Gdy zespół potrzebuje bieżącego wsparcia realizacyjnego, dołączam jako główny architekt na kontrakcie B2B — projektuję wtedy kluczowe moduły, piszę kod i biorę udział w codziennym rozwoju systemu."
+        "answer": "To zależy od wybranego modelu współpracy. W ramach doradztwa i nadzoru skupiam się na decyzjach architektonicznych, przeglądach kodu oraz weryfikacji pracy wykonawców. Gdy zespół potrzebuje bieżącego wsparcia realizacyjnego, dołączam jako główny architekt na kontrakcie B2B – projektuję wtedy kluczowe moduły, piszę kod i biorę udział w codziennym rozwoju systemu."
       },
       {
         "question": "Jak wygląda NDA i konflikt interesów?",
@@ -195,14 +195,14 @@
         "eyebrow": "01 // KONSULTACJA 90 MIN",
         "title": "Rozwiąż jedną konkretną decyzję",
         "description": "1 200 zł netto za 90 minut rozmowy 1:1 i pisemną rekomendację. Jednorazowo, bez zobowiązania do dalszej współpracy.",
-        "ctaLabel": "Zarezerwuj konsultację →",
+        "ctaLabel": "Zarezerwuj konsultację",
         "target": "consult"
       },
       {
         "eyebrow": "02 // STAŁY PARTNER",
         "title": "Zapewnij sobie stałe wsparcie",
         "description": "Od 5 000 zł miesięcznie za około 10–12 godzin wsparcia architekta, przeglądów i bieżących decyzji technologicznych.",
-        "ctaLabel": "Wybierz wsparcie miesięczne →",
+        "ctaLabel": "Wybierz wsparcie miesięczne",
         "target": "retainer"
       },
       {
@@ -217,7 +217,7 @@
   "relatedGuides": {
     "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
     "title": "Przewodniki o architekturze, zespole i ROI IT",
-    "lead": "Zebrane poniżej przewodniki porządkują kluczowe decyzje technologiczne — od doboru wykonawcy po rzetelną weryfikację SLA i ROI. Opisuję w nich również, jak podejść do modernizacji starszych systemów, by ograniczyć ryzyko kosztownych przestojów i nietrafionych inwestycji.",
+    "lead": "Zebrane poniżej przewodniki porządkują kluczowe decyzje technologiczne – od doboru wykonawcy po rzetelną weryfikację SLA i ROI. Opisuję w nich również, jak podejść do modernizacji starszych systemów, by ograniczyć ryzyko kosztownych przestojów i nietrafionych inwestycji.",
     "linkLabel": "Czytaj przewodnik",
     "items": [
       {

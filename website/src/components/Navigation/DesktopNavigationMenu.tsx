@@ -304,7 +304,7 @@ const DesktopNavigationMenu = ({
         <NavigationMenuItem value="home">
           <NavigationMenuLink asChild href={t("paths:home")}>
             <Link
-              aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} — ${t("navigation:logo.label")}`}
+              aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} – ${t("navigation:logo.label")}`}
               className="group gap-2 py-1"
               href={t("paths:home")}
               variant="brand-link"

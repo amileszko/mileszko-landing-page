@@ -1,6 +1,6 @@
 # Prywatne AI i RAG w firmie: realne koszty wdrożenia, czas i RODO
 
-W niemal każdej firmie, z którą rozmawiam, ktoś już wkleja umowy z klientami, cenniki albo wewnętrzne procedury do publicznego czatu AI, żeby zaoszczędzić kwadrans pracy. Nawet płatne konta nie rozwiązują głównego problemu: firma traci kontrolę nad tym, gdzie trafiają poufne zapisy, kto ma do nich dostęp i jak rozliczyć taki obieg dokumentów podczas kontroli. Kiedy właściciele firm pytają mnie o bezpieczną alternatywę, bardzo często zakładają, że muszą wytrenować własny model językowy od zera. W praktyce mija się to z celem. Trenowanie modelu na firmowych plikach pochłania duży budżet, wymaga ogromnej liczby przykładów i zamraża wiedzę w wagach sieci — gdy zmieni się zapis w umowie albo odejdzie pracownik, nie da się łatwo usunąć jednej informacji z wytrenowanego modelu.
+W niemal każdej firmie, z którą rozmawiam, ktoś już wkleja umowy z klientami, cenniki albo wewnętrzne procedury do publicznego czatu AI, żeby zaoszczędzić kwadrans pracy. Nawet płatne konta nie rozwiązują głównego problemu: firma traci kontrolę nad tym, gdzie trafiają poufne zapisy, kto ma do nich dostęp i jak rozliczyć taki obieg dokumentów podczas kontroli. Kiedy właściciele firm pytają mnie o bezpieczną alternatywę, bardzo często zakładają, że muszą wytrenować własny model językowy od zera. W praktyce mija się to z celem. Trenowanie modelu na firmowych plikach pochłania duży budżet, wymaga ogromnej liczby przykładów i zamraża wiedzę w wagach sieci – gdy zmieni się zapis w umowie albo odejdzie pracownik, nie da się łatwo usunąć jednej informacji z wytrenowanego modelu.
 
 Prywatny system RAG działa zupełnie inaczej. Zamiast uczyć model firmowych tajemnic, oddzielam silnik językowy od zamkniętej bazy dokumentów. Kiedy użytkownik zadaje pytanie, system wyszukuje wyłącznie te fragmenty plików, do których dana osoba ma uprawnienia, i na ich podstawie buduje odpowiedź ze wskazaniem źródła. Wystarczy usunąć plik z bazy, a model natychmiast przestaje go widzieć. Tę samą zasadę pełnej kontroli nad przepływem dokumentów zastosowałem podczas [wdrożenia Quick Quote](/projekty#quick-quote), gdzie materiały z wyceny przechodzą przez uporządkowaną ścieżkę aż do gotowego pliku bez opuszczania wyznaczonych granic. Poniżej pokazuję, jak zaplanować taki system w firmie, jakie decyzje architektoniczne mają znaczenie i ile naprawdę kosztuje pierwsze dwanaście miesięcy działania.
 
@@ -16,7 +16,7 @@ Równie ważna jest kontrola uprawnień wewnątrz zespołu. W produkcyjnych wdro
 
 ### Indeks dokumentów, dobór modelu i ewaluacja jakości
 
-O jakości systemu RAG bardziej niż najdroższy model decyduje porządek w źródłach. Przed indeksacją usuwam duplikaty i nieaktualne procedury, poprawnie odczytuję tabele oraz skany PDF, a treść dzielę na spójne fragmenty z metadanymi (data, dział, właściciel). Dopiero na takim indeksie dobieram model — proste zapytania kieruję do szybszych i tańszych modeli, a mocniejsze zostawiam do bardziej złożonej analizy.
+O jakości systemu RAG bardziej niż najdroższy model decyduje porządek w źródłach. Przed indeksacją usuwam duplikaty i nieaktualne procedury, poprawnie odczytuję tabele oraz skany PDF, a treść dzielę na spójne fragmenty z metadanymi (data, dział, właściciel). Dopiero na takim indeksie dobieram model – proste zapytania kieruję do szybszych i tańszych modeli, a mocniejsze zostawiam do bardziej złożonej analizy.
 
 Przed oddaniem narzędzia zespołowi prowadzę ewaluację jakości na autentycznych pytaniach pracowników. Sprawdzam, czy wyszukiwarka trafia we właściwe fragmenty, czy odpowiedź wiernie cytuje dokument oraz czy asystent uczciwie odmawia odpowiedzi, gdy w bazie brakuje danych. Taka weryfikacja ogranicza ryzyko zmyślonych odpowiedzi.
 
@@ -35,7 +35,7 @@ Prywatne AI nie przejmuje odpowiedzialności za decyzje biznesowe ani prawne. As
 | Chmura UE z tokenami | Serwery, baza wektorowa, kopie zapasowe i monitoring plus zmienne zużycie tokenów. | zwykle 100–500 zł netto/mies. | rozliczenie miesięczne |
 | Model lokalny / GPU | Dedykowany serwer z kartą graficzną i utrzymanie modelu open-weights. | zwykle 600–1 800 zł netto/mies. | rozliczenie miesięczne |
 
-Właściwa kolejność działań chroni budżet przed nietrafioną inwestycją. Gdy zarząd wybiera pierwszy proces albo porównuje oferty, punktem wyjścia bywa konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją) lub stałe doradztwo od 5 000 zł netto/mies. Kolejnym krokiem jest pilotaż jednego procesu albo pojedynczej bazy wiedzy od 9 000 zł netto w 1–2 tygodnie — zespół sprawdza trafność odpowiedzi na własnych plikach, zanim uruchomi większy budżet. Szczegóły współpracy opisałem na stronie [wdrożenia AI dla firm](/uslugi/wdrozenia-ai-dla-firm).
+Właściwa kolejność działań chroni budżet przed nietrafioną inwestycją. Gdy zarząd wybiera pierwszy proces albo porównuje oferty, punktem wyjścia bywa konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją) lub stałe doradztwo od 5 000 zł netto/mies. Kolejnym krokiem jest pilotaż jednego procesu albo pojedynczej bazy wiedzy od 9 000 zł netto w 1–2 tygodnie – zespół sprawdza trafność odpowiedzi na własnych plikach, zanim uruchomi większy budżet. Szczegóły współpracy opisałem na stronie [wdrożenia AI dla firm](/uslugi/wdrozenia-ai-dla-firm).
 
 Aby zestawić ten budżet z budową pełnego produktu od podstaw, zajrzyj do [przewodnika o kosztach aplikacji internetowej i MVP](/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp), gdzie rozpisuję typowe przedziały cenowe.
 
@@ -43,20 +43,20 @@ Pełniejsze wdrożenie prywatnego AI i RAG w firmie zaczyna się od 20 000 zł n
 
 ### Przykład: koszt pilotażu i pełnego wdrożenia
 
-Planując budżet na prywatny RAG, zawsze oddzielam jednorazowy koszt wdrożenia od stałego kosztu utrzymania. Mieszanie tych dwóch pozycji prowadzi do nietrafionych decyzji: firma widzi wysoką kwotę na starcie albo odwrotnie — skupia się na tanim uruchomieniu i dopiero po kilku miesiącach zauważa rachunki za serwery.
+Planując budżet na prywatny RAG, zawsze oddzielam jednorazowy koszt wdrożenia od stałego kosztu utrzymania. Mieszanie tych dwóch pozycji prowadzi do nietrafionych decyzji: firma widzi wysoką kwotę na starcie albo odwrotnie – skupia się na tanim uruchomieniu i dopiero po kilku miesiącach zauważa rachunki za serwery.
 
-Zamiast od razu przeznaczać pełny budżet, proponuję podział na dwa etapy. Pierwszy to pilotaż za 9 000 zł realizowany w 1–2 tygodnie, w którym uruchamiam wyszukiwanie na jednym wybranym zestawie dokumentów i sprawdzam jakość odpowiedzi na realnych pytaniach zespołu. Drugi etap to rozbudowa do pełnego wdrożenia RAG — całość zamyka się w 20 000 zł i trwa 3–5 tygodni, obejmując podział uprawnień, automatyczną aktualizację indeksu oraz weryfikację źródeł.
+Zamiast od razu przeznaczać pełny budżet, proponuję podział na dwa etapy. Pierwszy to pilotaż za 9 000 zł realizowany w 1–2 tygodnie, w którym uruchamiam wyszukiwanie na jednym wybranym zestawie dokumentów i sprawdzam jakość odpowiedzi na realnych pytaniach zespołu. Drugi etap to rozbudowa do pełnego wdrożenia RAG – całość zamyka się w 20 000 zł i trwa 3–5 tygodni, obejmując podział uprawnień, automatyczną aktualizację indeksu oraz weryfikację źródeł.
 
 Dopiero obok budżetu wdrożenia stawiam miesięczne utrzymanie, które zależy od wybranej infrastruktury:
 
-- chmura w UE z opłatą za zużyte tokeny: 100–500 zł miesięcznie, czyli 1 200–6 000 zł w skali roku;
-- model lokalny uruchomiony na serwerze z kartą GPU: 600–1 800 zł miesięcznie, czyli 7 200–21 600 zł w skali roku.
+- chmura w UE z opłatą za zużyte tokeny: 100–500 zł miesięcznie, czyli 1 200 – 6 000 zł w skali roku;
+- model lokalny uruchomiony na serwerze z kartą GPU: 600–1 800 zł miesięcznie, czyli 7 200 – 21 600 zł w skali roku.
 
-Przy pełnym wdrożeniu RAG koszt całego pierwszego roku zamyka się więc w przedziale 21 200–26 000 zł w wariancie chmurowym oraz 27 200–41 600 zł w wariancie lokalnym z GPU. Od drugiego roku znika opłata wdrożeniowa i zostaje samo utrzymanie. Właśnie dlatego w większości małych i średnich firm zaczynam od chmury w UE, a po własne karty GPU sięgam dopiero wtedy, gdy wymagają tego umowy z klientami lub rygorystyczne przepisy branżowe.
+Przy pełnym wdrożeniu RAG koszt całego pierwszego roku zamyka się więc w przedziale 21 200 – 26 000 zł w wariancie chmurowym oraz 27 200 – 41 600 zł w wariancie lokalnym z GPU. Od drugiego roku znika opłata wdrożeniowa i zostaje samo utrzymanie. Właśnie dlatego w większości małych i średnich firm zaczynam od chmury w UE, a po własne karty GPU sięgam dopiero wtedy, gdy wymagają tego umowy z klientami lub rygorystyczne przepisy branżowe.
 
 <!-- configurator-cta -->
 
-## RODO i AI Act — co sprawdzić przed startem
+## RODO i AI Act – co sprawdzić przed startem
 
 | Obszar | Pytanie kontrolne | Dobra praktyka |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Przy pełnym wdrożeniu RAG koszt całego pierwszego roku zamyka się więc w pr
 | Ocena skutków (DPIA) | Czy przetwarzanie niesie wysokie ryzyko dla praw i wolności osób fizycznych? | Przy większej skali danych osobowych lub danych wrażliwych wykonaj z prawnikiem albo Inspektorem Ochrony Danych (IOD) analizę ryzyka i DPIA. |
 | Obowiązki AI Act | Do jakiej kategorii ryzyka trafia narzędzie i jakie wymogi organizacyjne nakłada? | Spisz przeznaczenie systemu, wyklucz zastosowania zakazane, oceń przesłanki wysokiego ryzyka i przeszkol zespół z podstaw pracy z AI. |
 
-Powyższa lista ma charakter techniczno-organizacyjny i nie stanowi porady prawnej. Sama architektura RAG nie daje automatycznej gwarancji zgodności z RODO ani AI Act — podstawy przetwarzania, umowy powierzenia (DPA), klauzule informacyjne, ocenę skutków (DPIA) oraz obowiązki wynikające z AI Act musi każdorazowo zweryfikować prawnik lub Inspektor Ochrony Danych (IOD).
+Powyższa lista ma charakter techniczno-organizacyjny i nie stanowi porady prawnej. Sama architektura RAG nie daje automatycznej gwarancji zgodności z RODO ani AI Act – podstawy przetwarzania, umowy powierzenia (DPA), klauzule informacyjne, ocenę skutków (DPIA) oraz obowiązki wynikające z AI Act musi każdorazowo zweryfikować prawnik lub Inspektor Ochrony Danych (IOD).
 
 Moją rolą jako architekta jest dostarczenie twardych materiałów do takiej weryfikacji: schematu przepływu danych, wykazu regionów i podprocesorów, opisu retencji oraz testów kontroli uprawnień. Dzięki temu dział prawny lub klient korporacyjny ocenia konkretne mechanizmy zamiast ogólnych obietnic.
 
@@ -112,4 +112,4 @@ Dobrze zaprojektowana architektura rozdziela stałe utrzymanie infrastruktury (1
 
 ## Podsumowanie
 
-Prywatne AI i baza wiedzy RAG dają mierzalny zwrot, gdy zaczynasz od jednego uporządkowanego procesu, pilnujesz izolacji danych w UE oraz uprawnień, włączasz prawnika w ocenę RODO i AI Act, a koszty tokenów kontrolujesz w architekturze. Jeśli chcesz ocenić gotowość dokumentów lub zaplanować bezpieczny pilotaż, [skontaktuj się ze mną](/kontakt) — omówimy proces i dobierzemy pierwszy krok.
+Prywatne AI i baza wiedzy RAG dają mierzalny zwrot, gdy zaczynasz od jednego uporządkowanego procesu, pilnujesz izolacji danych w UE oraz uprawnień, włączasz prawnika w ocenę RODO i AI Act, a koszty tokenów kontrolujesz w architekturze. Jeśli chcesz ocenić gotowość dokumentów lub zaplanować bezpieczny pilotaż, [skontaktuj się ze mną](/kontakt) – omówimy proces i dobierzemy pierwszy krok.

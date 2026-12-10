@@ -155,11 +155,11 @@ const buildLlmsContent = (
 
   const services: LlmsService[] = servicesCatalog.map(service => ({
     description: cleanText(service.description),
-    entry: `${service.entryTier.name} — ${service.entryTier.priceLabel} (${service.entryTier.timeline})`,
+    entry: `${service.entryTier.name} – ${service.entryTier.priceLabel} (${service.entryTier.timeline})`,
     highlights: service.deliverables.map(deliverable => cleanText(deliverable)),
     price: service.priceFromLabel,
     tiers: service.tiers.map(tier =>
-      `${tier.name} — ${tier.priceLabel} (${tier.timeline})`),
+      `${tier.name} – ${tier.priceLabel} (${tier.timeline})`),
     title: cleanText(service.name),
     url: buildSiteUrl(
       hostName,

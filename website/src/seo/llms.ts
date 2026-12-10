@@ -64,7 +64,7 @@ const buildLlmsTxt = (content: LlmsContent): string => [
   `## ${LLMS_SECTION_HEADINGS.services}`,
   "",
   content.services
-    .map(service => `- [${service.title}](${service.url}): ${service.price} — ${service.description}`)
+    .map(service => `- [${service.title}](${service.url}): ${service.price} – ${service.description}`)
     .join("\n"),
   "",
   `## ${LLMS_SECTION_HEADINGS.guarantees}`,
