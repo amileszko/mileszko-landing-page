@@ -56,9 +56,9 @@
     "sitemap-ts": "^2.4.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "vike": "^0.4.270",
-    "vike-react": "^0.6.32",
-    "vite": "^8.3.8",
+    "vike": "^0.4.271",
+    "vike-react": "^0.6.33",
+    "vite": "^8.4.2",
     "vite-plugin-mkcert": "^2.1.0"
   }
 }
