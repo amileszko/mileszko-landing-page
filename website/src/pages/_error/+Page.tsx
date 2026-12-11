@@ -57,6 +57,9 @@ const Page = (): JSX.Element => {
     "error:recovery",
     { returnObjects: true },
   ) as RecoveryContent;
+  const recoveryItems = Array.isArray(recovery.items) ?
+    recovery.items :
+    [];
 
   const recoveryHrefs: Record<RecoveryItem["target"], string> = {
     configurator: t("paths:pricingConfigurator"),
@@ -91,7 +94,7 @@ const Page = (): JSX.Element => {
             "
             >
               {
-                recovery.items.map(item => (
+                recoveryItems.map(item => (
                   <LedgerCard
                     asChild
                     className="h-full"

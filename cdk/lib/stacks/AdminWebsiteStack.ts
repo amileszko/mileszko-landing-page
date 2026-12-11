@@ -1,5 +1,5 @@
 import { Duration, RemovalPolicy, type StackProps } from "aws-cdk-lib";
-import { Stack } from "aws-cdk-lib";
+import { Stack, Validations } from "aws-cdk-lib";
 import { type ICertificate } from "aws-cdk-lib/aws-certificatemanager";
 import {
   Distribution,
@@ -17,8 +17,12 @@ import {
   RecordTarget,
 } from "aws-cdk-lib/aws-route53";
 import { CloudFrontTarget } from "aws-cdk-lib/aws-route53-targets";
-import { Bucket, BucketAccessControl } from "aws-cdk-lib/aws-s3";
-import { BucketDeployment, Source } from "aws-cdk-lib/aws-s3-deployment";
+import {
+  BlockPublicAccess,
+  Bucket,
+  BucketAccessControl,
+} from "aws-cdk-lib/aws-s3";
+import { BucketDeployment } from "aws-cdk-lib/aws-s3-deployment";
 import { type Construct } from "constructs";
 
 import {
@@ -27,17 +31,13 @@ import {
   PERMISSIONS_POLICY,
   X_ROBOTS_TAG,
 } from "../constants/headers";
-import {
-  ADMIN_CONFIG_PATH,
-  ADMIN_MESSAGE_PATH,
-  ADMIN_MESSAGE_REPLY_PATH,
-  ADMIN_MESSAGES_PATH,
-} from "../constants/routes";
 import { HSTS_MAX_AGE_SECONDS } from "../constants/security";
+import { type AdminWebsiteAssets } from "../types/assets";
 
 interface AdminWebsiteStackProps extends StackProps {
   adminApiDomainName: string
   adminWebsiteDomainName: string
+  assets: AdminWebsiteAssets
   certificate: ICertificate
   hostedZone: IHostedZone
   websiteDomainName: string
@@ -59,6 +59,8 @@ class AdminWebsiteStack extends Stack {
       "DeployBucket",
       {
         accessControl: BucketAccessControl.PRIVATE,
+        blockPublicAccess: BlockPublicAccess.BLOCK_ALL,
+        enforceSSL: true,
         removalPolicy: RemovalPolicy.RETAIN,
       },
     );
@@ -161,31 +163,77 @@ class AdminWebsiteStack extends Stack {
       },
     );
 
-    new BucketDeployment(
+    const deployment = new BucketDeployment(
       this,
       "BucketDeployment",
       {
         destinationBucket: deployBucket,
         distribution: distribution,
         distributionPaths: ["/*"],
-        sources: [
-          Source.asset("../admin"),
-          Source.data(
-            "config.js",
-            `globalThis.ADMIN_CONFIG = ${JSON.stringify({
-              apiBase: `https://${props.adminApiDomainName}`,
-              routes: {
-                config: ADMIN_CONFIG_PATH,
-                message: ADMIN_MESSAGE_PATH,
-                messages: ADMIN_MESSAGES_PATH,
-                reply: ADMIN_MESSAGE_REPLY_PATH,
-              },
-              websiteOrigin: `https://${props.websiteDomainName}`,
-            })};\n`,
-          ),
-        ],
+        sources: props.assets.deploySources,
       },
     );
+
+    Validations.of(deployment)
+      .acknowledge({
+        id: "AwsSolutions-IAM5",
+        reason:
+          "CDK BucketDeployment requires prefix-wide object actions to sync assets and invalidate CloudFront.",
+      });
+    Validations.of(deployment)
+      .acknowledge({
+        id: "AwsSolutions-L1",
+        reason:
+          "The CDK BucketDeployment helper runtime is managed by aws-cdk-lib.",
+      });
+    for (const node of this.node.findAll()) {
+      if (!node.node.id.includes("CDKBucketDeployment")) {
+        continue;
+      }
+
+      Validations.of(node)
+        .acknowledge({
+          id: "AwsSolutions-IAM4",
+          reason:
+            "The CDK BucketDeployment helper uses the AWS-managed Lambda basic execution policy.",
+        });
+      Validations.of(node)
+        .acknowledge({
+          id: "AwsSolutions-IAM5",
+          reason:
+            "The CDK BucketDeployment helper requires prefix-wide S3 actions to sync assets and invalidate CloudFront.",
+        });
+      Validations.of(node)
+        .acknowledge({
+          id: "AwsSolutions-L1",
+          reason:
+            "The CDK BucketDeployment helper runtime is managed by aws-cdk-lib.",
+        });
+    }
+    Validations.of(deployBucket)
+      .acknowledge({
+        id: "AwsSolutions-S1",
+        reason:
+          "The admin bucket is private and fronted by CloudFront; S3 access logs are not required.",
+      });
+    Validations.of(distribution)
+      .acknowledge({
+        id: "AwsSolutions-CFR1",
+        reason:
+          "The admin UI is intentionally reachable globally; access is protected by Cognito and private content.",
+      });
+    Validations.of(distribution)
+      .acknowledge({
+        id: "AwsSolutions-CFR2",
+        reason:
+          "AWS WAF is not configured for this low-volume admin UI; the API is protected by Cognito and throttling.",
+      });
+    Validations.of(distribution)
+      .acknowledge({
+        id: "AwsSolutions-CFR3",
+        reason:
+          "CloudFront access logging is omitted to avoid additional log storage costs; API and Lambda logs provide audit detail.",
+      });
   }
 }
 

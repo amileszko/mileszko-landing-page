@@ -25,6 +25,17 @@ var REDIRECT_MAP = {
   "/stack": "/o-mnie",
 };
 
+function encodeQueryComponent(value) {
+  try {
+    // CloudFront may hand over already-encoded values; decoding first avoids
+    // double-encoding (%20 -> %2520) while still normalizing raw characters.
+    return encodeURIComponent(decodeURIComponent(value));
+  }
+  catch {
+    return encodeURIComponent(value);
+  }
+}
+
 // eslint-disable-next-line no-unused-vars
 function handler(event) {
   var request = event.request;
@@ -101,11 +112,11 @@ function serializeQueryString(querystring) {
       );
 
       for (var j = 0; j < values.length; j++) {
-        qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(values[j]));
+        qs.push(encodeQueryComponent(key) + "=" + encodeQueryComponent(values[j]));
       }
     }
     else {
-      qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(querystring[key].value));
+      qs.push(encodeQueryComponent(key) + "=" + encodeQueryComponent(querystring[key].value));
     }
   }
   return "?" + qs.join("&");

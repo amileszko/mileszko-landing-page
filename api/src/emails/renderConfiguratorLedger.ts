@@ -26,12 +26,17 @@ const assertSafeResumeUrl = (
   websiteUrl: string,
 ): void => {
   const url = new URL(resumeUrl);
-  const expectedOrigin = new URL(websiteUrl).origin;
+  const expectedUrl = new URL(websiteUrl);
+  const expectedOrigin = expectedUrl.origin;
+  const isLocalOrigin = [
+    "127.0.0.1",
+    "localhost",
+  ].includes(expectedUrl.hostname);
 
   if (
-    url.protocol !== "https:" ||
     url.origin !== expectedOrigin ||
-    url.pathname !== "/wycena"
+    url.pathname !== "/wycena" ||
+    (!isLocalOrigin && url.protocol !== "https:")
   ) {
     throw new Error("Unsafe configurator resume URL.");
   }
@@ -115,13 +120,7 @@ const renderNotesHtml = (
 
 const renderConfiguratorLedgerHtml = (
   summary: ComputedConfigurationSummary,
-  websiteUrl: string,
 ): string => {
-  assertSafeResumeUrl(
-    summary.resumeUrl,
-    websiteUrl,
-  );
-
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F5F1;border:1px solid #D6D6CE;border-radius:4px;">
       <tbody>
@@ -155,13 +154,7 @@ const renderConfiguratorLedgerHtml = (
 
 const renderConfiguratorLedgerText = (
   summary: ComputedConfigurationSummary,
-  websiteUrl: string,
 ): string => {
-  assertSafeResumeUrl(
-    summary.resumeUrl,
-    websiteUrl,
-  );
-
   const lines = [
     getLedgerKicker(summary),
     summary.moduleTitle,
@@ -213,16 +206,17 @@ const renderConfiguratorLedgerText = (
 const renderConfiguratorLedger = (
   summary: ComputedConfigurationSummary,
   websiteUrl: string = emailCopy.paths.website,
-): RenderedConfiguratorLedger => ({
-  html: renderConfiguratorLedgerHtml(
-    summary,
+): RenderedConfiguratorLedger => {
+  assertSafeResumeUrl(
+    summary.resumeUrl,
     websiteUrl,
-  ),
-  text: renderConfiguratorLedgerText(
-    summary,
-    websiteUrl,
-  ),
-});
+  );
+
+  return {
+    html: renderConfiguratorLedgerHtml(summary),
+    text: renderConfiguratorLedgerText(summary),
+  };
+};
 
 export {
   CONFIGURATOR_LEDGER_PLACEHOLDER,

@@ -1,0 +1,53 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MarkdownArticle > renders every supported markdown element 1`] = `
+"<article class="w-full"><h1 class="font-heading text-h2 font-bold tracking-[-0.032em] text-ink md:text-h1 mt-8 mb-6 first:mt-0">Tytuł główny</h1>
+<p class="text-base text-ink leading-7">Akapit z <strong class="font-semibold">pogrubieniem</strong>, <em>kursywą</em> i <a class="inline cursor-pointer rounded-xs break-words underline decoration-1 underline-offset-3 transition-colors duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand text-brand decoration-brand/40 hover:text-brand-hover hover:decoration-brand-hover" href="/oferta">linkiem wewnętrznym</a>.</p>
+<h2 class="font-heading text-h3 font-bold tracking-[-0.025em] text-ink md:text-h2 mt-8 mb-4 scroll-mt-24 first:mt-0" id="sekcja-z-linkiem-zewnetrznym">Sekcja z linkiem zewnętrznym</h2>
+<p class="text-base text-ink leading-7"><a class="inline cursor-pointer rounded-xs break-words underline decoration-1 underline-offset-3 transition-colors duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand text-brand decoration-brand/40 hover:text-brand-hover hover:decoration-brand-hover" href="https://example.com" rel="noopener noreferrer" target="_blank">Zewnętrzny</a> i <code>kod</code>.</p>
+<h3 class="font-heading text-h3 font-semibold tracking-[-0.015em] text-ink mt-6 mb-3 scroll-mt-24 first:mt-0" id="podsekcja">Podsekcja</h3>
+<blockquote class="my-4 rounded-r-md border-l-4 border-brand-500 bg-brand-50 p-4 font-medium">
+<p class="text-base text-ink leading-7">Cytat blokowy</p>
+</blockquote>
+<ul class="
+                my-4 flex list-disc flex-col gap-2
+                pl-6
+              ">
+<li>Pierwsza pozycja</li>
+<li>Druga pozycja</li>
+</ul>
+<ol class="
+                my-4 flex list-decimal flex-col gap-2
+                pl-6
+              ">
+<li>Krok pierwszy</li>
+<li>Krok drugi</li>
+</ol>
+<h4 class="font-heading text-h4 font-semibold tracking-[-0.01em] text-ink mt-4 mb-2 first:mt-0">Czwarty poziom</h4>
+<div class="my-6 w-full"><p class="mb-2 font-mono text-xs text-ink-muted md:hidden">translated:common:markdown.tableHint</p><div aria-label="translated:common:markdown.table" class="
+          w-full overflow-x-auto rounded-sm border border-border
+          outline-none
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+        " role="region" tabindex="0"><table class="w-full min-w-[44rem] border-collapse"><thead><tr class="last:[&amp;&gt;td]:border-b-0"><th class="
+                border-b border-border bg-surface-muted px-3 py-2
+                text-left font-heading text-xs font-semibold tracking-wider
+                text-ink uppercase
+                md:px-4
+              ">Kolumna A</th><th class="
+                border-b border-border bg-surface-muted px-3 py-2
+                text-left font-heading text-xs font-semibold tracking-wider
+                text-ink uppercase
+                md:px-4
+              ">Kolumna B</th></tr></thead><tbody><tr class="last:[&amp;&gt;td]:border-b-0"><td class="
+                border-b border-border px-3 py-2 align-top
+                text-sm text-ink-secondary
+                md:px-4
+              ">Wartość 1</td><td class="
+                border-b border-border px-3 py-2 align-top
+                text-sm text-ink-secondary
+                md:px-4
+              ">Wartość 2</td></tr></tbody></table></div></div>
+<div data-orientation="horizontal" role="none" class="shrink-0 bg-border h-px w-full my-8"></div>
+<pre><code>## Nagłówek w bloku kodu
+</code></pre></article>"
+`;

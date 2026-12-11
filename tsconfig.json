@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "target": "ES2022",
-    "lib": ["ES2022", "DOM"],
+    "lib": ["ES2025", "DOM"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "noEmit": true,
@@ -10,9 +11,12 @@
     "types": ["node"]
   },
   "include": [
-    "playwright.config.ts",
+    "playwright.e2e.config.ts",
+    "playwright.visual.config.ts",
     "tests/**/*.ts",
     "vitest.config.ts",
-    "vitest.coverage-all.config.ts"
+    "vitest.coverage-api.config.ts",
+    "vitest.coverage-cdk.config.ts",
+    "vitest.coverage-shared.config.ts"
   ]
 }

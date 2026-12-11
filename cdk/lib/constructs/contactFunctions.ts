@@ -1,10 +1,10 @@
-import { DockerImage, Duration, Stack } from "aws-cdk-lib";
+import { Duration, Stack } from "aws-cdk-lib";
 import { type Table } from "aws-cdk-lib/aws-dynamodb";
 import { Effect, PolicyStatement } from "aws-cdk-lib/aws-iam";
 import { type Key } from "aws-cdk-lib/aws-kms";
 import {
   Architecture,
-  AssetCode,
+  type Code,
   Function,
   Runtime,
 } from "aws-cdk-lib/aws-lambda";
@@ -15,17 +15,17 @@ import { type Topic } from "aws-cdk-lib/aws-sns";
 import { LambdaSubscription } from "aws-cdk-lib/aws-sns-subscriptions";
 import { type Construct } from "constructs";
 
-import {
-  NODE_DOCKER_IMAGE,
-  PNPM_VERSION,
-  RUNTIME_DOCKER_IMAGE,
-} from "../constants/build";
 import { CONTACT_HANDLER_TIMEOUT_SECONDS } from "../constants/lambda";
 import { CONTACT_API_RESERVED_CONCURRENCY } from "../constants/security";
 
 const createContactFunctions = (
   scope: Construct,
   props: {
+    codes: {
+      contactMessageDeliveredEmailHandler: Code
+      contactMessageHandler: Code
+      contactMessageNotificationEmailHandler: Code
+    }
     contactEmail: string
     contactEmailConfigurationSet: ConfigurationSet
     contactMessagesAttachmentsBucket: Bucket
@@ -57,24 +57,12 @@ const createContactFunctions = (
     { retention: RetentionDays.THREE_MONTHS },
   );
 
-  const dockerImage = DockerImage.fromBuild(
-    "../",
-    {
-      buildArgs: {
-        NODE_IMAGE: NODE_DOCKER_IMAGE,
-        PNPM_VERSION,
-        RUNTIME_IMAGE: RUNTIME_DOCKER_IMAGE,
-      },
-      file: "api/Dockerfile",
-    },
-  );
-
   const contactMessageHandler = new Function(
     scope,
     "ContactMessageHandler",
     {
       architecture: Architecture.ARM_64,
-      code: new AssetCode(dockerImage.cp("/output/contactMessageHandler/.")),
+      code: props.codes.contactMessageHandler,
       environment: {
         CONTACT_EMAIL: props.contactEmail,
         DYNAMODB_TABLE_NAME: props.contactMessagesTable.tableName,
@@ -96,7 +84,7 @@ const createContactFunctions = (
     "ContactMessageDeliveredEmailHandler",
     {
       architecture: Architecture.ARM_64,
-      code: new AssetCode(dockerImage.cp("/output/contactMessageDeliveredEmailHandler/.")),
+      code: props.codes.contactMessageDeliveredEmailHandler,
       environment: {
         SES_CONFIGURATION_SET_NAME:
           props.contactEmailConfigurationSet.configurationSetName,
@@ -115,7 +103,7 @@ const createContactFunctions = (
     "ContactMessageNotificationEmailHandler",
     {
       architecture: Architecture.ARM_64,
-      code: new AssetCode(dockerImage.cp("/output/contactMessageNotificationEmailHandler/.")),
+      code: props.codes.contactMessageNotificationEmailHandler,
       environment: {
         SES_CONFIGURATION_SET_NAME:
           props.contactEmailConfigurationSet.configurationSetName,
@@ -130,15 +118,27 @@ const createContactFunctions = (
     },
   );
 
-  props.contactMessagesAttachmentsBucket.grantReadWrite(contactMessageHandler);
-  props.contactMessagesTable.grantReadWriteData(contactMessageHandler);
-  props.inboundEmailsTable.grantReadWriteData(contactMessageHandler);
+  contactMessageHandler.addToRolePolicy(new PolicyStatement({
+    actions: ["s3:PutObject"],
+    resources: [
+      props.contactMessagesAttachmentsBucket.arnForObjects("*"),
+    ],
+  }));
+  contactMessageHandler.addToRolePolicy(new PolicyStatement({
+    actions: ["dynamodb:PutItem"],
+    resources: [
+      props.contactMessagesTable.tableArn,
+      props.inboundEmailsTable.tableArn,
+    ],
+  }));
   props.contactMessagesTopic.grantPublish(contactMessageHandler);
-  props.contactMessagesKey.grantEncryptDecrypt(contactMessageHandler);
-  props.contactMessagesKey.grantDecrypt(contactMessageDeliveredEmailHandler);
-  props.contactMessagesKey.grantDecrypt(
-    contactMessageNotificationEmailHandler,
-  );
+  contactMessageHandler.addToRolePolicy(new PolicyStatement({
+    actions: [
+      "kms:Decrypt",
+      "kms:GenerateDataKey",
+    ],
+    resources: [props.contactMessagesKey.keyArn],
+  }));
 
   const stack = Stack.of(scope);
   const sesIdentityArn = `arn:aws:ses:${stack.region}:${stack.account}:identity/${props.mailDomainName}`;
@@ -175,7 +175,6 @@ const createContactFunctions = (
     contactMessageDeliveredEmailHandler,
     contactMessageHandler,
     contactMessageNotificationEmailHandler,
-    dockerImage,
   };
 };
 

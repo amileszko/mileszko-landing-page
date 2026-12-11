@@ -25,3 +25,6 @@ tests/visual/__screenshots__/
 tmp/
 *.pem
 *.key
+reports
+.stryker-tmp
+stryker-setup-*.js

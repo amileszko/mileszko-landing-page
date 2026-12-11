@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { MAX_REPLY_LENGTH } from "./admin";
 import { ADMIN_ERRORS } from "./adminErrors";
+import { PUBLIC_VALIDATION_ERROR_CODES } from "./contactErrorCodes";
 
 const adminCopy = JSON.parse(
   fs.readFileSync(
@@ -53,6 +54,19 @@ describe(
             .toEqual(expect.any(String));
           expect(adminCopy.errors?.[error.code]?.length)
             .toBeGreaterThan(0);
+        }
+      },
+    );
+
+    it(
+      "exposes a unique, well-formed public validation error code for every failure",
+      () => {
+        expect(new Set(PUBLIC_VALIDATION_ERROR_CODES).size)
+          .toBe(PUBLIC_VALIDATION_ERROR_CODES.length);
+
+        for (const code of PUBLIC_VALIDATION_ERROR_CODES) {
+          expect(code)
+            .toMatch(/^[A-Z][A-Z0-9_]*$/u);
         }
       },
     );

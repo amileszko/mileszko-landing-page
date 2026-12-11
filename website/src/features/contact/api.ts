@@ -1,13 +1,17 @@
 import { type paths } from "@mileszko-landing-page/api/types";
+import { useMutation } from "@tanstack/react-query";
 import createFetchClient from "openapi-fetch";
-import createClient from "openapi-react-query";
 
 const fetchClient = createFetchClient<paths>({
   baseUrl:
     import.meta.env.VITE_API_URL,
 });
 
-const $api = createClient(fetchClient);
+const httpResponseError = (response: Response): Error =>
+  Object.assign(
+    new Error(`Request failed with status ${response.status}.`),
+    { status: response.status },
+  );
 
 const serializeContactMessageFormData = (body?: object): FormData => {
   const formData = new FormData();
@@ -47,10 +51,27 @@ const serializeContactMessageFormData = (body?: object): FormData => {
 };
 
 const useSendContactMessageMutation = () => {
-  return $api.useMutation(
-    "post",
-    "/contact/messages",
-  );
+  type ContactMessageBody = NonNullable<
+    paths["/contact/messages"]["post"]["requestBody"]
+  >["content"]["multipart/form-data"];
+
+  return useMutation({
+    mutationFn: async (variables: {
+      body: ContactMessageBody
+      bodySerializer: typeof serializeContactMessageFormData
+    }) => {
+      const result = await fetchClient.POST(
+        "/contact/messages",
+        variables,
+      );
+
+      if (!result.response.ok || result.error !== undefined) {
+        throw httpResponseError(result.response);
+      }
+
+      return result.data;
+    },
+  });
 };
 
 export { serializeContactMessageFormData, useSendContactMessageMutation };

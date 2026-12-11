@@ -14,9 +14,14 @@ const isSafeConfiguratorResumeUrl = (value) => {
 
   try {
     const url = new URL(value);
+    const configuredOrigin = new URL(getConfiguratorOrigin());
+    const isLocalOrigin = [
+      "127.0.0.1",
+      "localhost",
+    ].includes(configuredOrigin.hostname);
 
-    return url.protocol === "https:" &&
-      url.origin === getConfiguratorOrigin() &&
+    return (url.protocol === "https:" || isLocalOrigin) &&
+      url.origin === configuredOrigin.origin &&
       url.pathname === CONFIGURATOR_PATH;
   }
   catch {

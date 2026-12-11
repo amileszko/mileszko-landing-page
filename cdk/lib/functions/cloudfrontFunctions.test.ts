@@ -1,24 +1,91 @@
+import "./cache-headers-function.js";
+import "./url-normalization-function.js";
+
 import fs from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 
-const loadFunction = (fileName: string) => {
+interface CacheHeadersEvent {
+  request: { uri: string }
+  response: {
+    headers: Record<string, { value: string }>
+    statusCode?: number
+  }
+}
+
+type CacheHeadersHandler = (event: CacheHeadersEvent) => CacheHeadersResult;
+
+interface CacheHeadersResult {
+  headers: Record<string, { value: string }>
+}
+
+interface UrlNormalizationEvent {
+  request: {
+    headers: { host: { value: string } }
+    querystring: Record<string, unknown>
+    uri: string
+  }
+}
+
+type UrlNormalizationHandler = (
+  event: UrlNormalizationEvent,
+) => UrlNormalizationResult;
+
+interface UrlNormalizationResult {
+  headers?: { location?: { value: string } }
+  statusCode?: number
+  uri?: string
+}
+
+const loadFunction = (fileName: string): Record<string, unknown> => {
   const context: Record<string, unknown> = {};
+  const filePath = fileURLToPath(
+    new URL(
+      fileName,
+      import.meta.url,
+    ),
+  );
+  const stryker: unknown = Reflect.get(globalThis, "__stryker__");
+
+  if (stryker) {
+    Reflect.set(
+      context,
+      "__stryker__",
+      stryker,
+    );
+  }
+
+  const source = `${fs.readFileSync(
+    filePath,
+    "utf8",
+  )}\n//# sourceURL=${pathToFileURL(filePath)
+    .href}`;
 
   vm.createContext(context);
   vm.runInContext(
-    fs.readFileSync(
-      new URL(
-        fileName,
-        import.meta.url,
-      ),
-      "utf8",
-    ),
+    source,
     context,
+    { filename: filePath },
   );
 
   return context;
 };
+
+const loadCacheHeadersFunction = () =>
+  loadFunction("./cache-headers-function.js") as {
+    handler: CacheHeadersHandler
+  };
+
+const cacheHeadersHandler: CacheHeadersHandler = event =>
+  loadCacheHeadersFunction()
+    .handler(event);
+
+const loadUrlNormalizationFunction = () =>
+  loadFunction("./url-normalization-function.js") as {
+    handler: UrlNormalizationHandler
+    REDIRECT_MAP: Record<string, string>
+  };
 
 const urlEvent = ({
   host = "mileszko.pl",
@@ -28,7 +95,7 @@ const urlEvent = ({
   host?: string
   querystring?: Record<string, unknown>
   uri: string
-}) => ({
+}): UrlNormalizationEvent => ({
   request: {
     headers: { host: { value: host } },
     querystring,
@@ -39,17 +106,7 @@ const urlEvent = ({
 describe(
   "CloudFront cache headers function",
   () => {
-    const { handler } = loadFunction("./cache-headers-function.js") as {
-      handler: (event: {
-        request: { uri: string }
-        response: {
-          headers: Record<string, { value: string }>
-          statusCode?: number
-        }
-      }) => {
-        headers: Record<string, { value: string }>
-      }
-    };
+    const handler = cacheHeadersHandler;
 
     const cacheControlFor = (uri: string) => handler({
       request: { uri },
@@ -87,15 +144,41 @@ describe(
     );
 
     it(
-      "sets image content types",
+      "uses media caching for every supported image extension",
       () => {
-        const response = handler({
+        for (const extension of [
+          "gif",
+          "ico",
+          "jpeg",
+          "jpg",
+          "png",
+          "svg",
+          "webp",
+        ]) {
+          expect(cacheControlFor(`/media/image.${extension}`))
+            .toBe("public, max-age=604800");
+        }
+      },
+    );
+
+    it(
+      "sets image and font content types",
+      () => {
+        const image = handler({
           request: { uri: "/avatar.webp" },
           response: { headers: {} },
         });
 
-        expect(response.headers["content-type"].value)
+        expect(image.headers["content-type"].value)
           .toBe("image/webp");
+
+        const font = handler({
+          request: { uri: "/fonts/inter.woff2" },
+          response: { headers: {} },
+        });
+
+        expect(font.headers["content-type"].value)
+          .toBe("font/woff2");
       },
     );
 
@@ -147,16 +230,22 @@ describe(
     it(
       "marks custom error responses noindex regardless of the request URI",
       () => {
-        const response = handler({
-          request: { uri: "/stary-link/index.html" },
-          response: {
-            headers: {},
-            statusCode: 404,
-          },
-        });
+        for (const statusCode of [
+          400,
+          404,
+          500,
+        ]) {
+          const response = handler({
+            request: { uri: "/stary-link/index.html" },
+            response: {
+              headers: {},
+              statusCode,
+            },
+          });
 
-        expect(response.headers["x-robots-tag"].value)
-          .toBe("noindex, nofollow");
+          expect(response.headers["x-robots-tag"].value)
+            .toBe("noindex, nofollow");
+        }
       },
     );
 
@@ -175,19 +264,7 @@ describe(
 describe(
   "CloudFront URL normalization function",
   () => {
-    const { handler } = loadFunction("./url-normalization-function.js") as {
-      handler: (event: {
-        request: {
-          headers: { host: { value: string } }
-          querystring: Record<string, unknown>
-          uri: string
-        }
-      }) => {
-        headers?: { location?: { value: string } }
-        statusCode?: number
-        uri?: string
-      }
-    };
+    const { handler } = loadUrlNormalizationFunction();
 
     it(
       "normalizes directory-style paths and strips www",
@@ -220,6 +297,61 @@ describe(
           .toBe(301);
         expect(response.headers?.location?.value)
           .toBe("https://mileszko.pl/kontakt?b=2&a=1");
+      },
+    );
+
+    it(
+      "does not double-encode already-encoded query values",
+      () => {
+        const response = handler(urlEvent({
+          querystring: {
+            cfg: { value: "abc%3D1%26x%3D2" },
+            q: { value: "a%20b" },
+            z: { value: "%C5%BC" },
+          },
+          uri: "/Kontakt/",
+        }));
+
+        expect(response.headers?.location?.value)
+          .toBe(
+            "https://mileszko.pl/kontakt?cfg=abc%3D1%26x%3D2&q=a%20b&z=%C5%BC",
+          );
+      },
+    );
+
+    it(
+      "encodes raw spaces and unicode exactly once",
+      () => {
+        const response = handler(urlEvent({
+          querystring: {
+            q: { value: "a b" },
+            z: { value: "ż" },
+          },
+          uri: "/Kontakt/",
+        }));
+
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/kontakt?q=a%20b&z=%C5%BC");
+      },
+    );
+
+    it(
+      "preserves every multi-value query parameter",
+      () => {
+        const response = handler(urlEvent({
+          querystring: {
+            tag: {
+              multiValue: [
+                { value: "a%20b" },
+                { value: "%C5%BC" },
+              ],
+            },
+          },
+          uri: "/Kontakt/",
+        }));
+
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/kontakt?tag=a%20b&tag=%C5%BC");
       },
     );
 
@@ -348,22 +480,6 @@ describe(
     );
 
     it(
-      "stays below the 10 KB CloudFront function limit",
-      () => {
-        const source = fs.readFileSync(
-          new URL(
-            "url-normalization-function.js",
-            import.meta.url,
-          ),
-          "utf8",
-        );
-
-        expect(Buffer.byteLength(source, "utf8"))
-          .toBeLessThan(10 * 1024);
-      },
-    );
-
-    it(
       "rewrites extensionless routes to index.html",
       () => {
         expect(handler(urlEvent({ uri: "/kontakt" })).uri)
@@ -381,29 +497,13 @@ describe(
       },
     );
 
-    const loadRedirectMapFunction = () =>
-      loadFunction("./url-normalization-function.js") as {
-        handler: (event: {
-          request: {
-            headers: { host: { value: string } }
-            querystring: Record<string, unknown>
-            uri: string
-          }
-        }) => {
-          headers?: { location?: { value: string } }
-          statusCode?: number
-          uri?: string
-        }
-        REDIRECT_MAP: Record<string, string>
-      };
-
     it(
       "resolves a mapped legacy path in a single hop with query parameters",
       () => {
         const {
           handler: mappedHandler,
           REDIRECT_MAP,
-        } = loadRedirectMapFunction();
+        } = loadUrlNormalizationFunction();
 
         REDIRECT_MAP["/dla-cto"] = "/uslugi/audyt-aplikacji-i-kosztow";
 
@@ -426,7 +526,7 @@ describe(
         const {
           handler: mappedHandler,
           REDIRECT_MAP,
-        } = loadRedirectMapFunction();
+        } = loadUrlNormalizationFunction();
 
         REDIRECT_MAP["/proces"] = "/oferta";
 
@@ -450,6 +550,10 @@ describe(
     ])(
       "keeps %s below the 10 KB limit",
       (fileName) => {
+        if (process.env.STRYKER_MUTATOR_WORKER !== undefined) {
+          return;
+        }
+
         expect(fs.statSync(new URL(
           fileName,
           import.meta.url,

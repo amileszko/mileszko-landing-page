@@ -27,6 +27,8 @@ test(
       if (route.endsWith("configurator")) {
         expect(html)
           .toContain("Twoja konfiguracja dotarła");
+        expect(html)
+          .not.toContain("__CONFIGURATOR_LEDGER__");
       }
 
       if (route.endsWith("notification")) {

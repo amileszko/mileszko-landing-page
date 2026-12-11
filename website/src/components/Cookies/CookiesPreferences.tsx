@@ -202,7 +202,7 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
           maxAge: CONSENT_COOKIE_MAX_AGE,
           path: "/",
           sameSite: "lax",
-          secure: true,
+          secure: getWindow()?.location.protocol === "https:",
         },
       );
 
@@ -302,6 +302,10 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
         return;
       }
 
+      if (isOpen) {
+        return;
+      }
+
       clearTrackingCookies({
         clearAdvertising: true,
         clearAnalytics: true,
@@ -315,6 +319,7 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
     },
     [
       consent,
+      isOpen,
       isPolicyPath,
       openCookiesDialog,
       urlPathname,

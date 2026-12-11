@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { publicRoutes, routeSlug } from "./routes";
+import { publicRoutes, routeSlug } from "../e2e/routes";
 
 test(
   "all public routes match the visual baseline",
@@ -31,25 +31,21 @@ test(
       await page.evaluate(() => document.fonts.ready);
 
       if (!consentHandled) {
-        await page.waitForTimeout(1200);
         const accept = page.getByRole(
           "button",
           { name: "Zaakceptuj wszystkie" },
         );
 
-        let isVisible: boolean;
-
         try {
-          isVisible = await accept.isVisible();
-        }
-        catch {
-          isVisible = false;
-        }
-
-        if (isVisible) {
+          await accept.waitFor({
+            state: "visible",
+            timeout: 5000,
+          });
           await accept.click();
-          await page.waitForTimeout(600);
+          await expect(accept)
+            .toBeHidden();
         }
+        catch { /* consent was already handled or the banner is absent */ }
 
         consentHandled = true;
       }
@@ -69,10 +65,11 @@ test(
         });
         await page.waitForFunction(() => [...document.images]
           .every(image => image.complete));
-        await page.waitForTimeout(300);
       }
 
-      await page.waitForTimeout(350);
+      await page.waitForFunction(() => [...document.images]
+        .every(image => image.complete));
+      await page.evaluate(() => document.fonts.ready);
 
       await expect(page)
         .toHaveScreenshot(

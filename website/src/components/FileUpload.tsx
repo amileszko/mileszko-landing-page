@@ -1,10 +1,14 @@
+import {
+  MAX_ATTACHMENT_SIZE,
+  MAX_ATTACHMENTS,
+  MAX_TOTAL_ATTACHMENT_SIZE,
+} from "@mileszko-landing-page/contracts";
 import { cn } from "@utils/classNameUtils";
 import { FileText, Image as ImageIcon, Paperclip, Upload } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
-import { MAX_ATTACHMENT_SIZE, MAX_ATTACHMENTS } from "../constants/contact";
 import { MediumBlock, SmallBlock } from "./Block";
 import { Button } from "./Button/Button";
 import { H4 } from "./Header";
@@ -15,6 +19,7 @@ interface FileUploadProps {
   disabled?: boolean
   maxFiles?: number
   maxSize?: number
+  maxTotalSize?: number
   onFilesChange: (files: File[]) => void
   placeholder: string
   surface?: "cockpit" | "default"
@@ -27,6 +32,7 @@ const FileUpload = ({
   disabled = false,
   maxFiles = MAX_ATTACHMENTS,
   maxSize = MAX_ATTACHMENT_SIZE,
+  maxTotalSize = MAX_TOTAL_ATTACHMENT_SIZE,
   onFilesChange,
   placeholder,
   surface = "default",
@@ -36,6 +42,10 @@ const FileUpload = ({
     isDragActive,
     setIsDragActive,
   ] = useState(false);
+  const [
+    fileError,
+    setFileError,
+  ] = useState<string>();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { locale } = usePageContext();
   const { t } = useTranslation(
@@ -46,18 +56,24 @@ const FileUpload = ({
   const isMaxFilesReached = value.length >= maxFiles;
   const isUploadDisabled = disabled || isMaxFilesReached;
 
-  const isValidFile = useCallback(
-    (file: File) => {
+  const validateFile = useCallback(
+    (file: File): string | undefined => {
+      if (file.size === 0) {
+        return "empty";
+      }
+
       if (file.size > maxSize) {
-        return false;
+        return "tooLarge";
       }
 
       if (accept) {
         const acceptedTypes = accept.split(",")
           .map(type => type.trim());
-        const fileExtension = `.${file.name.split(".")
-          .pop()
-          ?.toLowerCase()}`;
+        const fileExtension = file.name.includes(".") ?
+          `.${file.name.split(".")
+            .pop()
+            ?.toLowerCase()}` :
+          "";
         const mimeType = file.type;
 
         const isAccepted = acceptedTypes.some((acceptedType) => {
@@ -71,11 +87,11 @@ const FileUpload = ({
         });
 
         if (!isAccepted) {
-          return false;
+          return "type";
         }
       }
 
-      return true;
+      return undefined;
     },
     [
       maxSize,
@@ -85,28 +101,63 @@ const FileUpload = ({
 
   const handleFiles = useCallback(
     (files: File[] | null) => {
-      if (!files || isMaxFilesReached) {
+      if (!files) {
         return;
       }
 
-      const fileArray = [...files];
-      const validFiles = fileArray.filter(file => isValidFile(file));
-      const newFiles = [
-        ...value,
-        ...validFiles,
-      ].slice(
-        0,
-        maxFiles,
-      );
+      if (isMaxFilesReached) {
+        setFileError("tooMany");
+        return;
+      }
 
-      onFilesChange(newFiles);
+      const nextFiles = [...value];
+      let error: string | undefined;
+
+      for (const file of files) {
+        const validationError = validateFile(file);
+
+        if (validationError) {
+          error ??= validationError;
+          continue;
+        }
+
+        const isDuplicate = nextFiles.some(existing =>
+          existing.name === file.name &&
+          existing.size === file.size &&
+          existing.lastModified === file.lastModified);
+
+        if (isDuplicate) {
+          continue;
+        }
+
+        if (nextFiles.length >= maxFiles) {
+          error ??= "tooMany";
+          break;
+        }
+
+        const nextTotalSize = nextFiles.reduce(
+          (total, current) => total + current.size,
+          file.size,
+        );
+
+        if (nextTotalSize > maxTotalSize) {
+          error ??= "totalSize";
+          continue;
+        }
+
+        nextFiles.push(file);
+      }
+
+      setFileError(error);
+      onFilesChange(nextFiles);
     },
     [
       value,
       onFilesChange,
       maxFiles,
+      maxTotalSize,
       isMaxFilesReached,
-      isValidFile,
+      validateFile,
     ],
   );
 
@@ -114,6 +165,7 @@ const FileUpload = ({
     (index: number) => {
       const newFiles = value.filter((_, i) => i !== index);
 
+      setFileError(undefined);
       onFilesChange(newFiles);
     },
     [
@@ -156,28 +208,23 @@ const FileUpload = ({
       }
 
       const files = e.dataTransfer.files;
-      const validFiles = [...files].filter(file => isValidFile(file));
 
-      handleFiles(validFiles);
+      handleFiles([...files]);
     },
     [
       isUploadDisabled,
       handleFiles,
-      isValidFile,
     ],
   );
 
   const handleFileInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const files = e.target.files ?? [];
-      const validFiles = [...files].filter(file => isValidFile(file));
 
-      handleFiles(validFiles);
+      handleFiles([...files]);
+      e.target.value = "";
     },
-    [
-      handleFiles,
-      isValidFile,
-    ],
+    [handleFiles],
   );
 
   const handleClick = useCallback(
@@ -324,7 +371,26 @@ const FileUpload = ({
           }
         </MediumBlock>
       </div>
-
+      {
+        fileError && (
+          <p
+            className={
+              surface === "cockpit" ?
+                "text-xs text-error-200" :
+                "text-xs text-error-600"
+            }
+            role="alert"
+          >
+            {
+              t(`common:fileUpload.errors.${fileError}`, {
+                maxFiles,
+                maxSizeMb: Math.round(maxSize / 1024 / 1024),
+                maxTotalSizeMb: Math.round(maxTotalSize / 1024 / 1024),
+              })
+            }
+          </p>
+        )
+      }
       {
         value.length > 0 && (
           <SmallBlock>
@@ -358,7 +424,7 @@ const FileUpload = ({
                         `,
                     )
                   }
-                  key={file.name}
+                  key={`${file.name}-${file.size}-${file.lastModified}`}
                 >
                   <div className="flex flex-1 items-center gap-3">
                     {getFileIcon(file)}

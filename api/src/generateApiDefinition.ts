@@ -2,6 +2,7 @@ import {
   OpenApiGeneratorV3,
   OpenAPIRegistry,
 } from "@asteasolutions/zod-to-openapi";
+import { CONTACT_MESSAGES_PATH } from "@mileszko-landing-page/contracts";
 import fs from "node:fs";
 import openapiTS, {
   astToString,
@@ -12,7 +13,6 @@ import openapiTS, {
 } from "openapi-typescript";
 import { factory, type TypeNode } from "typescript";
 
-import { CONTACT_MESSAGES_PATH } from "./constants/routes";
 import {
   InternalErrorSchema,
   InvalidInputErrorSchema,

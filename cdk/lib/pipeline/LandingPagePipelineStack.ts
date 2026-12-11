@@ -1,4 +1,4 @@
-import { Stack, type StackProps } from "aws-cdk-lib";
+import { Duration, Stack, type StackProps, Validations } from "aws-cdk-lib";
 import { BuildSpec, ComputeType } from "aws-cdk-lib/aws-codebuild";
 import { PipelineType } from "aws-cdk-lib/aws-codepipeline";
 import {
@@ -12,8 +12,10 @@ import { type Construct } from "constructs";
 import { type Environment, type Repository } from "../../config/config";
 import { NODE_RUNTIME_VERSION, PNPM_VERSION } from "../constants/build";
 import { LandingPageStage } from "../stages/LandingPageStage";
+import { type StageAssets } from "../types/assets";
 
 interface LandingPagePipelineStackProps extends StackProps {
+  assets: StageAssets
   environments: {
     prod: Environment
   }
@@ -35,31 +37,44 @@ class LandingPagePipelineStack extends Stack {
       },
     );
 
+    const source = CodePipelineSource.connection(
+      `${props.repository.owner}/${props.repository.name}`,
+      props.repository.branch,
+      {
+        codeBuildCloneOutput: true,
+        connectionArn: props.repository.connectionArn,
+        triggerOnPush: true,
+      },
+    );
+
     const synth = new CodeBuildStep(
       "Synth",
       {
         buildEnvironment: {
-          computeType: ComputeType.MEDIUM,
+          computeType: ComputeType.LARGE,
+          environmentVariables: {
+            CI: { value: "true" },
+          },
         },
         commands: [
           `npm install -g pnpm@${PNPM_VERSION}`,
           "pnpm --version",
           "pnpm install --frozen-lockfile",
+          "pnpm api:types",
           "NODE_OPTIONS=--max-old-space-size=2560 pnpm lint",
           "pnpm check-types",
-          "pnpm test:coverage:core",
+          "pnpm test:coverage:unit",
           "pnpm audit:dependencies",
           "pnpm scan:secrets",
+          "pnpm test:mutation",
+          "pnpm exec playwright install --with-deps chromium",
+          "pnpm test:coverage:e2e",
+          `API_URL=https://${props.environments.prod.apiDomainName} HOST_NAME=https://${props.environments.prod.websiteDomainName} GOOGLE_TAG_MANAGER_ID=${props.environments.prod.googleTagManagerId} pnpm --filter @mileszko-landing-page/website build`,
+          "node website/scripts/check-build-size.mjs",
+          "node website/scripts/check-seo-build.mjs",
           "pnpm cdk:synth",
         ],
-        input: CodePipelineSource.connection(
-          `${props.repository.owner}/${props.repository.name}`,
-          props.repository.branch,
-          {
-            connectionArn: props.repository.connectionArn,
-            triggerOnPush: true,
-          },
-        ),
+        input: source,
         partialBuildSpec: BuildSpec.fromObject({
           phases: {
             install: {
@@ -70,6 +85,29 @@ class LandingPagePipelineStack extends Stack {
           },
         }),
         primaryOutputDirectory: "cdk/cdk.out",
+        timeout: Duration.hours(2),
+      },
+    );
+
+    const postDeployDelivery = new CodeBuildStep(
+      "PostDeployDelivery",
+      {
+        buildEnvironment: {
+          computeType: ComputeType.MEDIUM,
+        },
+        commands: [
+          `node scripts/check-delivery.mjs --origin https://${props.environments.prod.websiteDomainName} --admin-origin https://${props.environments.prod.adminWebsiteDomainName} --api-origin https://${props.environments.prod.apiDomainName} --admin-api-origin https://${props.environments.prod.adminApiDomainName}`,
+        ],
+        input: source,
+        partialBuildSpec: BuildSpec.fromObject({
+          phases: {
+            install: {
+              "runtime-versions": {
+                nodejs: NODE_RUNTIME_VERSION,
+              },
+            },
+          },
+        }),
       },
     );
 
@@ -103,6 +141,7 @@ class LandingPagePipelineStack extends Stack {
             props.environments.prod.adminWebsiteDomainName,
           apiDomainName: props.environments.prod.apiDomainName,
           apiStageName: props.environments.prod.apiStageName,
+          assets: props.assets,
           businessMailboxes: props.environments.prod.businessMailboxes,
           businessMailDomainName:
             props.environments.prod.businessMailDomainName,
@@ -126,8 +165,43 @@ class LandingPagePipelineStack extends Stack {
           websiteDomainName: props.environments.prod.websiteDomainName,
         },
       ),
-      { pre: [new ManualApprovalStep("ApproveProdDeployment")] },
+      {
+        post: [postDeployDelivery],
+        pre: [new ManualApprovalStep("ApproveProdDeployment")],
+      },
     );
+
+    Validations.of(landingPagePipeline)
+      .acknowledge({
+        id: "AwsSolutions-CB4",
+        reason:
+          "CDK Pipelines creates ephemeral CodeBuild projects for synth, assets and deployment checks; build artifacts are not retained long enough to require a customer-managed KMS key.",
+      });
+    Validations.of(landingPagePipeline)
+      .acknowledge({
+        id: "AwsSolutions-IAM5",
+        reason:
+          "CDK Pipelines generates wildcard actions and resource ARNs for its artifact bucket, cross-region replication, CodeBuild log groups and report groups; these are scoped to pipeline-owned resources and required for the generated pipeline to operate.",
+      });
+    Validations.of(landingPagePipeline)
+      .acknowledge({
+        id: "AwsSolutions-S1",
+        reason:
+          "The pipeline artifact and cross-region replication buckets are CDK-managed internal buckets used only by CodePipeline; server access logs are not required.",
+      });
+
+    for (const node of this.node.root.node.findAll()) {
+      if (!node.node.path.includes("CrossRegionCodePipelineReplicationBucket")) {
+        continue;
+      }
+
+      Validations.of(node)
+        .acknowledge({
+          id: "AwsSolutions-S1",
+          reason:
+            "The cross-region CodePipeline replication bucket is CDK-managed internal infrastructure; server access logs are not required.",
+        });
+    }
   }
 }
 

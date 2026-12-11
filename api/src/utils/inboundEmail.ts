@@ -1,5 +1,7 @@
 import { type AddressObject, type ParsedMail } from "mailparser";
 
+import { sanitizeFilename } from "./filename";
+
 const getRecipientAddresses = (parsed: ParsedMail): string[] => {
   const addressObjects: AddressObject[] = parsed.to ?
     (Array.isArray(parsed.to) ? parsed.to : [parsed.to]) :
@@ -22,21 +24,6 @@ const getReplyToAddress = (parsed: ParsedMail): string => {
     .find((address): address is string => Boolean(address)) ?? "";
 };
 
-const sanitizeAttachmentFilename = (filename: string): string => {
-  const normalized = filename
-    .replaceAll(
-      /[/\\?%*:|"<>]/g,
-      "-",
-    )
-    .replaceAll(
-      /\s+/g,
-      " ",
-    )
-    .trim();
-
-  return normalized.slice(0, 120) || "attachment";
-};
-
 const toPlainText = (
   text: string | undefined,
   html: false | string | undefined,
@@ -57,6 +44,6 @@ const toPlainText = (
 export {
   getRecipientAddresses,
   getReplyToAddress,
-  sanitizeAttachmentFilename,
+  sanitizeFilename as sanitizeAttachmentFilename,
   toPlainText,
 };

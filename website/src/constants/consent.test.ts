@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  CONSENT_COOKIE_MAX_AGE,
+  CONSENT_COOKIE_NAME,
+  ConsentCategoryIdSchema,
   createCookieConsent,
   CURRENT_CONSENT_VERSION,
   hasStatisticsConsent,
@@ -77,6 +80,39 @@ describe(
           .toMatch(/^\d{4}-\d{2}-\d{2}T/);
         expect(hasStatisticsConsent(record))
           .toBe(false);
+      },
+    );
+
+    it(
+      "exposes the stable cookie name, lifetime and category ids",
+      () => {
+        expect(CONSENT_COOKIE_NAME)
+          .toBe("cookieConsent");
+        expect(CONSENT_COOKIE_MAX_AGE)
+          .toBe(31_536_000);
+        expect(ConsentCategoryIdSchema.options)
+          .toEqual([
+            "necessary",
+            "statistics",
+          ]);
+        expect(ConsentCategoryIdSchema.safeParse("necessary").success)
+          .toBe(true);
+        expect(ConsentCategoryIdSchema.safeParse("statistics").success)
+          .toBe(true);
+        expect(ConsentCategoryIdSchema.safeParse("marketing").success)
+          .toBe(false);
+      },
+    );
+
+    it(
+      "treats missing or non-statistics records as denied",
+      () => {
+        expect(hasStatisticsConsent(undefined))
+          .toBe(false);
+        expect(hasStatisticsConsent(createCookieConsent(false)))
+          .toBe(false);
+        expect(hasStatisticsConsent(createCookieConsent(true)))
+          .toBe(true);
       },
     );
   },

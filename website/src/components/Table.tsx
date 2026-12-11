@@ -1,4 +1,5 @@
 import { cn } from "@utils/classNameUtils";
+
 import { ActionArrow } from "./ActionArrow";
 
 interface TableProps extends React.ComponentProps<"div"> {

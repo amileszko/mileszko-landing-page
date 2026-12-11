@@ -72,7 +72,12 @@
       },
       "status": {
         "success": "Dziękuję za zgłoszenie. Odpowiem osobiście w 1 dzień roboczy z konkretną oceną i propozycją dalszych kroków.",
-        "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz bezpośrednio na mój adres e-mail."
+        "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz bezpośrednio na mój adres e-mail.",
+        "errorBadRequest": "Sprawdź poprawność pól formularza i spróbuj ponownie.",
+        "errorTooLarge": "Załączniki są zbyt duże. Zmniejsz ich łączny rozmiar i spróbuj ponownie.",
+        "errorRateLimited": "Wysłano zbyt wiele zgłoszeń. Odczekaj chwilę i spróbuj ponownie.",
+        "errorServer": "Wystąpił błąd po stronie serwera. Spróbuj ponownie później.",
+        "errorOffline": "Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie."
       },
       "submit": {
         "title": "Wyślij zgłoszenie",

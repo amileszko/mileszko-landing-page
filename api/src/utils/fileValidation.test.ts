@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
-
 import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENT_SIZE_MB,
-} from "../constants/contact";
+} from "@mileszko-landing-page/contracts";
+import { describe, expect, it } from "vitest";
+
 import { sanitizeFilename, validateAttachment } from "./fileValidation";
 import { ValidationError } from "./validationError";
 
@@ -321,6 +321,205 @@ describe(
       () => {
         expect(sanitizeFilename("C:\\temp\\report... .pdf"))
           .toBe("report.pdf");
+      },
+    );
+
+    it(
+      "sanitizes header-injection attempts in extensions",
+      () => {
+        expect(sanitizeFilename("evil.pdf\"\r\nX-Injected: 1"))
+          .toBe("evil.pdfxinjected1");
+
+        const disguised = sanitizeFilename(
+          "evil.pdf\"; filename=\"fake.exe",
+        );
+
+        expect(disguised)
+          .toBe("evil.pdf__ filename=_fake.exe");
+        expect(disguised)
+          .not.toMatch(/["\r\n;]/u);
+      },
+    );
+
+    it(
+      "preserves Polish characters for later encoding",
+      () => {
+        expect(sanitizeFilename("załącznik_wycena.pdf"))
+          .toBe("załącznik_wycena.pdf");
+      },
+    );
+
+    it(
+      "rejects a double extension ending in an executable",
+      async () => {
+        await expect(validateAttachment(pdfFile("invoice.pdf.exe")))
+          .rejects
+          .toMatchObject({ code: "UNSUPPORTED_ATTACHMENT_TYPE" });
+      },
+    );
+
+    it(
+      "rejects a zero-byte attachment explicitly",
+      async () => {
+        const emptyFile = new File(
+          [new Uint8Array(0)],
+          "empty.pdf",
+          { type: "application/pdf" },
+        );
+
+        await expect(validateAttachment(emptyFile))
+          .rejects
+          .toMatchObject({ code: "EMPTY_ATTACHMENT" });
+      },
+    );
+
+    it(
+      "accepts files exactly at the per-file ceiling",
+      async () => {
+        const bytes = new Uint8Array(MAX_ATTACHMENT_SIZE);
+
+        bytes.set(new TextEncoder()
+          .encode("%PDF-1.4\n"));
+
+        const result = await validateAttachment(new File(
+          [bytes],
+          "boundary.pdf",
+          { type: "application/pdf" },
+        ));
+
+        expect(result.buffer.length)
+          .toBe(MAX_ATTACHMENT_SIZE);
+      },
+    );
+
+    it(
+      "accepts files one byte below the per-file ceiling",
+      async () => {
+        const bytes = new Uint8Array(MAX_ATTACHMENT_SIZE - 1);
+
+        bytes.set(new TextEncoder()
+          .encode("%PDF-1.4\n"));
+
+        await expect(validateAttachment(new File(
+          [bytes],
+          "boundary.pdf",
+          { type: "application/pdf" },
+        )))
+          .resolves
+          .toMatchObject({ contentType: "application/pdf" });
+      },
+    );
+
+    it(
+      "returns exact validation messages for each rejected signature",
+      async () => {
+        const cases = [
+          {
+            bytes: new TextEncoder()
+              .encode("not a doc"),
+            code: "INVALID_ATTACHMENT",
+            message: "Invalid DOC file.",
+            name: "fake.doc",
+          },
+          {
+            bytes: new TextEncoder()
+              .encode("not a zip"),
+            code: "INVALID_ATTACHMENT",
+            message: "Invalid DOCX file.",
+            name: "fake.docx",
+          },
+          {
+            bytes: new TextEncoder()
+              .encode("GIF88a"),
+            code: "INVALID_ATTACHMENT",
+            message: "Invalid GIF file.",
+            name: "fake.gif",
+          },
+          {
+            bytes: Uint8Array.from([
+              0xFF,
+              0x00,
+              0xFF,
+            ]),
+            code: "INVALID_ATTACHMENT",
+            message: "Invalid JPEG file.",
+            name: "fake.jpg",
+          },
+          {
+            bytes: new TextEncoder()
+              .encode("not a pdf"),
+            code: "INVALID_ATTACHMENT",
+            message: "Invalid PDF file.",
+            name: "fake.pdf",
+          },
+          {
+            bytes: Uint8Array.from([
+              0x89,
+              0x50,
+              0x4E,
+              0x47,
+            ]),
+            code: "INVALID_ATTACHMENT",
+            message: "Invalid PNG file.",
+            name: "fake.png",
+          },
+          {
+            bytes: new TextEncoder()
+              .encode("RIFF0000NOPE"),
+            code: "INVALID_ATTACHMENT",
+            message: "Invalid WebP file.",
+            name: "fake.webp",
+          },
+          {
+            bytes: Uint8Array.from([
+              0x41,
+              0,
+            ]),
+            code: "INVALID_ATTACHMENT",
+            message: "Text attachments must be UTF-8 text.",
+            name: "fake.txt",
+          },
+          {
+            bytes: new Uint8Array(0),
+            code: "EMPTY_ATTACHMENT",
+            message: "Empty attachments are not allowed.",
+            name: "empty.pdf",
+          },
+        ];
+
+        for (const testCase of cases) {
+          let thrown: unknown;
+
+          try {
+            await validateAttachment(new File(
+              [testCase.bytes],
+              testCase.name,
+              { type: "application/octet-stream" },
+            ));
+          }
+          catch (error) {
+            thrown = error;
+          }
+
+          expect(thrown)
+            .toBeInstanceOf(ValidationError);
+          expect((thrown as ValidationError).code)
+            .toBe(testCase.code);
+          expect((thrown as ValidationError).detailMessage)
+            .toBe(testCase.message);
+        }
+      },
+    );
+
+    it(
+      "normalizes repeated whitespace, trailing dots and long stems",
+      () => {
+        expect(sanitizeFilename("  report   final...pdf"))
+          .toBe("report final.pdf");
+        expect(sanitizeFilename("<>:\"|?*report.pdf"))
+          .toBe("_______report.pdf");
+        expect(sanitizeFilename(`${"a".repeat(400)}.pdf`).length)
+          .toBeLessThanOrEqual(255);
       },
     );
   },

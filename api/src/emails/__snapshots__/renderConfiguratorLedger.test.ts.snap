@@ -1,0 +1,131 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderConfiguratorLedger > renders a complete ledger snapshot with all optional sections 1`] = `
+{
+  "html": "
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F5F1;border:1px solid #D6D6CE;border-radius:4px;">
+      <tbody>
+        <tr>
+          <td style="padding:24px;">
+            <p style="margin:0;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#0F766E;">MOD. 99 – SPECYFIKACJA Z KONFIGURATORA</p>
+            <p style="margin:8px 0 0;font-family:Inter,Arial,sans-serif;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">Tytuł &lt;modułu&gt;</p>
+            
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1px solid #E4E4DD;">
+      <tbody>
+      <tr>
+        <td style="padding:10px 0 0;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.5;color:#0A1314;">Aplikacja &lt;MVP&gt;</td>
+        <td align="right" style="padding:10px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;white-space:nowrap;">30 000 zł</td>
+      </tr>
+      <tr>
+        <td style="padding:10px 0 0;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.5;color:#0A1314;">Opieka &#39;SLA&#39;</td>
+        <td align="right" style="padding:10px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;white-space:nowrap;">1 500 zł</td>
+      </tr></tbody>
+    </table>
+            
+    <p style="margin:16px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#5F6B69;">Kontekst</p>
+    <p style="margin:4px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#0A1314;">Nadzór &lt;IT&gt; • RODO &amp; AI</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1.5px dashed #D6D6CE;">
+              <tbody>
+                <tr>
+                  <td style="padding:16px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">Orientacyjna inwestycja</td>
+                </tr>
+                <tr>
+                  <td style="padding:4px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">31 500 zł</td>
+                </tr>
+              </tbody>
+            </table>
+            
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tbody>
+    <tr>
+      <td style="padding:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">Szacowany czas realizacji</td>
+      <td align="right" style="padding:12px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">6 – 10 tygodni</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">Szacowany miesięczny koszt utrzymania (OPEX)</td>
+      <td align="right" style="padding:8px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">300 zł / mies.</td>
+    </tr></tbody>
+    </table>
+            
+      <p style="margin:16px 0 0;padding:12px;background-color:#FFFFFF;border:1px solid #E4E4DD;border-radius:4px;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#0A1314;">
+        <strong>Bezpieczny start:</strong> Start &lt;Etapu 1&gt;
+      </p>
+      <p style="margin:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#5F6B69;">Notatka &lt;klienta&gt;</p>
+            <p style="margin:20px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.6;color:#5F6B69;">Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.</p>
+            <p style="margin:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;">
+              <a href="https://mileszko.pl/wycena?t=mvp" style="color:#0F766E;text-decoration:underline;">Otwórz lub edytuj swoją konfigurację &rarr;</a>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>",
+  "text": "MOD. 99 – SPECYFIKACJA Z KONFIGURATORA
+Tytuł <modułu>
+
+- Aplikacja <MVP>: 30 000 zł
+- Opieka 'SLA': 1 500 zł
+
+Kontekst: Nadzór <IT>; RODO & AI
+
+Orientacyjna inwestycja: 31 500 zł
+Szacowany czas realizacji: 6 – 10 tygodni
+Szacowany miesięczny koszt utrzymania (OPEX): 300 zł / mies.
+Bezpieczny start: Start <Etapu 1>
+
+Notatka <klienta>
+
+Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.
+
+Otwórz lub edytuj swoją konfigurację https://mileszko.pl/wycena?t=mvp",
+}
+`;
+
+exports[`renderConfiguratorLedger > renders an empty ledger snapshot without optional sections 1`] = `
+{
+  "html": "
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F5F1;border:1px solid #D6D6CE;border-radius:4px;">
+      <tbody>
+        <tr>
+          <td style="padding:24px;">
+            <p style="margin:0;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#0F766E;">MOD. 01 – SPECYFIKACJA Z KONFIGURATORA</p>
+            <p style="margin:8px 0 0;font-family:Inter,Arial,sans-serif;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">Budowa aplikacji webowych i SaaS MVP</p>
+            
+            
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1.5px dashed #D6D6CE;">
+              <tbody>
+                <tr>
+                  <td style="padding:16px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">Orientacyjna inwestycja</td>
+                </tr>
+                <tr>
+                  <td style="padding:4px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">39 500 – 52 500 zł netto</td>
+                </tr>
+              </tbody>
+            </table>
+            
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tbody>
+    <tr>
+      <td style="padding:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">Szacowany czas realizacji</td>
+      <td align="right" style="padding:12px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">4 – 6 tyg.</td>
+    </tr></tbody>
+    </table>
+            
+            <p style="margin:20px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.6;color:#5F6B69;">Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.</p>
+            <p style="margin:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;">
+              <a href="https://mileszko.pl/wycena?t=mvp" style="color:#0F766E;text-decoration:underline;">Otwórz lub edytuj swoją konfigurację &rarr;</a>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>",
+  "text": "MOD. 01 – SPECYFIKACJA Z KONFIGURATORA
+Budowa aplikacji webowych i SaaS MVP
+
+Orientacyjna inwestycja: 39 500 – 52 500 zł netto
+Szacowany czas realizacji: 4 – 6 tyg.
+
+Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.
+
+Otwórz lub edytuj swoją konfigurację https://mileszko.pl/wycena?t=mvp",
+}
+`;

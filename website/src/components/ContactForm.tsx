@@ -1,4 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  CooperationType,
+  MAX_ATTACHMENT_SIZE_MB,
+  MAX_ATTACHMENTS,
+  MAX_DESCRIPTION_LENGTH,
+  MAX_EMAIL_LENGTH,
+  MAX_NDA_LENGTH,
+  MAX_TOPIC_LENGTH,
+} from "@mileszko-landing-page/contracts";
 import { useCallback, useMemo, useState } from "react";
 import { type SubmitHandler } from "react-hook-form";
 import { useForm } from "react-hook-form";
@@ -7,18 +16,11 @@ import { usePageContext } from "vike-react/usePageContext";
 import { z } from "zod";
 
 import {
-  MAX_ATTACHMENT_SIZE_MB,
-  MAX_ATTACHMENTS,
-  MAX_DESCRIPTION_LENGTH,
-  MAX_EMAIL_LENGTH,
-  MAX_NDA_LENGTH,
-  MAX_TOPIC_LENGTH,
-} from "../constants/contact";
-import {
   serializeContactMessageFormData,
   useSendContactMessageMutation,
 } from "../features/contact/api";
 import { trackEvent } from "../utils/gtmUtils";
+import { getHttpStatus, resolveSubmissionErrorKey } from "../utils/httpError";
 import { ActionLabel } from "./ActionLabel";
 import { AlertDescription } from "./Alert/AlertDescription";
 import { AnimatedAlert } from "./Alert/AnimatedAlert";
@@ -38,15 +40,6 @@ import { SelectTrigger } from "./Select/SelectTrigger";
 import { SelectValue } from "./Select/SelectValue";
 import { TextArea } from "./TextArea";
 import { TextLink } from "./TextLink";
-
-enum CooperationType {
-  AI_AUTOMATION = "AI_AUTOMATION",
-  APP_COST_AUDIT = "APP_COST_AUDIT",
-  APP_RESCUE = "APP_RESCUE",
-  MVP_APP = "MVP_APP",
-  OTHER = "OTHER",
-  TECH_ADVISORY = "TECH_ADVISORY",
-}
 
 const ContactForm = () => {
   const { locale } = usePageContext();
@@ -206,10 +199,12 @@ const ContactForm = () => {
           },
         );
       }
-      catch {
+      catch (error) {
+        const errorKey = resolveSubmissionErrorKey(getHttpStatus(error));
+
         setError(
           "root",
-          { message: t("contact:sections.brief.status.error") },
+          { message: t(`contact:sections.brief.status.${errorKey}`) },
         );
       }
     },
@@ -278,8 +273,11 @@ const ContactForm = () => {
             <FormItem>
               <FormLabel>{t("contact:sections.brief.fields.cooperation.label")}</FormLabel>
               <Select
-                defaultValue={field.value}
                 onValueChange={field.onChange}
+                value={
+                  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- react-hook-form leaves the value undefined until a choice is made
+                  field.value ?? ""
+                }
               >
                 <FormControl>
                   <SelectTrigger aria-label={t("contact:sections.brief.fields.cooperation.placeholder")}>

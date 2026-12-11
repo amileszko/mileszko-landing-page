@@ -35,6 +35,10 @@ const ignoresConfig = {
     "**/.turbo/**",
     "**/env/**",
     "**/tmp/**",
+    "**/test-results/**",
+    "**/.stryker-tmp/**",
+    "**/playwright-report/**",
+    "**/reports/**",
     "**/*.css",
   ],
 };
@@ -81,15 +85,6 @@ const jsConfig = [
         "all",
       ],
     },
-  },
-  {
-    files: [
-      "tests/**/*.mjs",
-      "scripts/**/*.mjs",
-      "website/scripts/**/*.mjs",
-    ],
-    languageOptions: { globals: { ...globals.node } },
-    rules: { "unicorn/no-process-exit": "off" },
   },
   {
     extends: [eslintPluginUnicorn.configs.recommended],
@@ -261,6 +256,7 @@ const importConfig = [
             "./website/tsconfig.json",
             "./api/tsconfig.json",
             "./cdk/tsconfig.json",
+            "./packages/contracts/tsconfig.json",
           ],
         }),
         createNodeResolver(),
@@ -375,7 +371,95 @@ export default tseslint.config(
   ...internationalizationConfig,
   ...tailwindConfig,
   {
-    files: ["scripts/**/*.mjs"],
+    files: ["tests/e2e/**/*.spec.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              importNames: ["test"],
+              message:
+                "Import { expect, test } from \"./fixtures\" so console, CSP and coverage guards apply.",
+              name: "@playwright/test",
+            },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          message:
+            "Use a deterministic Playwright assertion instead of waitForTimeout.",
+          selector:
+            "CallExpression[callee.property.name='waitForTimeout']",
+        },
+        {
+          message: "Visual snapshots belong in tests/visual.",
+          selector:
+            "CallExpression[callee.property.name='toHaveScreenshot']",
+        },
+        {
+          message: "Skipped E2E tests hide regressions.",
+          selector:
+            "MemberExpression[object.name='test'][property.name='skip']",
+        },
+        {
+          message: "Focused E2E tests hide the rest of the suite.",
+          selector:
+            "MemberExpression[object.name='test'][property.name='only']",
+        },
+      ],
+    },
+  },
+  {
+    files: ["admin/**/*.js"],
+    rules: {
+      "no-eval": "error",
+      "no-implied-eval": "error",
+      "no-new-func": "error",
+      "no-restricted-globals": [
+        "error",
+        {
+          message: "Use safe DOM APIs instead of eval.",
+          name: "eval",
+        },
+      ],
+      "no-restricted-properties": [
+        "error",
+        {
+          message: "Build DOM nodes instead of assigning HTML strings.",
+          property: "innerHTML",
+        },
+        {
+          message: "Build DOM nodes instead of assigning HTML strings.",
+          property: "outerHTML",
+        },
+        {
+          message: "Build DOM nodes instead of injecting HTML strings.",
+          property: "insertAdjacentHTML",
+        },
+        {
+          message: "Use explicit DOM APIs instead of document.write.",
+          object: "document",
+          property: "write",
+        },
+        {
+          message: "Use explicit DOM APIs instead of document.writeln.",
+          object: "document",
+          property: "writeln",
+        },
+      ],
+      "no-script-url": "error",
+    },
+  },
+  {
+    files: [
+      "tests/**/*.mjs",
+      "scripts/**/*.mjs",
+      "website/scripts/**/*.mjs",
+    ],
+    languageOptions: { globals: { ...globals.node } },
     rules: { "unicorn/no-process-exit": "off" },
   },
 );

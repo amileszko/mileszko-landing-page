@@ -7,6 +7,7 @@ import { ApiStack } from "../stacks/ApiStack";
 import { PublicInfrastructureStack } from "../stacks/PublicInfrastructureStack";
 import { WebsiteEdgeStack } from "../stacks/WebsiteEdgeStack";
 import { WebsiteStack } from "../stacks/WebsiteStack";
+import { type StageAssets } from "../types/assets";
 
 interface LandingPageStageProps extends StageProps {
   adminApiDomainName: string
@@ -17,6 +18,7 @@ interface LandingPageStageProps extends StageProps {
   adminWebsiteDomainName: string
   apiDomainName: string
   apiStageName: string
+  assets: StageAssets
   businessMailboxes: string[]
   businessMailDomainName: string
   contactEmail: string
@@ -65,6 +67,7 @@ class LandingPageStage extends Stage {
         adminWebsiteDomainName: props.adminWebsiteDomainName,
         apiDomainName: props.apiDomainName,
         apiStageName: props.apiStageName,
+        assets: props.assets.api,
         businessMailboxes: props.businessMailboxes,
         businessMailDomainName: props.businessMailDomainName,
         contactEmail: props.contactEmail,
@@ -103,6 +106,7 @@ class LandingPageStage extends Stage {
       {
         adminApiDomainName: props.adminApiDomainName,
         adminWebsiteDomainName: props.adminWebsiteDomainName,
+        assets: props.assets.adminWebsite,
         certificate: websiteEdgeStack.certificate,
         crossRegionReferences: true,
         env: environment,
@@ -116,6 +120,7 @@ class LandingPageStage extends Stage {
       "WebsiteStack",
       {
         apiDomainName: props.apiDomainName,
+        assets: props.assets.website,
         certificate: websiteEdgeStack.certificate,
         crossRegionReferences: true,
         env: environment,

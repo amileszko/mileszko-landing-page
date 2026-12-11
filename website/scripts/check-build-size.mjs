@@ -12,6 +12,7 @@ const clientRoot = path.join(
 );
 
 const budgets = {
+  cv: 120 * 1024,
   dist: 14 * 1024 * 1024,
   font: 450 * 1024,
   javascript: 1_800_000,
@@ -44,14 +45,25 @@ const walk = (directory) => {
 
 const formatBytes = bytes => `${(bytes / 1024 / 1024).toFixed(2)} MB`;
 
+const isCoverageBuild = process.env.E2E_COVERAGE === "1";
 const failures = [];
-const files = walk(clientRoot);
+const files = walk(clientRoot)
+  .filter(file => !(isCoverageBuild && file.endsWith(".map")));
 const videoPath = path.join(
   clientRoot,
   "intro.mp4",
 );
 const videoSize = fs.statSync(videoPath)
   .size;
+const cvPath = path.join(
+  clientRoot,
+  "amadeusz_mileszko_cv.pdf",
+);
+const cvExists = fs.existsSync(cvPath);
+const cvSize = cvExists ?
+  fs.statSync(cvPath)
+    .size :
+  0;
 let fontSize = 0;
 let javascriptSize = 0;
 let largestChunk = 0;
@@ -112,11 +124,23 @@ check(
   budgets.video,
 );
 
+if (cvExists) {
+  check(
+    "amadeusz_mileszko_cv.pdf",
+    cvSize,
+    budgets.cv,
+  );
+}
+else {
+  failures.push("amadeusz_mileszko_cv.pdf: missing");
+}
+
 console.log(`dist/client: ${formatBytes(distSize)}`);
 console.log(`fonts: ${formatBytes(fontSize)}`);
 console.log(`JavaScript: ${formatBytes(javascriptSize)}`);
 console.log(`largest JS chunk: ${formatBytes(largestChunk)}`);
 console.log(`intro.mp4: ${formatBytes(videoSize)}`);
+console.log(`amadeusz_mileszko_cv.pdf: ${formatBytes(cvSize)}`);
 
 if (failures.length > 0) {
   throw new Error(`Build size budget exceeded:\n${failures.join("\n")}`);

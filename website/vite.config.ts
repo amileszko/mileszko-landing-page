@@ -50,6 +50,7 @@ export default defineConfig(({ command }) => {
           },
         },
       },
+      sourcemap: process.env.E2E_COVERAGE === "1",
     },
 
     plugins: [

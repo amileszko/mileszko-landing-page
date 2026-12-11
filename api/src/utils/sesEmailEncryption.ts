@@ -44,8 +44,26 @@ const decryptSesEmail = async (
     throw new Error("SES email encryption metadata is incomplete.");
   }
 
-  const encryptionContext = JSON.parse(materialDescription) as
-    Record<string, string>;
+  let parsedContext: unknown;
+
+  try {
+    parsedContext = JSON.parse(materialDescription);
+  }
+  catch {
+    throw new Error("SES email material description is not valid JSON.");
+  }
+
+  if (
+    !parsedContext ||
+    typeof parsedContext !== "object" ||
+    Array.isArray(parsedContext) ||
+    Object.values(parsedContext)
+      .some(value => typeof value !== "string")
+  ) {
+    throw new Error("SES email material description is invalid.");
+  }
+
+  const encryptionContext = parsedContext as Record<string, string>;
   const dataKey = await decryptDataKey(
     Buffer.from(
       encryptedKey,
@@ -62,7 +80,12 @@ const decryptSesEmail = async (
     metadata[TAG_LENGTH_METADATA] ?? AES_GCM_TAG_LENGTH_BITS,
   ) / 8;
 
-  if (tagLength <= 0 || tagLength >= body.length) {
+  if (
+    !Number.isSafeInteger(tagLength) ||
+    tagLength < 12 ||
+    tagLength > 16 ||
+    tagLength >= body.length
+  ) {
     throw new Error("SES email authentication tag is invalid.");
   }
 

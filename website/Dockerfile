@@ -19,13 +19,15 @@ RUN npm install -g pnpm@${PNPM_VERSION}
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json turbo.json ./
 COPY website/package.json ./website/
 COPY api/package.json ./api/
+COPY packages/contracts/package.json ./packages/contracts/
 
 RUN pnpm install --frozen-lockfile \
-    --filter @mileszko-landing-page/website \
-    --filter @mileszko-landing-page/api
+    --filter @mileszko-landing-page/website... \
+    --filter @mileszko-landing-page/api...
 
 COPY website ./website
 COPY api ./api
+COPY packages/contracts ./packages/contracts
 
 RUN echo "HOST_NAME=${HOST_NAME}" > ./website/.env && \
     echo "API_URL=${API_URL}" >> ./website/.env && \

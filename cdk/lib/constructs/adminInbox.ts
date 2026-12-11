@@ -1,5 +1,11 @@
-import { Duration, Stack } from "aws-cdk-lib";
-import { type DockerImage } from "aws-cdk-lib";
+import {
+  ADMIN_CONFIG_PATH,
+  ADMIN_MESSAGE_PATH,
+  ADMIN_MESSAGE_REPLY_PATH,
+  ADMIN_MESSAGES_PATH,
+  MAILBOX_INDEX_NAME,
+} from "@mileszko-landing-page/contracts";
+import { Duration, Stack, Validations } from "aws-cdk-lib";
 import {
   ApiMapping,
   type CfnStage,
@@ -17,7 +23,10 @@ import {
   CertificateValidation,
 } from "aws-cdk-lib/aws-certificatemanager";
 import {
+  FeaturePlan,
+  Mfa,
   OAuthScope,
+  StandardThreatProtectionMode,
   UserPool,
   UserPoolClient,
   UserPoolDomain,
@@ -26,7 +35,7 @@ import { type Table } from "aws-cdk-lib/aws-dynamodb";
 import { Effect, PolicyStatement } from "aws-cdk-lib/aws-iam";
 import {
   Architecture,
-  AssetCode,
+  type Code,
   Function,
   Runtime,
 } from "aws-cdk-lib/aws-lambda";
@@ -46,12 +55,6 @@ import {
   ADMIN_INBOX_TIMEOUT_SECONDS,
 } from "../constants/lambda";
 import {
-  ADMIN_CONFIG_PATH,
-  ADMIN_MESSAGE_PATH,
-  ADMIN_MESSAGE_REPLY_PATH,
-  ADMIN_MESSAGES_PATH,
-} from "../constants/routes";
-import {
   ADMIN_API_THROTTLE_BURST_LIMIT,
   ADMIN_API_THROTTLE_RATE_LIMIT,
   ADMIN_CORS_MAX_AGE_HOURS,
@@ -67,10 +70,10 @@ const createAdminInbox = (
     adminUserPoolDomainPrefix: string
     adminUserPoolName: string
     adminWebsiteDomainName: string
+    code: Code
     configurationSet: ConfigurationSet
     contactMessagesAttachmentsBucket: IBucket
     contactMessagesTable: Table
-    dockerImage: DockerImage
     domain: string
     fromName: string
     hostedZone: IHostedZone
@@ -84,6 +87,12 @@ const createAdminInbox = (
     {
       autoVerify: { email: true },
       deletionProtection: true,
+      featurePlan: FeaturePlan.PLUS,
+      mfa: Mfa.OPTIONAL,
+      mfaSecondFactor: {
+        otp: true,
+        sms: false,
+      },
       passwordPolicy: {
         minLength: ADMIN_PASSWORD_MIN_LENGTH,
         requireDigits: true,
@@ -93,6 +102,8 @@ const createAdminInbox = (
       },
       selfSignUpEnabled: false,
       signInAliases: { email: true },
+      standardThreatProtectionMode:
+        StandardThreatProtectionMode.FULL_FUNCTION,
       userPoolName: props.adminUserPoolName,
     },
   );
@@ -137,7 +148,7 @@ const createAdminInbox = (
     "AdminInboxHandler",
     {
       architecture: Architecture.ARM_64,
-      code: new AssetCode(props.dockerImage.cp("/output/adminInboxHandler/.")),
+      code: props.code,
       environment: {
         ADMIN_CORS_ORIGIN: `https://${props.adminWebsiteDomainName}`,
         ADMIN_REDIRECT_URI: adminRedirectUri,
@@ -159,11 +170,36 @@ const createAdminInbox = (
     },
   );
 
-  props.storage.inboundEmailBucket.grantReadWrite(adminInboxHandler);
-  props.storage.inboundEmailsTable.grantReadWriteData(adminInboxHandler);
-  props.storage.encryptionKey.grantDecrypt(adminInboxHandler);
-  props.contactMessagesAttachmentsBucket.grantReadWrite(adminInboxHandler);
-  props.contactMessagesTable.grantReadWriteData(adminInboxHandler);
+  adminInboxHandler.addToRolePolicy(new PolicyStatement({
+    actions: [
+      "s3:DeleteObject",
+      "s3:GetObject",
+    ],
+    resources: [
+      props.storage.inboundEmailBucket.arnForObjects("*"),
+      props.contactMessagesAttachmentsBucket.arnForObjects("*"),
+    ],
+  }));
+  adminInboxHandler.addToRolePolicy(new PolicyStatement({
+    actions: [
+      "dynamodb:DeleteItem",
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:Query",
+    ],
+    resources: [
+      props.storage.inboundEmailsTable.tableArn,
+      `${props.storage.inboundEmailsTable.tableArn}/index/${MAILBOX_INDEX_NAME}`,
+    ],
+  }));
+  adminInboxHandler.addToRolePolicy(new PolicyStatement({
+    actions: ["dynamodb:DeleteItem"],
+    resources: [props.contactMessagesTable.tableArn],
+  }));
+  adminInboxHandler.addToRolePolicy(new PolicyStatement({
+    actions: ["kms:Decrypt"],
+    resources: [props.storage.encryptionKey.keyArn],
+  }));
 
   const sesIdentityArn =
     `arn:aws:ses:${stack.region}:${stack.account}:identity/${props.domain}`;
@@ -218,9 +254,25 @@ const createAdminInbox = (
 
   if (api.defaultStage) {
     const defaultStage = api.defaultStage.node.defaultChild as CfnStage;
+
     defaultStage.defaultRouteSettings = {
       throttlingBurstLimit: ADMIN_API_THROTTLE_BURST_LIMIT,
       throttlingRateLimit: ADMIN_API_THROTTLE_RATE_LIMIT,
+    };
+
+    const accessLogGroup = new LogGroup(
+      scope,
+      "AdminInboxAccessLogGroup",
+      { retention: RetentionDays.THREE_MONTHS },
+    );
+
+    defaultStage.accessLogSettings = {
+      destinationArn: accessLogGroup.logGroupArn,
+      format: JSON.stringify({
+        requestId: "$context.requestId",
+        routeKey: "$context.routeKey",
+        status: "$context.status",
+      }),
     };
   }
 
@@ -250,6 +302,19 @@ const createAdminInbox = (
     methods: [HttpMethod.POST],
     path: ADMIN_MESSAGE_REPLY_PATH,
   });
+
+  Validations.of(api)
+    .acknowledge({
+      id: "AwsSolutions-APIG4",
+      reason:
+        "Only /admin/config is intentionally public; every message route is protected by the Cognito JWT authorizer.",
+    });
+  Validations.of(userPool)
+    .acknowledge({
+      id: "AwsSolutions-COG2",
+      reason:
+        "TOTP MFA is optional during migration so the existing admin is not locked out; it can be enrolled on next login.",
+    });
 
   const certificate = new Certificate(
     scope,

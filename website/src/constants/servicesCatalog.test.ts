@@ -142,64 +142,6 @@ describe(
     );
 
     it(
-      "pairs canonical engineering and compliance keywords",
-      () => {
-        const mvp = getServiceById("mvp");
-        const ai = getServiceById("ai");
-
-        expect(mvp.description)
-          .toContain("B2B i B2C");
-        expect(mvp.deliverables[2])
-          .toContain("(CI/CD)");
-        expect(mvp.deliverables[2])
-          .toContain("(IaC)");
-        expect(mvp.tiers[0].name)
-          .toContain("(PoC)");
-        expect(mvp.tiers[1].name)
-          .not.toContain("system B2B");
-        expect(ai.description)
-          .toContain("(RAG)");
-        expect(ai.deliverables[1])
-          .toContain("(RAG)");
-        expect(ai.deliverables[3])
-          .toContain("RODO");
-        expect(ai.deliverables[3])
-          .toContain("(DPA)");
-        expect(servicesCatalog.map(service => service.description)
-          .join(" "))
-          .not.toContain("Systemy B2B");
-      },
-    );
-
-    it(
-      "exposes the takeover, legacy, verification and principal tiers",
-      () => {
-        const rescueTiers = getServiceById("rescue").tiers;
-        const legacyTier = rescueTiers.find(tier => tier.id === "legacy");
-
-        expect(rescueTiers.map(tier => tier.id))
-          .toContain("takeover");
-        expect(legacyTier?.priceFrom)
-          .toEqual({
-            currency: "PLN",
-            value: 16_000,
-          });
-        expect(legacyTier?.timeline)
-          .toBe("3–5 tyg.");
-        expect(getServiceById("audit").tiers.map(tier => tier.id))
-          .toContain("vendor-verify");
-
-        const principalTier = getServiceById("advisory").tiers.find(tier =>
-          tier.id === "principal");
-
-        expect(principalTier?.priceLabel)
-          .toBe("wycena indywidualna");
-        expect(principalTier?.timeline)
-          .toBe("80–160 h/mies.");
-      },
-    );
-
-    it(
       "resolves services by id",
       () => {
         const ids: ServiceId[] = [

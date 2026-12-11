@@ -1,4 +1,9 @@
-import { Duration, RemovalPolicy } from "aws-cdk-lib";
+import {
+  CONTACT_MESSAGES_PARTITION_KEY,
+  CONTACT_RETENTION_DAYS,
+  TTL_ATTRIBUTE,
+} from "@mileszko-landing-page/contracts";
+import { Duration, RemovalPolicy, Validations } from "aws-cdk-lib";
 import { AttributeType, BillingMode, Table } from "aws-cdk-lib/aws-dynamodb";
 import {
   BlockPublicAccess,
@@ -6,12 +11,6 @@ import {
   BucketAccessControl,
 } from "aws-cdk-lib/aws-s3";
 import { type Construct } from "constructs";
-
-import {
-  CONTACT_MESSAGES_PARTITION_KEY,
-  TTL_ATTRIBUTE,
-} from "../constants/schema";
-import { CONTACT_DATA_RETENTION_DAYS } from "../constants/security";
 
 const createContactStorage = (scope: Construct) => {
   const contactMessagesAttachmentsBucket = new Bucket(
@@ -24,7 +23,7 @@ const createContactStorage = (scope: Construct) => {
       lifecycleRules: [
         {
           abortIncompleteMultipartUploadAfter: Duration.days(1),
-          expiration: Duration.days(CONTACT_DATA_RETENTION_DAYS),
+          expiration: Duration.days(CONTACT_RETENTION_DAYS),
         },
       ],
       removalPolicy: RemovalPolicy.RETAIN,
@@ -41,15 +40,24 @@ const createContactStorage = (scope: Construct) => {
         name: CONTACT_MESSAGES_PARTITION_KEY,
         type: AttributeType.STRING,
       },
+      pointInTimeRecoverySpecification: {
+        pointInTimeRecoveryEnabled: true,
+      },
       removalPolicy: RemovalPolicy.RETAIN,
       timeToLiveAttribute: TTL_ATTRIBUTE,
     },
   );
+
+  Validations.of(contactMessagesAttachmentsBucket)
+    .acknowledge({
+      id: "AwsSolutions-S1",
+      reason:
+        "Contact attachments are private, short-retention and served only via presigned URLs; S3 access logs are not required.",
+    });
 
   return {
     contactMessagesAttachmentsBucket,
     contactMessagesTable,
   };
 };
-
 export { createContactStorage };

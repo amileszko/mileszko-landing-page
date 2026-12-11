@@ -1,4 +1,14 @@
-import { Duration, RemovalPolicy, Stack } from "aws-cdk-lib";
+import {
+  INBOUND_ATTACHMENTS_PREFIX,
+  INBOUND_EMAIL_PREFIX,
+  INBOUND_EMAIL_RETENTION_DAYS,
+  INBOUND_EMAILS_PARTITION_KEY,
+  INBOX_MAILBOX_ATTRIBUTE,
+  MAILBOX_INDEX_NAME,
+  RECEIVED_AT_ATTRIBUTE,
+  TTL_ATTRIBUTE,
+} from "@mileszko-landing-page/contracts";
+import { Duration, RemovalPolicy, Stack, Validations } from "aws-cdk-lib";
 import {
   AttributeType,
   BillingMode,
@@ -13,19 +23,6 @@ import {
   BucketEncryption,
 } from "aws-cdk-lib/aws-s3";
 import { type Construct } from "constructs";
-
-import {
-  INBOUND_ATTACHMENTS_PREFIX,
-  INBOUND_EMAIL_PREFIX,
-  INBOUND_EMAIL_RETENTION_DAYS,
-  MAILBOX_INDEX_NAME,
-} from "../constants/inboundEmail";
-import {
-  INBOUND_EMAILS_PARTITION_KEY,
-  INBOX_MAILBOX_ATTRIBUTE,
-  RECEIVED_AT_ATTRIBUTE,
-  TTL_ATTRIBUTE,
-} from "../constants/schema";
 
 const createInboundEmailStorage = (scope: Construct) => {
   const encryptionKey = new Key(
@@ -85,6 +82,9 @@ const createInboundEmailStorage = (scope: Construct) => {
         name: INBOUND_EMAILS_PARTITION_KEY,
         type: AttributeType.STRING,
       },
+      pointInTimeRecoverySpecification: {
+        pointInTimeRecoveryEnabled: true,
+      },
       removalPolicy: RemovalPolicy.RETAIN,
       timeToLiveAttribute: TTL_ATTRIBUTE,
     },
@@ -102,6 +102,19 @@ const createInboundEmailStorage = (scope: Construct) => {
       type: AttributeType.STRING,
     },
   });
+
+  Validations.of(inboundEmailBucket)
+    .acknowledge({
+      id: "AwsSolutions-S1",
+      reason:
+        "Inbound mail is private, retained for one year and accessed only by authorized Lambda roles; S3 access logs are not required.",
+    });
+  Validations.of(encryptionKey)
+    .acknowledge({
+      id: "AwsSolutions-IAM5",
+      reason:
+        "KMS key policies use Resource:* by design; access is constrained by key policy principals and via-service conditions.",
+    });
 
   return {
     encryptionKey,

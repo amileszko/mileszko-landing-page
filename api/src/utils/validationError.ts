@@ -1,9 +1,8 @@
-import { type ZodType } from "zod";
-
 import {
   DEFAULT_VALIDATION_ERROR_CODE,
   VALIDATION_ERROR_PREFIX,
-} from "../constants/validation";
+} from "@mileszko-landing-page/contracts";
+import { type ZodType } from "zod";
 
 interface ValidationMeta {
   [key: string]: unknown

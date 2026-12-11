@@ -24,13 +24,13 @@
           <h1 id="messages-heading" data-copy="messagesHeading"></h1>
           <button class="small-button" id="refresh" type="button" data-copy="refresh"></button>
         </div>
-        <p class="status" id="list-status" data-copy="loading"></p>
+        <p class="status" id="list-status" data-copy="loading" role="status" aria-live="polite"></p>
         <ul class="message-list" id="message-list"></ul>
       </section>
 
       <section class="panel detail-panel" aria-labelledby="detail-heading">
         <h2 id="detail-heading" data-copy="detailsHeading"></h2>
-        <p class="status" id="detail-status" data-copy="selectMessage"></p>
+        <p class="status" id="detail-status" data-copy="selectMessage" role="status" aria-live="polite"></p>
         <article id="message-detail" hidden>
           <dl class="metadata" id="message-metadata"></dl>
           <section class="config-dossier" id="message-configuration" hidden></section>
@@ -41,10 +41,12 @@
             <textarea id="reply-text" required rows="6"></textarea>
             <div class="actions">
               <button class="primary-button" type="submit" id="send-reply" data-copy="sendReply"></button>
-              <button class="danger-button" type="button" id="delete-message" data-copy="deleteMessage"></button>
             </div>
           </form>
-          <p class="status" id="action-status"></p>
+          <div class="actions">
+            <button class="danger-button" type="button" id="delete-message" data-copy="deleteMessage"></button>
+          </div>
+          <p class="status" id="action-status" role="status" aria-live="polite"></p>
         </article>
       </section>
     </main>

@@ -1,8 +1,9 @@
-import { type ComputedConfigurationSummary } from "../configurator";
 import {
   type CONTACT_FORM_SOURCE,
   type INBOX_MAILBOX,
-} from "../constants/inbox";
+} from "@mileszko-landing-page/contracts";
+
+import { type ComputedConfigurationSummary } from "../configurator";
 
 interface InboundEmailAttachment {
   contentType: string
@@ -10,6 +11,14 @@ interface InboundEmailAttachment {
   id: string
   s3Key: string
   size: number
+}
+
+interface InboundEmailAuthVerdict {
+  dkim?: string
+  dmarc?: string
+  spam?: string
+  spf?: string
+  virus?: string
 }
 
 interface InboundEmailMetadata {
@@ -20,6 +29,7 @@ interface InboundEmailMetadata {
 
 interface InboundEmailRecord {
   Attachments: InboundEmailAttachment[]
+  AuthVerdict?: InboundEmailAuthVerdict
   Bucket?: string
   ContactMessageId?: string
   Direction: "inbound" | "outbound"
@@ -28,9 +38,12 @@ interface InboundEmailRecord {
   Mailbox: typeof INBOX_MAILBOX
   MessageId: string
   Metadata?: InboundEmailMetadata
+  Quarantined?: boolean
   ReceivedAt: string
   ReplyTo: string
+  RfcMessageId?: string
   S3Key?: string
+  SentAt?: string
   Source?: typeof CONTACT_FORM_SOURCE
   Subject: string
   Text: string
@@ -39,6 +52,7 @@ interface InboundEmailRecord {
 
 export type {
   InboundEmailAttachment,
+  InboundEmailAuthVerdict,
   InboundEmailMetadata,
   InboundEmailRecord,
 };

@@ -1,6 +1,22 @@
 import { MAX_REPLY_LENGTH } from "./admin";
 
 const ADMIN_ERRORS = {
+  internalError: {
+    code: "INTERNAL_ERROR",
+    message: "Internal error.",
+  },
+  invalidJson: {
+    code: "INVALID_JSON",
+    message: "Request body must be valid JSON.",
+  },
+  invalidQuery: {
+    code: "INVALID_QUERY",
+    message: "Invalid query parameters.",
+  },
+  messageIdInvalid: {
+    code: "MESSAGE_ID_INVALID",
+    message: "Message id is invalid.",
+  },
   messageIdRequired: {
     code: "MESSAGE_ID_REQUIRED",
     message: "Message id is required.",
@@ -29,6 +45,10 @@ const ADMIN_ERRORS = {
     code: "REPLY_INVALID",
     details: { maxLength: MAX_REPLY_LENGTH },
     message: `Reply text is required and must be at most ${MAX_REPLY_LENGTH.toLocaleString("en-US")} characters.`,
+  },
+  unauthorized: {
+    code: "UNAUTHORIZED",
+    message: "Authentication is required.",
   },
 } as const;
 

@@ -14,6 +14,8 @@ interface GuideMetadata {
     cta: {
       href: string
     }
+    relatedGuides?: { articleId: string }[]
+    updatedAt?: string
   }
 }
 
@@ -56,6 +58,8 @@ const guides = Object.fromEntries(
       ];
     }),
 );
+
+const guideIds = Object.keys(guides);
 
 describe(
   "guide configurator deep links",
@@ -124,6 +128,42 @@ describe(
             expect(paths.guideArticles[item.articleId], `${fileName}: ${item.articleId}`)
               .toBeTruthy();
           }
+        }
+      },
+    );
+    it.each(guideIds)(
+      "%s ships a valid updatedAt date",
+      (guideId) => {
+        const updatedAt = guides[guideId].article.updatedAt;
+
+        expect(updatedAt)
+          .toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+
+        const parsed = new Date(`${updatedAt}T00:00:00Z`);
+
+        expect(Number.isNaN(parsed.getTime()))
+          .toBe(false);
+        expect(parsed.toISOString()
+          .slice(
+            0,
+            10,
+          ))
+          .toBe(updatedAt);
+      },
+    );
+    it.each(guideIds)(
+      "%s links only to existing guides and never itself",
+      (guideId) => {
+        const relatedGuides = guides[guideId].article.relatedGuides ?? [];
+
+        for (const related of relatedGuides) {
+          expect(
+            guideIds.includes(related.articleId),
+            `${guideId}: ${related.articleId}`,
+          )
+            .toBe(true);
+          expect(related.articleId, guideId)
+            .not.toBe(guideId);
         }
       },
     );

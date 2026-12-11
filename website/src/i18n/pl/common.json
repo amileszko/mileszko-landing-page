@@ -18,7 +18,14 @@
     "selectFiles": "Wybierz pliki",
     "selectedFiles": "Wybrane pliki",
     "removeFile": "Usuń",
-    "dropFiles": "Upuść pliki tutaj..."
+    "dropFiles": "Upuść pliki tutaj...",
+    "errors": {
+      "empty": "Pusty plik nie może zostać załączony.",
+      "tooLarge": "Plik jest za duży. Maksymalny rozmiar to {{maxSizeMb}} MB.",
+      "tooMany": "Możesz załączyć maksymalnie {{maxFiles}} plików.",
+      "totalSize": "Łączny rozmiar załączników nie może przekraczać {{maxTotalSizeMb}} MB.",
+      "type": "Nieobsługiwany typ pliku."
+    }
   },
   "markdown": {
     "table": "Przewijana tabela",

@@ -15,13 +15,17 @@ Professional landing page for Amadeusz Mileszko - Senior Full-Stack Architect sp
 
 ## 🏗️ Monorepo Structure
 
-This project uses **Turborepo** with **pnpm workspaces** to manage three main packages:
+This project uses **Turborepo** with **pnpm workspaces** to manage the application packages, shared contracts, and the static admin SPA:
 
 ```
-├── website/          # React-based landing page (Vike framework)
-├── api/              # AWS Lambda functions for backend services
-├── cdk/              # AWS CDK infrastructure as code
-└── README.md         # This file
+├── website/            # React-based landing page (Vike framework)
+├── api/                # AWS Lambda functions for backend services
+├── cdk/                # AWS CDK infrastructure as code
+├── packages/contracts/ # Shared routes, schemas, limits and error codes
+├── admin/              # Static admin inbox SPA (served from CloudFront)
+├── tests/              # Cross-package E2E, visual, helper and lint tests
+├── scripts/            # QA, audit, delivery and mutation scripts
+└── README.md           # This file
 ```
 
 ## 🛠️ Technology Stack
@@ -41,8 +45,8 @@ This project uses **Turborepo** with **pnpm workspaces** to manage three main pa
 - **Language**: TypeScript
 - **Build Tool**: esbuild 0.28
 - **Email Templates**: React Email with Tailwind CSS 4
-- **API**: OpenAPI 3.0 with Zod schema validation
-- **AWS Services**: SES, SNS, DynamoDB, S3
+- **API**: Contact API uses OpenAPI 3.0 with Zod schema validation; the admin API uses an HTTP API with a Cognito JWT authorizer
+- **AWS Services**: SES, SNS, DynamoDB, S3, SQS, KMS, Cognito
 
 ### Infrastructure (`cdk/`)
 - **Infrastructure as Code**: AWS CDK 2.278
@@ -56,7 +60,7 @@ This project uses **Turborepo** with **pnpm workspaces** to manage three main pa
 - **Package Manager**: pnpm 12.24
 - **Code Quality**: ESLint 10 with type-aware rules
 - **Type Checking**: TypeScript 6 compiler API plus TypeScript 7 native fast check
-- **Tests**: Vitest unit tests and Playwright visual/functional regression
+- **Tests**: Vitest unit/contract/security tests, Playwright full-stack E2E, and local-only Playwright visual regression baselines
 - **Containerization**: Docker support for production builds
 
 ## 🚀 Quick Start
@@ -128,18 +132,30 @@ pnpm lint
 # Unit tests
 pnpm test
 
-# Visual regression (build first, then compare screenshots)
+# Visual regression (local-only)
+# 1. On a clean branch, generate the baseline BEFORE changing UI:
+pnpm website:build
+pnpm test:visual:update
+
+# 2. After the UI change, rebuild and compare against that baseline:
 pnpm website:build
 pnpm test:visual
+
+# 3. If every diff is intentional, accept the new local baseline:
+pnpm test:visual:update
 ```
+
+Visual baselines live in `tests/visual/__screenshots__/`, are gitignored, and are not run by CodePipeline. Each developer must generate them from a clean branch before UI work; otherwise the comparison has no meaningful baseline.
 
 ## 🌐 Website Features
 
 ### Content Structure
 - **Multi-language Support**: Polish (primary), English (planned)
-- **Service Pages**: Specialized pages for Founders, CTOs, and Recruiters
-- **Portfolio**: Project showcases with real production results
-- **Blog**: Technical articles with Markdown support
+- **Service Pages**: Five offer pages covering MVP delivery, private AI/RAG, app rescue, app/cost audit, and technology advisory
+- **Decision Guides**: Seven SEO guides with Markdown content, TL;DR summaries, FAQs, and cost breakdowns
+- **Pricing Configurator**: Interactive `/wycena` flow with live estimates, shareable quote-resume links, and an emailed configuration ledger
+- **Portfolio**: Four production case studies with architecture decisions and measurable outcomes
+- **Profile**: Unlisted recruiter page with a technical summary and CV download
 - **Contact Form**: Integrated with backend API
 
 ### Performance Optimizations
@@ -153,20 +169,29 @@ pnpm test:visual
 
 ### Contact Form Handler
 - Validates form submissions using Zod schemas
-- Sends confirmation emails via AWS SES
-- Stores messages in DynamoDB
-- SNS notifications for new messages
+- Stores messages in DynamoDB and uploads validated attachments to S3
+- Publishes an SNS event that triggers the confirmation and notification email handlers
 
 ### Email System
 - **Templates**: Responsive HTML emails built with React Email and Tailwind CSS 4
 - **Delivery**: AWS SES with DKIM signing
-- **Notifications**: Real-time alerts for new contact messages
-- **Feedback handling**: SES configuration set with a bounce-rate alarm; no feedback SNS topic
+- **Notifications**: Email alerts for new contact messages
+- **Feedback handling**: SES configuration set with bounce/complaint rate alarms; no SES feedback event SNS topic
 
 ### API Endpoints
+
+**Public contact API** (`api.mileszko.pl`)
 - `POST /contact/messages` - Submit contact form
 - Error responses use field-level validation codes (e.g. `INVALID_EMAIL`, `TOO_MANY_ATTACHMENTS`) and `INTERNAL_ERROR` (500), plus an English default `message` and `requestId`
 - OpenAPI 3.0 specification auto-generated from Zod schemas
+
+**Admin API** (`api.admin.mileszko.pl`)
+- `GET /admin/config` - Public login bootstrap (Cognito client ID/domain, redirect URI, reply limit)
+- Cognito-protected routes:
+  - `GET /admin/messages` - List inbox messages with direction filtering and cursor pagination
+  - `GET /admin/messages/{messageId}` - Fetch a message and presigned attachment download URLs
+  - `POST /admin/messages/{messageId}/reply` - Send a reply
+  - `DELETE /admin/messages/{messageId}` - Delete a message and its attachments
 
 ## ☁️ Infrastructure & Deployment
 
@@ -178,13 +203,24 @@ pnpm test:visual
 - **Monitoring**: CloudWatch logs and metrics
 
 ### Deployment Pipeline
-Deployment is handled by the AWS CDK Pipeline (`LandingPagePipeline`) on pushes to `main`.
+Deployment is handled by the AWS CDK Pipeline (`LandingPagePipeline`) on pushes to `main`. It is the single CI/CD source of truth for production application stacks; there is no GitHub Actions workflow.
+
+The `Synth` CodeBuild stage runs fail-fast gates with `CI=true` before any deployment:
+
+1. `lint`, `check-types`, unit coverage (`api`, `cdk`, shared packages)
+2. fail-closed dependency audit and secrets scan
+3. full Stryker mutation baseline (threshold `>=80%`)
+4. Playwright Chromium E2E + E2E coverage
+5. production website build, bundle-size gate and SEO build gate
+6. `cdk synth`
+
+Production then requires manual approval before the five application stacks deploy: `PublicInfrastructureStack`, `ApiStack`, `WebsiteEdgeStack`, `AdminWebsiteStack`, and `WebsiteStack`. After deployment, `PostDeployDelivery` runs the lean `scripts/check-delivery.mjs` smoke check (Node `fetch` only) against the live website, admin, API and admin API origins.
 
 ```bash
 # Validate infrastructure locally (requires Docker)
 pnpm cdk:synth
 
-# Manual deployment
+# Bootstrap/update the pipeline stack; application stacks still deploy via CodePipeline
 pnpm cdk:deploy
 ```
 
@@ -199,9 +235,9 @@ pnpm cdk:deploy
 ## 📊 Monitoring & Analytics
 
 - **Google Tag Manager**: Consent-aware analytics setup
-- **AWS CloudWatch**: Lambda logs, three contact/API/SES alarms, and one email alarm topic
-- **SES**: Domain verification, DKIM signing, configuration set, and a bounce-rate alarm
-- **Retention**: DynamoDB TTL, deletion protection, and S3 lifecycle; no PITR, AWS Backup, or S3 versioning
+- **AWS CloudWatch**: Lambda logs, error + throttle alarms for all five handlers, DLQ not-empty alarms, a contact API server-error alarm, and SES bounce/complaint alarms
+- **SES**: Domain verification, DKIM signing, configuration set, and reputation alarms
+- **Retention**: DynamoDB TTL, deletion protection and point-in-time recovery, plus S3 lifecycle; no AWS Backup or S3 versioning on application buckets
 - **Deployment**: production is updated as a separate, approved deployment step.
 
 ## 🔒 Security Features
@@ -209,11 +245,11 @@ pnpm cdk:deploy
 - **HTTPS Everywhere**: ACM certificates and CloudFront HTTPS redirect
 - **TLS**: CloudFront minimum TLS 1.2_2021; API custom domain TLS 1.2
 - **Input Validation**: Zod schemas for API inputs
-- **CORS**: Restricted to the production website origin
+- **CORS**: Contact API restricted to the website origin; admin API restricted to the admin website origin
 - **Private Storage**: S3 public access blocked; DynamoDB/S3 encrypted at rest
 - **Application controls**: CSP/HSTS/security headers, contact-endpoint rate limiting, PII retention, static email templates, and file validation are implemented in source
 - **Edge controls**: OAC, response headers, cache headers, AAAA/CAA records, and a us-east-1 certificate stack are defined in CDK
-- **Deployment**: live production is updated through the deployment runbook, not by this source tree alone.
+- **Deployment**: production application stacks are updated only through CodePipeline after manual approval; local `cdk deploy` bootstraps or updates the pipeline stack itself.
 
 ## 🧪 Quality Assurance
 
@@ -224,12 +260,15 @@ pnpm cdk:deploy
 - **Import Organization**: Automated import sorting
 
 ### Testing
-- **Unit tests**: Vitest for API schemas/template utilities, route resolution, and CloudFront functions
-- **Core coverage gate**: `test:coverage:core` covers the unit-testable logic and enforces thresholds
-- **Full coverage report**: `test:coverage:all` includes all TypeScript/TSX source and is informational, not a gate
-- **Visual regression**: Playwright snapshots for all 28 routes plus 404 at desktop/mobile
-- **Functional smoke test**: Contact form submission through the generated OpenAPI client
-- **Build verification**: Multi-package builds and CDK synth
+- **Unit tests**: Vitest for API handlers/schemas/templates, CDK assertions and `cdk-nag`, contracts, SEO utilities, and CloudFront functions
+- **Unit coverage gate**: `test:coverage:unit` runs three V8 gates: `api/src/**` (including React Email `.tsx`), `cdk/lib/**` (excluding test helpers), and shared contracts/SEO/configurator sources plus the dependency-audit script
+- **E2E coverage gate**: `test:coverage:e2e` collects Playwright Chromium V8 coverage for every eligible `website/src/**` and `admin/**` file through Monocart with per-module thresholds
+- **Combined command**: `test:coverage` runs both gates and writes separate reports under `coverage/`
+- **E2E integrity**: every `tests/e2e` spec imports `./fixtures` for console/CSP/coverage guards; the mobile project runs article, configurator and navigation assertions at `390×844`
+- **Mutation testing**: StrykerJS proves tests catch injected bugs. `test:mutation` runs the expanded baseline (`break: 80`); `test:mutation:diff` scopes changed files using `MUTATION_BASE_REF`, `origin/main`, then `HEAD~1`, and runs the full baseline when no git history is available
+- **Visual regression (local-only)**: Playwright PNG baselines for all public routes, the 404 page, and the three rendered email templates at desktop. Baselines are gitignored and not run in CodePipeline; generate them from a clean branch before UI changes, then compare after the change.
+- **Functional smoke test**: full contact form → local API → admin reply/delete round-trip through real Lambda handlers and in-memory AWS fakes
+- **Build verification**: `pnpm build` for the monorepo packages, `pnpm verify:build` for the production website bundle plus SEO gate, and `pnpm cdk:synth` for infrastructure
 
 ## 📚 Project Scripts
 
@@ -242,19 +281,31 @@ pnpm website:preview     # Preview production build
 pnpm build               # Build all workspaces
 pnpm website:build       # Build website for production
 pnpm api:build           # Build all Lambda functions
+pnpm verify:build        # Production website build + SEO gate
 pnpm cdk:synth           # Generate CloudFormation templates
 
 # Quality
-pnpm lint                # ESLint
+pnpm lint                # ESLint (including E2E and admin sink guardrails)
 pnpm check-types         # TypeScript 6 + TypeScript 7 checks
 pnpm check-types:fast    # TypeScript 7 native only
 pnpm test                # Vitest unit tests
-pnpm test:coverage:core  # Gated coverage for core unit-testable logic
-pnpm test:coverage:all   # Full-source informational coverage report
-pnpm test:visual         # Playwright visual/functional tests (build first)
+pnpm test:coverage       # Unit + E2E coverage gates (separate per-module reports)
+pnpm test:coverage:unit  # Fast gate for api/, cdk/ and shared packages
+pnpm test:coverage:e2e   # Build, run E2E and gate website/ + admin/
+pnpm test:e2e            # Playwright full-stack E2E
+pnpm test:a11y           # Playwright accessibility scan
+pnpm test:mutation       # Stryker mutation baseline (incremental)
+pnpm test:mutation:diff  # Mutation check for changed files with base fallback
+pnpm test:visual         # Local PNG comparison; run pnpm website:build first
+pnpm test:visual:update  # Regenerate local PNG baselines after intentional UI changes
+pnpm audit:dependencies  # Fail-closed pnpm audit for new high/critical advisories
+pnpm scan:secrets        # Repository secret scan
+pnpm check:build-size    # Production bundle and asset size budget
+pnpm check:seo           # Prerendered SEO/JSON-LD/sitemap/llms.txt gate
+pnpm check:delivery      # Post-deploy live origin smoke checks
 
 # Deployment
-pnpm cdk:deploy          # Deploy infrastructure to AWS
+pnpm cdk:deploy          # Bootstrap/update the CDK pipeline stack
 ```
 
 ## 🤝 Contributing

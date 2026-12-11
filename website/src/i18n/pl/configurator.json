@@ -53,7 +53,13 @@
   "form": {
     "emailRequired": "Podaj adres e-mail.",
     "emailInvalid": "Podaj poprawny adres e-mail.",
+    "emailTooLong": "Adres e-mail jest zbyt długi.",
     "submitError": "Nie udało się wysłać konfiguracji. Spróbuj ponownie.",
+    "errorBadRequest": "Sprawdź poprawność danych i spróbuj ponownie.",
+    "errorTooLarge": "Załączniki są zbyt duże. Zmniejsz ich łączny rozmiar.",
+    "errorRateLimited": "Wysłano zbyt wiele zgłoszeń. Odczekaj chwilę.",
+    "errorServer": "Wystąpił błąd po stronie serwera. Spróbuj ponownie później.",
+    "errorOffline": "Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.",
     "success": "Konfiguracja została wysłana. Sprawdź skrzynkę e-mail.",
     "successHint": "Jeśli chcesz szybciej omówić wybrany zakres, możesz od razu zarezerwować 30-minutową rozmowę.",
     "successCalendarLabel": "Wybierz termin w kalendarzu"

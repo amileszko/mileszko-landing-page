@@ -24,6 +24,7 @@ import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
 import {
+  buildConfiguratorResumePath,
   buildConfiguratorSummary,
   type ConfiguratorState,
   DEFAULT_CONFIGURATOR_STATES,
@@ -60,10 +61,18 @@ const subscribeToLocation = (onStoreChange: () => void) => {
     "popstate",
     onStoreChange,
   );
+  globalThis.addEventListener(
+    "configurator:urlchange",
+    onStoreChange,
+  );
 
   return () => {
     globalThis.removeEventListener(
       "popstate",
+      onStoreChange,
+    );
+    globalThis.removeEventListener(
+      "configurator:urlchange",
       onStoreChange,
     );
   };
@@ -182,6 +191,59 @@ const Page = (): JSX.Element => {
       state: update(current?.query === query ? current.state : parsedState),
     }));
   };
+
+  useEffect(
+    () => {
+      if (!stateOverride) {
+        return;
+      }
+
+      const resumePath = buildConfiguratorResumePath(state);
+      const currentPath = `${globalThis.location.pathname}${globalThis.location.search}`;
+
+      const timeout = globalThis.setTimeout(
+        () => {
+          if (currentPath !== resumePath) {
+            globalThis.history.replaceState(
+              globalThis.history.state,
+              "",
+              resumePath,
+            );
+            globalThis.dispatchEvent(new Event("configurator:urlchange"));
+          }
+
+          setStateOverride(undefined);
+        },
+        150,
+      );
+
+      return () => {
+        globalThis.clearTimeout(timeout);
+      };
+    },
+    [state, stateOverride],
+  );
+
+  useEffect(
+    () => {
+      const clearStateOverride = () => {
+        setStateOverride(undefined);
+      };
+
+      globalThis.addEventListener(
+        "popstate",
+        clearStateOverride,
+      );
+
+      return () => {
+        globalThis.removeEventListener(
+          "popstate",
+          clearStateOverride,
+        );
+      };
+    },
+    [],
+  );
 
   const handleTrackChange = (trackId: TrackId) => {
     updateState(() => DEFAULT_CONFIGURATOR_STATES[trackId]);

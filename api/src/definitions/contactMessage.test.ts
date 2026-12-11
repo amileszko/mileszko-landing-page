@@ -1,15 +1,19 @@
-import { describe, expect, it } from "vitest";
-
-import { DEFAULT_CONFIGURATOR_STATES } from "../configurator";
 import {
   MAX_ATTACHMENTS,
   MAX_CONFIGURATION_LENGTH,
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
+  MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
-} from "../constants/contact";
+} from "@mileszko-landing-page/contracts";
+import { describe, expect, it } from "vitest";
+
+import { DEFAULT_CONFIGURATOR_STATES } from "../configurator";
 import { PUBLIC_VALIDATION_ERROR_CODES } from "../constants/contactErrorCodes";
-import { ContactMessageRequestSchema } from "./contactMessage";
+import {
+  ContactMessageRequestSchema,
+  ContactMessageResponseSchema,
+} from "./contactMessage";
 
 const validRequest = {
   attachments: [],
@@ -279,6 +283,218 @@ describe(
           expect(PUBLIC_VALIDATION_ERROR_CODES)
             .toContain(field.meta()?.errorCode);
         }
+      },
+    );
+
+    it(
+      "returns the exact field error messages and paths",
+      () => {
+        const tooManyAttachments = new File(
+          ["content"],
+          "cv.pdf",
+          { type: "application/pdf" },
+        );
+        const cases: {
+          expected: {
+            message: string
+            path: (number | string)[]
+          }
+          request: unknown
+        }[] = [
+          {
+            expected: {
+              message: "Invalid configuration.",
+              path: ["configuration"],
+            },
+            request: {
+              ...configuratorRequest,
+              configuration: "{not-json",
+            },
+          },
+          {
+            expected: {
+              message: "Configuration is too long.",
+              path: ["configuration"],
+            },
+            request: {
+              ...configuratorRequest,
+              configuration: "a".repeat(MAX_CONFIGURATION_LENGTH + 1),
+            },
+          },
+          {
+            expected: {
+              message: `Maximum ${MAX_ATTACHMENTS} files allowed.`,
+              path: ["attachments"],
+            },
+            request: {
+              ...validRequest,
+              attachments: Array.from(
+                { length: MAX_ATTACHMENTS + 1 },
+                () => tooManyAttachments,
+              ),
+            },
+          },
+          {
+            expected: {
+              message: "Cooperation type is required.",
+              path: ["cooperation"],
+            },
+            request: {
+              ...validRequest,
+              cooperation: undefined,
+            },
+          },
+          {
+            expected: {
+              message: "Description is too long.",
+              path: ["description"],
+            },
+            request: {
+              ...validRequest,
+              description: "a".repeat(MAX_DESCRIPTION_LENGTH + 1),
+            },
+          },
+          {
+            expected: {
+              message: "Invalid email format.",
+              path: ["email"],
+            },
+            request: {
+              ...validRequest,
+              email: "not-an-email",
+            },
+          },
+          {
+            expected: {
+              message: "Email is required.",
+              path: ["email"],
+            },
+            request: {
+              ...validRequest,
+              email: "",
+            },
+          },
+          {
+            expected: {
+              message: "Email is too long.",
+              path: ["email"],
+            },
+            request: {
+              ...validRequest,
+              email: `${"a".repeat(MAX_EMAIL_LENGTH - 11)}@example.com`,
+            },
+          },
+          {
+            expected: {
+              message: "NDA is too long.",
+              path: ["nda"],
+            },
+            request: {
+              ...validRequest,
+              nda: "a".repeat(MAX_NDA_LENGTH + 1),
+            },
+          },
+          {
+            expected: {
+              message: "Topic is too long.",
+              path: ["topic"],
+            },
+            request: {
+              ...validRequest,
+              topic: "a".repeat(MAX_TOPIC_LENGTH + 1),
+            },
+          },
+          {
+            expected: {
+              message: "Topic is required.",
+              path: ["topic"],
+            },
+            request: {
+              ...validRequest,
+              topic: " ".repeat(3),
+            },
+          },
+          {
+            expected: {
+              message: "Description is required.",
+              path: ["description"],
+            },
+            request: {
+              ...validRequest,
+              description: " ".repeat(3),
+            },
+          },
+        ];
+
+        for (const testCase of cases) {
+          const result = ContactMessageRequestSchema.safeParse(
+            testCase.request,
+          );
+
+          expect(result.success)
+            .toBe(false);
+
+          if (!result.success) {
+            expect(result.error.issues[0].message)
+              .toBe(testCase.expected.message);
+            expect(result.error.issues[0].path)
+              .toEqual(testCase.expected.path);
+          }
+        }
+      },
+    );
+
+    it(
+      "exposes stable schema metadata for validation errors",
+      () => {
+        const shape = ContactMessageRequestSchema.shape;
+
+        expect(shape.attachments.meta())
+          .toEqual({
+            details: { maxAttachments: MAX_ATTACHMENTS },
+            errorCode: "INVALID_ATTACHMENTS",
+          });
+        expect(shape.configuration.meta())
+          .toEqual({
+            details: { maxLength: MAX_CONFIGURATION_LENGTH },
+            errorCode: "INVALID_CONFIGURATION",
+          });
+        expect(shape.cooperation.meta())
+          .toHaveProperty("errorCode", "INVALID_COOPERATION");
+        expect(shape.description.meta())
+          .toEqual({
+            details: { maxLength: MAX_DESCRIPTION_LENGTH },
+            errorCode: "INVALID_DESCRIPTION",
+          });
+        expect(shape.email.meta())
+          .toEqual({
+            details: { maxLength: MAX_EMAIL_LENGTH },
+            errorCode: "INVALID_EMAIL",
+          });
+        expect(shape.nda.meta())
+          .toEqual({
+            details: { maxLength: MAX_NDA_LENGTH },
+            errorCode: "INVALID_NDA",
+          });
+        expect(shape.topic.meta())
+          .toEqual({
+            details: { maxLength: MAX_TOPIC_LENGTH },
+            errorCode: "INVALID_TOPIC",
+          });
+      },
+    );
+
+    it(
+      "validates the delivery response shape",
+      () => {
+        expect(ContactMessageResponseSchema.safeParse({
+          messageDelivered: true,
+        }).success)
+          .toBe(true);
+        expect(ContactMessageResponseSchema.safeParse({}).success)
+          .toBe(false);
+        expect(ContactMessageResponseSchema.safeParse({ messageDelivered: "yes" }).success)
+          .toBe(false);
       },
     );
   },

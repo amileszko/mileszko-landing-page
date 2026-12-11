@@ -1,10 +1,10 @@
-import path from "node:path";
-
 import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENT_SIZE_MB,
-  MAX_FILENAME_LENGTH,
-} from "../constants/contact";
+} from "@mileszko-landing-page/contracts";
+import path from "node:path";
+
+import { sanitizeFilename } from "./filename";
 import { ValidationError } from "./validationError";
 
 const allowedExtensions = new Map([
@@ -49,48 +49,6 @@ const allowedExtensions = new Map([
     "image/webp",
   ],
 ]);
-
-const sanitizeFilename = (
-  filename: string,
-  fallback = "attachment",
-): string => {
-  const baseName = filename
-    .replaceAll(
-      "\\",
-      "/",
-    )
-    .split("/")
-    .at(-1) ?? "";
-  const extension = path.extname(baseName)
-    .toLowerCase();
-  const stem = path.basename(
-    baseName,
-    path.extname(baseName),
-  )
-    .replaceAll(
-      /\p{Cc}/gu,
-      "",
-    )
-    .replaceAll(
-      /[<>:"/\\|?*]/g,
-      "_",
-    )
-    .replaceAll(
-      /\s+/g,
-      " ",
-    )
-    .trim()
-    .replaceAll(
-      /[. ]+$/g,
-      "",
-    )
-    .slice(
-      0,
-      MAX_FILENAME_LENGTH,
-    );
-
-  return `${stem || fallback}${extension}`;
-};
 
 const getExtension = (filename: string): string => path.extname(
   filename.replaceAll(

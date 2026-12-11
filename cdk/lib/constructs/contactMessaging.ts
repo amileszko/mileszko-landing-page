@@ -1,4 +1,4 @@
-import { RemovalPolicy, Stack } from "aws-cdk-lib";
+import { RemovalPolicy, Stack, Validations } from "aws-cdk-lib";
 import { PolicyStatement, ServicePrincipal } from "aws-cdk-lib/aws-iam";
 import { Key } from "aws-cdk-lib/aws-kms";
 import {
@@ -27,7 +27,10 @@ const createContactMessaging = (
   const contactMessagesTopic = new Topic(
     scope,
     "ContactMessagesTopic",
-    { masterKey: contactMessagesKey },
+    {
+      enforceSSL: true,
+      masterKey: contactMessagesKey,
+    },
   );
 
   contactMessagesKey.addToResourcePolicy(
@@ -59,12 +62,22 @@ const createContactMessaging = (
   const alarmTopic = new Topic(
     scope,
     "AlarmTopic",
-    { displayName: "Contact API alarms" },
+    {
+      displayName: "Contact API alarms",
+      enforceSSL: true,
+    },
   );
 
   alarmTopic.addSubscription(
     new EmailSubscription(props.notificationRecipientEmail),
   );
+
+  Validations.of(contactMessagesKey)
+    .acknowledge({
+      id: "AwsSolutions-IAM5",
+      reason:
+        "KMS key policies use Resource:* by design; access is constrained by key policy principals and via-service conditions.",
+    });
 
   return {
     alarmTopic,

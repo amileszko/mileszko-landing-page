@@ -57,6 +57,23 @@ describe(
           .toContain("INVALID_INPUT::");
         expect(error.message)
           .toContain("INVALID_EMAIL");
+        expect(error.message)
+          .toContain('"details":{"maxLength":100}');
+      },
+    );
+
+    it(
+      "falls back when the schema has no field shape metadata",
+      () => {
+        const error = captureError(() => {
+          parseOrThrow(
+            z.string(),
+            123,
+          );
+        });
+
+        expect(error.code)
+          .toBe("INVALID_INPUT");
       },
     );
 

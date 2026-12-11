@@ -5,13 +5,54 @@ import {
   type ComputedConfigurationSummary,
   DEFAULT_CONFIGURATOR_STATES,
 } from "../configurator";
-import { renderConfiguratorLedger } from "./renderConfiguratorLedger";
+import {
+  escapeHtml,
+  renderConfiguratorLedger,
+} from "./renderConfiguratorLedger";
 
 const buildSummary = (): ComputedConfigurationSummary =>
   buildComputedConfigurationSummary(
     DEFAULT_CONFIGURATOR_STATES.mvp,
     "https://mileszko.pl",
   );
+
+const buildFullSummary = (): ComputedConfigurationSummary => ({
+  ...buildSummary(),
+  contextItems: [
+    "Nadzór <IT>",
+    "RODO & AI",
+  ],
+  extraNoteLabel: "Notatka <klienta>",
+  lineItems: [
+    {
+      id: "module",
+      label: "Aplikacja <MVP>",
+      priceDeltaLabel: "30 000 zł",
+    },
+    {
+      id: "care",
+      label: "Opieka 'SLA'",
+      priceDeltaLabel: "1 500 zł",
+    },
+  ],
+  moduleCode: "MOD. 99",
+  moduleTitle: "Tytuł <modułu>",
+  opexLabel: "300 zł / mies.",
+  resumeUrl: "https://mileszko.pl/wycena?t=mvp",
+  safeStartLabel: "Start <Etapu 1>",
+  timelineLabel: "6 – 10 tygodni",
+  totalLabel: "31 500 zł",
+});
+
+const buildEmptySummary = (): ComputedConfigurationSummary => ({
+  ...buildSummary(),
+  contextItems: [],
+  extraNoteLabel: undefined,
+  lineItems: [],
+  opexLabel: undefined,
+  resumeUrl: "https://mileszko.pl/wycena?t=mvp",
+  safeStartLabel: undefined,
+});
 
 describe(
   "renderConfiguratorLedger",
@@ -67,10 +108,6 @@ describe(
           .toContain("Nadzór nad wykonawcą IT");
         expect(ledger.html)
           .toContain("Wdrożenie AI i zgodność z RODO");
-        expect(ledger.html)
-          .toContain("border-top:1.5px dashed #D6D6CE");
-        expect(ledger.html)
-          .toContain("'JetBrains Mono','Courier New',monospace");
         expect(ledger.text)
           .toContain("Kontekst: Nadzór nad wykonawcą IT");
       },
@@ -117,6 +154,70 @@ describe(
 
         expect(() => renderConfiguratorLedger(summary))
           .toThrow("Unsafe configurator resume URL.");
+      },
+    );
+
+    it.each([
+      "https://mileszko.pl/kontakt",
+      // eslint-disable-next-line unicorn/prefer-https -- verifies insecure public origins are rejected
+      "http://mileszko.pl/wycena",
+    ])(
+      "rejects the unsafe resume URL %s",
+      (resumeUrl) => {
+        expect(() => renderConfiguratorLedger(
+          {
+            ...buildSummary(),
+            resumeUrl,
+          },
+          new URL(resumeUrl).origin,
+        ))
+          .toThrow("Unsafe configurator resume URL.");
+      },
+    );
+
+    it.each([
+      "https://mileszko.pl/wycena?t=mvp",
+      "http://localhost:4173/wycena",
+      "http://127.0.0.1:4173/wycena",
+    ])(
+      "accepts the safe resume URL %s",
+      (resumeUrl) => {
+        expect(() => renderConfiguratorLedger(
+          {
+            ...buildSummary(),
+            resumeUrl,
+          },
+          new URL(resumeUrl).origin,
+        ))
+          .not.toThrow();
+      },
+    );
+
+    it(
+      "escapes every HTML-significant character",
+      () => {
+        expect(escapeHtml("&<>\"'"))
+          .toBe("&amp;&lt;&gt;&quot;&#39;");
+      },
+    );
+
+    it(
+      "renders a complete ledger snapshot with all optional sections",
+      () => {
+        const ledger = renderConfiguratorLedger(buildFullSummary());
+
+        expect(ledger)
+          .toMatchSnapshot();
+      },
+    );
+
+    it(
+      "renders an empty ledger snapshot without optional sections",
+      () => {
+        const ledger = renderConfiguratorLedger(buildEmptySummary());
+
+        expect(ledger)
+          .toMatchSnapshot();
       },
     );
   },

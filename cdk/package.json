@@ -2,14 +2,17 @@
   "name": "@mileszko-landing-page/cdk",
   "private": true,
   "devDependencies": {
+    "@mileszko-landing-page/contracts": "workspace:^",
     "@types/node": "^26.6.10",
     "aws-cdk": "^2.1149.0",
     "aws-cdk-lib": "^2.278.0",
+    "cdk-nag": "^3.1.0",
     "constructs": "^10.8.1",
     "openapi3-ts": "^4.6.2",
     "tsx": "^4.23.15"
   },
   "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
     "synth": "cdk synth",
     "deploy": "cdk deploy -a cdk.out --all --verbose"
   }

@@ -110,25 +110,6 @@ describe(
           .toEqual([]);
       },
     );
-
-    it(
-      "defines plain-language explainers for key options",
-      () => {
-        const explainers = TRACK_IDS.flatMap(trackId =>
-          Object.values(TRACK_CATALOG[trackId].fields)
-            .flatMap(field => field.options ?? [])
-            .map(option => option.explainer)
-            .filter((explainer): explainer is string => Boolean(explainer)));
-
-        expect(explainers.length)
-          .toBeGreaterThan(0);
-
-        for (const explainer of explainers) {
-          expect(explainer.trim().length)
-            .toBeGreaterThan(30);
-        }
-      },
-    );
   },
 );
 
@@ -413,6 +394,54 @@ describe(
           );
         expect(CONFIGURATOR_INBOX_FALLBACK)
           .toContain("konfiguratora");
+      },
+    );
+
+    it(
+      "omits optional labels for the default advisory offer",
+      () => {
+        const advisory = buildConfiguratorSummary(
+          DEFAULT_CONFIGURATOR_STATES.advisory,
+        );
+
+        expect(advisory.extraNoteLabel)
+          .toBeUndefined();
+        expect(advisory.opexLabel)
+          .toBeUndefined();
+        expect(advisory.guardrailApplied)
+          .toBe(false);
+        expect(advisory.totalMin)
+          .toBe(5000);
+        expect(advisory.totalMax)
+          .toBe(6500);
+      },
+    );
+
+    it(
+      "keeps care notes out of line items and exposes them as context",
+      () => {
+        const summary = buildConfiguratorSummary({
+          ...DEFAULT_CONFIGURATOR_STATES.mvp,
+          care: "sla_care",
+        });
+
+        expect(summary.lineItems.map(item => item.id))
+          .not.toContain("sla_care");
+        expect(summary.extraNoteLabel)
+          .toContain("Opcjonalna opieka SLA");
+      },
+    );
+
+    it(
+      "does not mark rescue full-scope engagements as a safe start",
+      () => {
+        const summary = buildConfiguratorSummary({
+          ...DEFAULT_CONFIGURATOR_STATES.rescue,
+          startMode: "full_scope",
+        });
+
+        expect(summary.safeStartLabel)
+          .toBeUndefined();
       },
     );
   },

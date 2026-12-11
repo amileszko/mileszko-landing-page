@@ -8,11 +8,16 @@ const locales = [
   "pl",
 ];
 
+const DEFAULT_LOCALE = "pl";
+
 const onBeforeRoute = (pageContext: { urlParsed: Url }) => {
   const { pathname } = pageContext.urlParsed;
-  const locale = locales.find(locale => pathname.startsWith(`/${locale}`)) ??
-    "pl";
+  const requestedLocale = locales.find(locale =>
+    pathname.startsWith(`/${locale}`));
   const route = getRouteByPathname(pathname);
+  const locale = route ?
+    requestedLocale ?? DEFAULT_LOCALE :
+    DEFAULT_LOCALE;
   const pathnameWithoutLocale = route?.logicalPath ?? pathname;
   const urlWithoutLocale = modifyUrl(
     pageContext.urlParsed.href,

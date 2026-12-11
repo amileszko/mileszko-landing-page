@@ -8,18 +8,24 @@ import {
   TextLink,
 } from "@components";
 import { FileUpload } from "@components/FileUpload";
+import {
+  MAX_ATTACHMENT_SIZE_MB,
+  MAX_ATTACHMENTS,
+  MAX_DESCRIPTION_LENGTH,
+  MAX_EMAIL_LENGTH,
+} from "@mileszko-landing-page/contracts";
 import { cn } from "@utils/classNameUtils";
 import { Paperclip } from "lucide-react";
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
+import { z } from "zod";
 
-import {
-  MAX_ATTACHMENT_SIZE_MB,
-  MAX_ATTACHMENTS,
-  MAX_DESCRIPTION_LENGTH,
-} from "../../../constants/contact";
 import { trackBookCallClick, trackEvent } from "../../../utils/gtmUtils";
+import {
+  getHttpStatus,
+  resolveSubmissionErrorKey,
+} from "../../../utils/httpError";
 import {
   serializeContactMessageFormData,
   useSendContactMessageMutation,
@@ -37,7 +43,7 @@ const ConfiguratorSubmitForm = ({
   state,
 }: ConfiguratorSubmitFormProps) => {
   type FormStatus = "error" | "idle" | "success";
-  type EmailError = "emailInvalid" | "emailRequired";
+  type EmailError = "emailInvalid" | "emailRequired" | "emailTooLong";
   const { locale } = usePageContext();
   const { t } = useTranslation(
     undefined,
@@ -54,13 +60,20 @@ const ConfiguratorSubmitForm = ({
   const [files, setFiles] = useState<File[]>([]);
   const [showAttachments, setShowAttachments] = useState(false);
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
+  const [submitErrorKey, setSubmitErrorKey] = useState<string>();
   const attachmentsId = useId();
   const emailErrorId = useId();
   const cooperation = TRACK_COOPERATION[state.t];
 
   const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (isPending) {
+      return;
+    }
+
     setFormStatus("idle");
+    setSubmitErrorKey(undefined);
 
     const emailInput = event.currentTarget.elements.namedItem("email");
 
@@ -76,7 +89,14 @@ const ConfiguratorSubmitForm = ({
       return;
     }
 
-    if (!emailInput.validity.valid) {
+    if (trimmedEmail.length > MAX_EMAIL_LENGTH) {
+      setEmailError("emailTooLong");
+      emailInput.focus();
+      return;
+    }
+
+    if (!z.email()
+      .safeParse(trimmedEmail).success) {
       setEmailError("emailInvalid");
       emailInput.focus();
       return;
@@ -99,6 +119,7 @@ const ConfiguratorSubmitForm = ({
 
       if (result.messageDelivered) {
         setFormStatus("success");
+        setSubmitErrorKey(undefined);
         setNote("");
         setFiles([]);
         setNda(false);
@@ -115,7 +136,8 @@ const ConfiguratorSubmitForm = ({
         setFormStatus("error");
       }
     }
-    catch {
+    catch (error) {
+      setSubmitErrorKey(resolveSubmissionErrorKey(getHttpStatus(error)));
       setFormStatus("error");
     }
   };
@@ -309,7 +331,7 @@ const ConfiguratorSubmitForm = ({
             "
             role="alert"
           >
-            {t("configurator:form.submitError")}
+            {t(`configurator:form.${submitErrorKey ?? "submitError"}`)}
           </p>
         )
       }

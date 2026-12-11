@@ -1,26 +1,18 @@
-import * as z from "zod";
-
 import {
-  type ConfiguratorState,
-  ConfiguratorStateSchema,
-} from "../configurator";
-import {
+  CooperationType,
   MAX_ATTACHMENTS,
   MAX_CONFIGURATION_LENGTH,
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
-} from "../constants/contact";
+} from "@mileszko-landing-page/contracts";
+import * as z from "zod";
 
-enum CooperationType {
-  AI_AUTOMATION = "AI_AUTOMATION",
-  APP_COST_AUDIT = "APP_COST_AUDIT",
-  APP_RESCUE = "APP_RESCUE",
-  MVP_APP = "MVP_APP",
-  OTHER = "OTHER",
-  TECH_ADVISORY = "TECH_ADVISORY",
-}
+import {
+  type ConfiguratorState,
+  ConfiguratorStateSchema,
+} from "../configurator";
 
 const tryParseConfiguration = (
   value: string,
@@ -104,8 +96,17 @@ const ContactMessageRequestSchema = z.object({
       errorCode: "INVALID_DESCRIPTION",
     }),
   email: z
-    .email("Invalid email format.")
-    .nonempty("Email is required.")
+    .email({
+      error: (issue) => {
+        const value = typeof issue.input === "string" ?
+          issue.input.trim() :
+          "";
+
+        return value === "" ?
+          "Email is required." :
+          "Invalid email format.";
+      },
+    })
     .max(
       MAX_EMAIL_LENGTH,
       "Email is too long.",

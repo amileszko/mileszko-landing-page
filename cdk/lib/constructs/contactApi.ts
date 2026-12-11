@@ -1,11 +1,19 @@
-import { Stack } from "aws-cdk-lib";
-import { type DockerImage } from "aws-cdk-lib";
 import {
+  CONTACT_MESSAGES_PATH,
+  VALIDATION_ERROR_PREFIX,
+  VALIDATION_ERROR_PREFIX_LENGTH,
+} from "@mileszko-landing-page/contracts";
+import { Stack, Validations } from "aws-cdk-lib";
+import {
+  AccessLogFormat,
   ApiDefinition,
   BasePathMapping,
   Cors,
   DomainName,
+  GatewayResponse,
+  LogGroupLogDestination,
   MethodLoggingLevel,
+  ResponseType,
   SpecRestApi,
 } from "aws-cdk-lib/aws-apigateway";
 import {
@@ -14,6 +22,7 @@ import {
 } from "aws-cdk-lib/aws-certificatemanager";
 import { ServicePrincipal } from "aws-cdk-lib/aws-iam";
 import { type Function } from "aws-cdk-lib/aws-lambda";
+import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs";
 import {
   ARecord,
   type IHostedZone,
@@ -21,14 +30,8 @@ import {
 } from "aws-cdk-lib/aws-route53";
 import { ApiGatewayDomain } from "aws-cdk-lib/aws-route53-targets";
 import { type Construct } from "constructs";
-import fs from "node:fs";
-import path from "node:path";
 import { type OpenAPIObject } from "openapi3-ts/oas30";
 
-import {
-  VALIDATION_ERROR_PREFIX,
-  VALIDATION_ERROR_PREFIX_LENGTH,
-} from "../constants/contactApi";
 import {
   CACHE_CONTROL_NO_STORE,
   CONTACT_API_PERMISSIONS_POLICY,
@@ -36,7 +39,6 @@ import {
   X_CONTENT_TYPE_OPTIONS,
   X_FRAME_OPTIONS,
 } from "../constants/headers";
-import { CONTACT_MESSAGES_PATH } from "../constants/routes";
 import {
   CONTACT_API_THROTTLE_BURST_LIMIT,
   CONTACT_API_THROTTLE_RATE_LIMIT,
@@ -46,25 +48,16 @@ import {
 const createContactApi = (
   scope: Construct,
   props: {
+    apiDefinition: OpenAPIObject
     apiDomainName: string
     contactMessageHandler: Function
-    dockerImage: DockerImage
     hostedZone: IHostedZone
     stageName: string
     websiteDomainName: string
   },
 ) => {
   const stack = Stack.of(scope);
-  const apiDefinitionDirectory = props.dockerImage.cp("/output/api.json");
-  const apiDefinition = JSON.parse(
-    fs.readFileSync(
-      path.join(
-        apiDefinitionDirectory,
-        "api.json",
-      ),
-      "utf8",
-    ),
-  ) as OpenAPIObject;
+  const apiDefinition = structuredClone(props.apiDefinition);
 
   apiDefinition["x-amazon-apigateway-binary-media-types"] = ["multipart/form-data"];
 
@@ -154,6 +147,12 @@ const createContactApi = (
     throw new Error("Contact messages path options not found.");
   }
 
+  const accessLogGroup = new LogGroup(
+    scope,
+    "ContactApiAccessLogGroup",
+    { retention: RetentionDays.THREE_MONTHS },
+  );
+
   const api = new SpecRestApi(
     scope,
     "Api",
@@ -161,8 +160,10 @@ const createContactApi = (
       apiDefinition: ApiDefinition.fromInline(apiDefinition),
       deploy: true,
       deployOptions: {
+        accessLogDestination: new LogGroupLogDestination(accessLogGroup),
+        accessLogFormat: AccessLogFormat.jsonWithStandardFields(),
         dataTraceEnabled: false,
-        loggingLevel: MethodLoggingLevel.OFF,
+        loggingLevel: MethodLoggingLevel.INFO,
         metricsEnabled: true,
         stageName: props.stageName,
         throttlingBurstLimit: CONTACT_API_THROTTLE_BURST_LIMIT,
@@ -171,6 +172,27 @@ const createContactApi = (
       disableExecuteApiEndpoint: true,
     },
   );
+
+  for (const [id, type] of [
+    ["Default4xxGatewayResponse", ResponseType.DEFAULT_4XX],
+    ["Default5xxGatewayResponse", ResponseType.DEFAULT_5XX],
+  ] as const) {
+    new GatewayResponse(
+      scope,
+      id,
+      {
+        responseHeaders: {
+          "Access-Control-Allow-Headers": `'${Cors.DEFAULT_HEADERS.join(",")}'`,
+          "Access-Control-Allow-Methods": "'POST,OPTIONS'",
+          "Access-Control-Allow-Origin": `'https://${props.websiteDomainName}'`,
+          "Cache-Control": `'${CACHE_CONTROL_NO_STORE}'`,
+          "Vary": "'Origin'",
+        },
+        restApi: api,
+        type,
+      },
+    );
+  }
 
   props.contactMessageHandler.addPermission(
     "InvokeUrl",
@@ -183,6 +205,37 @@ const createContactApi = (
       ),
     },
   );
+
+  Validations.of(api)
+    .acknowledge({
+      id: "CloudFormation-Validate::W3660",
+      reason:
+        "The gateway responses intentionally customize the API body; they are owned by this stack and cannot outlive it.",
+    });
+  Validations.of(api)
+    .acknowledge({
+      id: "AwsSolutions-APIG2",
+      reason:
+        "Bodies are validated by the Lambda Zod schema; API Gateway model validation would duplicate the multipart parser.",
+    });
+  Validations.of(api)
+    .acknowledge({
+      id: "AwsSolutions-APIG3",
+      reason:
+        "AWS WAF is not attached to this rate-limited public endpoint; abuse is controlled by API throttling and Lambda validation.",
+    });
+  Validations.of(api)
+    .acknowledge({
+      id: "AwsSolutions-APIG4",
+      reason:
+        "The contact endpoint is intentionally public; admin routes use a Cognito JWT authorizer on a separate HTTP API.",
+    });
+  Validations.of(api)
+    .acknowledge({
+      id: "AwsSolutions-IAM4",
+      reason:
+        "The API Gateway CloudWatch logging role uses the AWS-managed push-to-logs policy.",
+    });
 
   const certificate = new Certificate(
     scope,

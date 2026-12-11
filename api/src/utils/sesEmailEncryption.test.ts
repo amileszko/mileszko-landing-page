@@ -148,5 +148,106 @@ describe(
           .toThrow();
       },
     );
+
+    it.each([
+      "not-json",
+      "[]",
+      "\"string\"",
+      JSON.stringify({ "aws:ses:message-id": 1 }),
+      JSON.stringify({ "aws:ses:message-id": true }),
+    ])(
+      "rejects an invalid material description %s",
+      async (materialDescription) => {
+        const { body, metadata } = encrypt(Buffer.from("Hello"));
+
+        await expect(decryptSesEmail(
+          body,
+          {
+            ...metadata,
+            "x-amz-matdesc": materialDescription,
+          },
+          { decryptDataKey },
+        ))
+          .rejects
+          .toThrow("material description is");
+      },
+    );
+
+    it.each([
+      31,
+      33,
+    ])(
+      "rejects a %i-byte data key",
+      async (keyLength) => {
+        const { body, metadata } = encrypt(Buffer.from("Hello"));
+
+        await expect(decryptSesEmail(
+          body,
+          metadata,
+          { decryptDataKey: () => Promise.resolve(Buffer.alloc(keyLength)) },
+        ))
+          .rejects
+          .toThrow("data key has an unexpected length");
+      },
+    );
+
+    it.each([
+      "0",
+      "88",
+      "96.5",
+      "136",
+      "NaN",
+      "not-a-number",
+    ])(
+      "rejects an invalid authentication tag length %s",
+      async (tagLength) => {
+        const { body, metadata } = encrypt(Buffer.from("Hello"));
+
+        await expect(decryptSesEmail(
+          body,
+          {
+            ...metadata,
+            "x-amz-tag-len": tagLength,
+          },
+          { decryptDataKey },
+        ))
+          .rejects
+          .toThrow("authentication tag is invalid");
+      },
+    );
+
+    it(
+      "rejects a body shorter than the authentication tag",
+      async () => {
+        const { metadata } = encrypt(Buffer.from("Hello"));
+
+        await expect(decryptSesEmail(
+          Buffer.from("short"),
+          metadata,
+          { decryptDataKey },
+        ))
+          .rejects
+          .toThrow("authentication tag is invalid");
+      },
+    );
+
+    it(
+      "propagates a KMS access failure",
+      async () => {
+        const { body, metadata } = encrypt(Buffer.from("Hello"));
+
+        await expect(decryptSesEmail(
+          body,
+          metadata,
+          {
+            decryptDataKey: () => Promise.reject(
+              new Error("User is not authorized."),
+            ),
+          },
+        ))
+          .rejects
+          .toThrow("User is not authorized.");
+      },
+    );
   },
 );

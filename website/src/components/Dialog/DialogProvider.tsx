@@ -45,7 +45,7 @@ const DialogProvider = ({ children }: { children: ReactNode }) => {
       };
 
       setDialogs(prev => [
-        ...prev,
+        ...prev.filter(dialog => dialog.Component !== Component),
         newDialog,
       ]);
     },
