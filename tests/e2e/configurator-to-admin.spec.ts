@@ -22,7 +22,7 @@ const openSubmitForm = async (page: Page) => {
     )
     .click();
 
-  const form = page.locator("#wyslij-konfiguracje");
+  const form = page.getByRole("region", { name: /Podaj e-mail/ });
 
   await expect(form)
     .toBeInViewport();

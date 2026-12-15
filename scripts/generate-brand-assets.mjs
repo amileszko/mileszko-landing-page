@@ -434,7 +434,7 @@ const renderIcon = async ({
     }),
     { waitUntil: "load" },
   );
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => globalThis.document.fonts.ready);
   await page.screenshot({
     omitBackground,
     path: targetPath,
@@ -534,8 +534,8 @@ await ogPage.setContent(
   { waitUntil: "load" },
 );
 await ogPage.waitForFunction(() =>
-  [...document.images].every(image => image.complete));
-await ogPage.evaluate(() => document.fonts.ready);
+  [...globalThis.document.images].every(image => image.complete));
+await ogPage.evaluate(() => globalThis.document.fonts.ready);
 await ogPage.screenshot({
   path: path.join(
     publicDir,

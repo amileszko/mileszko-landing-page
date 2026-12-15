@@ -76,7 +76,7 @@ class WebsiteStack extends Stack {
       {
         code: FunctionCode.fromFile({
           filePath: path.join(
-            __dirname,
+            import.meta.dirname,
             "..",
             "functions",
             "url-normalization-function.js",
@@ -91,7 +91,7 @@ class WebsiteStack extends Stack {
       {
         code: FunctionCode.fromFile({
           filePath: path.join(
-            __dirname,
+            import.meta.dirname,
             "..",
             "functions",
             "cache-headers-function.js",

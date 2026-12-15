@@ -16,6 +16,7 @@ import { Clock, KeyRound, ShieldCheck } from "lucide-react";
 import {
   type JSX,
   useEffect,
+  useId,
   useRef,
   useState,
   useSyncExternalStore,
@@ -90,6 +91,7 @@ const TRUST_ICONS = [
 
 const Page = (): JSX.Element => {
   const { locale } = usePageContext();
+  const submitTitleId = useId();
   const { t } = useTranslation(
     undefined,
     { lng: locale },
@@ -398,23 +400,36 @@ const Page = (): JSX.Element => {
               }
 
               <div
+                aria-labelledby={submitTitleId}
                 className="
                   scroll-mt-24 rounded-sm border-2 border-brand bg-cockpit
                   p-5 text-cockpit-ink
                   sm:p-6
                 "
-                id="wyslij-konfiguracje"
                 ref={submitCardRef}
+                role="region"
               >
                 <p className="
                   font-mono text-xs font-semibold tracking-wider text-brand-bright
                   uppercase
                 "
                 >
-                  {`KROK 0${track.steps.length + 1} // `}
+                  {
+                    t(
+                      "configurator:step.kicker",
+                      {
+                        number: String(track.steps.length + 1)
+                          .padStart(2, "0"),
+                      },
+                    )
+                  }
+                  {" // "}
                   {t("configurator:submitStep.eyebrow")}
                 </p>
-                <h2 className="mt-1.5 font-heading text-h3 font-semibold text-cockpit-ink">
+                <h2
+                  className="mt-1.5 font-heading text-h3 font-semibold text-cockpit-ink"
+                  id={submitTitleId}
+                >
                   {t("configurator:submitStep.title")}
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-cockpit-muted">

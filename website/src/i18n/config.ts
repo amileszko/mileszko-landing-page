@@ -9,6 +9,26 @@ import {
   SHARED_NAMESPACES,
 } from "../routes";
 
+const translationResources = import.meta.glob(
+  "./*/*.json",
+  { import: "default" },
+) as Partial<Record<string, () => Promise<Record<string, unknown>>>>;
+
+const loadTranslationResource = (
+  language: string,
+  namespace: string,
+): Promise<Record<string, unknown>> => {
+  const loader = translationResources[`./${language}/${namespace}.json`];
+
+  if (!loader) {
+    throw new Error(
+      `Missing translation resource: ${language}/${namespace}.json`,
+    );
+  }
+
+  return loader();
+};
+
 const guideMetadata = import.meta.glob(
   "./pl/guides/*.json",
   {
@@ -80,11 +100,7 @@ const initI18next = async () => {
       .init({
         backend: {
           backends: [
-            resourcesToBackend((
-              language: string,
-              namespace: string,
-            ) =>
-              import(`./${language}/${namespace}.json`)),
+            resourcesToBackend(loadTranslationResource),
             resourcesToBackend({
               pl: {
                 guideArticles:

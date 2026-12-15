@@ -36,6 +36,18 @@
         "synth"
       ],
       "cache": false
+    },
+    "lint": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.js",
+        "$TURBO_ROOT$/tsconfig.json",
+        "$TURBO_ROOT$/packages/*/src/**"
+      ],
+      "outputs": []
+    },
+    "//#lint:root": {
+      "outputs": []
     }
   }
 }

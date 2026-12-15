@@ -4,13 +4,14 @@
   "type": "module",
   "scripts": {
     "build": "pnpm build:contact-message-handler && pnpm build:contact-message-delivered-email-handler && pnpm build:contact-message-notification-email-handler && pnpm build:inbound-email-processor && pnpm build:admin-inbox-handler && pnpm build:templates && pnpm build:api-definition",
-    "build:contact-message-handler": "esbuild src/modules/contact/handlers/contactMessage/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageHandler/index.js --minify",
-    "build:contact-message-delivered-email-handler": "esbuild src/modules/contact/handlers/deliveredEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageDeliveredEmailHandler/index.js --minify",
-    "build:contact-message-notification-email-handler": "esbuild src/modules/contact/handlers/notificationEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageNotificationEmailHandler/index.js --minify",
-    "build:inbound-email-processor": "esbuild src/modules/inbox/handlers/inboundEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/inboundEmailProcessor/index.js --minify",
-    "build:admin-inbox-handler": "esbuild src/modules/inbox/handlers/adminInbox/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/adminInboxHandler/index.js --minify",
+    "build:admin-inbox-handler": "node scripts/buildHandler.mjs src/modules/inbox/handlers/adminInbox/handler.ts dist/adminInboxHandler/index.mjs",
+    "build:api-definition": "tsx src/modules/contact/generateApiDefinition.ts",
+    "build:contact-message-delivered-email-handler": "node scripts/buildHandler.mjs src/modules/contact/handlers/deliveredEmail/handler.ts dist/contactMessageDeliveredEmailHandler/index.mjs",
+    "build:contact-message-handler": "node scripts/buildHandler.mjs src/modules/contact/handlers/contactMessage/handler.ts dist/contactMessageHandler/index.mjs",
+    "build:contact-message-notification-email-handler": "node scripts/buildHandler.mjs src/modules/contact/handlers/notificationEmail/handler.ts dist/contactMessageNotificationEmailHandler/index.mjs",
+    "build:inbound-email-processor": "node scripts/buildHandler.mjs src/modules/inbox/handlers/inboundEmail/handler.ts dist/inboundEmailProcessor/index.mjs",
     "build:templates": "tsx src/modules/contact/emails/build.tsx",
-    "build:api-definition": "tsx src/modules/contact/generateApiDefinition.ts"
+    "lint": "eslint --config ../eslint.config.js ."
   },
   "devDependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",

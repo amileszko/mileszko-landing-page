@@ -12,15 +12,32 @@ const ADMIN_NAMESPACES = [
   "errors",
 ];
 
+const translationResources = import.meta.glob(
+  "./*/*.json",
+  { import: "default" },
+) as Partial<Record<string, () => Promise<Record<string, unknown>>>>;
+
+const loadTranslationResource = (
+  language: string,
+  namespace: string,
+): Promise<Record<string, unknown>> => {
+  const loader = translationResources[`./${language}/${namespace}.json`];
+
+  if (!loader) {
+    throw new Error(
+      `Missing translation resource: ${language}/${namespace}.json`,
+    );
+  }
+
+  return loader();
+};
+
 let i18nextInitPromise: Promise<void> | undefined;
 
 const initI18next = async () => {
   i18nextInitPromise ??= (async () => {
     await i18next
-      .use(resourcesToBackend((
-        language: string,
-        namespace: string,
-      ) => import(`./${language}/${namespace}.json`)))
+      .use(resourcesToBackend(loadTranslationResource))
       .use(initReactI18next)
       .init({
         defaultNS: "common",

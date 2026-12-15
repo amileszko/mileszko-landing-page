@@ -141,13 +141,17 @@ const runDependencyAudit = async ({
   return 0;
 };
 
+const setExitCode = (code: number): void => {
+  process.exitCode = code;
+};
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  process.exitCode = await runDependencyAudit({
+  setExitCode(await runDependencyAudit({
     isCi: isCiEnvironment(),
-  });
+  }));
 }
 
 export { isCiEnvironment, runDependencyAudit };

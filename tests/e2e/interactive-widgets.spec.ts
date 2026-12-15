@@ -215,7 +215,7 @@ test(
     await page.goto("/przewodniki");
     await dismissConsent(page);
 
-    const guideCards = page.locator("#przewodniki article");
+    const guideCards = page.getByRole("article");
 
     await expect(guideCards)
       .toHaveCount(7);

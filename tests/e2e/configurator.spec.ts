@@ -52,7 +52,7 @@ const openSubmitForm = async (
   await receipt.getByRole("button", { name: /Odbierz specyfikację/ })
     .click();
 
-  const form = page.locator("#wyslij-konfiguracje");
+  const form = page.getByRole("region", { name: /Podaj e-mail/ });
 
   await expect(form)
     .toBeInViewport();
@@ -143,7 +143,7 @@ test(
     await expect(inlineReceipt)
       .toBeVisible();
     await expect(
-      page.locator("#wyslij-konfiguracje")
+      page.getByRole("region", { name: /Podaj e-mail/ })
         .getByRole("button", { name: "Wyślij konfigurację" }),
     )
       .toBeVisible();

@@ -283,7 +283,8 @@ pnpm cdk:deploy
 ## 🧪 Quality Assurance
 
 ### Code Quality
-- **ESLint**: 10 with type-aware rules and React/Tailwind/i18n plugins
+- **ESLint**: 10 with one shared root config, type-aware rules, and domain-boundary (`eslint-plugin-boundaries`), Playwright, Vitest, security (`eslint-plugin-no-unsanitized`), React, Tailwind, and i18n plugins
+- **Linting workflow**: Turborepo runs and caches ESLint per workspace in parallel; `pnpm lint` also enforces runtime circular dependencies with `dpdm`
 - **TypeScript**: TS 6 compiler API plus TS 7 native fast check
 - **Formatting**: ESLint Stylistic rules
 - **Import Organization**: Automated import sorting
@@ -318,7 +319,9 @@ pnpm verify:build        # Production website build + SEO gate
 pnpm cdk:synth           # Generate CloudFormation templates
 
 # Quality
-pnpm lint                # ESLint (including E2E and admin sink guardrails)
+pnpm lint                # Cached per-workspace ESLint + circular dependency check
+pnpm lint:root           # Root configs, scripts, and tests ESLint pass
+pnpm check:cycles        # Runtime circular dependency check (dpdm)
 pnpm check-types         # TypeScript 6 + TypeScript 7 checks
 pnpm check-types:fast    # TypeScript 7 native only
 pnpm test                # Vitest unit tests

@@ -61,7 +61,7 @@ test(
     await page.getByRole("button", { name: "Usługi" })
       .click();
 
-    const currentService = page.locator("#desktop-services-menu")
+    const currentService = page.getByRole("region", { name: "Usługi" })
       .getByRole("link", {
         name: /Audyt kodu, bezpieczeństwa i kosztów utrzymania/,
       });
@@ -130,7 +130,7 @@ test(
     await page.getByRole("button", { name: "Usługi" })
       .click();
 
-    const currentService = page.locator("#desktop-services-menu")
+    const currentService = page.getByRole("region", { name: "Usługi" })
       .getByRole("link", {
         name: /Audyt kodu, bezpieczeństwa i kosztów utrzymania/,
       });

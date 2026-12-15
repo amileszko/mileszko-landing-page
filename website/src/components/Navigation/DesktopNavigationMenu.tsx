@@ -186,6 +186,7 @@ const ServicesDropdown = ({
       {
         isOpen && (
           <div
+            aria-label={t("navigation:services")}
             className={
               `
                 absolute top-full left-0 z-40 mt-2
@@ -208,6 +209,7 @@ const ServicesDropdown = ({
                 }
               }
             }
+            role="region"
           >
             <a
               aria-current={currentPath === t("paths:offer") ? "page" : undefined}

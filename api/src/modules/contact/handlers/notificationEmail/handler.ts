@@ -11,7 +11,7 @@ import {
 const readTemplate = (filename: string): string =>
   fs.readFileSync(
     path.join(
-      __dirname,
+      import.meta.dirname,
       "templates",
       filename,
     ),

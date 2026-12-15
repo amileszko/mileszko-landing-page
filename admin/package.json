@@ -4,9 +4,10 @@
   "private": true,
   "sideEffects": false,
   "scripts": {
-    "start": "vike dev",
     "build": "vike build",
-    "preview": "vike preview"
+    "lint": "eslint --config ../eslint.config.js .",
+    "preview": "vike preview",
+    "start": "vike dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

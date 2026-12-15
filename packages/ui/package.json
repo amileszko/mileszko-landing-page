@@ -2,7 +2,9 @@
   "name": "@mileszko-landing-page/ui",
   "private": true,
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./classNames": "./src/classNames.ts",
@@ -26,5 +28,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "lint": "eslint --config ../../eslint.config.js ."
   }
 }

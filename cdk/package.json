@@ -14,7 +14,8 @@
   },
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
-    "synth": "cdk synth",
-    "deploy": "cdk deploy -a cdk.out --all --verbose"
+    "deploy": "cdk deploy -a cdk.out --all --verbose",
+    "lint": "eslint --config ../eslint.config.js .",
+    "synth": "cdk synth"
   }
 }
