@@ -31,6 +31,7 @@ export default defineConfig({
   ],
   reporter: [["list"]],
   testDir: "./tests/e2e",
+  testMatch: /.*\.spec\.ts$/,
   timeout: 60_000,
   use: {
     baseURL: "http://127.0.0.1:4173",
@@ -45,7 +46,7 @@ export default defineConfig({
     },
     {
       command: "pnpm exec tsx tests/e2e/admin-server.mjs",
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: !process.env.E2E_ADMIN_ROOT && !process.env.CI,
       timeout: 30_000,
       url: "http://127.0.0.1:4174",
     },

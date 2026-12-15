@@ -82,12 +82,10 @@ const testApiDefinition: OpenAPIObject = {
 
 const createTestAssets = (): StageAssets => ({
   adminWebsite: {
-    deploySources: [
-      Source.data(
-        "index.html",
-        "<html><body>admin</body></html>",
-      ),
-    ],
+    deploySource: Source.data(
+      "index.html",
+      "<html><body>admin</body></html>",
+    ),
   },
   api: {
     apiDefinition: testApiDefinition,
@@ -182,7 +180,6 @@ const createAdminWebsiteStack = (
       crossRegionReferences: true,
       env,
       hostedZone,
-      websiteDomainName: environment.websiteDomainName,
     },
   );
 };

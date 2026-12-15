@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Content } from "@radix-ui/react-navigation-menu";
-import { cn } from "@utils/classNameUtils";
 import { RemoveScroll } from "react-remove-scroll";
 
 const MobileNavigationMenuContent = ({

@@ -1,5 +1,6 @@
-import { MAX_FILENAME_LENGTH } from "@mileszko-landing-page/contracts";
 import path from "node:path";
+
+const MAX_FILENAME_LENGTH = 100;
 
 const sanitizePart = (value: string): string =>
   value

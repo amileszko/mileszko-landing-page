@@ -1,4 +1,5 @@
-import { cn } from "@utils/classNameUtils";
+import { Slot } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 
 import { ActionLabel } from "./ActionLabel";
 import { ArticleHeader } from "./ArticleHeader";
@@ -6,7 +7,6 @@ import { MediumBlock, SmallBlock } from "./Block";
 import { H4 } from "./Header";
 import { Link } from "./Link";
 import { SecondaryParagraph } from "./Paragraph";
-import { Slot } from "./Slot";
 
 interface LedgerCardProps extends React.ComponentProps<"div"> {
   asChild?: boolean

@@ -1,8 +1,9 @@
+import { Badge } from "@mileszko-landing-page/ui";
+
 import { type ConsentCategoryId } from "../../constants/consent";
 import { Accordion } from "../Accordion/Accordion";
 import { AccordionContent } from "../Accordion/AccordionContent";
 import { AccordionItem } from "../Accordion/AccordionItem";
-import { Badge } from "../Badge/Badge";
 import { SmallBlock } from "../Block";
 import { H4 } from "../Header";
 import { PrimaryParagraph } from "../Paragraph";

@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Header, Trigger } from "@radix-ui/react-accordion";
-import { cn } from "@utils/classNameUtils";
 
 const AccordionTrigger = ({
   children,

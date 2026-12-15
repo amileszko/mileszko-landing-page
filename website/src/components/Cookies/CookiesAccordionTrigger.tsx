@@ -1,10 +1,10 @@
-import { cn } from "@utils/classNameUtils";
+import { Button } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
 import { AccordionTrigger } from "../Accordion/AccordionTrigger";
-import { Button } from "../Button/Button";
 
 const CookiesAccordionTrigger = ({
   children,

@@ -1,0 +1,10 @@
+@import "@mileszko-landing-page/ui/fonts.css";
+@import "@mileszko-landing-page/ui/theme.css";
+
+@source "../../packages/ui/src";
+
+@layer base {
+  body {
+    @apply bg-canvas font-body text-ink antialiased;
+  }
+}

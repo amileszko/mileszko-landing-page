@@ -1,0 +1,30 @@
+{
+  "authVerdictLabel": "Weryfikacja nadawcy",
+  "cooperationLabel": "Model współpracy",
+  "deleteConfirm": "Usunąć tę wiadomość i jej załączniki?",
+  "deleteConfirmTitle": "Usunąć wiadomość?",
+  "deleteMessage": "Usuń wiadomość",
+  "deleted": "Wiadomość została usunięta.",
+  "deleting": "Usuwanie…",
+  "detailsHeading": "Szczegóły wiadomości",
+  "direction": {
+    "inbound": "Odebrana",
+    "outbound": "Wysłana"
+  },
+  "metadata": {
+    "date": "Data",
+    "direction": "Kierunek",
+    "from": "Od",
+    "subject": "Temat",
+    "to": "Do"
+  },
+  "ndaLabel": "Dane do NDA",
+  "noText": "(brak treści tekstowej)",
+  "quarantineLabel": "Kwarantanna",
+  "quarantineWarning": "Wiadomość oznaczona jako podejrzana przez weryfikację SPF/DKIM/DMARC lub filtr spamu. Zachowaj ostrożność.",
+  "replyEmpty": "Wpisz treść odpowiedzi.",
+  "replyLabel": "Odpowiedź",
+  "replySending": "Wysyłanie…",
+  "replySent": "Odpowiedź została wysłana.",
+  "sendReply": "Wyślij odpowiedź"
+}

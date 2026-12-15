@@ -11,12 +11,8 @@
     "types": ["node"]
   },
   "include": [
-    "playwright.e2e.config.ts",
-    "playwright.visual.config.ts",
+    "playwright*.config.ts",
     "tests/**/*.ts",
-    "vitest.config.ts",
-    "vitest.coverage-api.config.ts",
-    "vitest.coverage-cdk.config.ts",
-    "vitest.coverage-shared.config.ts"
+    "vitest*.ts"
   ]
 }

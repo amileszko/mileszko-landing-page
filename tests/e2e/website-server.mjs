@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import http from "node:http";
 import path from "node:path";
 import vm from "node:vm";
 
@@ -13,6 +12,7 @@ import {
 import {
   buildWebsiteContentSecurityPolicy,
 } from "../../cdk/lib/constants/headers.ts";
+import { createStaticServer, resolveSafeFile } from "./staticServer.mjs";
 
 const root = path.resolve("website/dist/client");
 const emailRoot = path.resolve("api/dist");
@@ -89,58 +89,32 @@ vm.runInContext(
 );
 const normalizeRequest = cloudfrontContext.handler;
 
-const resolveFile = (pathname) => {
-  let relative = decodeURIComponent(pathname);
-
-  if (relative.includes("\0")) {
-    return;
-  }
-
-  relative = path.normalize(relative)
-    .replace(
-      /^(\.\.(\/|\\|$))+/,
-      "",
-    );
-
-  let candidate = path.join(
+const resolveWebsiteFile = (pathname) => {
+  const file = resolveSafeFile(
     root,
-    relative,
+    pathname,
   );
 
-  if (!candidate.startsWith(root)) {
-    return;
+  if (file || path.extname(pathname)) {
+    return file;
   }
 
-  const isDirectory = fs.existsSync(candidate) &&
-    fs.statSync(candidate)
-      .isDirectory();
+  const indexPath = pathname.endsWith("/") ?
+    `${pathname}index.html` :
+    `${pathname}/index.html`;
 
-  if (isDirectory || !path.extname(candidate)) {
-    candidate = path.join(
-      candidate,
-      "index.html",
-    );
-  }
-
-  return fs.existsSync(candidate) ? candidate : undefined;
+  return resolveSafeFile(
+    root,
+    indexPath,
+  );
 };
 
-const server = http.createServer((request, response) => {
-  const url = new URL(
-    request.url ?? "/",
-    `http://127.0.0.1:${port}`,
-  );
-
+const resolveWebsiteRequest = (url) => {
   if (url.pathname === "/emails/contact-message-delivered-configurator") {
-    response.writeHead(
-      200,
-      {
-        "cache-control": "no-store",
-        "content-type": "text/html; charset=utf-8",
-      },
-    );
-    response.end(renderedConfiguratorEmail);
-    return;
+    return {
+      body: renderedConfiguratorEmail,
+      contentType: "text/html; charset=utf-8",
+    };
   }
 
   const cloudfront = url.pathname.startsWith("/emails/") ?
@@ -168,62 +142,49 @@ const server = http.createServer((request, response) => {
       .split("https://127.0.0.1")
       .join(`http://127.0.0.1:${port}`);
 
-    response.writeHead(
-      301,
-      { location },
-    );
-    response.end();
-    return;
+    return {
+      redirect: location,
+      status: 301,
+    };
   }
 
   const normalizedPath = cloudfront.uri ?? url.pathname;
-  let file = emailFiles.get(normalizedPath) ?? resolveFile(normalizedPath);
-  let status = 200;
+  const file = emailFiles.get(normalizedPath) ??
+    resolveWebsiteFile(normalizedPath);
 
-  if (!file) {
-    file = path.join(
-      root,
-      "404.html",
-    );
-    status = 404;
+  if (file) {
+    return { file };
   }
 
-  if (!fs.existsSync(file)) {
-    response.writeHead(
-      404,
-      { "content-type": "text/plain; charset=utf-8" },
-    );
-    response.end("Not found");
-    return;
-  }
-
-  const extension = path.extname(file);
-
-  response.writeHead(
-    status,
-    {
-      "cache-control": "no-store",
-      "content-security-policy": csp,
-      "content-type": contentTypes.get(extension) ?? "application/octet-stream",
-      "referrer-policy": "strict-origin-when-cross-origin",
-      "x-content-type-options": "nosniff",
-      "x-frame-options": "DENY",
-    },
+  const notFound = path.join(
+    root,
+    "404.html",
   );
 
-  if (request.method === "HEAD") {
-    response.end();
-    return;
+  if (!fs.existsSync(notFound)) {
+    return {
+      body: "Not found",
+      contentType: "text/plain; charset=utf-8",
+      status: 404,
+    };
   }
 
-  fs.createReadStream(file)
-    .pipe(response);
-});
+  return {
+    file: notFound,
+    status: 404,
+  };
+};
 
-server.listen(
-  port,
-  "127.0.0.1",
-  () => {
-    console.log(`e2e website server: http://127.0.0.1:${port}`);
+createStaticServer({
+  contentTypes,
+  headers: {
+    "cache-control": "no-store",
+    "content-security-policy": csp,
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
   },
-);
+  label: "website",
+  port,
+  resolveRequest: resolveWebsiteRequest,
+});

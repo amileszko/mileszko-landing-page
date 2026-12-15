@@ -1,4 +1,4 @@
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { trackBookCallClick } from "@utils/gtmUtils";
 import { type ReactNode } from "react";
 

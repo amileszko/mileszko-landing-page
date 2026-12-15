@@ -1,7 +1,6 @@
-import { cn } from "@utils/classNameUtils";
+import { Slot } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { cva, type VariantProps } from "class-variance-authority";
-
-import { Slot } from "./Slot";
 
 const sectionSurfaceVariants = cva(
   "relative flex flex-col",

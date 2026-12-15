@@ -1,18 +1,21 @@
 import {
   CooperationType,
   MAX_ATTACHMENTS,
-  MAX_CONFIGURATION_LENGTH,
+} from "@mileszko-landing-page/shared-contract";
+import {
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import * as z from "zod";
 
 import {
   type ConfiguratorState,
   ConfiguratorStateSchema,
 } from "../configurator";
+
+const MAX_CONFIGURATION_LENGTH = 2048;
 
 const tryParseConfiguration = (
   value: string,
@@ -179,7 +182,11 @@ interface ContactMessagePayload {
 
 type ContactMessageResponse = z.infer<typeof ContactMessageResponseSchema>;
 
-export { ContactMessageRequestSchema, ContactMessageResponseSchema };
+export {
+  ContactMessageRequestSchema,
+  ContactMessageResponseSchema,
+  MAX_CONFIGURATION_LENGTH,
+};
 
 export type {
   ContactMessagePayload,

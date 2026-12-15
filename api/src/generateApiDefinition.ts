@@ -2,7 +2,7 @@ import {
   OpenApiGeneratorV3,
   OpenAPIRegistry,
 } from "@asteasolutions/zod-to-openapi";
-import { CONTACT_MESSAGES_PATH } from "@mileszko-landing-page/contracts";
+import { CONTACT_MESSAGES_PATH } from "@mileszko-landing-page/website-contract";
 import fs from "node:fs";
 import openapiTS, {
   astToString,

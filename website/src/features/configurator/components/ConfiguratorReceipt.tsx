@@ -1,5 +1,5 @@
 import { ActionLabel, Button, CockpitPanel } from "@components";
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Check, ChevronDown, Copy, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

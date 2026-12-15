@@ -1,4 +1,4 @@
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { useTranslation } from "react-i18next";
 
 import { TRACK_CATALOG, TRACK_IDS, type TrackId } from "../index";

@@ -1,8 +1,8 @@
+import { TTL_ATTRIBUTE } from "@mileszko-landing-page/shared-contract";
 import {
   CONTACT_MESSAGES_PARTITION_KEY,
   CONTACT_RETENTION_DAYS,
-  TTL_ATTRIBUTE,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import { Duration, RemovalPolicy, Validations } from "aws-cdk-lib";
 import { AttributeType, BillingMode, Table } from "aws-cdk-lib/aws-dynamodb";
 import {

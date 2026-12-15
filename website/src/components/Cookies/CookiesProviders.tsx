@@ -1,8 +1,9 @@
+import { Badge } from "@mileszko-landing-page/ui";
+
 import { Accordion } from "../Accordion/Accordion";
 import { AccordionContent } from "../Accordion/AccordionContent";
 import { AccordionItem } from "../Accordion/AccordionItem";
 import { ActionLabel } from "../ActionLabel";
-import { Badge } from "../Badge/Badge";
 import { SmallBlock } from "../Block";
 import { Card } from "../Card";
 import { H4 } from "../Header";

@@ -16,6 +16,16 @@ export default defineConfig({
         },
       },
     },
+    {
+      name: "mobile",
+      testMatch: /admin\.spec\.ts$/,
+      use: {
+        viewport: {
+          height: 844,
+          width: 390,
+        },
+      },
+    },
   ],
   reporter: [["list"]],
   snapshotPathTemplate:
@@ -32,6 +42,12 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 30_000,
       url: "http://127.0.0.1:4173",
+    },
+    {
+      command: "pnpm exec tsx tests/e2e/admin-server.mjs",
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+      url: "http://127.0.0.1:4174",
     },
   ],
   workers: process.env.CI ? 2 : 5,

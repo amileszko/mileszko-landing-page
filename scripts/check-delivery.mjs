@@ -287,6 +287,62 @@ const check404 = async () => {
   }
 };
 
+const preloadedFontHrefs = (html) => {
+  const links = html.match(/<link\b[^>]*>/giu) ?? [];
+
+  return links.flatMap((link) => {
+    const relationship = /rel="([^"]*)"/u.exec(link)?.[1];
+    const resourceType = /as="([^"]*)"/u.exec(link)?.[1];
+    const href = /href="([^"]*)"/u.exec(link)?.[1];
+
+    return relationship === "preload" && resourceType === "font" && href ? [href] : [];
+  });
+};
+
+const checkPreloadedFonts = async () => {
+  const home = await expectStatus(
+    "preloaded fonts",
+    url(websiteOrigin, "/"),
+    200,
+  );
+
+  if (!home) {
+    return;
+  }
+
+  const hrefs = preloadedFontHrefs(await home.text());
+
+  if (hrefs.length === 0) {
+    failures.push("/: no preloaded font links");
+    return;
+  }
+
+  for (const href of hrefs) {
+    const response = await expectStatus(
+      href,
+      url(websiteOrigin, href),
+      200,
+    );
+
+    if (!response) {
+      continue;
+    }
+
+    expectHeader(
+      href,
+      response.headers,
+      "content-type",
+      "font/woff2",
+    );
+    expectHeader(
+      href,
+      response.headers,
+      "cache-control",
+      "immutable",
+    );
+  }
+};
+
 const checkStaticFiles = async () => {
   const files = [
     {
@@ -325,15 +381,12 @@ const checkStaticFiles = async () => {
   }
 
   await expectStatus(
-    "/fonts/inter-normal-latin.woff2",
-    url(websiteOrigin, "/fonts/inter-normal-latin.woff2"),
-    200,
-  );
-  await expectStatus(
     "/avatar.webp",
     url(websiteOrigin, "/avatar.webp"),
     200,
   );
+
+  await checkPreloadedFonts();
 
   const video = await expectStatus(
     "/intro.mp4",
@@ -356,6 +409,20 @@ const checkStaticFiles = async () => {
     }
   }
 };
+
+const inlineExecutableScripts = html =>
+  html.matchAll(
+    /<script\b(?![^>]*\bsrc=)(?![^>]*type="application\/json")[^>]*>/giu,
+  )
+    .map(match => match[0])
+    .toArray();
+
+const hashedAssetPaths = html => [
+  ...new Set(
+    html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/gu)
+      .map(match => match[1]),
+  ),
+];
 
 const checkAdmin = async () => {
   const home = await expectStatus(
@@ -405,46 +472,65 @@ const checkAdmin = async () => {
     failures.push(`/admin/: invalid HSTS header "${adminHsts}"`);
   }
 
-  const configResponse = await expectStatus(
-    "/config.js",
-    url(adminOrigin, "/config.js"),
+  const html = await home.text();
+  const inlineScripts = inlineExecutableScripts(html);
+
+  if (inlineScripts.length > 0) {
+    failures.push(`/admin/: found inline executable script ${inlineScripts[0]}`);
+  }
+
+  const assetPaths = hashedAssetPaths(html);
+
+  for (const asset of [
+    {
+      contentType: "javascript",
+      path: assetPaths.find(assetPath => assetPath.endsWith(".js")),
+      type: "script",
+    },
+    {
+      contentType: "text/css",
+      path: assetPaths.find(assetPath => assetPath.endsWith(".css")),
+      type: "stylesheet",
+    },
+  ]) {
+    if (!asset.path) {
+      failures.push(`/admin/: could not find a hashed ${asset.type} asset URL`);
+      continue;
+    }
+
+    const response = await expectStatus(
+      asset.path,
+      url(adminOrigin, asset.path),
+      200,
+    );
+
+    if (response) {
+      expectHeader(
+        asset.path,
+        response.headers,
+        "content-type",
+        asset.contentType,
+      );
+    }
+  }
+
+  const robots = await expectStatus(
+    "/admin/robots.txt",
+    url(adminOrigin, "/robots.txt"),
     200,
   );
 
-  if (!configResponse) {
-    return;
-  }
+  if (robots) {
+    expectHeader(
+      "/admin/robots.txt",
+      robots.headers,
+      "content-type",
+      "text/plain",
+    );
 
-  const match = /globalThis\.ADMIN_CONFIG = (\{.*\});?/u.exec(
-    await configResponse.text(),
-  );
-
-  if (!match) {
-    failures.push("/config.js: ADMIN_CONFIG assignment not found");
-    return;
-  }
-
-  try {
-    const config = JSON.parse(match[1]);
-
-    if (new URL(config.apiBase).origin !== adminApiOrigin) {
-      failures.push(
-        `/config.js: apiBase="${config.apiBase}" does not match ${adminApiOrigin}`,
-      );
+    if (!(await robots.text()).includes("Disallow: /")) {
+      failures.push("/admin/robots.txt: missing Disallow: /");
     }
-
-    if (new URL(config.websiteOrigin).origin !== websiteOrigin) {
-      failures.push(
-        `/config.js: websiteOrigin="${config.websiteOrigin}" does not match ${websiteOrigin}`,
-      );
-    }
-
-    if (config.routes?.config !== "/admin/config") {
-      failures.push("/config.js: missing /admin/config route");
-    }
-  }
-  catch {
-    failures.push("/config.js: ADMIN_CONFIG is not valid JSON");
   }
 };
 

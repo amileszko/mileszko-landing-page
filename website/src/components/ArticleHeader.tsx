@@ -1,8 +1,8 @@
+import { Badge } from "@mileszko-landing-page/ui";
 import { format, type Locale } from "date-fns";
 import { enUS, pl } from "date-fns/locale";
 import { usePageContext } from "vike-react/usePageContext";
 
-import { Badge } from "./Badge/Badge";
 import { SmallBlock } from "./Block";
 
 const locales: Record<string, Locale> = { pl: pl };

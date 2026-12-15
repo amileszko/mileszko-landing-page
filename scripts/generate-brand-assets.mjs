@@ -4,16 +4,26 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const publicDir = path.join(root, "website", "public");
+const fontsDirectory = path.join(root, "packages", "ui", "fonts");
 
-const readBase64 = relativePath =>
-  fs.readFileSync(path.join(publicDir, relativePath))
+const readBase64 = (directory, fileName) =>
+  fs.readFileSync(path.join(directory, fileName))
     .toString("base64");
 
-const interFont = readBase64("fonts/inter-normal-latin.woff2");
-const interFontExt = readBase64("fonts/inter-normal-latin-ext.woff2");
-const monoFont = readBase64("fonts/jetbrains-mono-latin.woff2");
-const monoFontExt = readBase64("fonts/jetbrains-mono-latin-ext.woff2");
-const avatar = readBase64("avatar.webp");
+const interFont = readBase64(fontsDirectory, "inter-normal-latin.woff2");
+const interFontExt = readBase64(
+  fontsDirectory,
+  "inter-normal-latin-ext.woff2",
+);
+const monoFont = readBase64(
+  fontsDirectory,
+  "jetbrains-mono-latin.woff2",
+);
+const monoFontExt = readBase64(
+  fontsDirectory,
+  "jetbrains-mono-latin-ext.woff2",
+);
+const avatar = readBase64(publicDir, "avatar.webp");
 
 const palette = {
   border: "#D8D7CE",

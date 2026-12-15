@@ -2,12 +2,13 @@ import { type S3Client } from "@aws-sdk/client-s3";
 import { type SNSClient } from "@aws-sdk/client-sns";
 import { type DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 import {
-  CONTACT_MESSAGES_PARTITION_KEY,
-  CONTACT_RETENTION_SECONDS,
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENTS,
+} from "@mileszko-landing-page/shared-contract";
+import {
+  CONTACT_MESSAGES_PARTITION_KEY,
   MAX_TOTAL_ATTACHMENT_SIZE_MB,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -22,6 +23,7 @@ import {
 } from "../../configurator";
 import { type ContactMessagePayload } from "../../definitions/contactMessage";
 import {
+  CONTACT_RETENTION_SECONDS,
   type ContactMessageHandlerDeps,
   type ContactMessageMultipartRequest,
   createContactMessageHandler,

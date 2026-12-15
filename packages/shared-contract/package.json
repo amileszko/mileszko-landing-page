@@ -1,0 +1,8 @@
+{
+  "name": "@mileszko-landing-page/shared-contract",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

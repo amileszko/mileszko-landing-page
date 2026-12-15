@@ -26,7 +26,12 @@ const waitForAnimations = async (page: Page): Promise<void> => {
   await page.evaluate(async () => {
     const finished = Promise.all(
       document.getAnimations()
-        .map(animation => animation.finished),
+        .map(async (animation) => {
+          try {
+            await animation.finished;
+          }
+          catch { /* Replaced animations reject. */ }
+        }),
     );
     const timeout = new Promise((resolve) => {
       setTimeout(resolve, 2000);

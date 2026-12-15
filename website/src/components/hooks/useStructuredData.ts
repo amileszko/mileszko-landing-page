@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { type Graph, type ItemList, type Thing } from "schema-dts";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { publicEnv } from "../../config/publicEnv";
 import { businessProfile } from "../../constants/businessProfile";
 import {
   getServicePublicPath,
@@ -93,7 +94,7 @@ const useStructuredData = () => {
   );
   const guideId = useGuideId();
 
-  const baseUrl = import.meta.env.VITE_HOST_NAME;
+  const baseUrl = publicEnv.hostName;
   const pathname = toPathname(urlOriginal);
   const pageUrl = buildSiteUrl(baseUrl, pathname);
   const logicalPath = toPathname(urlLogical ?? urlOriginal);

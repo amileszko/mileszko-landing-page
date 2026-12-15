@@ -1,0 +1,14 @@
+{
+  "INTERNAL_ERROR": "Wystąpił błąd serwera. Spróbuj ponownie.",
+  "INVALID_JSON": "Nieprawidłowy format danych.",
+  "INVALID_QUERY": "Nieprawidłowe parametry zapytania.",
+  "MESSAGE_ID_INVALID": "Identyfikator wiadomości jest nieprawidłowy.",
+  "MESSAGE_ID_REQUIRED": "Identyfikator wiadomości jest wymagany.",
+  "MESSAGE_NOT_FOUND": "Nie znaleziono wiadomości.",
+  "METHOD_NOT_ALLOWED": "Metoda niedozwolona.",
+  "NO_REPLY_ADDRESS": "Pierwotna wiadomość nie zawiera adresu do odpowiedzi.",
+  "NOT_FOUND": "Nie znaleziono.",
+  "ONLY_INBOUND_REPLY": "Można odpowiadać tylko na odebrane wiadomości.",
+  "REPLY_INVALID": "Treść odpowiedzi jest wymagana i może mieć maksymalnie {{maxLength, number}} znaków.",
+  "UNAUTHORIZED": "Brak autoryzacji."
+}

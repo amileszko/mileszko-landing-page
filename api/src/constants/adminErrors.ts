@@ -1,4 +1,7 @@
-import { MAX_REPLY_LENGTH } from "./admin";
+import {
+  type AdminErrorCode,
+  MAX_REPLY_LENGTH,
+} from "@mileszko-landing-page/admin-contract";
 
 const ADMIN_ERRORS = {
   internalError: {
@@ -50,6 +53,10 @@ const ADMIN_ERRORS = {
     code: "UNAUTHORIZED",
     message: "Authentication is required.",
   },
-} as const;
+} as const satisfies Record<string, {
+  code: AdminErrorCode
+  details?: Record<string, number | string>
+  message: string
+}>;
 
 export { ADMIN_ERRORS };

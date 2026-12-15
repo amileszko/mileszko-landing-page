@@ -2,9 +2,10 @@ import { type paths } from "@mileszko-landing-page/api/types";
 import { useMutation } from "@tanstack/react-query";
 import createFetchClient from "openapi-fetch";
 
+import { publicEnv } from "../../config/publicEnv";
+
 const fetchClient = createFetchClient<paths>({
-  baseUrl:
-    import.meta.env.VITE_API_URL,
+  baseUrl: publicEnv.apiUrl,
 });
 
 const httpResponseError = (response: Response): Error =>

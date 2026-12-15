@@ -1,5 +1,5 @@
 import { H3, LedgerCard } from "@components";
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 
 interface CtoEconomicsColumn {
   eyebrow: string

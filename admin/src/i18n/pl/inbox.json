@@ -1,0 +1,15 @@
+{
+  "direction": {
+    "all": "Wszystkie",
+    "inbound": "Odebrane",
+    "outbound": "Wysłane"
+  },
+  "directionFilterLabel": "Kierunek wiadomości",
+  "loadMore": "Załaduj więcej",
+  "messagesHeading": "Wiadomości",
+  "noMessages": "Brak wiadomości.",
+  "noSubject": "(bez tematu)",
+  "quarantinedLabel": "Kwarantanna",
+  "refresh": "Odśwież",
+  "selectMessage": "Wybierz wiadomość z listy."
+}

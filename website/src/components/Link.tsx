@@ -1,6 +1,5 @@
-import { cn } from "@utils/classNameUtils";
-
-import { Button } from "./Button/Button";
+import { Button } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 
 interface LinkProps extends React.ComponentProps<typeof Button> {
   download?: boolean

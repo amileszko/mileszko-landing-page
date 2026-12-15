@@ -40,7 +40,6 @@ interface AdminWebsiteStackProps extends StackProps {
   assets: AdminWebsiteAssets
   certificate: ICertificate
   hostedZone: IHostedZone
-  websiteDomainName: string
 }
 
 class AdminWebsiteStack extends Stack {
@@ -131,12 +130,12 @@ class AdminWebsiteStack extends Stack {
           {
             httpStatus: 403,
             responseHttpStatus: 200,
-            responsePagePath: "/index.html",
+            responsePagePath: "/404.html",
           },
           {
             httpStatus: 404,
             responseHttpStatus: 200,
-            responsePagePath: "/index.html",
+            responsePagePath: "/404.html",
           },
         ],
         priceClass: PriceClass.PRICE_CLASS_100,
@@ -170,7 +169,7 @@ class AdminWebsiteStack extends Stack {
         destinationBucket: deployBucket,
         distribution: distribution,
         distributionPaths: ["/*"],
-        sources: props.assets.deploySources,
+        sources: [props.assets.deploySource],
       },
     );
 

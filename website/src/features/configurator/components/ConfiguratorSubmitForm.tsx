@@ -11,10 +11,12 @@ import { FileUpload } from "@components/FileUpload";
 import {
   MAX_ATTACHMENT_SIZE_MB,
   MAX_ATTACHMENTS,
+} from "@mileszko-landing-page/shared-contract";
+import { cn } from "@mileszko-landing-page/ui/classNames";
+import {
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
-} from "@mileszko-landing-page/contracts";
-import { cn } from "@utils/classNameUtils";
+} from "@mileszko-landing-page/website-contract";
 import { Paperclip } from "lucide-react";
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";

@@ -1,6 +1,8 @@
 import { getWindow } from "@utils/windowUtils";
 
-const googleTagManagerId = import.meta.env.VITE_GOOGLE_TAG_MANAGER_ID;
+import { publicEnv } from "../config/publicEnv";
+
+const googleTagManagerId = publicEnv.googleTagManagerId;
 
 let loaded = false;
 

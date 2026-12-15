@@ -1,11 +1,10 @@
+import { Button } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Trigger } from "@radix-ui/react-navigation-menu";
-import { cn } from "@utils/classNameUtils";
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
-
-import { Button } from "../../Button/Button";
 
 const MobileNavigationMenuTrigger = ({
   className,

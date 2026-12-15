@@ -1,11 +1,10 @@
+import { MAX_ATTACHMENTS } from "@mileszko-landing-page/shared-contract";
 import {
-  MAX_ATTACHMENTS,
-  MAX_CONFIGURATION_LENGTH,
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_CONFIGURATOR_STATES } from "../configurator";
@@ -13,6 +12,7 @@ import { PUBLIC_VALIDATION_ERROR_CODES } from "../constants/contactErrorCodes";
 import {
   ContactMessageRequestSchema,
   ContactMessageResponseSchema,
+  MAX_CONFIGURATION_LENGTH,
 } from "./contactMessage";
 
 const validRequest = {

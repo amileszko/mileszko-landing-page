@@ -1,16 +1,18 @@
 import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENTS,
+} from "@mileszko-landing-page/shared-contract";
+import { Button } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
+import {
   MAX_TOTAL_ATTACHMENT_SIZE,
-} from "@mileszko-landing-page/contracts";
-import { cn } from "@utils/classNameUtils";
+} from "@mileszko-landing-page/website-contract";
 import { FileText, Image as ImageIcon, Paperclip, Upload } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
 import { MediumBlock, SmallBlock } from "./Block";
-import { Button } from "./Button/Button";
 import { H4 } from "./Header";
 
 interface FileUploadProps {

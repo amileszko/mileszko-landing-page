@@ -1,8 +1,9 @@
 import {
-  DEFAULT_VALIDATION_ERROR_CODE,
   VALIDATION_ERROR_PREFIX,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import { type ZodType } from "zod";
+
+const DEFAULT_VALIDATION_ERROR_CODE = "INVALID_INPUT";
 
 interface ValidationMeta {
   [key: string]: unknown

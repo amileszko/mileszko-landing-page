@@ -61,6 +61,22 @@ const allScriptsExtensions = [
   ...jsScriptsExtensions,
 ];
 
+const allScriptFiles = `**/*.{${allScriptsExtensions.join(",")}}`;
+const rootScriptFiles = `./**/*.{${allScriptsExtensions.join(",")}}`;
+const tsScriptFiles = `**/*.{${tsScriptsExtensions.join(",")}}`;
+const websiteFiles = `./website/**/*.{${allScriptsExtensions.join(",")}}`;
+const adminFiles = `./admin/**/*.{${allScriptsExtensions.join(",")}}`;
+const uiFiles = `./packages/ui/**/*.{${allScriptsExtensions.join(",")}}`;
+const webAppFiles = [
+  websiteFiles,
+  uiFiles,
+  adminFiles,
+];
+const websiteAndAdminFiles = [
+  websiteFiles,
+  adminFiles,
+];
+
 const jsoncConfig = [
   ...eslintPluginJsonc.configs["flat/recommended-with-jsonc"],
   {
@@ -78,7 +94,7 @@ const jsoncConfig = [
 const jsConfig = [
   {
     extends: [eslint.configs.recommended],
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
     rules: {
       curly: [
         "error",
@@ -88,7 +104,7 @@ const jsConfig = [
   },
   {
     extends: [eslintPluginUnicorn.configs.recommended],
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
     rules: {
       "unicorn/consistent-boolean-name": "off",
       "unicorn/default-export-style": "off",
@@ -124,7 +140,7 @@ const jsConfig = [
   },
   {
     extends: [eslintPluginStylistic.configs.recommended],
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
     plugins: { "@stylistic": eslintPluginStylistic },
     rules: {
       "@stylistic/curly-newline": [
@@ -207,11 +223,11 @@ const jsConfig = [
   },
   {
     extends: [perfectionist.configs["recommended-natural"]],
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
   },
   {
     extends: [promise.configs["flat/recommended"]],
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
   },
 ];
 
@@ -222,7 +238,7 @@ const importConfig = [
       eslintPluginImportXConfigs.typescript,
       eslintPluginImportXConfigs.react,
     ],
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
     rules: {
       "import-x/consistent-type-specifier-style": [
         "error",
@@ -254,9 +270,13 @@ const importConfig = [
           project: [
             "./tsconfig.json",
             "./website/tsconfig.json",
+            "./admin/tsconfig.json",
             "./api/tsconfig.json",
             "./cdk/tsconfig.json",
-            "./packages/contracts/tsconfig.json",
+            "./packages/admin-contract/tsconfig.json",
+            "./packages/shared-contract/tsconfig.json",
+            "./packages/ui/tsconfig.json",
+            "./packages/website-contract/tsconfig.json",
           ],
         }),
         createNodeResolver(),
@@ -264,19 +284,18 @@ const importConfig = [
     },
   },
   {
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
-    plugins: { "import-newlines": eslintPluginImportNewlines },
+    files: [allScriptFiles],
+    plugins: {
+      "import-newlines": eslintPluginImportNewlines,
+      "unused-imports": eslintPluginUnusedImports,
+    },
     rules: {
       "import-newlines/enforce": [
         "error",
         { "max-len": 80 },
       ],
+      "unused-imports/no-unused-imports": "error",
     },
-  },
-  {
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
-    plugins: { "unused-imports": eslintPluginUnusedImports },
-    rules: { "unused-imports/no-unused-imports": "error" },
   },
 ];
 
@@ -286,7 +305,7 @@ const tsConfig = [
       tseslintConfigs.strictTypeChecked,
       tseslintConfigs.stylisticTypeChecked,
     ],
-    files: [`**/*.{${tsScriptsExtensions.join(",")}}`],
+    files: [tsScriptFiles],
     languageOptions: {
       parser: eslintParserTypeScript,
       parserOptions: { projectService: true },
@@ -312,53 +331,129 @@ const tsConfig = [
 
 const reactConfig = [
   {
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
     languageOptions: { globals: { ...globals.browser } },
   },
   {
     extends: [reactHooksConfigs.flat["recommended-latest"]],
-    files: [`./**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [rootScriptFiles],
   },
   {
     extends: [eslintReact.configs["recommended-typescript"]],
-    files: [`**/*.{${allScriptsExtensions.join(",")}}`],
+    files: [allScriptFiles],
   },
 ];
 
 const internationalizationConfig = [
   {
     extends: [jsxA11y.flatConfigs.recommended],
-    files: [`./website/**/*.{${allScriptsExtensions.join(",")}}`],
+    files: webAppFiles,
   },
   {
     extends: [i18next.configs["flat/recommended"]],
-    files: [`./website/**/*.{${allScriptsExtensions.join(",")}}`],
+    files: websiteAndAdminFiles,
   },
 ];
 
-const tailwindConfig = [
-  {
-    files: [`./website/**/*.{${allScriptsExtensions.join(",")}}`],
-    plugins: { "better-tailwindcss": eslintPluginBetterTailwindcss },
-    rules: {
-      ...eslintPluginBetterTailwindcss.configs["recommended-warn"].rules,
-      ...eslintPluginBetterTailwindcss.configs["recommended-error"].rules,
-      "better-tailwindcss/enforce-canonical-classes": "off",
-      "better-tailwindcss/enforce-consistent-line-wrapping": [
-        "error",
-        {
-          classesPerLine: 5,
-          printWidth: 0,
-        },
-      ],
-    },
-    settings: {
-      "better-tailwindcss": {
-        entryPoint: "./website/src/styles.css",
-        tsconfig: "./website/tsconfig.json",
+const createTailwindConfig = ({
+  entryPoint,
+  files,
+  tsconfig,
+}) => ({
+  files,
+  plugins: { "better-tailwindcss": eslintPluginBetterTailwindcss },
+  rules: {
+    ...eslintPluginBetterTailwindcss.configs["recommended-warn"].rules,
+    ...eslintPluginBetterTailwindcss.configs["recommended-error"].rules,
+    "better-tailwindcss/enforce-canonical-classes": "off",
+    "better-tailwindcss/enforce-consistent-line-wrapping": [
+      "error",
+      {
+        classesPerLine: 5,
+        printWidth: 0,
       },
+    ],
+  },
+  settings: {
+    "better-tailwindcss": {
+      entryPoint,
+      tsconfig,
     },
   },
+});
+
+const tailwindConfig = [
+  createTailwindConfig({
+    entryPoint: "./website/src/styles.css",
+    files: [websiteFiles],
+    tsconfig: "./website/tsconfig.json",
+  }),
+  createTailwindConfig({
+    entryPoint: "./admin/src/styles.css",
+    files: [adminFiles],
+    tsconfig: "./admin/tsconfig.json",
+  }),
+  createTailwindConfig({
+    entryPoint: "./packages/ui/src/theme.css",
+    files: [uiFiles],
+    tsconfig: "./packages/ui/tsconfig.json",
+  }),
+];
+
+const htmlSinkRestrictions = [
+  {
+    message: "Build DOM nodes instead of assigning HTML strings.",
+    property: "innerHTML",
+  },
+  {
+    message: "Build DOM nodes instead of assigning HTML strings.",
+    property: "outerHTML",
+  },
+  {
+    message: "Build DOM nodes instead of injecting HTML strings.",
+    property: "insertAdjacentHTML",
+  },
+  {
+    message: "Use explicit DOM APIs instead of document.write.",
+    object: "document",
+    property: "write",
+  },
+  {
+    message: "Use explicit DOM APIs instead of document.writeln.",
+    object: "document",
+    property: "writeln",
+  },
+];
+
+const e2eRestrictedSyntax = [
+  {
+    message:
+      "Use a deterministic Playwright assertion instead of waitForTimeout.",
+    selector:
+      "CallExpression[callee.property.name='waitForTimeout']",
+  },
+  {
+    message: "Visual snapshots belong in tests/visual.",
+    selector:
+      "CallExpression[callee.property.name='toHaveScreenshot']",
+  },
+  {
+    message: "Skipped E2E tests hide regressions.",
+    selector:
+      "MemberExpression[object.name='test'][property.name='skip']",
+  },
+  {
+    message: "Focused E2E tests hide the rest of the suite.",
+    selector:
+      "MemberExpression[object.name='test'][property.name='only']",
+  },
+];
+
+const ADMIN_PAGE_OBJECT_SPEC_FILES = [
+  "tests/e2e/admin-inbox.mobile.spec.ts",
+  "tests/e2e/admin-inbox.spec.ts",
+  "tests/e2e/admin-shell.spec.ts",
+  "tests/e2e/contact-to-admin.spec.ts",
 ];
 
 export default tseslint.config(
@@ -388,67 +483,34 @@ export default tseslint.config(
       ],
       "no-restricted-syntax": [
         "error",
+        ...e2eRestrictedSyntax,
+      ],
+    },
+  },
+  {
+    files: ADMIN_PAGE_OBJECT_SPEC_FILES,
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...e2eRestrictedSyntax,
         {
-          message:
-            "Use a deterministic Playwright assertion instead of waitForTimeout.",
+          message: "Use the admin Page Object.",
           selector:
-            "CallExpression[callee.property.name='waitForTimeout']",
-        },
-        {
-          message: "Visual snapshots belong in tests/visual.",
-          selector:
-            "CallExpression[callee.property.name='toHaveScreenshot']",
-        },
-        {
-          message: "Skipped E2E tests hide regressions.",
-          selector:
-            "MemberExpression[object.name='test'][property.name='skip']",
-        },
-        {
-          message: "Focused E2E tests hide the rest of the suite.",
-          selector:
-            "MemberExpression[object.name='test'][property.name='only']",
+            "CallExpression[callee.property.name='locator'] > Literal[value=/^[#.]/]",
         },
       ],
     },
   },
   {
-    files: ["admin/**/*.js"],
+    files: [`admin/src/**/*.{${tsScriptsExtensions.join(",")}}`],
     rules: {
+      "@eslint-react/dom-no-dangerously-set-innerhtml": "error",
       "no-eval": "error",
       "no-implied-eval": "error",
       "no-new-func": "error",
-      "no-restricted-globals": [
-        "error",
-        {
-          message: "Use safe DOM APIs instead of eval.",
-          name: "eval",
-        },
-      ],
       "no-restricted-properties": [
         "error",
-        {
-          message: "Build DOM nodes instead of assigning HTML strings.",
-          property: "innerHTML",
-        },
-        {
-          message: "Build DOM nodes instead of assigning HTML strings.",
-          property: "outerHTML",
-        },
-        {
-          message: "Build DOM nodes instead of injecting HTML strings.",
-          property: "insertAdjacentHTML",
-        },
-        {
-          message: "Use explicit DOM APIs instead of document.write.",
-          object: "document",
-          property: "write",
-        },
-        {
-          message: "Use explicit DOM APIs instead of document.writeln.",
-          object: "document",
-          property: "writeln",
-        },
+        ...htmlSinkRestrictions,
       ],
       "no-script-url": "error",
     },

@@ -1,4 +1,4 @@
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 

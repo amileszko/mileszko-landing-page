@@ -2,9 +2,9 @@ import { type GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import {
   ADMIN_CONFIG_PATH,
   ADMIN_MESSAGES_PATH,
-  CONTACT_MESSAGES_PATH,
   INBOUND_EMAILS_PARTITION_KEY,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/admin-contract";
+import { CONTACT_MESSAGES_PATH } from "@mileszko-landing-page/website-contract";
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
@@ -35,7 +35,7 @@ import {
 
 const PORT = 4175;
 const WEBSITE_ORIGIN = "http://127.0.0.1:4173";
-const ADMIN_ORIGIN = "http://127.0.0.1:4174";
+const ADMIN_ORIGIN = process.env.E2E_ADMIN_ORIGIN ?? "http://127.0.0.1:4174";
 const CONTACT_TABLE = "ContactMessages";
 const INBOUND_TABLE = "InboundEmails";
 const CONTACT_BUCKET = "contact-attachments";
@@ -151,6 +151,12 @@ const createLocalStack = (): LocalStack => {
     ses: environment.clients.ses,
     templates: notificationTemplates,
   });
+  let lastInboundAt = 0;
+  const inboundNow = (): Date => {
+    lastInboundAt = Math.max(Date.now(), lastInboundAt + 1);
+
+    return new Date(lastInboundAt);
+  };
   const inboundHandler = createInboundEmailProcessor({
     config: {
       bucketName: INBOUND_BUCKET,
@@ -158,6 +164,7 @@ const createLocalStack = (): LocalStack => {
     },
     ddb: environment.clients.ddb,
     kms: environment.clients.kms,
+    now: inboundNow,
     s3: environment.clients.s3,
   });
 

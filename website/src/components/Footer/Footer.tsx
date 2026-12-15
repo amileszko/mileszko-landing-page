@@ -1,4 +1,5 @@
-import { cn } from "@utils/classNameUtils";
+import { Button, Separator } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { SlidersHorizontal } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,12 +10,10 @@ import {
   servicesCatalog,
 } from "../../constants/servicesCatalog";
 import { ActionArrow } from "../ActionArrow";
-import { Button } from "../Button/Button";
 import { useCookiesPreferences } from "../Cookies";
 import { MonoLabel } from "../Header";
 import { Link } from "../Link";
 import { Section } from "../Section";
-import { Separator } from "../Separator";
 
 const CURRENT_YEAR = new Date()
   .getFullYear();

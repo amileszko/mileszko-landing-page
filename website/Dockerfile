@@ -17,9 +17,14 @@ WORKDIR /app
 RUN npm install -g pnpm@${PNPM_VERSION}
 
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json turbo.json ./
-COPY website/package.json ./website/
+COPY admin/package.json ./admin/
 COPY api/package.json ./api/
-COPY packages/contracts/package.json ./packages/contracts/
+COPY cdk/package.json ./cdk/
+COPY packages/admin-contract/package.json ./packages/admin-contract/
+COPY packages/shared-contract/package.json ./packages/shared-contract/
+COPY packages/ui/package.json ./packages/ui/
+COPY packages/website-contract/package.json ./packages/website-contract/
+COPY website/package.json ./website/
 
 RUN pnpm install --frozen-lockfile \
     --filter @mileszko-landing-page/website... \
@@ -27,7 +32,11 @@ RUN pnpm install --frozen-lockfile \
 
 COPY website ./website
 COPY api ./api
-COPY packages/contracts ./packages/contracts
+COPY packages/admin-contract ./packages/admin-contract
+COPY packages/shared-contract ./packages/shared-contract
+COPY packages/ui ./packages/ui
+COPY packages/website-contract ./packages/website-contract
+COPY scripts/check-build-size.mjs ./scripts/check-build-size.mjs
 
 RUN echo "HOST_NAME=${HOST_NAME}" > ./website/.env && \
     echo "API_URL=${API_URL}" >> ./website/.env && \

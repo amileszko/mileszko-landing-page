@@ -50,22 +50,18 @@ test(
         consentHandled = true;
       }
 
-      if (route === "/projekty") {
-        await page.evaluate(async () => {
-          const step = Math.max(400, window.innerHeight * 0.8);
+      await page.evaluate(async () => {
+        const step = Math.max(400, window.innerHeight * 0.8);
 
-          for (let y = 0; y < document.body.scrollHeight; y += step) {
-            window.scrollTo(0, y);
-            await new Promise((resolve) => {
-              setTimeout(resolve, 60);
-            });
-          }
+        for (let y = 0; y < document.body.scrollHeight; y += step) {
+          window.scrollTo(0, y);
+          await new Promise((resolve) => {
+            setTimeout(resolve, 60);
+          });
+        }
 
-          window.scrollTo(0, 0);
-        });
-        await page.waitForFunction(() => [...document.images]
-          .every(image => image.complete));
-      }
+        window.scrollTo(0, 0);
+      });
 
       await page.waitForFunction(() => [...document.images]
         .every(image => image.complete));

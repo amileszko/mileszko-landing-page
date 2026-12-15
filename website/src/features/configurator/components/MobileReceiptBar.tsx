@@ -5,8 +5,8 @@ import {
   DialogTitle,
 } from "@components/Dialog";
 import { Dialog } from "@components/Dialog/Dialog";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Close } from "@radix-ui/react-dialog";
-import { cn } from "@utils/classNameUtils";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

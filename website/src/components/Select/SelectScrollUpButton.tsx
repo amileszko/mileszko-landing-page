@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { ScrollUpButton } from "@radix-ui/react-select";
-import { cn } from "@utils/classNameUtils";
 import { ChevronUp } from "lucide-react";
 
 const SelectScrollUpButton = ({

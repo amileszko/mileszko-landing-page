@@ -21,7 +21,7 @@ import {
   Table,
   UnorderedList,
 } from "@components";
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import {
   FileCheck2,
   FileCode2,

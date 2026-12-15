@@ -1,21 +1,11 @@
-import fs from "node:fs";
+import {
+  ADMIN_ERROR_CODES,
+  MAX_REPLY_LENGTH,
+} from "@mileszko-landing-page/admin-contract";
 import { describe, expect, it } from "vitest";
 
-import { MAX_REPLY_LENGTH } from "./admin";
 import { ADMIN_ERRORS } from "./adminErrors";
 import { PUBLIC_VALIDATION_ERROR_CODES } from "./contactErrorCodes";
-
-const adminCopy = JSON.parse(
-  fs.readFileSync(
-    new URL(
-      "../../../admin/copy.pl.json",
-      import.meta.url,
-    ),
-    "utf8",
-  ),
-) as {
-  errors?: Record<string, string>
-};
 
 describe(
   "admin errors",
@@ -47,14 +37,15 @@ describe(
     );
 
     it(
-      "has admin copy for every API error code",
+      "uses each admin error code once",
       () => {
-        for (const error of Object.values(ADMIN_ERRORS)) {
-          expect(adminCopy.errors?.[error.code])
-            .toEqual(expect.any(String));
-          expect(adminCopy.errors?.[error.code]?.length)
-            .toBeGreaterThan(0);
-        }
+        const codes = Object.values(ADMIN_ERRORS)
+          .map(error => error.code);
+
+        expect(new Set(codes))
+          .toEqual(new Set(ADMIN_ERROR_CODES));
+        expect(codes)
+          .toHaveLength(ADMIN_ERROR_CODES.length);
       },
     );
 

@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Trigger } from "@radix-ui/react-tabs";
-import { cn } from "@utils/classNameUtils";
 
 import { filterPillVariants } from "../FilterPill";
 import { type TabsListVariant } from "./TabsList";

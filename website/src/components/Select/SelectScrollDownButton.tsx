@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { ScrollDownButton } from "@radix-ui/react-select";
-import { cn } from "@utils/classNameUtils";
 import { ChevronDown } from "lucide-react";
 
 const SelectScrollDownButton = ({

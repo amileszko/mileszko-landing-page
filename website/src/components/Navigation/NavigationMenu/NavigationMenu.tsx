@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Root } from "@radix-ui/react-navigation-menu";
-import { cn } from "@utils/classNameUtils";
 
 interface NavigationMenuLinkProps {
   code?: string

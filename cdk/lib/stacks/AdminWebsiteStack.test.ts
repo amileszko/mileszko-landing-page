@@ -85,7 +85,7 @@ describe(
     );
 
     it(
-      "rewrites SPA 403/404 responses to the admin index",
+      "rewrites 403/404 responses to the admin error page",
       () => {
         const [distribution] = resourcesOfType(
           template,
@@ -100,12 +100,12 @@ describe(
             {
               ErrorCode: 403,
               ResponseCode: 200,
-              ResponsePagePath: "/index.html",
+              ResponsePagePath: "/404.html",
             },
             {
               ErrorCode: 404,
               ResponseCode: 200,
-              ResponsePagePath: "/index.html",
+              ResponsePagePath: "/404.html",
             },
           ]);
       },

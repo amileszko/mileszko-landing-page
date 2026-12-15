@@ -1,5 +1,6 @@
+import { Separator } from "@mileszko-landing-page/ui";
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- Scrollable tables need a keyboard focus target (WCAG 2.1.1). */
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import {
   type ReactNode,
   useEffect,
@@ -15,7 +16,6 @@ import { usePageContext } from "vike-react/usePageContext";
 import { BlockQuote } from "./BlockQuote";
 import { H1, H2, H3, H4 } from "./Header";
 import { PrimaryParagraph } from "./Paragraph";
-import { Separator } from "./Separator";
 import { Strong } from "./Strong";
 import { TextLink } from "./TextLink";
 

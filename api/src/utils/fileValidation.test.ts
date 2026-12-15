@@ -1,7 +1,7 @@
 import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENT_SIZE_MB,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/shared-contract";
 import { describe, expect, it } from "vitest";
 
 import { sanitizeFilename, validateAttachment } from "./fileValidation";

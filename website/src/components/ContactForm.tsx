@@ -3,11 +3,26 @@ import {
   CooperationType,
   MAX_ATTACHMENT_SIZE_MB,
   MAX_ATTACHMENTS,
+} from "@mileszko-landing-page/shared-contract";
+import {
+  AlertDescription,
+  Button,
+  ButtonLoadingIndicator,
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  Input,
+  TextArea,
+} from "@mileszko-landing-page/ui";
+import {
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import { useCallback, useMemo, useState } from "react";
 import { type SubmitHandler } from "react-hook-form";
 import { useForm } from "react-hook-form";
@@ -22,23 +37,13 @@ import {
 import { trackEvent } from "../utils/gtmUtils";
 import { getHttpStatus, resolveSubmissionErrorKey } from "../utils/httpError";
 import { ActionLabel } from "./ActionLabel";
-import { AlertDescription } from "./Alert/AlertDescription";
 import { AnimatedAlert } from "./Alert/AnimatedAlert";
-import { Button, ButtonLoadingIndicator } from "./Button/Button";
 import { FileUpload } from "./FileUpload";
-import { Form } from "./Form/Form";
-import { FormControl } from "./Form/FormControl";
-import { FormField } from "./Form/FormField";
-import { FormItem } from "./Form/FormItem";
-import { FormLabel } from "./Form/FormLabel";
-import { FormMessage } from "./Form/FormMessage";
-import { Input } from "./Input";
 import { Select } from "./Select/Select";
 import { SelectContent } from "./Select/SelectContent";
 import { SelectItem } from "./Select/SelectItem";
 import { SelectTrigger } from "./Select/SelectTrigger";
 import { SelectValue } from "./Select/SelectValue";
-import { TextArea } from "./TextArea";
 import { TextLink } from "./TextLink";
 
 const ContactForm = () => {
@@ -343,6 +348,7 @@ const ContactForm = () => {
         }
       />
       <AnimatedAlert
+        closeLabel={t("common:alert.closeButtonTitle")}
         isVisible={!!errors.root}
         onClose={
           () => {
@@ -355,6 +361,7 @@ const ContactForm = () => {
       </AnimatedAlert>
 
       <AnimatedAlert
+        closeLabel={t("common:alert.closeButtonTitle")}
         isVisible={!!success}
         onClose={
           () => {

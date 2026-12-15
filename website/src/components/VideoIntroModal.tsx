@@ -1,8 +1,8 @@
+import { Button } from "@mileszko-landing-page/ui";
 import { Close } from "@radix-ui/react-dialog";
 import { Play, X } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "./Button/Button";
 import { Dialog } from "./Dialog/Dialog";
 import { DialogContent } from "./Dialog/DialogContent";
 import { DialogDescription } from "./Dialog/DialogDescription";

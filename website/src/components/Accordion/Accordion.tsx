@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Root } from "@radix-ui/react-accordion";
-import { cn } from "@utils/classNameUtils";
 import { createContext, useState } from "react";
 
 const AccordionContext = createContext<string | undefined>(undefined);

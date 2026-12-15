@@ -130,14 +130,14 @@ describe(
       () => {
         expect(cacheControlFor("/assets/app.js"))
           .toBe("public, max-age=31536000, immutable");
+        expect(cacheControlFor("/assets/inter-normal-latin-a1b2c3d4.woff2"))
+          .toBe("public, max-age=31536000, immutable");
       },
     );
 
     it(
-      "uses explicit font and media policies",
+      "uses a week-long cache for video",
       () => {
-        expect(cacheControlFor("/fonts/inter-normal-latin.woff2"))
-          .toBe("public, max-age=2592000");
         expect(cacheControlFor("/intro.mp4"))
           .toBe("public, max-age=604800");
       },
@@ -173,7 +173,7 @@ describe(
           .toBe("image/webp");
 
         const font = handler({
-          request: { uri: "/fonts/inter.woff2" },
+          request: { uri: "/assets/inter.woff2" },
           response: { headers: {} },
         });
 

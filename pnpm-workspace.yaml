@@ -3,6 +3,7 @@ packages:
   - cdk
   - packages/*
   - website
+  - admin
 
 allowBuilds:
   "@swc/core": true

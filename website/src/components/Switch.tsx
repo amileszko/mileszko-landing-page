@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Root, Thumb } from "@radix-ui/react-switch";
-import { cn } from "@utils/classNameUtils";
 import { Check, Lock, Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";

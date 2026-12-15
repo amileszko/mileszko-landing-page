@@ -1,20 +1,70 @@
 import { describe, expect, it } from "vitest";
 
-import { createProductionAdminWebsiteAssets } from "./production";
+import {
+  createAdminWebsiteBuildConfig,
+  createDockerBundledSource,
+  createProductionAdminWebsiteAssets,
+  createProductionWebsiteAssets,
+} from "./production";
+
+const adminProps = {
+  adminApiDomainName: "api.admin.mileszko.pl",
+  websiteDomainName: "mileszko.pl",
+};
+
+const websiteProps = {
+  apiDomainName: "api.mileszko.pl",
+  googleTagManagerId: "GTM-123456",
+  indexNowKey: "index-now-key",
+  websiteDomainName: "mileszko.pl",
+};
 
 describe(
   "production assets",
   () => {
     it(
-      "builds admin deployment sources with the runtime API config",
+      "builds the admin deployment source",
       () => {
-        const admin = createProductionAdminWebsiteAssets({
-          adminApiDomainName: "api.admin.mileszko.pl",
-          websiteDomainName: "mileszko.pl",
+        const admin = createProductionAdminWebsiteAssets(adminProps);
+
+        expect(typeof admin.deploySource.bind)
+          .toBe("function");
+      },
+    );
+
+    it(
+      "wires the admin Docker build arguments",
+      () => {
+        expect(createAdminWebsiteBuildConfig(adminProps))
+          .toEqual({
+            buildArgs: {
+              ADMIN_API_URL: "https://api.admin.mileszko.pl",
+              WEBSITE_ORIGIN: "https://mileszko.pl",
+            },
+            file: "admin/Dockerfile",
+          });
+      },
+    );
+
+    it(
+      "builds the website deployment source",
+      () => {
+        const website = createProductionWebsiteAssets(websiteProps);
+
+        expect(typeof website.deploySource.bind)
+          .toBe("function");
+      },
+    );
+
+    it(
+      "creates a docker asset source without building an image",
+      () => {
+        const source = createDockerBundledSource({
+          file: "admin/Dockerfile",
         });
 
-        expect(admin.deploySources)
-          .toHaveLength(2);
+        expect(typeof source.bind)
+          .toBe("function");
       },
     );
   },

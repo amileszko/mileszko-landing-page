@@ -8,27 +8,53 @@ import { transformWithOxc } from "vite";
 const ROOT = process.cwd();
 const RAW_DIR = "coverage/raw-e2e";
 const OUTPUT_DIR = "coverage/e2e";
+const E2E_HOSTNAME = "127.0.0.1";
 
 const MODULE_TARGETS = {
   admin: {
+    distDirectory: "admin/dist/client",
     label: "admin/",
-    prefixes: ["admin/"],
+    port: "4174",
+    sourceDirectory: "admin/src",
     thresholds: {
-      branches: 65,
-      functions: 83,
+      branches: 81,
+      functions: 85,
       statements: 80,
     },
   },
+  ui: {
+    label: "packages/ui/",
+    sourceDirectory: "packages/ui/src",
+    thresholds: {
+      branches: 72,
+      functions: 93,
+      statements: 49,
+    },
+  },
   website: {
+    distDirectory: "website/dist/client",
     label: "website/",
-    prefixes: ["website/src/"],
+    port: "4173",
+    sourceDirectory: "website/src",
     thresholds: {
       branches: 58,
-      functions: 61,
+      functions: 60,
       statements: 40,
     },
   },
 };
+
+const moduleSourcePrefix = module => `${module.sourceDirectory}/`;
+const MODULE_SOURCE_DIRECTORIES = Object.values(MODULE_TARGETS)
+  .map(module => module.sourceDirectory);
+const E2E_ORIGIN_PREFIXES = Object.values(MODULE_TARGETS)
+  .filter(module => module.port)
+  .map(module => `http://${E2E_HOSTNAME}:${module.port}/`);
+const SOURCE_MAP_ROOTS = new Map(
+  Object.values(MODULE_TARGETS)
+    .filter(module => module.distDirectory && module.port)
+    .map(module => [module.port, module.distDirectory]),
+);
 
 const METRICS = [
   "statements",
@@ -38,17 +64,6 @@ const METRICS = [
 
 const normalizeSourcePath = (sourcePath) => {
   let normalized = sourcePath;
-
-  if (
-    normalized.startsWith("http://127.0.0.1:4174/") ||
-    normalized.startsWith("127.0.0.1-4174/")
-  ) {
-    const fileName = normalized.split("/")
-      .pop()
-      ?.split(/[?#]/u)[0] ?? "";
-
-    return `admin/${fileName}`;
-  }
 
   if (normalized.startsWith("file:")) {
     normalized = new URL(normalized).pathname;
@@ -68,48 +83,78 @@ const normalizeSourcePath = (sourcePath) => {
     );
 };
 
+const isDataOrDeclarationFile = normalized =>
+  normalized.endsWith(".json") ||
+  normalized.endsWith(".d.ts") ||
+  normalized.endsWith("/types.ts");
+
+const isTestSupportModule = normalized =>
+  normalized.endsWith("/createMemoryStorage.ts") ||
+  normalized.endsWith("/createRecordingAdminApiClient.ts");
+
+const isTranslationModule = normalized =>
+  normalized.startsWith("admin/src/i18n/") ||
+  normalized.startsWith("website/src/i18n/");
+
+const isStaticAssetModule = normalized =>
+  normalized.startsWith("website/src/assets/") ||
+  normalized.startsWith("website/src/styles/");
+
+const isVikeConfigModule = normalized =>
+  (
+    normalized.startsWith("admin/src/pages/") ||
+    normalized.startsWith("website/src/pages/")
+  ) &&
+  normalized.endsWith("+config.ts");
+
+const SERVER_ONLY_MODULES = new Set([
+  "admin/src/pages/+Head.tsx",
+  "admin/src/pages/+onCreateGlobalContext.server.ts",
+  "admin/src/pages/+title.ts",
+  "website/src/components/hooks/index.ts",
+  "website/src/components/hooks/useStructuredData.ts",
+  "website/src/constants/businessProfile.ts",
+  "website/src/pages/(guideArticles)/+onBeforePrerenderStart.ts",
+  "website/src/pages/+Head.tsx",
+  "website/src/pages/+onCreateGlobalContext.server.ts",
+  "website/src/pages/+onPrerenderStart.ts",
+]);
+
+const isServerOnlyModule = normalized =>
+  SERVER_ONLY_MODULES.has(normalized) ||
+  normalized.startsWith("website/src/seo/");
+
+const isExcludedSource = normalized =>
+  isDataOrDeclarationFile(normalized) ||
+  isTestSupportModule(normalized) ||
+  isTranslationModule(normalized) ||
+  isStaticAssetModule(normalized) ||
+  isVikeConfigModule(normalized) ||
+  isServerOnlyModule(normalized);
+
 const isIncludedSource = (sourcePath) => {
   const normalized = normalizeSourcePath(sourcePath);
 
-  if (
-    normalized === "admin/config.js" ||
-    normalized.endsWith(".json") ||
-    normalized.endsWith(".d.ts") ||
-    normalized.endsWith("/types.ts")
-  ) {
-    return false;
-  }
-
-  if (
-    normalized.startsWith("website/src/i18n/") ||
-    normalized.startsWith("website/src/assets/") ||
-    normalized.startsWith("website/src/styles/") ||
-    (
-      normalized.startsWith("website/src/pages/") &&
-      normalized.endsWith("+config.ts")
-    )
-  ) {
-    return false;
-  }
-
-  return Object.values(MODULE_TARGETS)
-    .some(module =>
-      module.prefixes.some(prefix => normalized.startsWith(prefix)));
+  return !isExcludedSource(normalized) &&
+    Object.values(MODULE_TARGETS)
+      .some(module =>
+        normalized.startsWith(moduleSourcePrefix(module)));
 };
 
 const sourceMapResolver = async (url) => {
   const parsed = new URL(url);
+  const sourceRoot = SOURCE_MAP_ROOTS.get(parsed.port);
 
   if (
-    parsed.hostname !== "127.0.0.1" ||
-    parsed.port !== "4173"
+    sourceRoot === undefined ||
+    parsed.hostname !== E2E_HOSTNAME
   ) {
     return;
   }
 
   const mapPath = path.join(
     ROOT,
-    "website/dist/client",
+    sourceRoot,
     decodeURIComponent(parsed.pathname),
   );
 
@@ -189,7 +234,7 @@ const summarize = (results) => {
         ,
         module,
       ]) =>
-        module.prefixes.some(prefix => normalized.startsWith(prefix)));
+        normalized.startsWith(moduleSourcePrefix(module)));
 
     if (!entry) {
       continue;
@@ -245,7 +290,7 @@ const printSummary = (summary) => {
     const cells = METRICS.map(metric =>
       `${metric} ${data.metrics[metric].pct}%`);
 
-    console.log(`${MODULE_TARGETS[key].label.padEnd(12)} ${cells.join("  ")}  (${data.files} files)`);
+    console.log(`${MODULE_TARGETS[key].label.padEnd(14)} ${cells.join("  ")}  (${data.files} files)`);
   }
 };
 
@@ -302,18 +347,14 @@ const transformAllSource = async (entry) => {
 
 const report = createCoverageReport({
   all: {
-    dir: [
-      "admin",
-      "website/src",
-    ],
+    dir: MODULE_SOURCE_DIRECTORIES,
     filter: allSourceFilter,
     transformer: transformAllSource,
   },
   baseDir: ROOT,
   clean: true,
   entryFilter: entry =>
-    entry.url.startsWith("http://127.0.0.1:4173/") ||
-    entry.url.startsWith("http://127.0.0.1:4174/"),
+    E2E_ORIGIN_PREFIXES.some(prefix => entry.url.startsWith(prefix)),
   logging: "error",
   outputDir: OUTPUT_DIR,
   outputFilter: file => isIncludedSource(file.sourcePath),

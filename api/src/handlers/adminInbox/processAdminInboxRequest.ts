@@ -13,36 +13,46 @@ import {
 } from "@aws-sdk/lib-dynamodb";
 import {
   ADMIN_SEGMENT,
+  type adminLoginConfigResponseSchema,
+  type adminMessageDetailResponseSchema,
+  type adminMessageListResponseSchema,
+  adminReplyRequestSchema,
   CONFIG_SEGMENT,
-  CONTACT_FORM_SOURCE,
-  CONTACT_MESSAGES_PARTITION_KEY,
   INBOUND_EMAIL_RETENTION_SECONDS,
   INBOUND_EMAILS_PARTITION_KEY,
-  INBOX_MAILBOX,
   INBOX_MAILBOX_ATTRIBUTE,
   MAILBOX_INDEX_NAME,
-  MAX_MESSAGE_ID_LENGTH,
+  MAX_REPLY_LENGTH,
   MESSAGE_LIST_LIMIT,
   MESSAGES_SEGMENT,
   RECEIVED_AT_ATTRIBUTE,
   REPLY_SEGMENT,
-  REPLY_SUBJECT_PREFIX,
-  TTL_ATTRIBUTE,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/admin-contract";
+import { TTL_ATTRIBUTE } from "@mileszko-landing-page/shared-contract";
+import {
+  CONTACT_MESSAGES_PARTITION_KEY,
+} from "@mileszko-landing-page/website-contract";
 import {
   type APIGatewayProxyEventV2,
   type APIGatewayProxyResultV2,
 } from "aws-lambda";
 import { randomUUID } from "node:crypto";
+import { type z } from "zod";
 
-import { MAX_REPLY_LENGTH } from "../../constants/admin";
 import { ADMIN_ERRORS } from "../../constants/adminErrors";
+import {
+  CONTACT_FORM_SOURCE,
+  INBOX_MAILBOX,
+  MAX_MESSAGE_ID_LENGTH,
+} from "../../constants/inbox";
 import { type InboundEmailRecord } from "../../definitions/inboundEmail";
 import pl from "../../emails/i18n/pl.json";
 import {
   normalizeAttachmentContentType,
 } from "../../utils/attachmentContentType";
 import { sanitizeFilename } from "../../utils/fileValidation";
+
+const REPLY_SUBJECT_PREFIX = "Re: ";
 
 const LIST_DIRECTIONS = new Set([
   "inbound",
@@ -81,26 +91,10 @@ interface AdminInboxHandlerDeps {
   uuid?: () => string
 }
 
-interface AdminMessageDetail {
-  attachments: AdminAttachment[]
-  message: InboundEmailRecord
-}
-
 interface ListOptions {
   cursor?: Record<string, unknown>
   direction?: AdminDirection
   limit: number
-}
-
-interface ListResult {
-  messages: {
-    Direction: AdminDirection
-    From: string
-    MessageId: string
-    ReceivedAt: string
-    Subject: string
-  }[]
-  nextCursor?: string
 }
 
 type Route =
@@ -223,9 +217,9 @@ const normalizeMessageId = (value: string): string =>
   )
     .trim();
 
-const parseReplyText = (
+const readReplyBody = (
   event: APIGatewayProxyEventV2,
-): string | undefined => {
+): undefined | { body: unknown } => {
   const rawBody = event.isBase64Encoded ?
     Buffer.from(
       event.body ?? "",
@@ -235,9 +229,9 @@ const parseReplyText = (
     (event.body ?? "");
 
   try {
-    const parsed = JSON.parse(rawBody || "{}") as { text?: unknown };
+    const parsed = JSON.parse(rawBody || "{}") as unknown;
 
-    return typeof parsed.text === "string" ? parsed.text : "";
+    return typeof parsed === "object" && !parsed ? undefined : { body: parsed };
   }
   catch {
     return undefined;
@@ -332,6 +326,9 @@ const parseDirectionAndCursor = (
 };
 
 const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
+  type AdminMessageDetail = z.input<typeof adminMessageDetailResponseSchema>;
+  type ListResult = z.input<typeof adminMessageListResponseSchema>;
+
   const { config } = deps;
   const now = deps.now ?? (() => new Date());
   const uuid = deps.uuid ?? (() => randomUUID());
@@ -503,7 +500,7 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
 
   const replyToMessage = async (
     messageId: string,
-    text: string,
+    body: unknown,
   ): Promise<APIGatewayProxyResultV2> => {
     const message = await getMessage(messageId);
 
@@ -521,14 +518,16 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
       );
     }
 
-    const replyText = text.trim();
+    const reply = adminReplyRequestSchema.safeParse(body);
 
-    if (!replyText || replyText.length > MAX_REPLY_LENGTH) {
+    if (!reply.success) {
       return jsonResponse(
         400,
         ADMIN_ERRORS.replyInvalid,
       );
     }
+
+    const replyText = reply.data.text;
 
     const recipient = extractEmailAddress(message.ReplyTo || message.From);
 
@@ -690,7 +689,7 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
           cognitoDomain: config.cognitoDomain,
           maxReplyLength: MAX_REPLY_LENGTH,
           redirectUri: config.adminRedirectUri,
-        },
+        } satisfies z.input<typeof adminLoginConfigResponseSchema>,
       );
     }
 
@@ -776,16 +775,16 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
       );
     }
 
-    const replyText = parseReplyText(event);
+    const replyBody = readReplyBody(event);
 
-    return replyText === undefined ?
+    return replyBody ?
+      replyToMessage(
+        messageId,
+        replyBody.body,
+      ) :
       jsonResponse(
         400,
         ADMIN_ERRORS.invalidJson,
-      ) :
-      replyToMessage(
-        messageId,
-        replyText,
       );
   };
 

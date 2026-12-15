@@ -1,8 +1,8 @@
-import { cn } from "@utils/classNameUtils";
+import { Button } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { trackBookCallClick } from "@utils/gtmUtils";
 
 import { ActionLabel } from "./ActionLabel";
-import { Button } from "./Button/Button";
 
 interface CtaGroupProps extends React.ComponentProps<"div"> {
   links: CtaLink[]

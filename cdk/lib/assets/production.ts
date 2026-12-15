@@ -1,12 +1,6 @@
-import {
-  ADMIN_CONFIG_PATH,
-  ADMIN_MESSAGE_PATH,
-  ADMIN_MESSAGE_REPLY_PATH,
-  ADMIN_MESSAGES_PATH,
-} from "@mileszko-landing-page/contracts";
 import { DockerImage } from "aws-cdk-lib";
 import { AssetCode } from "aws-cdk-lib/aws-lambda";
-import { Source } from "aws-cdk-lib/aws-s3-deployment";
+import { type ISource, Source } from "aws-cdk-lib/aws-s3-deployment";
 import fs from "node:fs";
 import path from "node:path";
 import { type OpenAPIObject } from "openapi3-ts/oas30";
@@ -73,13 +67,16 @@ const createProductionApiAssets = (): ApiAssets => {
   };
 };
 
-const createProductionWebsiteAssets = (props: {
-  apiDomainName: string
-  googleTagManagerId: string
-  indexNowKey: string
-  websiteDomainName: string
-}): WebsiteAssets => ({
-  deploySource: Source.asset(
+// fromBuild starts Docker immediately, so the image is created when the
+// source is bound. Constructing the source stays free of a build.
+const createDockerBundledSource = ({
+  buildArgs = {},
+  file,
+}: {
+  buildArgs?: Record<string, string>
+  file: string
+}): ISource => ({
+  bind: (scope, context) => Source.asset(
     "../",
     {
       bundling: {
@@ -92,45 +89,61 @@ const createProductionWebsiteAssets = (props: {
           "../",
           {
             buildArgs: {
-              API_URL: `https://${props.apiDomainName}`,
-              GOOGLE_TAG_MANAGER_ID: props.googleTagManagerId,
-              HOST_NAME: `https://${props.websiteDomainName}`,
-              INDEXNOW_KEY: props.indexNowKey,
               NODE_IMAGE: NODE_DOCKER_IMAGE,
               PNPM_VERSION,
               RUNTIME_IMAGE: RUNTIME_DOCKER_IMAGE,
+              ...buildArgs,
             },
-            file: "website/Dockerfile",
+            file,
           },
         ),
       },
     },
-  ),
+  )
+    .bind(
+      scope,
+      context,
+    ),
+});
+
+const createProductionWebsiteAssets = (props: {
+  apiDomainName: string
+  googleTagManagerId: string
+  indexNowKey: string
+  websiteDomainName: string
+}): WebsiteAssets => ({
+  deploySource: createDockerBundledSource({
+    buildArgs: {
+      API_URL: `https://${props.apiDomainName}`,
+      GOOGLE_TAG_MANAGER_ID: props.googleTagManagerId,
+      HOST_NAME: `https://${props.websiteDomainName}`,
+      INDEXNOW_KEY: props.indexNowKey,
+    },
+    file: "website/Dockerfile",
+  }),
+});
+
+const createAdminWebsiteBuildConfig = (props: {
+  adminApiDomainName: string
+  websiteDomainName: string
+}) => ({
+  buildArgs: {
+    ADMIN_API_URL: `https://${props.adminApiDomainName}`,
+    WEBSITE_ORIGIN: `https://${props.websiteDomainName}`,
+  },
+  file: "admin/Dockerfile",
 });
 
 const createProductionAdminWebsiteAssets = (props: {
   adminApiDomainName: string
   websiteDomainName: string
 }): AdminWebsiteAssets => ({
-  deploySources: [
-    Source.asset("../admin"),
-    Source.data(
-      "config.js",
-      `globalThis.ADMIN_CONFIG = ${JSON.stringify({
-        apiBase: `https://${props.adminApiDomainName}`,
-        routes: {
-          config: ADMIN_CONFIG_PATH,
-          message: ADMIN_MESSAGE_PATH,
-          messages: ADMIN_MESSAGES_PATH,
-          reply: ADMIN_MESSAGE_REPLY_PATH,
-        },
-        websiteOrigin: `https://${props.websiteDomainName}`,
-      })};\n`,
-    ),
-  ],
+  deploySource: createDockerBundledSource(createAdminWebsiteBuildConfig(props)),
 });
 
 export {
+  createAdminWebsiteBuildConfig,
+  createDockerBundledSource,
   createProductionAdminWebsiteAssets,
   createProductionApiAssets,
   createProductionWebsiteAssets,

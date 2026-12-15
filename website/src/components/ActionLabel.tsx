@@ -1,5 +1,6 @@
+import { useButton } from "@mileszko-landing-page/ui";
+
 import { ActionArrow } from "./ActionArrow";
-import { useButton } from "./Button/Button";
 
 interface ActionLabelProps {
   addArrow?: boolean

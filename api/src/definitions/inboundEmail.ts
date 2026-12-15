@@ -1,9 +1,8 @@
+import { type ComputedConfigurationSummary } from "../configurator";
 import {
   type CONTACT_FORM_SOURCE,
   type INBOX_MAILBOX,
-} from "@mileszko-landing-page/contracts";
-
-import { type ComputedConfigurationSummary } from "../configurator";
+} from "../constants/inbox";
 
 interface InboundEmailAttachment {
   contentType: string
@@ -14,6 +13,7 @@ interface InboundEmailAttachment {
 }
 
 interface InboundEmailAuthVerdict {
+  [key: string]: string | undefined
   dkim?: string
   dmarc?: string
   spam?: string

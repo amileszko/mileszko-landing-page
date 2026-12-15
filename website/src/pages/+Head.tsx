@@ -4,6 +4,7 @@ import { useGuideId } from "@components/hooks/useGuideId";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { publicEnv } from "../config/publicEnv";
 import { businessProfile } from "../constants/businessProfile";
 import plPaths from "../i18n/pl/paths.json";
 import { getRouteByLogicalPath } from "../routes";
@@ -34,7 +35,7 @@ const Head = () => {
   const guideId = useGuideId();
   const { graph } = useStructuredData();
 
-  const hostName = import.meta.env.VITE_HOST_NAME;
+  const hostName = publicEnv.hostName;
   const canonicalPath = urlOriginal.split(/[?#]/)[0] || "/";
   const canonicalUrl = buildSiteUrl(hostName, canonicalPath);
   const imagePath = config.ogImage ?? businessProfile.defaultOgImagePath;
@@ -108,20 +109,6 @@ const Head = () => {
       <meta content="Mileszko" name="apple-mobile-web-app-title" />
       <meta content="#F5F5F1" name="theme-color" />
       <link href="/site.webmanifest" rel="manifest" />
-      <link
-        as="font"
-        crossOrigin="anonymous"
-        href="/fonts/inter-normal-latin-ext.woff2"
-        rel="preload"
-        type="font/woff2"
-      />
-      <link
-        as="font"
-        crossOrigin="anonymous"
-        href="/fonts/inter-normal-latin.woff2"
-        rel="preload"
-        type="font/woff2"
-      />
       <script type="application/ld+json">
         {JSON.stringify(graph)}
       </script>

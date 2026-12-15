@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Content } from "@radix-ui/react-accordion";
-import { cn } from "@utils/classNameUtils";
 import { AnimatePresence, motion } from "motion/react";
 import { use } from "react";
 

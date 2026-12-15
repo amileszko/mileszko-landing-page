@@ -1,4 +1,4 @@
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 
 interface ActionArrowProps extends React.ComponentProps<"span"> {
   direction?: "back" | "down" | "external" | "forward" | "up"

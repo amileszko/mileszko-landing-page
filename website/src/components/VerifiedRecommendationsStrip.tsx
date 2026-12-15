@@ -1,9 +1,9 @@
-import { cn } from "@utils/classNameUtils";
+import { Status } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 
 import { ActionLabel } from "./ActionLabel";
 import { MonoLabel } from "./Header";
 import { Link } from "./Link";
-import { Status } from "./Status";
 
 interface VerifiedRecommendation {
   company?: string

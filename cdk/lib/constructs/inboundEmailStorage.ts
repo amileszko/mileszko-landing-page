@@ -6,8 +6,8 @@ import {
   INBOX_MAILBOX_ATTRIBUTE,
   MAILBOX_INDEX_NAME,
   RECEIVED_AT_ATTRIBUTE,
-  TTL_ATTRIBUTE,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/admin-contract";
+import { TTL_ATTRIBUTE } from "@mileszko-landing-page/shared-contract";
 import { Duration, RemovalPolicy, Stack, Validations } from "aws-cdk-lib";
 import {
   AttributeType,

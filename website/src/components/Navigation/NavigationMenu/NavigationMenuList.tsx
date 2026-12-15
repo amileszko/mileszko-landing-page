@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { List } from "@radix-ui/react-navigation-menu";
-import { cn } from "@utils/classNameUtils";
 
 const NavigationMenuList = ({
   children,

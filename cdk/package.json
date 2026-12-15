@@ -2,7 +2,9 @@
   "name": "@mileszko-landing-page/cdk",
   "private": true,
   "devDependencies": {
-    "@mileszko-landing-page/contracts": "workspace:^",
+    "@mileszko-landing-page/admin-contract": "workspace:^",
+    "@mileszko-landing-page/shared-contract": "workspace:^",
+    "@mileszko-landing-page/website-contract": "workspace:^",
     "@types/node": "^26.6.10",
     "aws-cdk": "^2.1149.0",
     "aws-cdk-lib": "^2.278.0",

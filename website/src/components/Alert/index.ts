@@ -1,2 +1,1 @@
-export * from "./AlertDescription";
-export * from "./AnimatedAlert";
+export { AnimatedAlert } from "./AnimatedAlert";

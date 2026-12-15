@@ -1,7 +1,6 @@
+import { Alert } from "@mileszko-landing-page/ui";
 import { animated } from "@utils/animationUtils";
 import { AnimatePresence, motion } from "motion/react";
-
-import { Alert } from "./Alert";
 
 const MotionAlert = motion.create(Alert);
 

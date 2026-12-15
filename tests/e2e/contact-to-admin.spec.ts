@@ -1,9 +1,8 @@
 import { type APIRequestContext, type Page } from "@playwright/test";
 
 import { dismissConsent, expect, test } from "./fixtures";
+import { API_ORIGIN } from "./helpers/apiOrigin";
 
-const API_ORIGIN = "http://127.0.0.1:4175";
-const ADMIN_ORIGIN = "http://127.0.0.1:4174";
 const BUYER_EMAIL = "buyer@example.com";
 const SUBJECT = "Golden E2E subject";
 const DESCRIPTION = "Golden E2E description.";
@@ -42,7 +41,7 @@ test.beforeEach(
 
 test(
   "contact form, attachments and admin reply/delete round-trip through the local stack",
-  async ({ apiRequest, page }) => {
+  async ({ adminInbox, apiRequest, page }) => {
     await page.goto(
       "/kontakt",
       { waitUntil: "load" },
@@ -142,26 +141,25 @@ test(
       throw new Error("Expected delivered and notification emails.");
     }
 
-    await page.goto(ADMIN_ORIGIN);
+    await adminInbox.goto();
 
-    const inboxMessage = page.getByRole(
-      "button",
-      { name: new RegExp(SUBJECT) },
-    );
+    const inboxMessage = adminInbox.messageButton(new RegExp(SUBJECT));
 
     await expect(inboxMessage)
       .toBeVisible();
     await inboxMessage.click();
 
-    await expect(page.locator("#message-body"))
+    await expect(adminInbox.body)
       .toHaveText(DESCRIPTION);
-    await expect(page.locator("#message-metadata"))
+    await expect(adminInbox.metadata)
       .toContainText("Doradztwo technologiczne i wsparcie architekta");
-    await expect(page.locator("#reply-form #delete-message"))
+    await expect(adminInbox.replyForm.getByRole(
+      "button",
+      { name: "Usuń wiadomość" },
+    ))
       .toHaveCount(0);
 
-    const attachmentLink = page.locator("#message-attachments a")
-      .filter({ hasText: "brief.txt" });
+    const attachmentLink = adminInbox.attachmentLink("brief.txt");
 
     await expect(attachmentLink)
       .toBeVisible();
@@ -184,12 +182,11 @@ test(
     expect(await download.text())
       .toBe("Załącznik E2E.");
 
-    await page.locator("#reply-text")
-      .fill("Dziękuję za zgłoszenie. Odpowiadam w 1 dzień roboczy.");
-    await page.locator("#send-reply")
-      .click();
+    await adminInbox.sendReply(
+      "Dziękuję za zgłoszenie. Odpowiadam w 1 dzień roboczy.",
+    );
 
-    await expect(page.locator("#action-status"))
+    await expect(adminInbox.actionStatus)
       .toHaveText("Odpowiedź została wysłana.");
 
     await expect.poll(
@@ -208,44 +205,28 @@ test(
     expect(hasReply)
       .toBe(true);
 
-    page.once(
-      "dialog",
-      async (dialog) => {
-        await dialog.accept();
-      },
-    );
+    await adminInbox.deleteSelectedMessage();
 
-    await page.locator("#delete-message")
-      .click();
-
-    await expect(page.locator("#detail-status"))
+    await expect(adminInbox.detailStatus)
       .toHaveText("Wiadomość została usunięta.");
-    await expect(page.locator("#message-list strong"))
+    await expect(adminInbox.messageSubjects)
       .toHaveText([`Re: ${SUBJECT}`]);
 
-    const outboundMessage = page.getByRole(
-      "button",
-      { name: new RegExp(`Re: ${SUBJECT}`) },
+    const outboundMessage = adminInbox.messageButton(
+      new RegExp(`Re: ${SUBJECT}`),
     );
 
     await outboundMessage.click();
-    await expect(page.locator("#reply-form"))
+    await expect(adminInbox.replyForm)
       .toBeHidden();
-    await expect(page.locator("#message-body"))
+    await expect(adminInbox.body)
       .toContainText("Dziękuję za zgłoszenie.");
 
-    page.once(
-      "dialog",
-      async (dialog) => {
-        await dialog.accept();
-      },
-    );
-    await page.locator("#delete-message")
-      .click();
+    await adminInbox.deleteSelectedMessage();
 
-    await expect(page.locator("#detail-status"))
+    await expect(adminInbox.detailStatus)
       .toHaveText("Wiadomość została usunięta.");
-    await expect(page.locator("#list-status"))
+    await expect(adminInbox.listStatus)
       .toHaveText("Brak wiadomości.");
   },
 );

@@ -1,15 +1,14 @@
+import { Button, Separator } from "@mileszko-landing-page/ui";
 import { useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
 import { type ConsentCategoryId } from "../../../constants/consent";
-import { Button } from "../../Button/Button";
 import { Dialog } from "../../Dialog/Dialog";
 import { DialogContent } from "../../Dialog/DialogContent";
 import { DialogDescription } from "../../Dialog/DialogDescription";
 import { DialogTitle } from "../../Dialog/DialogTitle";
 import { PrimaryParagraph } from "../../Paragraph";
-import { Separator } from "../../Separator";
 import { Tabs } from "../../Tabs/Tabs";
 import { TabsList } from "../../Tabs/TabsList";
 import { TabsTrigger } from "../../Tabs/TabsTrigger";

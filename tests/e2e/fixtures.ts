@@ -2,13 +2,19 @@ import {
   type APIRequestContext,
   test as base,
   expect,
-  type Frame,
   type Page,
+  type Request,
 } from "@playwright/test";
 import fs from "node:fs/promises";
 import path from "node:path";
 
+import {
+  type AdminInboxPage,
+  createAdminInboxPage,
+} from "./pages/adminInboxPage";
+
 interface ConsoleGuard {
+  adminInbox: AdminInboxPage
   apiRequest: APIRequestContext
   apiSessionId: string
   consoleErrors: string[]
@@ -17,6 +23,12 @@ interface ConsoleGuard {
 }
 
 const test = base.extend<ConsoleGuard>({
+  adminInbox: [
+    async ({ page }, use) => {
+      await use(createAdminInboxPage(page));
+    },
+    { auto: false },
+  ],
   apiRequest: [
     async ({ apiSessionId, playwright }, use) => {
       const request = await playwright.request.newContext({
@@ -105,7 +117,7 @@ const test = base.extend<ConsoleGuard>({
       const collectedEntries: Awaited<ReturnType<
         typeof page.coverage.stopJSCoverage
       >> = [];
-      let currentOrigin = new URL(page.url()).origin;
+      let hasLoadedDocument = false;
       let flushQueue = Promise.resolve();
 
       const flushCoverage = () => {
@@ -117,30 +129,31 @@ const test = base.extend<ConsoleGuard>({
 
         return flushQueue;
       };
-      const handleNavigation = (frame: Frame) => {
-        if (frame !== page.mainFrame()) {
+      const flushBeforeNavigation = (request: Request) => {
+        if (
+          !request.isNavigationRequest() ||
+          request.frame() !== page.mainFrame()
+        ) {
           return;
         }
 
-        const origin = new URL(frame.url()).origin;
-
-        if (origin === currentOrigin) {
+        if (!hasLoadedDocument) {
+          hasLoadedDocument = true;
           return;
         }
 
-        currentOrigin = origin;
         void flushCoverage();
       };
 
       page.on(
-        "framenavigated",
-        handleNavigation,
+        "request",
+        flushBeforeNavigation,
       );
       await page.coverage.startJSCoverage({ resetOnNavigation: false });
       await use(true);
       page.off(
-        "framenavigated",
-        handleNavigation,
+        "request",
+        flushBeforeNavigation,
       );
 
       await flushQueue;

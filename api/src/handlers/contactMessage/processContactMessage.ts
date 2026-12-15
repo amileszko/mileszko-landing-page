@@ -2,18 +2,17 @@ import { PutObjectCommand, type S3Client } from "@aws-sdk/client-s3";
 import { PublishCommand, type SNSClient } from "@aws-sdk/client-sns";
 import { type DynamoDBDocument, PutCommand } from "@aws-sdk/lib-dynamodb";
 import {
-  CONTACT_ATTACHMENTS_PREFIX,
-  CONTACT_FORM_SOURCE,
-  CONTACT_MESSAGES_PARTITION_KEY,
-  CONTACT_RETENTION_SECONDS,
-  INBOX_MAILBOX,
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENT_SIZE_MB,
   MAX_ATTACHMENTS,
+  TTL_ATTRIBUTE,
+} from "@mileszko-landing-page/shared-contract";
+import {
+  CONTACT_MESSAGES_PARTITION_KEY,
+  CONTACT_RETENTION_DAYS,
   MAX_TOTAL_ATTACHMENT_SIZE,
   MAX_TOTAL_ATTACHMENT_SIZE_MB,
-  TTL_ATTRIBUTE,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import {
   getMultipartBoundary,
   MaxFileSizeExceededError,
@@ -27,6 +26,7 @@ import {
   buildConfiguratorTopic,
   CONFIGURATOR_INBOX_FALLBACK,
 } from "../../configurator";
+import { CONTACT_FORM_SOURCE, INBOX_MAILBOX } from "../../constants/inbox";
 import {
   type ContactMessagePayload,
   ContactMessageRequestSchema,
@@ -34,6 +34,9 @@ import {
 } from "../../definitions/contactMessage";
 import { validateAttachment } from "../../utils/fileValidation";
 import { parseOrThrow, ValidationError } from "../../utils/validationError";
+
+const CONTACT_ATTACHMENTS_PREFIX = "attachments/";
+const CONTACT_RETENTION_SECONDS = CONTACT_RETENTION_DAYS * 24 * 60 * 60;
 
 interface ContactMessageHandlerConfig {
   contactEmail: string
@@ -325,6 +328,7 @@ const createContactMessageHandler = (deps: ContactMessageHandlerDeps) => {
 };
 
 export {
+  CONTACT_RETENTION_SECONDS,
   type ContactMessageHandlerConfig,
   type ContactMessageHandlerDeps,
   type ContactMessageMultipartRequest,

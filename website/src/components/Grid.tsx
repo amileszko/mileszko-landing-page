@@ -1,8 +1,7 @@
-import { cn } from "@utils/classNameUtils";
+import { Slot } from "@mileszko-landing-page/ui";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { type VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
-
-import { Slot } from "./Slot";
 
 const gridVariants = cva(
   "grid w-full grid-cols-1",

@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Content } from "@radix-ui/react-tabs";
-import { cn } from "@utils/classNameUtils";
 
 const TabsContent = ({
   children,

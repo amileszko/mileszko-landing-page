@@ -2,8 +2,8 @@ import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { PutCommand } from "@aws-sdk/lib-dynamodb";
 import {
   INBOUND_EMAIL_RETENTION_SECONDS,
-  MAX_MESSAGE_ID_LENGTH,
-} from "@mileszko-landing-page/contracts";
+  MAX_REPLY_LENGTH,
+} from "@mileszko-landing-page/admin-contract";
 import {
   type APIGatewayProxyEventV2,
   type APIGatewayProxyResultV2,
@@ -11,7 +11,7 @@ import {
 import { describe, expect, it, vi } from "vitest";
 
 import { createTestAwsEnvironment } from "../../../../tests/helpers/awsFakes";
-import { MAX_REPLY_LENGTH } from "../../constants/admin";
+import { MAX_MESSAGE_ID_LENGTH } from "../../constants/inbox";
 import {
   type InboundEmailAttachment,
   type InboundEmailRecord,

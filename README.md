@@ -15,14 +15,17 @@ Professional landing page for Amadeusz Mileszko - Senior Full-Stack Architect sp
 
 ## 🏗️ Monorepo Structure
 
-This project uses **Turborepo** with **pnpm workspaces** to manage the application packages, shared contracts, and the static admin SPA:
+This project uses **Turborepo** with **pnpm workspaces** to manage the application packages, shared contracts, and the admin SPA:
 
 ```
 ├── website/            # React-based landing page (Vike framework)
+├── admin/              # Admin inbox SPA (Vike, React, served from CloudFront)
 ├── api/                # AWS Lambda functions for backend services
 ├── cdk/                # AWS CDK infrastructure as code
-├── packages/contracts/ # Shared routes, schemas, limits and error codes
-├── admin/              # Static admin inbox SPA (served from CloudFront)
+├── packages/admin-contract/    # Admin routes, inbox storage, and API schemas
+├── packages/shared-contract/   # Values shared by the website and the admin
+├── packages/ui/                # Shared theme and UI primitives
+├── packages/website-contract/  # Contact-form limits, route, and validation codes
 ├── tests/              # Cross-package E2E, visual, helper and lint tests
 ├── scripts/            # QA, audit, delivery and mutation scripts
 └── README.md           # This file
@@ -39,6 +42,15 @@ This project uses **Turborepo** with **pnpm workspaces** to manage the applicati
 - **UI Components**: Radix UI primitives
 - **Internationalization**: i18next 27 / react-i18next 18 (Polish primary, English planned)
 - **Forms**: React Hook Form with Zod validation
+
+### Admin (`admin/`)
+- **Framework**: [Vike](https://vike.dev/) 0.4 prerendered SPA shell (`ssr: false`, `prerender: true`)
+- **React**: v19.3 with React Query 5
+- **Styling**: Tailwind CSS v4.3 with the shared `packages/ui` theme and primitives
+- **Auth**: Cognito Authorization Code + PKCE in `sessionStorage` (shared keys with the previous admin)
+- **Internationalization**: i18next 27 / react-i18next 18
+- **Forms**: React Hook Form with Zod validation
+- **Config**: `ADMIN_API_URL` and `WEBSITE_ORIGIN` are validated and baked into the bundle at build time via `admin/src/config/publicEnv.ts`
 
 ### Backend (`api/`)
 - **Runtime**: AWS Lambda (Node.js 26)
@@ -101,6 +113,21 @@ HOST_NAME=https://mileszko.pl
 `GOOGLE_TAG_MANAGER_ID` is optional. `HOST_NAME` is required for production builds so canonical URLs and the sitemap cannot silently fall back to `localhost`.
 
 `INDEXNOW_KEY` is optional in `website/.env` and left empty for local builds. Production always supplies it from `cdk/config/config.ts`, where the public IndexNow verification token is committed (it is not a secret). When the key is set, the build emits the public `/<key>.txt` verification file. Run `pnpm ping-indexnow` from `website/` after a deploy to submit every sitemap URL to IndexNow partners.
+
+Create the admin env file from the example:
+
+```bash
+cp admin/.env.example admin/.env
+```
+
+Required values:
+
+```bash
+ADMIN_API_URL=https://api.admin.mileszko.pl
+WEBSITE_ORIGIN=https://mileszko.pl
+```
+
+`pnpm admin:build` and `pnpm admin:start` fail fast if either value is missing or is not a valid URL. For UI work against the local fake API, run `pnpm admin:dev:api` in one terminal and `ADMIN_API_URL=http://127.0.0.1:4175 pnpm admin:start` in another (see `admin/.env.example`).
 
 ## 🏃‍♂️ Development
 
@@ -207,12 +234,13 @@ Deployment is handled by the AWS CDK Pipeline (`LandingPagePipeline`) on pushes 
 
 The `Synth` CodeBuild stage runs fail-fast gates with `CI=true` before any deployment:
 
-1. `lint`, `check-types`, unit coverage (`api`, `cdk`, shared packages)
+1. `lint`, `check-types`, unit coverage (`api`, `cdk`, shared packages, `admin`)
 2. fail-closed dependency audit and secrets scan
 3. full Stryker mutation baseline (threshold `>=80%`)
 4. Playwright Chromium E2E + E2E coverage
 5. production website build, bundle-size gate and SEO build gate
-6. `cdk synth`
+6. production admin build, bundle-size gate and CSP shell check
+7. `cdk synth`
 
 Production then requires manual approval before the five application stacks deploy: `PublicInfrastructureStack`, `ApiStack`, `WebsiteEdgeStack`, `AdminWebsiteStack`, and `WebsiteStack`. After deployment, `PostDeployDelivery` runs the lean `scripts/check-delivery.mjs` smoke check (Node `fetch` only) against the live website, admin, API and admin API origins.
 
@@ -260,13 +288,13 @@ pnpm cdk:deploy
 - **Import Organization**: Automated import sorting
 
 ### Testing
-- **Unit tests**: Vitest for API handlers/schemas/templates, CDK assertions and `cdk-nag`, contracts, SEO utilities, and CloudFront functions
-- **Unit coverage gate**: `test:coverage:unit` runs three V8 gates: `api/src/**` (including React Email `.tsx`), `cdk/lib/**` (excluding test helpers), and shared contracts/SEO/configurator sources plus the dependency-audit script
-- **E2E coverage gate**: `test:coverage:e2e` collects Playwright Chromium V8 coverage for every eligible `website/src/**` and `admin/**` file through Monocart with per-module thresholds
+- **Unit tests**: Vitest for API handlers/schemas/templates, CDK assertions and `cdk-nag`, contracts, SEO utilities, admin auth/inbox logic, and CloudFront functions
+- **Unit coverage gate**: `test:coverage:unit` runs four V8 gates: `api/src/**` (including React Email `.tsx`), `cdk/lib/**` (excluding test helpers), shared contracts/SEO/configurator sources plus the dependency-audit script, and `admin/src/**/*.ts` (excluding pages, i18n, and component `.tsx` files)
+- **E2E coverage gate**: `test:coverage:e2e` collects Playwright Chromium V8 coverage for every eligible browser-executed file under `website/src/**`, `admin/src/**`, and `packages/ui/src/**` through Monocart with per-module thresholds (server/prerender-only website modules are excluded and covered by unit tests)
 - **Combined command**: `test:coverage` runs both gates and writes separate reports under `coverage/`
-- **E2E integrity**: every `tests/e2e` spec imports `./fixtures` for console/CSP/coverage guards; the mobile project runs article, configurator and navigation assertions at `390×844`
+- **E2E integrity**: every `tests/e2e` spec imports `./fixtures` for console/CSP/coverage guards; the mobile project runs article, configurator, navigation and admin inbox assertions at `390×844`
 - **Mutation testing**: StrykerJS proves tests catch injected bugs. `test:mutation` runs the expanded baseline (`break: 80`); `test:mutation:diff` scopes changed files using `MUTATION_BASE_REF`, `origin/main`, then `HEAD~1`, and runs the full baseline when no git history is available
-- **Visual regression (local-only)**: Playwright PNG baselines for all public routes, the 404 page, and the three rendered email templates at desktop. Baselines are gitignored and not run in CodePipeline; generate them from a clean branch before UI changes, then compare after the change.
+- **Visual regression (local-only)**: Playwright PNG baselines for all public routes, the 404 page, the three rendered email templates, and the admin inbox (desktop + mobile). Baselines are gitignored and not run in CodePipeline; generate them from a clean branch before UI changes, then compare after the change.
 - **Functional smoke test**: full contact form → local API → admin reply/delete round-trip through real Lambda handlers and in-memory AWS fakes
 - **Build verification**: `pnpm build` for the monorepo packages, `pnpm verify:build` for the production website bundle plus SEO gate, and `pnpm cdk:synth` for infrastructure
 
@@ -276,10 +304,14 @@ pnpm cdk:deploy
 # Development
 pnpm website:start       # Start website dev server
 pnpm website:preview     # Preview production build
+pnpm admin:start         # Start admin dev server (requires ADMIN_API_URL, WEBSITE_ORIGIN)
+pnpm admin:dev:api       # Local fake API for admin UI work
+pnpm admin:preview       # Preview production admin build
 
 # Building
 pnpm build               # Build all workspaces
 pnpm website:build       # Build website for production
+pnpm admin:build         # Build admin for production (requires ADMIN_API_URL, WEBSITE_ORIGIN)
 pnpm api:build           # Build all Lambda functions
 pnpm verify:build        # Production website build + SEO gate
 pnpm cdk:synth           # Generate CloudFormation templates
@@ -290,17 +322,17 @@ pnpm check-types         # TypeScript 6 + TypeScript 7 checks
 pnpm check-types:fast    # TypeScript 7 native only
 pnpm test                # Vitest unit tests
 pnpm test:coverage       # Unit + E2E coverage gates (separate per-module reports)
-pnpm test:coverage:unit  # Fast gate for api/, cdk/ and shared packages
-pnpm test:coverage:e2e   # Build, run E2E and gate website/ + admin/
+pnpm test:coverage:unit  # Fast gate for api/, cdk/, shared packages, and admin/
+pnpm test:coverage:e2e   # Build, run E2E and gate website/, admin/, and packages/ui/
 pnpm test:e2e            # Playwright full-stack E2E
 pnpm test:a11y           # Playwright accessibility scan
 pnpm test:mutation       # Stryker mutation baseline (incremental)
 pnpm test:mutation:diff  # Mutation check for changed files with base fallback
-pnpm test:visual         # Local PNG comparison; run pnpm website:build first
+pnpm test:visual         # Local PNG comparison; run website:build and admin:build first
 pnpm test:visual:update  # Regenerate local PNG baselines after intentional UI changes
 pnpm audit:dependencies  # Fail-closed pnpm audit for new high/critical advisories
 pnpm scan:secrets        # Repository secret scan
-pnpm check:build-size    # Production bundle and asset size budget
+pnpm check:build-size    # Website and admin production bundle budgets
 pnpm check:seo           # Prerendered SEO/JSON-LD/sitemap/llms.txt gate
 pnpm check:delivery      # Post-deploy live origin smoke checks
 

@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Overlay } from "@radix-ui/react-dialog";
-import { cn } from "@utils/classNameUtils";
 import { motion } from "motion/react";
 
 const DialogOverlay = ({

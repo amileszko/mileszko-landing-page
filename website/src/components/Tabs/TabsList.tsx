@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { List } from "@radix-ui/react-tabs";
-import { cn } from "@utils/classNameUtils";
 
 interface TabsListProps extends React.ComponentProps<typeof List> {
   variant?: TabsListVariant

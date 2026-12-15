@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Title } from "@radix-ui/react-dialog";
-import { cn } from "@utils/classNameUtils";
 
 const DialogTitle = ({
   className,

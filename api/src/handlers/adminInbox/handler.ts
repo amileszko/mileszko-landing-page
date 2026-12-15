@@ -3,10 +3,11 @@ import { S3Client } from "@aws-sdk/client-s3";
 import { SESv2Client } from "@aws-sdk/client-sesv2";
 import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { ATTACHMENT_URL_TTL_SECONDS } from "@mileszko-landing-page/contracts";
 
 import { createLazyHandler, requireEnv } from "../shared/lambda";
 import { createAdminInboxHandler } from "./processAdminInboxRequest";
+
+const ATTACHMENT_URL_TTL_SECONDS = 300;
 
 const handler = createLazyHandler(() => {
   const region = requireEnv("AWS_REGION");

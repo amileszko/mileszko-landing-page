@@ -21,9 +21,6 @@ function handler(event) {
   else if (uri.indexOf("/assets/") === 0) {
     cacheControl = "public, max-age=31536000, immutable";
   }
-  else if (uri.indexOf("/fonts/") === 0) {
-    cacheControl = "public, max-age=2592000";
-  }
   else if (extension === "mp4" || isImageExtension(extension)) {
     cacheControl = "public, max-age=604800";
   }

@@ -1,8 +1,7 @@
 import {
   CONTACT_MESSAGES_PATH,
   VALIDATION_ERROR_PREFIX,
-  VALIDATION_ERROR_PREFIX_LENGTH,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/website-contract";
 import { Stack, Validations } from "aws-cdk-lib";
 import {
   AccessLogFormat,
@@ -106,7 +105,7 @@ const createContactApi = (
         [`${VALIDATION_ERROR_PREFIX}.*`]: {
           responseParameters: apiResponseParameters,
           responseTemplates: {
-            "application/json": `#set($message = $input.path('$.errorMessage'))$message.substring(${VALIDATION_ERROR_PREFIX_LENGTH})`,
+            "application/json": `#set($message = $input.path('$.errorMessage'))$message.substring(${VALIDATION_ERROR_PREFIX.length})`,
           },
           statusCode: "400",
         },

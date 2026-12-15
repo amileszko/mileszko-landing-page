@@ -3,7 +3,7 @@ import { type ISource } from "aws-cdk-lib/aws-s3-deployment";
 import { type OpenAPIObject } from "openapi3-ts/oas30";
 
 interface AdminWebsiteAssets {
-  deploySources: ISource[]
+  deploySource: ISource
 }
 
 interface ApiAssets {

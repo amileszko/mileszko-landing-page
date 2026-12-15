@@ -1,0 +1,15 @@
+{
+  "name": "@mileszko-landing-page/admin-contract",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./zod": "./src/zod.ts"
+  },
+  "sideEffects": [
+    "./src/zod.ts"
+  ],
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

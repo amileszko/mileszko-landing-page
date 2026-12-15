@@ -10,20 +10,19 @@ import {
   INBOUND_ATTACHMENTS_PREFIX,
   INBOUND_EMAIL_PREFIX,
   INBOUND_EMAIL_RETENTION_SECONDS,
-  INBOUND_EMAIL_SETUP_NOTIFICATION_KEY,
   INBOUND_EMAILS_PARTITION_KEY,
-  INBOX_MAILBOX,
+} from "@mileszko-landing-page/admin-contract";
+import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENTS,
-  MAX_INBOUND_TEXT_LENGTH,
-  MAX_MESSAGE_ID_LENGTH,
   TTL_ATTRIBUTE,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/shared-contract";
 import { type S3Event } from "aws-lambda";
 import { htmlToText } from "html-to-text";
 import { type ParsedMail, simpleParser } from "mailparser";
 import { randomUUID } from "node:crypto";
 
+import { INBOX_MAILBOX, MAX_MESSAGE_ID_LENGTH } from "../../constants/inbox";
 import {
   type InboundEmailAttachment,
   type InboundEmailAuthVerdict,
@@ -39,6 +38,10 @@ import {
   toPlainText,
 } from "../../utils/inboundEmail";
 import { decryptSesEmail } from "../../utils/sesEmailEncryption";
+
+const INBOUND_EMAIL_SETUP_NOTIFICATION_KEY =
+  `${INBOUND_EMAIL_PREFIX}AMAZON_SES_SETUP_NOTIFICATION`;
+const MAX_INBOUND_TEXT_LENGTH = 200_000;
 
 const AUTH_MECHANISMS = [
   "dkim",
@@ -309,4 +312,5 @@ export {
   getTopHeaderText,
   type InboundEmailProcessorConfig,
   type InboundEmailProcessorDeps,
+  MAX_INBOUND_TEXT_LENGTH,
 };

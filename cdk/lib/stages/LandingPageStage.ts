@@ -111,7 +111,6 @@ class LandingPageStage extends Stage {
         crossRegionReferences: true,
         env: environment,
         hostedZone: publicInfrastructureStack.hostedZone,
-        websiteDomainName: props.websiteDomainName,
       },
     );
 

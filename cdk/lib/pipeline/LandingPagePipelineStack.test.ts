@@ -195,8 +195,11 @@ describe(
           "pnpm test:mutation",
           "pnpm exec playwright install --with-deps chromium",
           "pnpm test:coverage:e2e",
-          "node website/scripts/check-build-size.mjs",
+          "node scripts/check-build-size.mjs --app website",
           "node website/scripts/check-seo-build.mjs",
+          "pnpm --filter @mileszko-landing-page/admin build",
+          "node scripts/check-build-size.mjs --app admin",
+          "node scripts/check-admin-csp-shell.mjs",
           "pnpm cdk:synth",
         ];
         const positions = orderedCommands.map((command) => {

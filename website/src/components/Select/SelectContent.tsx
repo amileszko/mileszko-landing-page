@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Content, Portal, Viewport } from "@radix-ui/react-select";
-import { cn } from "@utils/classNameUtils";
 import { motion } from "motion/react";
 
 import { SelectScrollDownButton } from "./SelectScrollDownButton";

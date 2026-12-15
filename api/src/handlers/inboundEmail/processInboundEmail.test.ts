@@ -3,18 +3,18 @@ import { PutCommand } from "@aws-sdk/lib-dynamodb";
 import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENTS,
-  MAX_INBOUND_TEXT_LENGTH,
-  MAX_MESSAGE_ID_LENGTH,
-} from "@mileszko-landing-page/contracts";
+} from "@mileszko-landing-page/shared-contract";
 import { type S3Event } from "aws-lambda";
 import { createCipheriv, randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
 import { createTestAwsEnvironment } from "../../../../tests/helpers/awsFakes";
+import { MAX_MESSAGE_ID_LENGTH } from "../../constants/inbox";
 import {
   createInboundEmailProcessor,
   getTopHeaderText,
   type InboundEmailProcessorDeps,
+  MAX_INBOUND_TEXT_LENGTH,
 } from "./processInboundEmail";
 
 const TABLE = "InboundEmails";

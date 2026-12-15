@@ -24,7 +24,7 @@ import { Tabs } from "@components/Tabs/Tabs";
 import { TabsContent } from "@components/Tabs/TabsContent";
 import { TabsList } from "@components/Tabs/TabsList";
 import { TabsTrigger } from "@components/Tabs/TabsTrigger";
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { type ComponentType, type JSX } from "react";
 import { useTranslation } from "react-i18next";
 

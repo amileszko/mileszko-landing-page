@@ -1,4 +1,4 @@
-import { cn } from "@utils/classNameUtils";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { type ComponentProps } from "react";
 
 const BlockQuote = ({ children, className }: ComponentProps<"blockquote">) => {

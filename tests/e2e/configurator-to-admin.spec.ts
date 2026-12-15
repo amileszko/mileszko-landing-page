@@ -1,9 +1,8 @@
 import { type APIRequestContext, type Page } from "@playwright/test";
 
 import { dismissConsent, expect, test } from "./fixtures";
+import { API_ORIGIN } from "./helpers/apiOrigin";
 
-const API_ORIGIN = "http://127.0.0.1:4175";
-const ADMIN_ORIGIN = "http://127.0.0.1:4174";
 const WEBSITE_ORIGIN = "http://127.0.0.1:4173";
 const TOTAL_LABEL = "63 500 – 89 000 zł netto";
 
@@ -81,7 +80,7 @@ test.beforeEach(
 
 test(
   "configurator selections persist across reload/back and reach the admin dossier",
-  async ({ apiRequest, page }) => {
+  async ({ adminInbox, apiRequest, page }) => {
     await page.goto(
       "/wycena",
       { waitUntil: "load" },
@@ -161,18 +160,15 @@ test(
     expect(ledgerEmail)
       .toContain("s=platform");
 
-    await page.goto(ADMIN_ORIGIN);
+    await adminInbox.goto();
 
-    const inboxMessage = page.getByRole(
-      "button",
-      { name: /Wycena z konfiguratora/ },
-    );
+    const inboxMessage = adminInbox.messageButton(/Wycena z konfiguratora/);
 
     await expect(inboxMessage)
       .toBeVisible();
     await inboxMessage.click();
 
-    const dossier = page.locator("#message-configuration");
+    const dossier = adminInbox.configurationDossier;
 
     await expect(dossier)
       .toBeVisible();

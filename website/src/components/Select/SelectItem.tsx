@@ -1,5 +1,5 @@
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Item, ItemIndicator, ItemText } from "@radix-ui/react-select";
-import { cn } from "@utils/classNameUtils";
 import { Check } from "lucide-react";
 
 const SelectItem = ({
