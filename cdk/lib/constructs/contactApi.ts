@@ -1,7 +1,7 @@
 import {
   CONTACT_MESSAGES_PATH,
   VALIDATION_ERROR_PREFIX,
-} from "@mileszko-landing-page/website-contract";
+} from "@mileszko-landing-page/contact";
 import { Stack, Validations } from "aws-cdk-lib";
 import {
   AccessLogFormat,

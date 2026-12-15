@@ -20,22 +20,19 @@ COPY pnpm-workspace.yaml pnpm-lock.yaml package.json turbo.json ./
 COPY admin/package.json ./admin/
 COPY api/package.json ./api/
 COPY cdk/package.json ./cdk/
-COPY packages/admin-contract/package.json ./packages/admin-contract/
-COPY packages/shared-contract/package.json ./packages/shared-contract/
+COPY packages/inbox/package.json ./packages/inbox/
+COPY packages/configuration/package.json ./packages/configuration/
+COPY packages/contact/package.json ./packages/contact/
 COPY packages/ui/package.json ./packages/ui/
-COPY packages/website-contract/package.json ./packages/website-contract/
 COPY website/package.json ./website/
 
 RUN pnpm install --frozen-lockfile \
-    --filter @mileszko-landing-page/website... \
-    --filter @mileszko-landing-page/api...
+    --filter @mileszko-landing-page/website...
 
 COPY website ./website
-COPY api ./api
-COPY packages/admin-contract ./packages/admin-contract
-COPY packages/shared-contract ./packages/shared-contract
+COPY packages/configuration ./packages/configuration
+COPY packages/contact ./packages/contact
 COPY packages/ui ./packages/ui
-COPY packages/website-contract ./packages/website-contract
 COPY scripts/check-build-size.mjs ./scripts/check-build-size.mjs
 
 RUN echo "HOST_NAME=${HOST_NAME}" > ./website/.env && \
@@ -43,8 +40,7 @@ RUN echo "HOST_NAME=${HOST_NAME}" > ./website/.env && \
     echo "GOOGLE_TAG_MANAGER_ID=${GOOGLE_TAG_MANAGER_ID}" >> ./website/.env && \
     echo "INDEXNOW_KEY=${INDEXNOW_KEY}" >> ./website/.env
 
-RUN pnpm --filter @mileszko-landing-page/api build && \
-    pnpm --filter @mileszko-landing-page/website build
+RUN pnpm --filter @mileszko-landing-page/website build
 
 FROM ${RUNTIME_IMAGE}
 

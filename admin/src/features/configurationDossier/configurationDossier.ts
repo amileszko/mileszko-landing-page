@@ -1,8 +1,7 @@
 import {
-  type AdminConfigurationSummary,
-} from "@mileszko-landing-page/admin-contract";
-
-import { isSafeConfiguratorResumeUrl } from "./resumeUrl";
+  type ConfigurationSummary,
+  isSafeConfiguratorResumeUrl,
+} from "@mileszko-landing-page/configuration/summary";
 
 interface ConfigurationDossierView {
   contextText?: string
@@ -28,7 +27,7 @@ interface ConfigurationSummaryView {
 }
 
 const buildConfigurationDossier = (
-  configuration: AdminConfigurationSummary | undefined,
+  configuration: ConfigurationSummary | undefined,
   websiteOrigin: string,
 ): ConfigurationDossierView | undefined => {
   if (

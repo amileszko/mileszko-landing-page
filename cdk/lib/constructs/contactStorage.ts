@@ -1,8 +1,8 @@
-import { TTL_ATTRIBUTE } from "@mileszko-landing-page/shared-contract";
 import {
   CONTACT_MESSAGES_PARTITION_KEY,
+  CONTACT_MESSAGES_TTL_ATTRIBUTE,
   CONTACT_RETENTION_DAYS,
-} from "@mileszko-landing-page/website-contract";
+} from "@mileszko-landing-page/contact";
 import { Duration, RemovalPolicy, Validations } from "aws-cdk-lib";
 import { AttributeType, BillingMode, Table } from "aws-cdk-lib/aws-dynamodb";
 import {
@@ -44,7 +44,7 @@ const createContactStorage = (scope: Construct) => {
         pointInTimeRecoveryEnabled: true,
       },
       removalPolicy: RemovalPolicy.RETAIN,
-      timeToLiveAttribute: TTL_ATTRIBUTE,
+      timeToLiveAttribute: CONTACT_MESSAGES_TTL_ATTRIBUTE,
     },
   );
 

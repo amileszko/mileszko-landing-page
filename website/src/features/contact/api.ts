@@ -1,12 +1,12 @@
-import { type paths } from "@mileszko-landing-page/api/types";
+import {
+  CONTACT_MESSAGES_PATH,
+  type ContactMessageResponse,
+  ContactMessageResponseSchema,
+  type ContactMessageSubmitInput,
+} from "@mileszko-landing-page/contact";
 import { useMutation } from "@tanstack/react-query";
-import createFetchClient from "openapi-fetch";
 
 import { publicEnv } from "../../config/publicEnv";
-
-const fetchClient = createFetchClient<paths>({
-  baseUrl: publicEnv.apiUrl,
-});
 
 const httpResponseError = (response: Response): Error =>
   Object.assign(
@@ -14,7 +14,12 @@ const httpResponseError = (response: Response): Error =>
     { status: response.status },
   );
 
-const serializeContactMessageFormData = (body?: object): FormData => {
+const buildContactMessagesUrl = (apiUrl: string): string =>
+  `${apiUrl.replace(/\/+$/u, "")}${CONTACT_MESSAGES_PATH}`;
+
+const serializeContactMessageFormData = (
+  body?: ContactMessageSubmitInput,
+): FormData => {
   const formData = new FormData();
 
   if (!body) {
@@ -51,28 +56,46 @@ const serializeContactMessageFormData = (body?: object): FormData => {
   return formData;
 };
 
-const useSendContactMessageMutation = () => {
-  type ContactMessageBody = NonNullable<
-    paths["/contact/messages"]["post"]["requestBody"]
-  >["content"]["multipart/form-data"];
+interface PostContactMessageOptions {
+  apiUrl?: string
+  bodySerializer?: typeof serializeContactMessageFormData
+}
 
-  return useMutation({
-    mutationFn: async (variables: {
-      body: ContactMessageBody
-      bodySerializer: typeof serializeContactMessageFormData
-    }) => {
-      const result = await fetchClient.POST(
-        "/contact/messages",
-        variables,
-      );
-
-      if (!result.response.ok || result.error !== undefined) {
-        throw httpResponseError(result.response);
-      }
-
-      return result.data;
+const postContactMessage = async (
+  body: ContactMessageSubmitInput,
+  {
+    apiUrl = publicEnv.apiUrl,
+    bodySerializer = serializeContactMessageFormData,
+  }: PostContactMessageOptions = {},
+): Promise<ContactMessageResponse> => {
+  const response = await fetch(
+    buildContactMessagesUrl(apiUrl),
+    {
+      body: bodySerializer(body),
+      method: "POST",
     },
-  });
+  );
+
+  if (!response.ok) {
+    throw httpResponseError(response);
+  }
+
+  return ContactMessageResponseSchema.parse(await response.json());
 };
 
-export { serializeContactMessageFormData, useSendContactMessageMutation };
+const useSendContactMessageMutation = () => useMutation({
+  mutationFn: (variables: {
+    body: ContactMessageSubmitInput
+    bodySerializer: typeof serializeContactMessageFormData
+  }): Promise<ContactMessageResponse> => postContactMessage(
+    variables.body,
+    { bodySerializer: variables.bodySerializer },
+  ),
+});
+
+export {
+  buildContactMessagesUrl,
+  postContactMessage,
+  serializeContactMessageFormData,
+  useSendContactMessageMutation,
+};

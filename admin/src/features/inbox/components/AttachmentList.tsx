@@ -1,6 +1,4 @@
-import {
-  type adminAttachmentSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { type adminAttachmentSchema } from "@mileszko-landing-page/inbox";
 import { type JSX } from "react";
 import { type z } from "zod";
 

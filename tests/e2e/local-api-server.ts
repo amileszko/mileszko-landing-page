@@ -1,10 +1,10 @@
 import { type GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { CONTACT_MESSAGES_PATH } from "@mileszko-landing-page/contact";
 import {
   ADMIN_CONFIG_PATH,
   ADMIN_MESSAGES_PATH,
   INBOUND_EMAILS_PARTITION_KEY,
-} from "@mileszko-landing-page/admin-contract";
-import { CONTACT_MESSAGES_PATH } from "@mileszko-landing-page/website-contract";
+} from "@mileszko-landing-page/inbox";
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
@@ -12,22 +12,22 @@ import path from "node:path";
 
 import {
   type DeliveredEmailTemplates,
-} from "../../api/src/emails/deliveredEmail";
-import {
-  createAdminInboxHandler,
-} from "../../api/src/handlers/adminInbox/processAdminInboxRequest";
+} from "../../api/src/modules/contact/emails/deliveredEmail";
 import {
   createContactMessageHandler,
-} from "../../api/src/handlers/contactMessage/processContactMessage";
+} from "../../api/src/modules/contact/handlers/contactMessage/processContactMessage";
 import {
   createDeliveredEmailHandler,
-} from "../../api/src/handlers/deliveredEmail/processDeliveredEmail";
-import {
-  createInboundEmailProcessor,
-} from "../../api/src/handlers/inboundEmail/processInboundEmail";
+} from "../../api/src/modules/contact/handlers/deliveredEmail/processDeliveredEmail";
 import {
   createNotificationEmailHandler,
-} from "../../api/src/handlers/notificationEmail/processNotificationEmail";
+} from "../../api/src/modules/contact/handlers/notificationEmail/processNotificationEmail";
+import {
+  createAdminInboxHandler,
+} from "../../api/src/modules/inbox/handlers/adminInbox/processAdminInboxRequest";
+import {
+  createInboundEmailProcessor,
+} from "../../api/src/modules/inbox/handlers/inboundEmail/processInboundEmail";
 import {
   createTestAwsEnvironment,
   type FakeS3Object,

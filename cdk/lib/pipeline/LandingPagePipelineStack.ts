@@ -60,7 +60,6 @@ class LandingPagePipelineStack extends Stack {
           `npm install -g pnpm@${PNPM_VERSION}`,
           "pnpm --version",
           "pnpm install --frozen-lockfile",
-          "pnpm api:types",
           "NODE_OPTIONS=--max-old-space-size=2560 pnpm lint",
           "pnpm check-types",
           "pnpm test:coverage:unit",

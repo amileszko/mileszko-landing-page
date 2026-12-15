@@ -14,15 +14,15 @@ RUN npm install -g pnpm@${PNPM_VERSION}
 
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json turbo.json ./
 COPY api/package.json ./api/
-COPY packages/admin-contract/package.json ./packages/admin-contract/
-COPY packages/shared-contract/package.json ./packages/shared-contract/
-COPY packages/website-contract/package.json ./packages/website-contract/
+COPY packages/inbox/package.json ./packages/inbox/
+COPY packages/configuration/package.json ./packages/configuration/
+COPY packages/contact/package.json ./packages/contact/
 
 RUN pnpm install --frozen-lockfile --filter @mileszko-landing-page/api...
 
-COPY packages/admin-contract ./packages/admin-contract
-COPY packages/shared-contract ./packages/shared-contract
-COPY packages/website-contract ./packages/website-contract
+COPY packages/inbox ./packages/inbox
+COPY packages/configuration ./packages/configuration
+COPY packages/contact ./packages/contact
 COPY api ./api
 
 RUN pnpm --filter @mileszko-landing-page/api build

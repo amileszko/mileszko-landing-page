@@ -1,4 +1,4 @@
-import { z } from "@mileszko-landing-page/admin-contract/zod";
+import { z } from "@mileszko-landing-page/inbox/zod";
 
 import { buildTokenUrl } from "./cognitoUrls";
 import { type OAuthSessionStorage } from "./oauthSessionStorage";

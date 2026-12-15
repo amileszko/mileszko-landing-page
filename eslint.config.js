@@ -273,10 +273,10 @@ const importConfig = [
             "./admin/tsconfig.json",
             "./api/tsconfig.json",
             "./cdk/tsconfig.json",
-            "./packages/admin-contract/tsconfig.json",
-            "./packages/shared-contract/tsconfig.json",
+            "./packages/configuration/tsconfig.json",
+            "./packages/inbox/tsconfig.json",
+            "./packages/contact/tsconfig.json",
             "./packages/ui/tsconfig.json",
-            "./packages/website-contract/tsconfig.json",
           ],
         }),
         createNodeResolver(),
@@ -456,6 +456,33 @@ const ADMIN_PAGE_OBJECT_SPEC_FILES = [
   "tests/e2e/contact-to-admin.spec.ts",
 ];
 
+const architectureTsFiles = source =>
+  `${source}/**/*.{${tsScriptsExtensions.join(",")}}`;
+
+const apiAppImportRestriction = {
+  group: [
+    "@mileszko-landing-page/api",
+    "@mileszko-landing-page/api/*",
+  ],
+  message:
+    "Do not import from the deployable api app. Move shared contracts/domain logic to packages/*.",
+};
+
+const configurationRootRestriction = {
+  message:
+    "Import lightweight types/validators from \"@mileszko-landing-page/configuration/summary\" to keep admin bundles free of pricing catalog data.",
+  name: "@mileszko-landing-page/configuration",
+};
+
+const packageAppImportRestriction = {
+  message:
+    "Do not import deployable apps with relative paths. Move shared code into packages/*.",
+  regex: String.raw`^(?:\.\./){2,}(?:api|website|admin|cdk)(?:/|$)`,
+};
+
+const apiModuleBoundaryMessage =
+  "Cross-module imports inside api are forbidden. Put shared persistence/helpers in api/src/shared/ or packages/*.";
+
 export default tseslint.config(
   ignoresConfig,
   ...jsoncConfig,
@@ -513,6 +540,157 @@ export default tseslint.config(
         ...htmlSinkRestrictions,
       ],
       "no-script-url": "error",
+    },
+  },
+  {
+    files: [
+      architectureTsFiles("website/src"),
+      architectureTsFiles("cdk/lib"),
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            apiAppImportRestriction,
+            packageAppImportRestriction,
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [architectureTsFiles("packages/*/src")],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            apiAppImportRestriction,
+            packageAppImportRestriction,
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [architectureTsFiles("admin/src")],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [configurationRootRestriction],
+          patterns: [
+            apiAppImportRestriction,
+            packageAppImportRestriction,
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [architectureTsFiles("packages/inbox/src")],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [configurationRootRestriction],
+          patterns: [
+            apiAppImportRestriction,
+            packageAppImportRestriction,
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [architectureTsFiles("api/src")],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [packageAppImportRestriction] },
+      ],
+    },
+  },
+  {
+    files: [architectureTsFiles("api/src/modules/contact")],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            packageAppImportRestriction,
+            {
+              message: apiModuleBoundaryMessage,
+              regex:
+                String.raw`(?:\.\./)+(?:.*/)?inbox(?:/|$)|(?:^|/)modules/inbox(?:/|$)`,
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [architectureTsFiles("api/src/modules/inbox")],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            packageAppImportRestriction,
+            {
+              message: apiModuleBoundaryMessage,
+              regex:
+                String.raw`(?:\.\./)+(?:.*/)?contact(?:/|$)|(?:^|/)modules/contact(?:/|$)`,
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: [architectureTsFiles("api/src/shared")],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            packageAppImportRestriction,
+            {
+              message:
+                "Shared api helpers cannot import module code. Put shared persistence/helpers in api/src/shared/ or packages/*.",
+              regex: String.raw`(?:\.\./)+modules(?:/|$)`,
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["packages/configuration/src/summary.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            apiAppImportRestriction,
+            packageAppImportRestriction,
+            {
+              group: [
+                "./catalog",
+                "./catalog.pl.json",
+                "./copy",
+                "./copy.pl.json",
+                "./engine",
+                "./schema",
+                "./urlCodec",
+              ],
+              message:
+                "Keep packages/configuration/src/summary.ts lightweight; do not import catalog, copy, engine, schema, or urlCodec code.",
+            },
+          ],
+        },
+      ],
     },
   },
   {

@@ -1,6 +1,4 @@
-import {
-  adminMessageListResponseSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { adminMessageListResponseSchema } from "@mileszko-landing-page/inbox";
 import {
   type InfiniteData,
   infiniteQueryOptions,

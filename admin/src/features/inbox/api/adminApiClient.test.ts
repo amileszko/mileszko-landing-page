@@ -1,4 +1,4 @@
-import { z } from "@mileszko-landing-page/admin-contract/zod";
+import { z } from "@mileszko-landing-page/inbox/zod";
 import { describe, expect, it } from "vitest";
 
 import { initI18next } from "../../../i18n/config";

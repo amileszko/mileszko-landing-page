@@ -1,7 +1,6 @@
 import {
   ActionArrow,
   CockpitPanel,
-  ContactForm,
   Content,
   FaqAccordion,
   H1,
@@ -24,6 +23,7 @@ import { type JSX } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 
+import { ContactForm } from "../../../features/contact";
 import { trackBookCallClick } from "../../../utils/gtmUtils";
 
 interface BookingContent {

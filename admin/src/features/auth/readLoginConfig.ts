@@ -1,6 +1,4 @@
-import {
-  adminLoginConfigResponseSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { adminLoginConfigResponseSchema } from "@mileszko-landing-page/inbox";
 import { type z } from "zod";
 
 import { buildApiUrl } from "../../config/buildApiUrl";

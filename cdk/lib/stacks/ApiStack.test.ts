@@ -1,7 +1,7 @@
 import {
   CONTACT_MESSAGES_PATH,
   VALIDATION_ERROR_PREFIX,
-} from "@mileszko-landing-page/website-contract";
+} from "@mileszko-landing-page/contact";
 import { Template } from "aws-cdk-lib/assertions";
 import { describe, expect, it } from "vitest";
 

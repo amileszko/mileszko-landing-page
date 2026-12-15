@@ -6,7 +6,6 @@ export * from "./Block";
 export * from "./BlockQuote";
 export * from "./Card";
 export * from "./CaseSummaryCard";
-export * from "./ContactForm";
 export * from "./Content";
 export * from "./Cookies/Cookies";
 export * from "./CtaGroup";

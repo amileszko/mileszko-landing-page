@@ -11,12 +11,10 @@ import { FileUpload } from "@components/FileUpload";
 import {
   MAX_ATTACHMENT_SIZE_MB,
   MAX_ATTACHMENTS,
-} from "@mileszko-landing-page/shared-contract";
-import { cn } from "@mileszko-landing-page/ui/classNames";
-import {
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
-} from "@mileszko-landing-page/website-contract";
+} from "@mileszko-landing-page/contact";
+import { cn } from "@mileszko-landing-page/ui/classNames";
 import { Paperclip } from "lucide-react";
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -31,7 +29,7 @@ import {
 import {
   serializeContactMessageFormData,
   useSendContactMessageMutation,
-} from "../../contact/api";
+} from "../../contact";
 import { TRACK_COOPERATION } from "../cooperation";
 import { type ConfiguratorState } from "../index";
 

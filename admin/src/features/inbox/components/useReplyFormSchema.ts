@@ -1,5 +1,5 @@
-import { MAX_REPLY_LENGTH } from "@mileszko-landing-page/admin-contract";
-import { z } from "@mileszko-landing-page/admin-contract/zod";
+import { MAX_REPLY_LENGTH } from "@mileszko-landing-page/inbox";
+import { z } from "@mileszko-landing-page/inbox/zod";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 

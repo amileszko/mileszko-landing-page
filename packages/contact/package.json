@@ -1,0 +1,13 @@
+{
+  "name": "@mileszko-landing-page/contact",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mileszko-landing-page/configuration": "workspace:^",
+    "zod": "^4.6.7"
+  }
+}

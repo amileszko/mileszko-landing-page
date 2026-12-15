@@ -1,6 +1,4 @@
-import {
-  adminMutationResponseSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { adminMutationResponseSchema } from "@mileszko-landing-page/inbox";
 import {
   type MutationFunctionContext,
   QueryClient,

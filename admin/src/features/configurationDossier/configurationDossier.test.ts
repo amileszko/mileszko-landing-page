@@ -1,6 +1,6 @@
 import {
-  type AdminConfigurationSummary,
-} from "@mileszko-landing-page/admin-contract";
+  type ConfigurationSummary,
+} from "@mileszko-landing-page/configuration/summary";
 import { describe, expect, it } from "vitest";
 
 import { buildConfigurationDossier } from "./configurationDossier";
@@ -8,8 +8,8 @@ import { buildConfigurationDossier } from "./configurationDossier";
 const WEBSITE_ORIGIN = "https://mileszko.pl";
 
 const configuration = (
-  overrides: Partial<AdminConfigurationSummary> = {},
-): AdminConfigurationSummary => ({
+  overrides: Partial<ConfigurationSummary> = {},
+): ConfigurationSummary => ({
   contextItems: [],
   extraNoteLabel: undefined,
   lineItems: [],

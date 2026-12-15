@@ -1,6 +1,4 @@
-import {
-  adminMutationResponseSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { adminMutationResponseSchema } from "@mileszko-landing-page/inbox";
 import { mutationOptions, useMutation } from "@tanstack/react-query";
 
 import { type AdminApiClient } from "./adminApiClient";

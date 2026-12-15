@@ -1,12 +1,10 @@
 import {
   MAX_ATTACHMENT_SIZE,
   MAX_ATTACHMENTS,
-} from "@mileszko-landing-page/shared-contract";
+  MAX_TOTAL_ATTACHMENT_SIZE,
+} from "@mileszko-landing-page/contact";
 import { Button } from "@mileszko-landing-page/ui";
 import { cn } from "@mileszko-landing-page/ui/classNames";
-import {
-  MAX_TOTAL_ATTACHMENT_SIZE,
-} from "@mileszko-landing-page/website-contract";
 import { FileText, Image as ImageIcon, Paperclip, Upload } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

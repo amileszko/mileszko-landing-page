@@ -1,5 +1,5 @@
-import { ADMIN_ERROR_CODES } from "@mileszko-landing-page/admin-contract";
-import { CooperationType } from "@mileszko-landing-page/shared-contract";
+import { CooperationType } from "@mileszko-landing-page/contact";
+import { ADMIN_ERROR_CODES } from "@mileszko-landing-page/inbox";
 import { describe, expect, it } from "vitest";
 
 import i18next, { initI18next } from "./config";

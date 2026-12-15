@@ -1,6 +1,4 @@
-import {
-  adminErrorResponseSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { adminErrorResponseSchema } from "@mileszko-landing-page/inbox";
 
 import i18next from "../../../i18n/config";
 

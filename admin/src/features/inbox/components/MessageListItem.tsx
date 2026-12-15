@@ -1,6 +1,4 @@
-import {
-  type adminMessageSummarySchema,
-} from "@mileszko-landing-page/admin-contract";
+import { type adminMessageSummarySchema } from "@mileszko-landing-page/inbox";
 import { cn } from "@mileszko-landing-page/ui/classNames";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";

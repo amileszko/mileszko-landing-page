@@ -4,7 +4,7 @@ import {
   ADMIN_MESSAGE_REPLY_PATH,
   ADMIN_MESSAGES_PATH,
   MAILBOX_INDEX_NAME,
-} from "@mileszko-landing-page/admin-contract";
+} from "@mileszko-landing-page/inbox";
 import { Duration, Stack, Validations } from "aws-cdk-lib";
 import {
   ApiMapping,

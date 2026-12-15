@@ -15,20 +15,20 @@ Professional landing page for Amadeusz Mileszko - Senior Full-Stack Architect sp
 
 ## 🏗️ Monorepo Structure
 
-This project uses **Turborepo** with **pnpm workspaces** to manage the application packages, shared contracts, and the admin SPA:
+This project uses **Turborepo** with **pnpm workspaces** to manage the application packages, shared domain packages, and the admin SPA:
 
 ```
-├── website/            # React-based landing page (Vike framework)
-├── admin/              # Admin inbox SPA (Vike, React, served from CloudFront)
-├── api/                # AWS Lambda functions for backend services
-├── cdk/                # AWS CDK infrastructure as code
-├── packages/admin-contract/    # Admin routes, inbox storage, and API schemas
-├── packages/shared-contract/   # Values shared by the website and the admin
+├── website/                    # React-based landing page (Vike framework)
+├── admin/                      # Admin inbox SPA (Vike, React, served from CloudFront)
+├── api/                        # AWS Lambda functions (modules/contact, modules/inbox, shared)
+├── cdk/                        # AWS CDK infrastructure as code
+├── packages/configuration/     # Pricing catalog, calculation engine, URL codec, and summary schema (./summary)
+├── packages/contact/           # Contact limits, CooperationType, route, storage keys, validation codes, and Zod API schemas
+├── packages/inbox/             # Admin inbox routes, storage keys, error codes, message/reply schemas, and jitless Zod entrypoint
 ├── packages/ui/                # Shared theme and UI primitives
-├── packages/website-contract/  # Contact-form limits, route, and validation codes
-├── tests/              # Cross-package E2E, visual, helper and lint tests
-├── scripts/            # QA, audit, delivery and mutation scripts
-└── README.md           # This file
+├── tests/                      # Cross-package E2E, visual, helper and contract tests
+├── scripts/                    # QA, audit, delivery and mutation scripts
+└── README.md                   # This file
 ```
 
 ## 🛠️ Technology Stack
@@ -58,6 +58,7 @@ This project uses **Turborepo** with **pnpm workspaces** to manage the applicati
 - **Build Tool**: esbuild 0.28
 - **Email Templates**: React Email with Tailwind CSS 4
 - **API**: Contact API uses OpenAPI 3.0 with Zod schema validation; the admin API uses an HTTP API with a Cognito JWT authorizer
+- **Structure**: Internal vertical slices under `api/src/modules/contact/` and `api/src/modules/inbox/`, with cross-module helpers in `api/src/shared/`
 - **AWS Services**: SES, SNS, DynamoDB, S3, SQS, KMS, Cognito
 
 ### Infrastructure (`cdk/`)
@@ -289,7 +290,7 @@ pnpm cdk:deploy
 
 ### Testing
 - **Unit tests**: Vitest for API handlers/schemas/templates, CDK assertions and `cdk-nag`, contracts, SEO utilities, admin auth/inbox logic, and CloudFront functions
-- **Unit coverage gate**: `test:coverage:unit` runs four V8 gates: `api/src/**` (including React Email `.tsx`), `cdk/lib/**` (excluding test helpers), shared contracts/SEO/configurator sources plus the dependency-audit script, and `admin/src/**/*.ts` (excluding pages, i18n, and component `.tsx` files)
+- **Unit coverage gate**: `test:coverage:unit` runs four V8 gates: `api/src/**` (including React Email `.tsx`), `cdk/lib/**` (excluding test helpers), shared domain packages/SEO/configurator sources plus the dependency-audit script, and `admin/src/**/*.ts` (excluding pages, i18n, and component `.tsx` files)
 - **E2E coverage gate**: `test:coverage:e2e` collects Playwright Chromium V8 coverage for every eligible browser-executed file under `website/src/**`, `admin/src/**`, and `packages/ui/src/**` through Monocart with per-module thresholds (server/prerender-only website modules are excluded and covered by unit tests)
 - **Combined command**: `test:coverage` runs both gates and writes separate reports under `coverage/`
 - **E2E integrity**: every `tests/e2e` spec imports `./fixtures` for console/CSP/coverage guards; the mobile project runs article, configurator, navigation and admin inbox assertions at `390×844`

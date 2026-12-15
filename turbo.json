@@ -3,6 +3,7 @@
   "globalEnv": [
     "ADMIN_API_URL",
     "API_URL",
+    "E2E_COVERAGE",
     "GOOGLE_TAG_MANAGER_ID",
     "HOST_NAME",
     "INDEXNOW_KEY",
@@ -10,27 +11,30 @@
   ],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
-    },
-    "build:api-definition": {
-      "outputs": ["dist/api.json", "dist/api.types.ts"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
     },
     "start": {
-      "dependsOn": ["^build:api-definition"],
       "persistent": true,
       "cache": false
     },
     "preview": {
-      "dependsOn": ["^build:api-definition"],
       "persistent": true,
       "cache": false
     },
     "synth": {
-      "outputs": ["cdk.out/**"]
+      "outputs": [
+        "cdk.out/**"
+      ]
     },
     "deploy": {
-      "dependsOn": ["synth"],
+      "dependsOn": [
+        "synth"
+      ],
       "cache": false
     }
   }

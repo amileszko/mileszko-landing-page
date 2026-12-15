@@ -3,11 +3,11 @@ import {
   INBOUND_EMAIL_PREFIX,
   INBOUND_EMAIL_RETENTION_DAYS,
   INBOUND_EMAILS_PARTITION_KEY,
+  INBOUND_EMAILS_TTL_ATTRIBUTE,
   INBOX_MAILBOX_ATTRIBUTE,
   MAILBOX_INDEX_NAME,
   RECEIVED_AT_ATTRIBUTE,
-} from "@mileszko-landing-page/admin-contract";
-import { TTL_ATTRIBUTE } from "@mileszko-landing-page/shared-contract";
+} from "@mileszko-landing-page/inbox";
 import { Duration, RemovalPolicy, Stack, Validations } from "aws-cdk-lib";
 import {
   AttributeType,
@@ -86,7 +86,7 @@ const createInboundEmailStorage = (scope: Construct) => {
         pointInTimeRecoveryEnabled: true,
       },
       removalPolicy: RemovalPolicy.RETAIN,
-      timeToLiveAttribute: TTL_ATTRIBUTE,
+      timeToLiveAttribute: INBOUND_EMAILS_TTL_ATTRIBUTE,
     },
   );
 

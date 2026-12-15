@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
-    "@mileszko-landing-page/admin-contract": "workspace:^",
+    "@mileszko-landing-page/inbox": "workspace:^",
+    "@mileszko-landing-page/configuration": "workspace:^",
     "@mileszko-landing-page/ui": "workspace:^",
     "@tanstack/react-query": "^5.108.4",
     "i18next": "^27.2.9",

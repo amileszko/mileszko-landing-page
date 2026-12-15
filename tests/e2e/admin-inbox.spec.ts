@@ -1,4 +1,4 @@
-import { MESSAGE_LIST_LIMIT } from "@mileszko-landing-page/admin-contract";
+import { MESSAGE_LIST_LIMIT } from "@mileszko-landing-page/inbox";
 import { type APIRequestContext, type Page } from "@playwright/test";
 
 import { expectNoA11yViolations } from "./a11y";

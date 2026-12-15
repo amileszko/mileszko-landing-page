@@ -1,7 +1,7 @@
 import {
   ADMIN_CONFIG_PATH,
   ADMIN_MESSAGES_PATH,
-} from "@mileszko-landing-page/admin-contract";
+} from "@mileszko-landing-page/inbox";
 import { type Page, type Request } from "@playwright/test";
 
 import { ADMIN_ORIGIN } from "../pages/adminInboxPage";

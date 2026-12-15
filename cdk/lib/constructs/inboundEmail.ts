@@ -1,4 +1,4 @@
-import { INBOUND_EMAIL_PREFIX } from "@mileszko-landing-page/admin-contract";
+import { INBOUND_EMAIL_PREFIX } from "@mileszko-landing-page/inbox";
 import { Duration, Validations } from "aws-cdk-lib";
 import { PolicyStatement } from "aws-cdk-lib/aws-iam";
 import {

@@ -1,0 +1,68 @@
+{
+  "delivered": {
+    "attachmentsText": "Masz dodatkowe materiały? Doślij je – pomogą mi przygotować precyzyjny plan.",
+    "footerHelpLink": "LinkedIn",
+    "footerHelpPrefix": "W razie pytań odpisz na tę wiadomość albo napisz do mnie na",
+    "heading": "Twoja wiadomość dotarła",
+    "intro": "Otrzymałem Twoje zgłoszenie i zapoznaję się ze szczegółami. Najpóźniej następnego dnia roboczego odezwę się do Ciebie osobiście z planem działania albo rzetelną oceną, jeśli temat wykracza poza mój zakres.",
+    "ndaText": "Potrzebujesz NDA? Prześlij dane lub wzór – podpiszę umowę, zanim przejdziemy do szczegółów.",
+    "nextStepsHeading": "Co możesz zrobić teraz?",
+    "plainTextTitle": "Potwierdzenie otrzymania Twojego zgłoszenia",
+    "preview": "Twoja wiadomość dotarła – zapoznaję się ze zgłoszeniem i przygotowuję odpowiedź.",
+    "scheduleLink": "Umów krótką rozmowę",
+    "schedulePrefix": "Chcesz przyspieszyć?",
+    "scheduleSuffix": "– wspólnie ustalimy najlepszy kierunek.",
+    "signature": "Amadeusz Mileszko",
+    "signOff": "Pozdrawiam",
+    "subject": "Potwierdzenie zgłoszenia | Amadeusz Mileszko"
+  },
+  "deliveredConfigurator": {
+    "footerHelpLink": "LinkedIn",
+    "footerHelpPrefix": "W razie pytań odpisz na tę wiadomość albo napisz do mnie na",
+    "heading": "Twoja konfiguracja dotarła",
+    "intro": "Twoja konfiguracja została zapisana – poniżej znajdziesz podsumowanie zakresu i orientacyjne widełki. Osobiście zweryfikuję zgłoszenie i wrócę z konkretną rekomendacją kolejnego kroku najpóźniej następnego dnia roboczego.",
+    "plainTextTitle": "Twoja specyfikacja z konfiguratora i orientacyjna wycena",
+    "preview": "Twoja konfiguracja dotarła – w środku znajdziesz podsumowanie wybranego zakresu i orientacyjne widełki.",
+    "setupNote": "Konfiguracja jest punktem wyjścia do rozmowy – żaden z wyborów nie jest wiążący.",
+    "signature": "Amadeusz Mileszko",
+    "signOff": "Pozdrawiam",
+    "subject": "Twoja specyfikacja i orientacyjna wycena | Amadeusz Mileszko",
+    "nextStepsHeading": "Co możesz zrobić teraz?",
+    "ndaText": "Jeśli potrzebujesz NDA, prześlij dane lub wzór – podpiszę umowę o poufności, zanim przejdziemy do szczegółów.",
+    "schedulePrefix": "Chcesz przyspieszyć?",
+    "scheduleLink": "Umów krótką rozmowę",
+    "scheduleSuffix": "– omówimy zakres i kolejne kroki."
+  },
+  "ledger": {
+    "disclaimer": "Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.",
+    "kicker": "{{moduleCode}} – SPECYFIKACJA Z KONFIGURATORA",
+    "openLink": "Otwórz lub edytuj swoją konfigurację",
+    "opex": "Szacowany miesięczny koszt utrzymania (OPEX)",
+    "safeStart": "Bezpieczny start",
+    "timeline": "Szacowany czas realizacji",
+    "total": "Orientacyjna inwestycja",
+    "context": "Kontekst"
+  },
+  "legal": {
+    "company": "Administratorem danych osobowych jest Amadeusz Mileszko, prowadzący działalność gospodarczą pod firmą Amadeusz Mileszko, ul. Augustyna Szamarzewskiego 21/lok. 2, 60-514 Poznań, NIP: 2810095737.",
+    "privacyPolicyLinkLabel": "polityce prywatności",
+    "privacyPolicyPrefix": "Więcej informacji na temat przetwarzania danych osobowych znajdziesz w mojej"
+  },
+  "notification": {
+    "body": "W panelu administracyjnym czeka nowe zgłoszenie. Ze względu na ochronę prywatności wiadomość nie zawiera jego treści ani danych kontaktowych.",
+    "footerMessage": "To wiadomość systemowa. Pełna treść zgłoszenia i załączniki są dostępne wyłącznie w chronionym panelu administracyjnym.",
+    "heading": "Nowe zgłoszenie w skrzynce kontaktowej",
+    "kicker": "Powiadomienie systemowe",
+    "link": "Otwórz skrzynkę kontaktową",
+    "plainTextTitle": "Nowe zgłoszenie w skrzynce kontaktowej – sprawdź szczegóły",
+    "preview": "Nowe zgłoszenie w skrzynce kontaktowej. Otwórz panel, aby zobaczyć szczegóły.",
+    "subject": "[mileszko.pl] Nowe zgłoszenie w skrzynce kontaktowej"
+  },
+  "paths": {
+    "adminInbox": "https://admin.mileszko.pl/",
+    "calendar": "https://cal.com/amadeusz-mileszko",
+    "linkedin": "https://www.linkedin.com/in/amadeusz-mileszko",
+    "privacyPolicy": "https://mileszko.pl/polityki/polityka-prywatnosci",
+    "website": "https://mileszko.pl"
+  }
+}

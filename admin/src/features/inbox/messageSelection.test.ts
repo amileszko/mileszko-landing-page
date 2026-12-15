@@ -1,4 +1,4 @@
-import { MAX_MESSAGE_ID_LENGTH } from "@mileszko-landing-page/admin-contract";
+import { MAX_MESSAGE_ID_LENGTH } from "@mileszko-landing-page/inbox";
 import { describe, expect, it } from "vitest";
 
 import {

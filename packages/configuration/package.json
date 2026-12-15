@@ -1,0 +1,15 @@
+{
+  "name": "@mileszko-landing-page/configuration",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./summary": "./src/summary.ts"
+  },
+  "sideEffects": [
+    "./src/zod.ts"
+  ],
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

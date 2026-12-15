@@ -1,1 +1,1 @@
-export * from "@mileszko-landing-page/api/configurator";
+export * from "@mileszko-landing-page/configuration";

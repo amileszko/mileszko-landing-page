@@ -2,20 +2,15 @@
   "name": "@mileszko-landing-page/api",
   "private": true,
   "type": "module",
-  "exports": {
-    "./types": "./dist/api.types.ts",
-    "./api.json": "./dist/api.json",
-    "./configurator": "./src/configurator/index.ts"
-  },
   "scripts": {
     "build": "pnpm build:contact-message-handler && pnpm build:contact-message-delivered-email-handler && pnpm build:contact-message-notification-email-handler && pnpm build:inbound-email-processor && pnpm build:admin-inbox-handler && pnpm build:templates && pnpm build:api-definition",
-    "build:contact-message-handler": "esbuild src/handlers/contactMessage/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageHandler/index.js --minify",
-    "build:contact-message-delivered-email-handler": "esbuild src/handlers/deliveredEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageDeliveredEmailHandler/index.js --minify",
-    "build:contact-message-notification-email-handler": "esbuild src/handlers/notificationEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageNotificationEmailHandler/index.js --minify",
-    "build:inbound-email-processor": "esbuild src/handlers/inboundEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/inboundEmailProcessor/index.js --minify",
-    "build:admin-inbox-handler": "esbuild src/handlers/adminInbox/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/adminInboxHandler/index.js --minify",
-    "build:templates": "tsx src/emails/build.tsx",
-    "build:api-definition": "tsx src/generateApiDefinition.ts"
+    "build:contact-message-handler": "esbuild src/modules/contact/handlers/contactMessage/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageHandler/index.js --minify",
+    "build:contact-message-delivered-email-handler": "esbuild src/modules/contact/handlers/deliveredEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageDeliveredEmailHandler/index.js --minify",
+    "build:contact-message-notification-email-handler": "esbuild src/modules/contact/handlers/notificationEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/contactMessageNotificationEmailHandler/index.js --minify",
+    "build:inbound-email-processor": "esbuild src/modules/inbox/handlers/inboundEmail/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/inboundEmailProcessor/index.js --minify",
+    "build:admin-inbox-handler": "esbuild src/modules/inbox/handlers/adminInbox/handler.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/adminInboxHandler/index.js --minify",
+    "build:templates": "tsx src/modules/contact/emails/build.tsx",
+    "build:api-definition": "tsx src/modules/contact/generateApiDefinition.ts"
   },
   "devDependencies": {
     "@asteasolutions/zod-to-openapi": "^9.1.0",
@@ -26,9 +21,9 @@
     "@aws-sdk/client-sns": "^3.1177.0",
     "@aws-sdk/lib-dynamodb": "^3.1177.0",
     "@aws-sdk/s3-request-presigner": "^3.1179.0",
-    "@mileszko-landing-page/admin-contract": "workspace:^",
-    "@mileszko-landing-page/shared-contract": "workspace:^",
-    "@mileszko-landing-page/website-contract": "workspace:^",
+    "@mileszko-landing-page/inbox": "workspace:^",
+    "@mileszko-landing-page/configuration": "workspace:^",
+    "@mileszko-landing-page/contact": "workspace:^",
     "@mjackson/multipart-parser": "^0.10.1",
     "@react-email/components": "^1.0.12",
     "@react-email/render": "^2.3.1",
@@ -44,7 +39,6 @@
     "i18next": "^27.2.9",
     "libmime": "^5.6.5",
     "mailparser": "^3.15.0",
-    "openapi-typescript": "^7.13.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",

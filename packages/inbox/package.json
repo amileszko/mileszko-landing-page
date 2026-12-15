@@ -1,0 +1,16 @@
+{
+  "name": "@mileszko-landing-page/inbox",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./zod": "./src/zod.ts"
+  },
+  "sideEffects": [
+    "./src/zod.ts"
+  ],
+  "dependencies": {
+    "@mileszko-landing-page/configuration": "workspace:^",
+    "zod": "^4.6.7"
+  }
+}

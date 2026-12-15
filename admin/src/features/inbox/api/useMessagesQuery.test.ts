@@ -1,6 +1,4 @@
-import {
-  adminMessageListResponseSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { adminMessageListResponseSchema } from "@mileszko-landing-page/inbox";
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 

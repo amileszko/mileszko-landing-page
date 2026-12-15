@@ -3,15 +3,15 @@ import path from "node:path";
 import vm from "node:vm";
 
 import {
-  buildComputedConfigurationSummary,
-  DEFAULT_CONFIGURATOR_STATES,
-} from "../../api/src/configurator/index.ts";
-import {
   renderConfiguratorLedger,
-} from "../../api/src/emails/renderConfiguratorLedger.ts";
+} from "../../api/src/modules/contact/emails/renderConfiguratorLedger.ts";
 import {
   buildWebsiteContentSecurityPolicy,
 } from "../../cdk/lib/constants/headers.ts";
+import {
+  buildComputedConfigurationSummary,
+  DEFAULT_CONFIGURATOR_STATES,
+} from "../../packages/configuration/src/index.ts";
 import { createStaticServer, resolveSafeFile } from "./staticServer.mjs";
 
 const root = path.resolve("website/dist/client");

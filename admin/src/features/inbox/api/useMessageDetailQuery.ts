@@ -1,6 +1,4 @@
-import {
-  adminMessageDetailResponseSchema,
-} from "@mileszko-landing-page/admin-contract";
+import { adminMessageDetailResponseSchema } from "@mileszko-landing-page/inbox";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { type AdminApiClient } from "./adminApiClient";

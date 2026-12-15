@@ -1,4 +1,4 @@
-import { type adminMessageSchema } from "@mileszko-landing-page/admin-contract";
+import { type adminMessageSchema } from "@mileszko-landing-page/inbox";
 import { type z } from "zod";
 
 import { formatDate } from "./formatDate";
