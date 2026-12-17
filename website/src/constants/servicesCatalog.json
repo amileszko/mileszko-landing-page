@@ -9,13 +9,13 @@
         "currency": "PLN",
         "value": 35000
       },
-      "primaryTimeline": "4–6 tyg.",
+      "primaryTimeline": "4–6 tyg.",
       "path": "/uslugi/budowa-aplikacji-mvp",
       "deliverables": [
         "Warsztat celu, zakresu i metryk MVP",
         "Architektura, stack i plan sprintów",
         "Działający produkt: automatyczne testy i wdrożenia (CI/CD), infrastruktura zapisana jako kod (IaC) i dokumentacja",
-        "Wdrożenie produkcyjne i 30 dni wsparcia"
+        "Wdrożenie produkcyjne i 30 dni wsparcia"
       ],
       "entryTier": {
         "name": "Blueprint Architektury i Makiet",
@@ -24,18 +24,18 @@
           "value": 4500
         },
         "isFromPrice": false,
-        "timeline": "3–5 dni",
+        "timeline": "3–5 dni",
         "creditedOnProceed": true
       },
       "tiers": [
         {
           "id": "poc",
-          "name": "Prototyp weryfikacyjny (PoC) – kluczowy proces, 1–2 moduły",
+          "name": "Prototyp weryfikacyjny (PoC) – kluczowy proces, 1–2 moduły",
           "priceFrom": {
             "currency": "PLN",
             "value": 12000
           },
-          "timeline": "1–2 tyg."
+          "timeline": "1–2 tyg."
         },
         {
           "id": "mvp",
@@ -44,7 +44,7 @@
             "currency": "PLN",
             "value": 35000
           },
-          "timeline": "4–6 tyg."
+          "timeline": "4–6 tyg."
         }
       ]
     },
@@ -57,7 +57,7 @@
         "currency": "PLN",
         "value": 20000
       },
-      "primaryTimeline": "3–5 tyg.",
+      "primaryTimeline": "3–5 tyg.",
       "path": "/uslugi/wdrozenia-ai-dla-firm",
       "deliverables": [
         "Wybór procesu i modelu AI pod realny zwrot",
@@ -72,7 +72,7 @@
           "value": 9000
         },
         "isFromPrice": true,
-        "timeline": "1–2 tyg.",
+        "timeline": "1–2 tyg.",
         "creditedOnProceed": false
       },
       "tiers": [
@@ -83,7 +83,7 @@
             "currency": "PLN",
             "value": 20000
           },
-          "timeline": "3–5 tyg."
+          "timeline": "3–5 tyg."
         }
       ]
     },
@@ -96,7 +96,7 @@
         "currency": "PLN",
         "value": 6500
       },
-      "primaryTimeline": "1–2 tyg.",
+      "primaryTimeline": "1–2 tyg.",
       "path": "/uslugi/dokonczenie-i-naprawa-aplikacji",
       "deliverables": [
         "Diagnoza repozytorium i lista ryzyk",
@@ -111,7 +111,7 @@
           "value": 2500
         },
         "isFromPrice": false,
-        "timeline": "48 h",
+        "timeline": "48 h",
         "creditedOnProceed": true
       },
       "tiers": [
@@ -122,7 +122,7 @@
             "currency": "PLN",
             "value": 6500
           },
-          "timeline": "1–2 tyg."
+          "timeline": "1–2 tyg."
         },
         {
           "id": "takeover",
@@ -131,7 +131,7 @@
             "currency": "PLN",
             "value": 10000
           },
-          "timeline": "2–3 tyg."
+          "timeline": "2–3 tyg."
         },
         {
           "id": "legacy",
@@ -140,7 +140,7 @@
             "currency": "PLN",
             "value": 16000
           },
-          "timeline": "3–5 tyg."
+          "timeline": "3–5 tyg."
         }
       ]
     },
@@ -153,7 +153,7 @@
         "currency": "PLN",
         "value": 4500
       },
-      "primaryTimeline": "2–4 dni",
+      "primaryTimeline": "2–4 dni",
       "path": "/uslugi/audyt-aplikacji-i-kosztow",
       "deliverables": [
         "Przegląd kodu, architektury i bezpieczeństwa",
@@ -168,7 +168,7 @@
           "value": 4500
         },
         "isFromPrice": true,
-        "timeline": "2–4 dni",
+        "timeline": "2–4 dni",
         "creditedOnProceed": false
       },
       "tiers": [
@@ -179,7 +179,7 @@
             "currency": "PLN",
             "value": 6500
           },
-          "timeline": "3–5 dni"
+          "timeline": "3–5 dni"
         },
         {
           "id": "audit-360",
@@ -188,7 +188,7 @@
             "currency": "PLN",
             "value": 9500
           },
-          "timeline": "5–8 dni"
+          "timeline": "5–8 dni"
         }
       ]
     },
@@ -216,7 +216,7 @@
           "value": 1200
         },
         "isFromPrice": false,
-        "timeline": "90 min + pisemna rekomendacja",
+        "timeline": "90 min + pisemna rekomendacja",
         "creditedOnProceed": false
       },
       "tiers": [
@@ -227,7 +227,7 @@
             "currency": "PLN",
             "value": 5000
           },
-          "timeline": "10–12 h/mies."
+          "timeline": "10–12 h/mies."
         },
         {
           "id": "support",
@@ -236,13 +236,13 @@
             "currency": "PLN",
             "value": 10000
           },
-          "timeline": "25–40 h/mies."
+          "timeline": "25–40 h/mies."
         },
         {
           "id": "principal",
           "name": "Główny architekt na kontrakcie B2B",
           "priceLabel": "wycena indywidualna",
-          "timeline": "80–160 h/mies."
+          "timeline": "80–160 h/mies."
         }
       ]
     }

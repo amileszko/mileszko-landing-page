@@ -1,10 +1,10 @@
 {
   "title": "Kontakt i konsultacja IT (Poznań / online) | Amadeusz Mileszko",
-  "description": "Opisz projekt, udostępnij repozytorium po podpisaniu NDA lub umów 30-minutową rozmowę przez Google Meet. Odpowiem z planem działania w 1 dzień roboczy.",
+  "description": "Opisz projekt, udostępnij repozytorium po podpisaniu NDA lub umów 30-minutową rozmowę przez Google Meet. Odpowiem z planem działania w 1 dzień roboczy.",
   "sections": {
     "hero": {
       "eyebrow": "KONTAKT // ODPOWIEDŹ W 1 DZIEŃ ROBOCZY",
-      "title": "Skonsultuj projekt – przygotuję konkretny plan działania w 1 dzień roboczy",
+      "title": "Skonsultuj projekt – przygotuję konkretny plan działania w 1 dzień roboczy",
       "lead": "Masz specyfikację, repozytorium do przeglądu, zapytanie ofertowe albo chcesz najpierw podpisać NDA? Wyślij zgłoszenie lub zarezerwuj krótką rozmowę. Każde zapytanie analizuję osobiście.",
       "triage": {
         "label": "Wycena bez rozmowy",
@@ -71,7 +71,7 @@
         }
       },
       "status": {
-        "success": "Dziękuję za zgłoszenie. Odpowiem osobiście w 1 dzień roboczy z konkretną oceną i propozycją dalszych kroków.",
+        "success": "Dziękuję za zgłoszenie. Odpowiem osobiście w 1 dzień roboczy z konkretną oceną i propozycją dalszych kroków.",
         "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz bezpośrednio na mój adres e-mail.",
         "errorBadRequest": "Sprawdź poprawność pól formularza i spróbuj ponownie.",
         "errorTooLarge": "Załączniki są zbyt duże. Zmniejsz ich łączny rozmiar i spróbuj ponownie.",
@@ -81,9 +81,9 @@
       },
       "submit": {
         "title": "Wyślij zgłoszenie",
-        "description": "Odpowiadam osobiście w 1 dzień roboczy."
+        "description": "Odpowiadam osobiście w 1 dzień roboczy."
       },
-      "privacyNotice": "Administratorem Twoich danych osobowych jest <strong>Amadeusz Mileszko</strong> (Poznań, NIP: 2810095737). Dane z formularza i załączników przetwarzam w celu analizy zgłoszenia, udzielenia odpowiedzi, przygotowania wyceny lub zawarcia umowy NDA albo umowy współpracy (art. 6 ust. 1 lit. b lub lit. f RODO). Kopia techniczna zgłoszenia w chmurze AWS jest usuwana po 365 dniach. Szczegóły dotyczące odbiorców danych, przekazywania danych poza EOG oraz przysługujących Ci praw znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>."
+      "privacyNotice": "Administratorem Twoich danych osobowych jest <strong>Amadeusz Mileszko</strong> (Poznań, NIP: 2810095737). Dane z formularza i załączników przetwarzam w celu analizy zgłoszenia, udzielenia odpowiedzi, przygotowania wyceny lub zawarcia umowy NDA albo umowy współpracy (art. 6 ust. 1 lit. b lub lit. f RODO). Kopia techniczna zgłoszenia w chmurze AWS jest usuwana po 365 dniach. Szczegóły dotyczące odbiorców danych, przekazywania danych poza EOG oraz przysługujących Ci praw znajdziesz w <privacyPolicyLink>Polityce prywatności</privacyPolicyLink>."
     },
     "booking": {
       "eyebrow": "02 // REZERWACJA ROZMOWY",
@@ -92,7 +92,7 @@
       "details": [
         {
           "label": "Czas",
-          "value": "30 minut"
+          "value": "30 minut"
         },
         {
           "label": "Komunikator",
@@ -145,7 +145,7 @@
       "items": [
         {
           "question": "Jak szybko odpowiadasz?",
-          "answer": "Na zgłoszenia z formularza i wiadomości e-mail odpowiadam osobiście w 1 dzień roboczy. Krótką rozmowę online zwykle umówisz już na kolejny dzień roboczy."
+          "answer": "Na zgłoszenia z formularza i wiadomości e-mail odpowiadam osobiście w 1 dzień roboczy. Krótką rozmowę online zwykle umówisz już na kolejny dzień roboczy."
         },
         {
           "question": "Czy podpisujesz NDA przed dostępem do kodu?",

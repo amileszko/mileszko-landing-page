@@ -1,6 +1,6 @@
 {
   "title": "Audyt kodu, bezpieczeństwa i kosztów chmury | Amadeusz Mileszko",
-  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) oraz kosztów chmury i AI. Raport z priorytetami napraw i wyceną oszczędności w 2–8 dni, od 4 500 zł.",
+  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) oraz kosztów chmury i AI. Raport z priorytetami napraw i wyceną oszczędności w 2–8 dni, od 4 500 zł.",
   "hero": {
     "kicker": "MOD. 04 // AUDYT KODU, BEZPIECZEŃSTWA I KOSZTÓW",
     "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów utrzymania systemu – konkrety na liczbach w kilka dni",
@@ -10,29 +10,29 @@
       "description": "Wybierz cel oraz skalę systemu, a zobaczysz orientacyjny budżet i czas realizacji audytu."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (30 min)",
+      "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Podczas krótkiej rozmowy dobiorę właściwy zakres: audyt kosztów, weryfikację wykonawcy albo pełne due diligence."
     },
     "ledgerTitle": "Widełki startowe",
     "ledgerRows": [
       {
         "label": "Szybki audyt kosztów chmury / AI",
-        "value": "od 4 500 zł netto",
-        "badge": "2–4 dni"
+        "value": "od 4 500 zł netto",
+        "badge": "2–4 dni"
       },
       {
         "label": "Niezależna weryfikacja wykonawcy / kodu",
-        "value": "od 6 500 zł netto",
-        "badge": "3–5 dni"
+        "value": "od 6 500 zł netto",
+        "badge": "3–5 dni"
       },
       {
         "label": "Kompleksowy audyt 360° / due diligence",
-        "value": "od 9 500 zł netto",
-        "badge": "5–8 dni"
+        "value": "od 9 500 zł netto",
+        "badge": "5–8 dni"
       },
       {
         "label": "Typowy zwrot z optymalizacji chmury",
-        "value": "1–3 miesiące"
+        "value": "1–3 miesiące"
       }
     ],
     "ledgerFootnote": "Kwoty są orientacyjne – dokładny zakres i stałą cenę potwierdzam po krótkiej weryfikacji systemu oraz celu audytu.",
@@ -99,7 +99,7 @@
     "lead": "Sam utrzymuję produkcyjną platformę w chmurze, więc wiem z praktyki, gdzie powstają zbędne opłaty. Poniższe liczby to przykłady z moich wdrożeń, a nie gwarancja identycznego wyniku w każdym projekcie.",
     "metrics": [
       {
-        "value": "< 20 zł",
+        "value": "< 20 zł",
         "label": "miesięczny koszt utrzymania mileszko.pl w AWS"
       },
       {
@@ -112,7 +112,7 @@
       }
     ],
     "caseTitle": "mileszko.pl – architektura bezserwerowa AWS",
-    "caseDescription": "Strona z konfiguratorem wycen, panelem administracyjnym oraz automatyczną wysyłką e-maili działa produkcyjnie w AWS. Wykorzystuje usługi CloudFront, Lambda ARM64, DynamoDB, S3, Cognito i SES. Jej miesięczne utrzymanie kosztuje mniej niż 20 zł.",
+    "caseDescription": "Strona z konfiguratorem wycen, panelem administracyjnym oraz automatyczną wysyłką e-maili działa produkcyjnie w AWS. Wykorzystuje usługi CloudFront, Lambda ARM64, DynamoDB, S3, Cognito i SES. Jej miesięczne utrzymanie kosztuje mniej niż 20 zł.",
     "stackTitle": "Elementy infrastruktury",
     "stack": [
       "CloudFront",
@@ -168,7 +168,7 @@
       },
       {
         "question": "Jak szybko otrzymam raport?",
-        "answer": "Szybki audyt kosztów chmury, AI lub wybranego modułu trwa zwykle 2–4 dni. Niezależna weryfikacja wykonawcy albo kodu zajmuje 3–5 dni, a kompleksowy audyt 360° 5–8 dni. Dokładny termin potwierdzam po otrzymaniu dostępów, a przy pilnych projektach inwestorskich uzgadniam priorytet startu osobno."
+        "answer": "Szybki audyt kosztów chmury, AI lub wybranego modułu trwa zwykle 2–4 dni. Niezależna weryfikacja wykonawcy albo kodu zajmuje 3–5 dni, a kompleksowy audyt 360° 5–8 dni. Dokładny termin potwierdzam po otrzymaniu dostępów, a przy pilnych projektach inwestorskich uzgadniam priorytet startu osobno."
       }
     ]
   },
@@ -179,7 +179,7 @@
       {
         "eyebrow": "01 // KOSZTY CHMURY",
         "title": "Sprawdź, gdzie przepłacasz",
-        "description": "Audyt kosztów AWS, Azure, GCP, Vercel, Supabase lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
+        "description": "Audyt kosztów AWS, Azure, GCP, Vercel, Supabase lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
         "ctaLabel": "Wyceń audyt kosztów",
         "target": "cost"
       },

@@ -28,7 +28,7 @@ interface AuthProviderProps {
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
   const loginConfigQuery = useLoginConfigQuery();
-  const hasStartedRef = useRef(false);
+  const hasBootedRef = useRef(false);
   const isRedirectingRef = useRef(false);
   const [bootState, setBootState] = useState<AuthState | undefined>(undefined);
   const loginConfig = loginConfigQuery.data;
@@ -127,12 +127,11 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   }, [refetchLoginConfig]);
 
   useEffect(() => {
-    if (!loginConfig || hasStartedRef.current) {
+    if (!loginConfig || hasBootedRef.current) {
       return;
     }
 
-    // StrictMode runs this effect twice in development. The ref keeps one boot.
-    hasStartedRef.current = true;
+    hasBootedRef.current = true;
 
     const boot = async () => {
       try {

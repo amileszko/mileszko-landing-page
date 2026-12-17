@@ -298,9 +298,22 @@ test(
       "Date: Wed, 10 Dec 2026 10:00:00 +0000",
       "Authentication-Results: mx.example; spf=fail dkim=pass dmarc=fail",
       "X-SES-Spam-Verdict: FAIL",
+      "X-SES-Virus-Verdict: PASS",
+      "MIME-Version: 1.0",
+      'Content-Type: multipart/mixed; boundary="q1"',
+      "",
+      "--q1",
       "Content-Type: text/plain; charset=utf-8",
       "",
       "Treść podejrzanej wiadomości.",
+      "--q1",
+      'Content-Type: application/pdf; name="scan.pdf"',
+      'Content-Disposition: attachment; filename="scan.pdf"',
+      "Content-Transfer-Encoding: base64",
+      "",
+      Buffer.from("%PDF-1.4\n")
+        .toString("base64"),
+      "--q1--",
     ].join("\r\n");
     const injection = await apiRequest.post(
       `${API_ORIGIN}/__test__/inbound-email`,
@@ -327,6 +340,14 @@ test(
       .toContainText("Kwarantanna");
     await expect(adminInbox.metadata)
       .toContainText("Wiadomość oznaczona jako podejrzana");
+    await expect(adminInbox.attachments)
+      .toContainText("scan.pdf");
+    await expect(adminInbox.attachments.getByRole("link"))
+      .toHaveCount(0);
+    await expect(adminInbox.attachments)
+      .toContainText(
+        "Pobieranie załączników zablokowane dla wiadomości w kwarantannie.",
+      );
   },
 );
 

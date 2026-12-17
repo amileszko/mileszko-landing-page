@@ -241,6 +241,26 @@ for (const file of [
   }
 }
 
+const indexNowKey = (process.env.INDEXNOW_KEY ?? "").trim();
+
+if (indexNowKey) {
+  const indexNowPath = path.join(
+    clientRoot,
+    `${indexNowKey}.txt`,
+  );
+
+  if (exists(indexNowPath)) {
+    const content = readText(indexNowPath);
+
+    if (content.trim() !== indexNowKey) {
+      fail(`IndexNow verification file ${indexNowKey}.txt has unexpected content`);
+    }
+  }
+  else {
+    fail(`missing IndexNow verification file ${indexNowKey}.txt`);
+  }
+}
+
 if (failures.length > 0) {
   throw new Error(`SEO build check failed:\n${failures.join("\n")}`);
 }

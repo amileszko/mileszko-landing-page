@@ -138,6 +138,28 @@ describe(
     );
 
     it(
+      "copies every workspace manifest before install in all Dockerfiles",
+      () => {
+        const workspaceDirectories = new Set(
+          workspacePackages()
+            .map(workspacePackage => workspacePackage.directory),
+        );
+
+        for (const dockerfilePath of DOCKERFILES) {
+          const copiedDirectories = copiedManifestDirectories(
+            readText(dockerfilePath),
+          );
+
+          expect(
+            copiedDirectories,
+            `${dockerfilePath} must copy every workspace manifest before install.`,
+          )
+            .toEqual(workspaceDirectories);
+        }
+      },
+    );
+
+    it(
       "keeps website free of api source/builds and admin free of contact source",
       () => {
         const websiteDockerfile = readText("website/Dockerfile");

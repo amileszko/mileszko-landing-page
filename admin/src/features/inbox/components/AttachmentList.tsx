@@ -1,5 +1,6 @@
 import { type adminAttachmentSchema } from "@mileszko-landing-page/inbox";
 import { type JSX } from "react";
+import { useTranslation } from "react-i18next";
 import { type z } from "zod";
 
 import { isSafeAttachmentUrl } from "../attachmentUrl";
@@ -8,11 +9,14 @@ type Attachment = z.output<typeof adminAttachmentSchema>;
 
 interface AttachmentListProps {
   attachments: Attachment[]
+  isQuarantined: boolean
 }
 
 const AttachmentList = ({
   attachments,
+  isQuarantined,
 }: AttachmentListProps): JSX.Element => {
+  const { t } = useTranslation();
   const pageProtocol = globalThis.location.protocol;
 
   return (
@@ -22,10 +26,13 @@ const AttachmentList = ({
     >
       {
         attachments.map((attachment) => {
-          if (!isSafeAttachmentUrl(
-            attachment.url,
-            pageProtocol,
-          )) {
+          if (
+            isQuarantined ||
+            !isSafeAttachmentUrl(
+              attachment.url,
+              pageProtocol,
+            )
+          ) {
             return (
               <span key={attachment.id}>
                 {attachment.filename}
@@ -48,6 +55,16 @@ const AttachmentList = ({
             </a>
           );
         })
+      }
+      {
+        isQuarantined && attachments.length > 0 && (
+          <p
+            className="text-sm text-ink-muted"
+            data-testid="attachments-blocked-notice"
+          >
+            {t("message:quarantinedAttachmentsBlocked")}
+          </p>
+        )
       }
     </div>
   );

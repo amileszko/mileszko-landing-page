@@ -249,7 +249,7 @@ const Page = (): JSX.Element => {
             </time>
           </Kicker>
           <H1>{article.title}</H1>
-          <PrimaryParagraph className="text-ink-secondary">
+          <PrimaryParagraph className="max-w-3xl text-ink-secondary">
             {article.lead}
           </PrimaryParagraph>
           <p className="font-mono text-xs text-ink-muted">

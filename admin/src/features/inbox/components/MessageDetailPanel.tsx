@@ -86,7 +86,10 @@ const MessageDetailPanel = ({
               }
             />
             <MessageBody text={detail.message.Text} />
-            <AttachmentList attachments={detail.attachments} />
+            <AttachmentList
+              attachments={detail.attachments}
+              isQuarantined={Boolean(detail.message.Quarantined)}
+            />
             <ReplyForm
               isHidden={detail.message.Direction !== "inbound"}
               messageId={detail.message.MessageId}

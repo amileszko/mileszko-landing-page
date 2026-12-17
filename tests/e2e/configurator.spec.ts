@@ -75,7 +75,7 @@ test(
       .toHaveAttribute("aria-pressed", "true");
     await expectVisibleText(
       page,
-      "20 000 – 28 000 zł netto",
+      "20 000–28 000 zł netto",
     );
 
     await page.getByRole("button", { name: /Audyt i koszty/ })
@@ -83,7 +83,7 @@ test(
     await clickLocator(page.locator('input[value="scale_l"]'));
     await expectVisibleText(
       page,
-      "8 500 – 15 000 zł netto",
+      "8 500–15 000 zł netto",
     );
 
     let receipt = openReceipt(page);
@@ -91,14 +91,14 @@ test(
       .click();
     await expectVisibleText(
       page,
-      "4 500 – 7 000 zł netto",
+      "4 500–7 000 zł netto",
     );
 
     await page.getByRole("button", { name: /Aplikacja i MVP/ })
       .click();
     await clickLocator(page.getByRole("radio", { name: /Stała opieka SLA/ }));
     receipt = openReceipt(page);
-    await expect(receipt.getByText("Opcjonalna opieka SLA: 1 500 – 3 000 zł / mies."))
+    await expect(receipt.getByText("Opcjonalna opieka SLA: 1 500–3 000 zł/mies."))
       .toBeVisible();
     await clickLocator(receipt.getByRole("checkbox", { name: /Start od Etapu 1/ }));
     await expect(receipt.getByRole("checkbox", { name: /Start od Etapu 1/ }))

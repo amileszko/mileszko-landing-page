@@ -526,7 +526,11 @@ describe(
         expect(pool[1].Properties.MfaConfiguration)
           .toBe("OPTIONAL");
         expect(pool[1].Properties.UserPoolTier)
-          .toBe("PLUS");
+          .toBe("ESSENTIALS");
+        expect(pool[1].Properties.UserPoolAddOns)
+          .toBeUndefined();
+        expect(pool[1].Properties.DeletionProtection)
+          .toBe("ACTIVE");
 
         const [client] = resourcesOfType(
           template,

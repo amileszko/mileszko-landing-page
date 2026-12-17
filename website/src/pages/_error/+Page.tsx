@@ -72,10 +72,10 @@ const Page = (): JSX.Element => {
     <Content>
       <Section density="hero">
         <div className="flex w-full flex-col gap-10">
-          <div className="flex max-w-3xl flex-col gap-4">
+          <div className="flex max-w-4xl flex-col gap-4">
             <Kicker>{content.code}</Kicker>
             <H1>{content.title}</H1>
-            <PrimaryParagraph className="text-ink-secondary">
+            <PrimaryParagraph className="max-w-3xl text-ink-secondary">
               {content.info}
             </PrimaryParagraph>
           </div>

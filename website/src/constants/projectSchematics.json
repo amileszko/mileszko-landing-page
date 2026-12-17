@@ -164,8 +164,8 @@
   },
   "mileszko": {
     "title": "Schemat strony internetowej i panelu administracyjnego",
-    "summaryBadge": "AWS CDK Serverless < 20 zł/mies.",
-    "description": "mileszko.pl to serwis z konfiguratorem zapisującym stan w URL, łączący prerenderowane strony SSR ze wspólnym silnikiem wyceny po stronie klienta i serwera. Architektura AWS utrzymuje koszty chmury poniżej 20 zł miesięcznie, zapewniając obsługę załączników, potwierdzeń e-mail, powiadomień oraz panelu admina.",
+    "summaryBadge": "AWS CDK Serverless < 20 zł/mies.",
+    "description": "mileszko.pl to serwis z konfiguratorem zapisującym stan w URL, łączący prerenderowane strony SSR ze wspólnym silnikiem wyceny po stronie klienta i serwera. Architektura AWS utrzymuje koszty chmury poniżej 20 zł miesięcznie, zapewniając obsługę załączników, potwierdzeń e-mail, powiadomień oraz panelu admina.",
     "stages": [
       {
         "step": "01",
@@ -211,7 +211,7 @@
           "Amazon SES",
           "Panel Admina"
         ],
-        "detail": "DynamoDB zapisuje dane obsługiwane przez panel admina, a Amazon SES wysyła potwierdzenia e-mail przy koszcie chmury < 20 zł/mies."
+        "detail": "DynamoDB zapisuje dane obsługiwane przez panel admina, a Amazon SES wysyła potwierdzenia e-mail przy koszcie chmury < 20 zł/mies."
       }
     ],
     "kicker": "ARCHITEKTURA SYSTEMU // PRZEPŁYW END-TO-END"

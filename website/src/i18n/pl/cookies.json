@@ -40,7 +40,7 @@
         "cookieConsent": {
           "name": "cookieConsent",
           "description": "Przechowuje wersję, datę oraz wybrany przez użytkownika zakres zgody na pliki cookies.",
-          "duration": "1 rok (365 dni)",
+          "duration": "1 rok (365 dni)",
           "type": "HTTP Cookie (własny)"
         }
       }
@@ -52,13 +52,13 @@
         "ga": {
           "name": "_ga",
           "description": "Przypisuje losowy, spseudonimizowany identyfikator klienta (client_id) służący do rozróżniania unikalnych odwiedzających w statystykach ruchu.",
-          "duration": "do 2 lat (maks. 400 dni w przeglądarkach z limitem ważności, np. Chrome)",
+          "duration": "do 2 lat (maks. 400 dni w przeglądarkach z limitem ważności, np. Chrome)",
           "type": "HTTP Cookie"
         },
         "gaContainer": {
           "name": "_ga_4WRF2V4BF2",
           "description": "Przechowuje spseudonimizowany identyfikator i stan sesji (session_id, licznik wizyt) dla usługi Google Analytics 4.",
-          "duration": "do 2 lat (maks. 400 dni w przeglądarkach z limitem ważności, np. Chrome)",
+          "duration": "do 2 lat (maks. 400 dni w przeglądarkach z limitem ważności, np. Chrome)",
           "type": "HTTP Cookie"
         },
         "gtm": {

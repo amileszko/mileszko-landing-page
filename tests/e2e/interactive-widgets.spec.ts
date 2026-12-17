@@ -63,7 +63,7 @@ test(
 
     const videoTrigger = page.getByRole(
       "button",
-      { name: "Wideo (60 s)" },
+      { name: "Wideo (~90s)" },
     );
     const videoDialog = page.getByRole("dialog");
 
@@ -72,7 +72,7 @@ test(
       .toBeVisible();
     await expect(page.getByRole(
       "heading",
-      { name: "Poznajmy się w 60 sekund" },
+      { name: "Poznajmy się przed rozmową" },
     ))
       .toBeVisible();
     await expectNoA11yViolations(page, "video modal");

@@ -1,33 +1,33 @@
 {
   "title": "Oferta i cennik IT: aplikacje webowe, AI i audyt | Amadeusz Mileszko",
-  "description": "Sprawdź 5 modeli usług IT dla firm i startupów od 1 200 zł netto: aplikacje webowe, AI i audyt kodu. Jawne widełki, bezpieczny start i 30 dni gwarancji.",
+  "description": "Sprawdź 5 modeli usług IT dla firm i startupów od 1 200 zł netto: aplikacje webowe, AI i audyt kodu. Jawne widełki, bezpieczny start i 30 dni gwarancji.",
   "sections": {
     "hero": {
       "eyebrow": "OFERTA I ZASADY WSPÓŁPRACY // POLSKA I UE",
       "badge": "ODPOWIEDŹ W 24 H",
       "title": "Oferta i cennik usług IT: aplikacje webowe, wdrożenia AI i audyt kodu",
-      "lead": "Projektuję i wdrażam oprogramowanie dla firm (MŚP) oraz startupów: aplikacje SaaS, produkty dla użytkowników końcowych, portale klienta i systemy wewnętrzne. Pracujesz bezpośrednio ze mną, bez pośredników – w krótkich etapach z ustaloną ceną i cotygodniowym demo. Współpracę zabezpieczają umowa o poufności (NDA), zgodność z RODO, umowa powierzenia przetwarzania danych (DPA) i 30 dni gwarancji.",
+      "lead": "Projektuję i wdrażam oprogramowanie dla firm (MŚP) oraz startupów: aplikacje SaaS, produkty dla użytkowników końcowych, portale klienta i systemy wewnętrzne. Pracujesz bezpośrednio ze mną, bez pośredników – w krótkich etapach z ustaloną ceną i cotygodniowym demo. Współpracę zabezpieczają umowa o poufności (NDA), zgodność z RODO, umowa powierzenia przetwarzania danych (DPA) i 30 dni gwarancji.",
       "trustBadges": [
         "Zamknięty budżet etapu",
         "Kod i chmura Twoje od 1. dnia",
-        "NDA, RODO/DPA i 30 dni gwarancji"
+        "NDA, RODO/DPA i 30 dni gwarancji"
       ],
       "primaryCta": {
         "label": "Skonfiguruj zakres i sprawdź wycenę",
-        "description": "Określ zakres w konfiguratorze, aby od razu poznać orientacyjne widełki cenowe, czas realizacji i koszt utrzymania. Dokładną ofertę potwierdzam w 1 dzień roboczy."
+        "description": "Określ zakres w konfiguratorze, aby od razu poznać orientacyjne widełki cenowe, czas realizacji i koszt utrzymania. Dokładną ofertę potwierdzam w 1 dzień roboczy."
       },
       "secondaryCta": {
-        "label": "Umów bezpłatną rozmowę 1:1 (30 min)",
+        "label": "Umów bezpłatną rozmowę 1:1 (30 min)",
         "description": "Omów architekturę, wymagania i ryzyka bezpośrednio ze mną, bez działu sprzedaży."
       }
     },
     "packages": {
       "eyebrow": "01 // MODELE WSPÓŁPRACY",
       "title": "Modele współpracy i cennik usług IT: aplikacje webowe, wdrożenia AI i audyt",
-      "lead": "Wybór spośród pięciu modułów (MOD. 01–05) zależy od etapu Twojego projektu – pierwsze kroki wyceniam od 1 200 zł netto, w tym diagnozę za 2 500 zł i analizę za 4 500 zł. Końcową kwotę kształtują termin, liczba integracji i rozwiązania AI, takie jak prywatna baza wiedzy na dokumentach firmy (RAG).",
+      "lead": "Wybór spośród pięciu modułów (MOD. 01–05) zależy od etapu Twojego projektu – pierwsze kroki wyceniam od 1 200 zł netto, w tym diagnozę za 2 500 zł i analizę za 4 500 zł. Końcową kwotę kształtują termin, liczba integracji i rozwiązania AI, takie jak prywatna baza wiedzy na dokumentach firmy (RAG).",
       "catalogName": "Usługi IT",
       "entryLabel": "Bezpieczny start",
-      "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
+      "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
       "quoteLabel": "Wyceń projekt",
       "detailsLabel": "Szczegóły usługi",
       "proofLead": "Zanim wybierzesz model współpracy, obejrzyj zrealizowane wdrożenia aplikacji, systemów AI i audytów – z opisem architektury oraz efektów dla firm.",
@@ -91,7 +91,7 @@
           "criterion": "Gwarancja i łatwość przekazania systemu dalej",
           "softwareHouse": "Formalna gwarancja i zastępowalność w zespole, lecz rozbudowany kod bywa trudny do przejęcia.",
           "freelancer": "Zwykle brak gwarancji, testów i dokumentacji; kolejny programista często woli zacząć od zera.",
-          "senior": "Dostajesz 30 dni gwarancji, automatyczne testy i wdrożenia (CI/CD) oraz dokumentację, więc każdy zespół płynnie przejmie Twój system."
+          "senior": "Dostajesz 30 dni gwarancji, automatyczne testy i wdrożenia (CI/CD) oraz dokumentację, więc każdy zespół płynnie przejmie Twój system."
         }
       ],
       "soloRiskLead": "Pracuję samodzielnie, dlatego decyzje techniczne opisuję w ADR – krótkich notatkach z ich uzasadnieniem. Wiedza zostaje w Twoim repozytorium, a inny zespół łatwo przejmie projekt.",
@@ -105,7 +105,7 @@
         {
           "number": "01",
           "title": "Konfigurator wyceny lub 30-minutowa rozmowa",
-          "description": "Określasz zakres w konfiguratorze, by od razu zobaczyć orientacyjne widełki cenowe, albo umawiasz 30-minutową rozmowę bez zobowiązań. Odpowiadam w 1 dzień roboczy – ustalam z Tobą cel biznesowy, kluczowe ograniczenia i oceniam, czy projekt odpowiada moim kompetencjom."
+          "description": "Określasz zakres w konfiguratorze, by od razu zobaczyć orientacyjne widełki cenowe, albo umawiasz 30-minutową rozmowę bez zobowiązań. Odpowiadam w 1 dzień roboczy – ustalam z Tobą cel biznesowy, kluczowe ograniczenia i oceniam, czy projekt odpowiada moim kompetencjom."
         },
         {
           "number": "02",
@@ -119,8 +119,8 @@
         },
         {
           "number": "04",
-          "title": "Wdrożenie produkcyjne i 30 dni gwarancji",
-          "description": "Uruchamiam rozwiązanie na Twojej infrastrukturze, przekazuję dokumentację techniczną i wspieram przejęcie systemu. Przez 30 dni po wdrożeniu bezpłatnie usuwam ewentualne błędy."
+          "title": "Wdrożenie produkcyjne i 30 dni gwarancji",
+          "description": "Uruchamiam rozwiązanie na Twojej infrastrukturze, przekazuję dokumentację techniczną i wspieram przejęcie systemu. Przez 30 dni po wdrożeniu bezpłatnie usuwam ewentualne błędy."
         }
       ],
       "guarantees": {
@@ -148,7 +148,7 @@
           },
           {
             "title": "Bezpłatna 30-dniowa gwarancja powdrożeniowa",
-            "description": "Po starcie na produkcji przez 30 dni bez dodatkowych kosztów reaguję na usterki w dostarczonym zakresie."
+            "description": "Po starcie na produkcji przez 30 dni bez dodatkowych kosztów reaguję na usterki w dostarczonym zakresie."
           }
         ]
       }
@@ -166,7 +166,7 @@
       ],
       "declineTitle": "Uczciwie polecę inne rozwiązanie, gdy:",
       "declineItems": [
-        "Potrzebujesz prostej strony wizytówki na WordPressie za ok. 2 tys. zł – w takim przypadku szybciej i taniej zrealizuje ją specjalista od gotowych szablonów.",
+        "Potrzebujesz prostej strony wizytówki na WordPressie za ok. 2 tys. zł – w takim przypadku szybciej i taniej zrealizuje ją specjalista od gotowych szablonów.",
         "Szukasz całodobowej pierwszej linii wsparcia technicznego (24/7) do obsługi bieżących zgłoszeń użytkowników końcowych.",
         "Głównym kryterium jest najniższa cena na rynku bez dbałości o architekturę, testy i bezpieczeństwo danych.",
         "Projekt ma czysto korporacyjny charakter i od pierwszego dnia wymaga 20-osobowego zespołu realizacyjnego."
@@ -178,7 +178,7 @@
       "items": [
         {
           "question": "Jak szybko mogę rozpocząć współpracę?",
-          "answer": "Na zgłoszenie z konfiguratora lub formularza kontaktowego odpowiadam w 1 dzień roboczy – w tym czasie potwierdzam też dokładną ofertę. Możesz również od razu zarezerwować rozmowę. Rozpoczęcie prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwe w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
+          "answer": "Na zgłoszenie z konfiguratora lub formularza kontaktowego odpowiadam w 1 dzień roboczy – w tym czasie potwierdzam też dokładną ofertę. Możesz również od razu zarezerwować rozmowę. Rozpoczęcie prac nad etapem Blueprint lub pierwszym sprintem jest zwykle możliwe w ciągu 5–10 dni roboczych, zależnie od bieżącego harmonogramu."
         },
         {
           "question": "Co jeśli specyfikacja projektu jest jeszcze niekompletna?",
@@ -189,8 +189,8 @@
           "answer": "Tak, umowę o poufności podpisuję zawsze przed udostępnieniem repozytoriów, danych operacyjnych czy szczegółów biznesowych. Mogę udostępnić swój zwięzły, obustronny wzór NDA albo podpisać dokument przygotowany przez Twoją firmę."
         },
         {
-          "question": "Jak wygląda wsparcie i SLA po upływie 30 dni gwarancji?",
-          "answer": "Po upływie 30 dni gwarancji możesz samodzielnie przejąć utrzymanie systemu albo zdecydować się na opcjonalne wsparcie SLA w przedziale 1 500 – 3 000 zł netto/mies. Umowa obejmuje gwarantowany czas reakcji, aktualizacje bezpieczeństwa, stały nadzór nad działaniem aplikacji oraz uzgodnioną pulę godzin na rozwój. Zakres dopasowuję do roli systemu w Twojej firmie, bez narzucania sztywnych ani zbędnych pakietów."
+          "question": "Jak wygląda wsparcie i SLA po upływie 30 dni gwarancji?",
+          "answer": "Po upływie 30 dni gwarancji możesz samodzielnie przejąć utrzymanie systemu albo zdecydować się na opcjonalne wsparcie SLA w przedziale 1 500–3 000 zł netto/mies. Umowa obejmuje gwarantowany czas reakcji, aktualizacje bezpieczeństwa, stały nadzór nad działaniem aplikacji oraz uzgodnioną pulę godzin na rozwój. Zakres dopasowuję do roli systemu w Twojej firmie, bez narzucania sztywnych ani zbędnych pakietów."
         },
         {
           "question": "Czy mogę zmienić priorytety w trakcie realizacji etapu?",
@@ -209,9 +209,9 @@
     "closing": {
       "eyebrow": "NASTĘPNY KROK",
       "title": "Sprawdź wycenę w konfiguratorze albo porozmawiaj ze mną o projekcie",
-      "description": "Po przesłaniu konfiguracji analizuję Twoje wymagania i w 1 dzień roboczy wracam z potwierdzeniem zakresu, konkretnych widełek oraz najbliższego wolnego terminu startu. Jeśli wolisz najpierw omówić projekt bezpośrednio, możesz wybrać bezpłatną 30-minutową rozmowę.",
+      "description": "Po przesłaniu konfiguracji analizuję Twoje wymagania i w 1 dzień roboczy wracam z potwierdzeniem zakresu, konkretnych widełek oraz najbliższego wolnego terminu startu. Jeśli wolisz najpierw omówić projekt bezpośrednio, możesz wybrać bezpłatną 30-minutową rozmowę.",
       "primaryLabel": "Otwórz konfigurator wyceny",
-      "secondaryLabel": "Umów bezpłatną rozmowę (30 min)"
+      "secondaryLabel": "Umów bezpłatną rozmowę (30 min)"
     }
   }
 }

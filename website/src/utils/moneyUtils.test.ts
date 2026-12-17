@@ -12,12 +12,12 @@ describe(
           currency: "PLN",
           value: 4500,
         }))
-          .toBe("4 500 zł");
+          .toBe("4\u{00A0}500\u{00A0}zł");
         expect(formatMoney({
           currency: "PLN",
           value: 35_000,
         }))
-          .toBe("35 000 zł");
+          .toBe("35\u{00A0}000\u{00A0}zł");
       },
     );
 
@@ -28,12 +28,12 @@ describe(
           currency: "EUR",
           value: 9000,
         }))
-          .toBe("9 000 €");
+          .toBe("9\u{00A0}000\u{00A0}€");
         expect(formatMoney({
           currency: "chf",
           value: 1200,
         }))
-          .toBe("1 200 CHF");
+          .toBe("1\u{00A0}200\u{00A0}CHF");
       },
     );
   },

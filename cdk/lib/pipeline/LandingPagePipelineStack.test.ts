@@ -196,7 +196,7 @@ describe(
           "pnpm exec playwright install --with-deps chromium",
           "pnpm test:coverage:e2e",
           "node scripts/check-build-size.mjs --app website",
-          "node website/scripts/check-seo-build.mjs",
+          `INDEXNOW_KEY=${config.environments.prod.indexNowKey} node website/scripts/check-seo-build.mjs`,
           "pnpm --filter @mileszko-landing-page/admin build",
           "node scripts/check-build-size.mjs --app admin",
           "node scripts/check-admin-csp-shell.mjs",
@@ -213,6 +213,36 @@ describe(
 
         expect(positions)
           .toEqual([...positions].sort((left, right) => left - right));
+      },
+    );
+
+    it(
+      "passes the IndexNow key to the synth build and delivery checks",
+      () => {
+        const build = buildProjectContaining(
+          template,
+          "pnpm cdk:synth",
+        );
+        const source = build?.Properties.Source as {
+          BuildSpec?: string
+        };
+        const indexNowKey = config.environments.prod.indexNowKey;
+
+        expect(source.BuildSpec)
+          .toContain(`INDEXNOW_KEY=${indexNowKey} pnpm --filter @mileszko-landing-page/website build`);
+        expect(source.BuildSpec)
+          .toContain(`INDEXNOW_KEY=${indexNowKey} node website/scripts/check-seo-build.mjs`);
+
+        const delivery = buildProjectContaining(
+          template,
+          "scripts/check-delivery.mjs",
+        );
+        const deliverySource = delivery?.Properties.Source as {
+          BuildSpec?: string
+        };
+
+        expect(deliverySource.BuildSpec)
+          .toContain(`--indexnow-key ${indexNowKey}`);
       },
     );
 

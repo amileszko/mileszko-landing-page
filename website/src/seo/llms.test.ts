@@ -185,7 +185,7 @@ describe(
         expect(llmsFullTxt.match(/^### /gm))
           .toHaveLength(22);
         expect(llmsFullTxt)
-          .toContain("**Cena:** od 35 000 zł netto");
+          .toContain("**Cena:** od 35\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(llmsFullTxt)
           .toContain("**Bezpieczny start:**");
         expect(llmsFullTxt)

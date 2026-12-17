@@ -85,7 +85,7 @@ const Page = (): JSX.Element => {
         <div className="flex max-w-4xl flex-col gap-4">
           <Kicker>{content.hero.eyebrow}</Kicker>
           <H1>{content.hero.title}</H1>
-          <PrimaryParagraph className="text-ink-secondary">
+          <PrimaryParagraph className="max-w-3xl text-ink-secondary">
             {content.hero.lead}
           </PrimaryParagraph>
           <p className="text-sm leading-6 text-ink-muted">

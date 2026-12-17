@@ -132,10 +132,10 @@ const Page = (): JSX.Element => {
     <Content>
       <Section density="hero">
         <div className="flex w-full flex-col gap-6">
-          <div className="flex max-w-3xl flex-col gap-4">
+          <div className="flex max-w-4xl flex-col gap-4">
             <Kicker>{hero.eyebrow}</Kicker>
             <H1>{hero.title}</H1>
-            <PrimaryParagraph className="text-ink-secondary">
+            <PrimaryParagraph className="max-w-3xl text-ink-secondary">
               {hero.lead}
             </PrimaryParagraph>
           </div>

@@ -13,10 +13,14 @@ WORKDIR /app
 RUN npm install -g pnpm@${PNPM_VERSION}
 
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json turbo.json ./
+COPY admin/package.json ./admin/
 COPY api/package.json ./api/
+COPY cdk/package.json ./cdk/
 COPY packages/inbox/package.json ./packages/inbox/
 COPY packages/configuration/package.json ./packages/configuration/
 COPY packages/contact/package.json ./packages/contact/
+COPY packages/ui/package.json ./packages/ui/
+COPY website/package.json ./website/
 
 RUN pnpm install --frozen-lockfile --filter @mileszko-landing-page/api...
 

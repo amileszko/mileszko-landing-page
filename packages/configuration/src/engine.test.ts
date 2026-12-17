@@ -173,11 +173,11 @@ describe(
         );
 
         expect(summary.totalLabel)
-          .toBe("39 500 – 52 500 zł netto");
+          .toBe("39\u{00A0}500–52\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("4 – 6 tyg.");
+          .toBe("4–6\u{00A0}tyg.");
         expect(summary.opexLabel)
-          .toBe("150 – 350 zł / mies.");
+          .toBe("150–350\u{00A0}zł/mies.");
         expect(summary.lineItems.map(item => item.id))
           .toEqual([
             "idea",
@@ -185,8 +185,8 @@ describe(
           ]);
         expect(summary.lineItems.map(item => item.priceDeltaLabel))
           .toEqual([
-            "+4 500 zł",
-            "35 000 – 48 000 zł",
+            "+4\u{00A0}500\u{00A0}zł",
+            "35\u{00A0}000–48\u{00A0}000\u{00A0}zł",
           ]);
         expect(summary.safeStartLabel)
           .toBeUndefined();
@@ -201,11 +201,11 @@ describe(
         );
 
         expect(summary.totalLabel)
-          .toBe("20 000 – 28 000 zł netto");
+          .toBe("20\u{00A0}000–28\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("3 – 5 tyg.");
+          .toBe("3–5\u{00A0}tyg.");
         expect(summary.opexLabel)
-          .toBe("100 – 500 zł / mies.");
+          .toBe("100–500\u{00A0}zł/mies.");
       },
     );
 
@@ -213,9 +213,9 @@ describe(
       "formats option tile prices consistently with the receipt",
       () => {
         expect(formatOptionPriceLabel(getMvpOption("readiness", "idea")))
-          .toBe("+4 500 zł");
+          .toBe("+4\u{00A0}500\u{00A0}zł");
         expect(formatOptionPriceLabel(getMvpOption("scale", "mvp")))
-          .toBe("35 000 – 48 000 zł");
+          .toBe("35\u{00A0}000–48\u{00A0}000\u{00A0}zł");
         expect(formatOptionPriceLabel(getMvpOption("hosting", "cloud_eu")))
           .toBe("W cenie");
         expect(formatOptionPriceLabel(getMvpOption("care", "sla_care")))
@@ -232,9 +232,9 @@ describe(
         });
 
         expect(summary.totalLabel)
-          .toBe("35 000 – 48 000 zł netto");
+          .toBe("35\u{00A0}000–48\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("3,5 – 5,5 tyg.");
+          .toBe("3,5–5,5\u{00A0}tyg.");
         expect(summary.lineItems.map(item => item.id))
           .toEqual(["mvp"]);
       },
@@ -255,13 +255,13 @@ describe(
         expect(mvp.safeStartLabel)
           .toContain("Blueprint");
         expect(mvp.safeStartLabel)
-          .toContain("4 500 zł");
+          .toContain("4\u{00A0}500\u{00A0}zł");
         expect(mvp.totalLabel)
-          .toBe("39 500 – 52 500 zł netto");
+          .toBe("39\u{00A0}500–52\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(rescue.safeStartLabel)
-          .toContain("2 500 zł");
+          .toContain("2\u{00A0}500\u{00A0}zł");
         expect(rescue.totalLabel)
-          .toBe("6 500 – 11 000 zł netto");
+          .toBe("6\u{00A0}500–11\u{00A0}000\u{00A0}zł\u{00A0}netto");
       },
     );
 
@@ -277,7 +277,7 @@ describe(
           max: 89_999,
           min: 89_999,
         }))
-          .toBe("89 999 zł netto");
+          .toBe("89\u{00A0}999\u{00A0}zł\u{00A0}netto");
       },
     );
 
@@ -296,11 +296,11 @@ describe(
         });
 
         expect(summary.totalLabel)
-          .toBe("44 000 – 74 000 zł netto");
+          .toBe("44\u{00A0}000–74\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("6,5 – 8,5 tyg.");
+          .toBe("6,5–8,5\u{00A0}tyg.");
         expect(summary.opexLabel)
-          .toBe("1 350 – 4 000 zł / mies.");
+          .toBe("1\u{00A0}350–4\u{00A0}000\u{00A0}zł/mies.");
       },
     );
 
@@ -318,15 +318,15 @@ describe(
         });
 
         expect(audit.totalLabel)
-          .toBe("13 500 – 23 000 zł netto");
+          .toBe("13\u{00A0}500–23\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(audit.timelineLabel)
-          .toBe("5 – 8 dni");
+          .toBe("5–8\u{00A0}dni");
         expect(audit.extraNoteLabel)
-          .toContain("240 000+");
+          .toContain("240\u{00A0}000+");
         expect(advisory.totalLabel)
-          .toBe("1 200 zł netto (jednorazowo)");
+          .toBe("1\u{00A0}200\u{00A0}zł\u{00A0}netto (jednorazowo)");
         expect(advisory.timelineLabel)
-          .toBe("termin w 2 dni robocze");
+          .toBe("termin w 2\u{00A0}dni robocze");
       },
     );
 
@@ -362,11 +362,11 @@ describe(
         });
 
         expect(monthly.totalLabel)
-          .toBe("10 000 – 16 000 zł / mies. netto");
+          .toBe("10\u{00A0}000–16\u{00A0}000\u{00A0}zł/mies.\u{00A0}netto");
         expect(monthly.timelineLabel)
           .toBe("stała współpraca miesięczna");
         expect(custom.totalLabel)
-          .toBe("Wycena indywidualna w 1 dzień roboczy");
+          .toBe("Wycena indywidualna w 1\u{00A0}dzień roboczy");
         expect(custom.totalMin)
           .toBeUndefined();
         expect(custom.totalMax)
@@ -390,7 +390,7 @@ describe(
           .toMatch(/^https:\/\/mileszko\.pl\/wycena\?t=mvp&/);
         expect(topic)
           .toBe(
-            "[Wycena z konfiguratora] Budowa aplikacji webowych i SaaS MVP (39 500 – 52 500 zł netto)",
+            "[Wycena z konfiguratora] Budowa aplikacji webowych i SaaS MVP (39\u{00A0}500–52\u{00A0}500\u{00A0}zł\u{00A0}netto)",
           );
         expect(CONFIGURATOR_INBOX_FALLBACK)
           .toContain("konfiguratora");

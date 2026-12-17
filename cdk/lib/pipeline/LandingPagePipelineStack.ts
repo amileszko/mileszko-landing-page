@@ -68,9 +68,9 @@ class LandingPagePipelineStack extends Stack {
           "pnpm test:mutation",
           "pnpm exec playwright install --with-deps chromium",
           "pnpm test:coverage:e2e",
-          `API_URL=https://${props.environments.prod.apiDomainName} HOST_NAME=https://${props.environments.prod.websiteDomainName} GOOGLE_TAG_MANAGER_ID=${props.environments.prod.googleTagManagerId} pnpm --filter @mileszko-landing-page/website build`,
+          `API_URL=https://${props.environments.prod.apiDomainName} HOST_NAME=https://${props.environments.prod.websiteDomainName} GOOGLE_TAG_MANAGER_ID=${props.environments.prod.googleTagManagerId} INDEXNOW_KEY=${props.environments.prod.indexNowKey} pnpm --filter @mileszko-landing-page/website build`,
           "node scripts/check-build-size.mjs --app website",
-          "node website/scripts/check-seo-build.mjs",
+          `INDEXNOW_KEY=${props.environments.prod.indexNowKey} node website/scripts/check-seo-build.mjs`,
           `ADMIN_API_URL=https://${props.environments.prod.adminApiDomainName} WEBSITE_ORIGIN=https://${props.environments.prod.websiteDomainName} pnpm --filter @mileszko-landing-page/admin build`,
           "node scripts/check-build-size.mjs --app admin",
           "node scripts/check-admin-csp-shell.mjs",
@@ -98,7 +98,7 @@ class LandingPagePipelineStack extends Stack {
           computeType: ComputeType.MEDIUM,
         },
         commands: [
-          `node scripts/check-delivery.mjs --origin https://${props.environments.prod.websiteDomainName} --admin-origin https://${props.environments.prod.adminWebsiteDomainName} --api-origin https://${props.environments.prod.apiDomainName} --admin-api-origin https://${props.environments.prod.adminApiDomainName}`,
+          `node scripts/check-delivery.mjs --origin https://${props.environments.prod.websiteDomainName} --admin-origin https://${props.environments.prod.adminWebsiteDomainName} --api-origin https://${props.environments.prod.apiDomainName} --admin-api-origin https://${props.environments.prod.adminApiDomainName} --indexnow-key ${props.environments.prod.indexNowKey}`,
         ],
         input: source,
         partialBuildSpec: BuildSpec.fromObject({

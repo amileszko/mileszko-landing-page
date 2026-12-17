@@ -227,9 +227,9 @@ const Page = (): JSX.Element => {
                   border-border object-cover
                 "
                 decoding="async"
-                height={267}
+                height={724}
                 src="/avatar.webp"
-                width={400}
+                width={1086}
               />
               <div className="flex flex-col gap-2">
                 <Kicker>{hero.identity.role}</Kicker>

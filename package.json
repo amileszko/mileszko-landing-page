@@ -31,6 +31,8 @@
     "check:build-size": "node scripts/check-build-size.mjs --app website && node scripts/check-build-size.mjs --app admin",
     "check:seo": "pnpm --filter @mileszko-landing-page/website check:seo",
     "check:delivery": "node scripts/check-delivery.mjs",
+    "check:copy": "tsx scripts/normalize-numeric-spacing.ts --check",
+    "format:copy": "tsx scripts/normalize-numeric-spacing.ts",
     "verify:build": "pnpm --filter @mileszko-landing-page/website build && pnpm check:seo",
     "test": "vitest run",
     "test:watch": "vitest",

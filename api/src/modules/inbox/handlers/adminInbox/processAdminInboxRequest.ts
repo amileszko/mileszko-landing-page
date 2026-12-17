@@ -441,20 +441,26 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
     }
 
     const attachmentBucket = message.Bucket ?? config.bucketName;
-    const attachments: AdminAttachment[] = await Promise.all(
-      message.Attachments.map(async attachment => ({
+    const attachments: AdminAttachment[] = message.Quarantined === true ?
+      message.Attachments.map(attachment => ({
         filename: attachment.filename,
         id: attachment.id,
-        url: await deps.presign(new GetObjectCommand({
-          Bucket: attachmentBucket,
-          Key: attachment.s3Key,
-          ResponseContentDisposition: attachmentDisposition(
-            attachment.filename,
-          ),
-          ResponseContentType: safeContentType(attachment.contentType),
+        url: "",
+      })) :
+      await Promise.all(
+        message.Attachments.map(async attachment => ({
+          filename: attachment.filename,
+          id: attachment.id,
+          url: await deps.presign(new GetObjectCommand({
+            Bucket: attachmentBucket,
+            Key: attachment.s3Key,
+            ResponseContentDisposition: attachmentDisposition(
+              attachment.filename,
+            ),
+            ResponseContentType: safeContentType(attachment.contentType),
+          })),
         })),
-      })),
-    );
+      );
 
     return {
       attachments,

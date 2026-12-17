@@ -5,14 +5,21 @@ const root = process.cwd();
 const ignoredDirectories = new Set([
   ".git",
   ".pnpm-store",
+  ".stryker-tmp",
+  ".temp",
   ".turbo",
   "cdk.out",
+  "coverage",
   "dist",
   "node_modules",
+  "playwright-report",
+  "reports",
   "test-results",
+  "tmp",
 ]);
 
 const secretPatterns = [
+  /AIza[0-9A-Za-z_-]{35}/,
   /AKIA[0-9A-Z]{16}/,
   /ASIA[0-9A-Z]{16}/,
   /-----BEGIN (?:RSA |OPENSSH |EC |PRIVATE )?PRIVATE KEY-----/,

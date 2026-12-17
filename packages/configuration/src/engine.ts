@@ -32,6 +32,8 @@ interface ConfiguratorSummary {
   track: TrackId
 }
 
+const NON_BREAKING_SPACE = "\u{00A0}";
+
 const numberFormatter = new Intl.NumberFormat(
   "pl-PL",
   {
@@ -42,19 +44,19 @@ const numberFormatter = new Intl.NumberFormat(
 
 const formatNumber = (value: number): string =>
   numberFormatter.format(value)
-    .replaceAll(/\s/g, " ");
+    .replaceAll(/\s/g, () => NON_BREAKING_SPACE);
 
 const formatPriceRange = (range: Range): string =>
   range.min === range.max ?
-    `${formatNumber(range.min)} ${copy.format.currency}` :
-    `${formatNumber(range.min)} – ${formatNumber(range.max)} ${copy.format.currency}`;
+    `${formatNumber(range.min)}${NON_BREAKING_SPACE}${copy.format.currency}` :
+    `${formatNumber(range.min)}–${formatNumber(range.max)}${NON_BREAKING_SPACE}${copy.format.currency}`;
 
 const formatProjectTotalLabel = (
   range: Range,
 ): string => {
   return range.min >= 90_000 ?
     ENTERPRISE_GUARDRAIL_LABEL :
-    `${formatPriceRange(range)} ${copy.format.netto}`;
+    `${formatPriceRange(range)}${NON_BREAKING_SPACE}${copy.format.netto}`;
 };
 
 const formatTimeline = (
@@ -68,12 +70,12 @@ const formatTimeline = (
       copy.format.days);
 
   return range.min === range.max ?
-    `${formatNumber(range.min)} ${label}` :
-    `${formatNumber(range.min)} – ${formatNumber(range.max)} ${label}`;
+    `${formatNumber(range.min)}${NON_BREAKING_SPACE}${label}` :
+    `${formatNumber(range.min)}–${formatNumber(range.max)}${NON_BREAKING_SPACE}${label}`;
 };
 
 const formatOpex = (range: Range): string =>
-  `${formatPriceRange(range)} ${copy.format.perMonth}`;
+  `${formatPriceRange(range)}${copy.format.perMonth}`;
 
 const getStateValue = (
   state: ConfiguratorState,
@@ -249,10 +251,10 @@ const getAdvisoryTotalLabel = (
   }
 
   if (state.engagement === "consult_90m") {
-    return `${formatPriceRange(price)} ${copy.format.netto} ${copy.format.oneTime}`;
+    return `${formatPriceRange(price)}${NON_BREAKING_SPACE}${copy.format.netto} ${copy.format.oneTime}`;
   }
 
-  return `${formatPriceRange(price)} ${copy.format.perMonthNetto}`;
+  return `${formatPriceRange(price)}${copy.format.perMonthNetto}`;
 };
 
 interface ComputedConfigurationSummary extends ConfiguratorSummary {

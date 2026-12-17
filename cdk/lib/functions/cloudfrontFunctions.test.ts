@@ -84,7 +84,7 @@ const cacheHeadersHandler: CacheHeadersHandler = event =>
 const loadUrlNormalizationFunction = () =>
   loadFunction("./url-normalization-function.js") as {
     handler: UrlNormalizationHandler
-    REDIRECT_MAP: Record<string, string>
+    LEGACY_PATH_REDIRECTS: Record<string, string>
   };
 
 const urlEvent = ({
@@ -336,6 +336,19 @@ describe(
     );
 
     it(
+      "falls back to raw encoding for malformed percent-sequences",
+      () => {
+        const response = handler(urlEvent({
+          querystring: { q: { value: "%E0%A4%A" } },
+          uri: "/Kontakt/",
+        }));
+
+        expect(response.headers?.location?.value)
+          .toBe("https://mileszko.pl/kontakt?q=%25E0%25A4%25A");
+      },
+    );
+
+    it(
       "preserves every multi-value query parameter",
       () => {
         const response = handler(urlEvent({
@@ -502,10 +515,10 @@ describe(
       () => {
         const {
           handler: mappedHandler,
-          REDIRECT_MAP,
+          LEGACY_PATH_REDIRECTS,
         } = loadUrlNormalizationFunction();
 
-        REDIRECT_MAP["/dla-cto"] = "/uslugi/audyt-aplikacji-i-kosztow";
+        LEGACY_PATH_REDIRECTS["/dla-cto"] = "/uslugi/audyt-aplikacji-i-kosztow";
 
         const response = mappedHandler(urlEvent({
           host: "www.mileszko.pl",
@@ -525,10 +538,10 @@ describe(
       () => {
         const {
           handler: mappedHandler,
-          REDIRECT_MAP,
+          LEGACY_PATH_REDIRECTS,
         } = loadUrlNormalizationFunction();
 
-        REDIRECT_MAP["/proces"] = "/oferta";
+        LEGACY_PATH_REDIRECTS["/proces"] = "/oferta";
 
         const response = mappedHandler(urlEvent({ uri: "/oferta" }));
 
@@ -536,6 +549,44 @@ describe(
           .toBeUndefined();
         expect(response.uri)
           .toBe("/oferta/index.html");
+      },
+    );
+  },
+);
+
+describe(
+  "CloudFront JS 1.0 syntax compatibility",
+  () => {
+    const functionSources = [
+      "cache-headers-function.js",
+      "url-normalization-function.js",
+    ].map(fileName => ({
+      fileName,
+      source: fs.readFileSync(
+        new URL(fileName, import.meta.url),
+        "utf8",
+      ),
+    }));
+
+    const unsupportedSyntax: [string, RegExp][] = [
+      ["optional catch binding", /\bcatch\s*\{/u],
+      ["optional chaining or nullish coalescing", /\?\.|\?\?/u],
+      ["async/await", /\basync\b|\bawait\b/u],
+      ["for..of loops", /\bfor\s*\([^)]*\bof\b/u],
+      ["String.prototype.replaceAll", /\.replaceAll\s*\(/u],
+      ["let/const declarations", /\b(?:const|let)\s+[A-Za-z_$]/u],
+    ];
+
+    it.each(unsupportedSyntax)(
+      "does not use %s",
+      (_description, pattern) => {
+        for (const { fileName, source } of functionSources) {
+          expect(
+            pattern.test(source),
+            `${fileName} must stay compatible with cloudfront-js-1.0`,
+          )
+            .toBe(false);
+        }
       },
     );
   },

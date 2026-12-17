@@ -17,6 +17,9 @@ import {
 const baseUrl = "https://mileszko.pl";
 const providerId = `${baseUrl}/#business`;
 
+const PRICE_LABEL_PATTERN =
+  /^(?:od )?\d{1,3}(?:\u{00A0}\d{3})*\u{00A0}\S+\u{00A0}netto$/u;
+
 const digitsOnly = (value: string): string => value.replaceAll(/[^\d]/g, "");
 
 const expectPriceLabel = (
@@ -28,7 +31,7 @@ const expectPriceLabel = (
   expect(digitsOnly(label))
     .toBe(String(price.value));
   expect(label)
-    .toMatch(/^(?:od )?\d{1,3}(?: \d{3})* \S+(?:\/mies\.)? netto$/);
+    .toMatch(PRICE_LABEL_PATTERN);
   expect(label.includes("/mies."))
     .toBe(billing === "monthly");
   expect(label.startsWith("od "))

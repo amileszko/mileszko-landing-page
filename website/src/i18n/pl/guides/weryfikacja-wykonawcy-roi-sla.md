@@ -16,29 +16,29 @@ W umowach wdrożeniowych i utrzymaniowych najczęściej miesza się trzy pojęci
 
 W rozmowach o umowach utrzymaniowych różnica jednej cyfry po przecinku wygląda niepozornie, ale wystarczy, że przeliczę progi dostępności na skalę 30-dniowego miesiąca, by zobaczyć, jak szybko kurczy się margines na błędy:
 
-- 99,0% SLA to ~7,3 h przestoju,
-- 99,9% SLA to ~43 min,
-- 99,95% SLA to ~22 min,
-- 99,99% SLA to ~4,3 min.
+- 99,0% SLA to ~7,3 h przestoju,
+- 99,9% SLA to ~43 min,
+- 99,95% SLA to ~22 min,
+- 99,99% SLA to ~4,3 min.
 
-Sam procent dostępności niewiele jednak znaczy bez precyzyjnego SLI (Service Level Indicator), czyli mierzalnego wskaźnika jakości od strony użytkownika. Zamiast sprawdzać wyłącznie, czy serwer odpowiada, wolę mierzyć na przykład odsetek płatności realizowanych poniżej 400 ms bez błędu serwera. Różnica między 100% a zobowiązaniem w SLA wyznacza error budget, czyli dopuszczalną pulę błędów i przerw w danym miesiącu. Kiedy zespół go wyczerpie, wstrzymuję ryzykowne wdrożenia nowych funkcji i kieruję pracę na stabilizację. Trzecia metryka, na którą zawsze patrzę, to MTTR (Mean Time to Recovery), czyli średni czas przywrócenia usługi od wykrycia awarii do jej usunięcia.
+Sam procent dostępności niewiele jednak znaczy bez precyzyjnego SLI (Service Level Indicator), czyli mierzalnego wskaźnika jakości od strony użytkownika. Zamiast sprawdzać wyłącznie, czy serwer odpowiada, wolę mierzyć na przykład odsetek płatności realizowanych poniżej 400 ms bez błędu serwera. Różnica między 100% a zobowiązaniem w SLA wyznacza error budget, czyli dopuszczalną pulę błędów i przerw w danym miesiącu. Kiedy zespół go wyczerpie, wstrzymuję ryzykowne wdrożenia nowych funkcji i kieruję pracę na stabilizację. Trzecia metryka, na którą zawsze patrzę, to MTTR (Mean Time to Recovery), czyli średni czas przywrócenia usługi od wykrycia awarii do jej usunięcia.
 
-W systemie fintech z gwarancją 99,95% SLA cały miesięczny budżet na przestoje zamyka się w około 22 minutach. Jeśli MTTR wynosi choćby 35 minut, jedna poważniejsza awaria natychmiast pochłania cały error budget. Dlatego każde wymaganie SLA przeliczam na realny koszt przestoju: utracone prowizje, zablokowane transakcje, pracę zespołu wsparcia i potencjalne kary umowne. Dopiero zestawienie tej straty z wydatkami na redundancję oraz dyżury pokazuje mi, czy przejście z 99,9% na 99,95% lub 99,99% ma uzasadnienie biznesowe.
+W systemie fintech z gwarancją 99,95% SLA cały miesięczny budżet na przestoje zamyka się w około 22 minutach. Jeśli MTTR wynosi choćby 35 minut, jedna poważniejsza awaria natychmiast pochłania cały error budget. Dlatego każde wymaganie SLA przeliczam na realny koszt przestoju: utracone prowizje, zablokowane transakcje, pracę zespołu wsparcia i potencjalne kary umowne. Dopiero zestawienie tej straty z wydatkami na redundancję oraz dyżury pokazuje mi, czy przejście z 99,9% na 99,95% lub 99,99% ma uzasadnienie biznesowe.
 
 ## Ile kosztuje weryfikacja wykonawcy i audyt SLA
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
-| Weryfikacja wykonawcy i kodu | Niezależny przegląd repozytorium, architektury, testów, bezpieczeństwa i zapisów SLA wraz z raportem i listą priorytetów. | od 6 500 zł netto | 3–5 dni |
-| Audyt 360° | Kod, architektura, bezpieczeństwo, chmura i koszty w jednym raporcie. | od 9 500 zł netto | 5–8 dni |
-| Audyt kosztów chmury i AI | Analiza samych rachunków i wykorzystania infrastruktury. | od 4 500 zł netto | 2–4 dni |
-| Konsultacja decyzyjna | Robocza analiza umowy SLA, raportów wykonawcy, ryzyk technicznych albo planu przejęcia projektu zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min |
-| Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, regularna weryfikacja postępów software house'u, ocena wycen zmian i kontrola odbiorów. | od 5 000 zł netto/mies. | Współpraca ciągła |
+| Weryfikacja wykonawcy i kodu | Niezależny przegląd repozytorium, architektury, testów, bezpieczeństwa i zapisów SLA wraz z raportem i listą priorytetów. | od 6 500 zł netto | 3–5 dni |
+| Audyt 360° | Kod, architektura, bezpieczeństwo, chmura i koszty w jednym raporcie. | od 9 500 zł netto | 5–8 dni |
+| Audyt kosztów chmury i AI | Analiza samych rachunków i wykorzystania infrastruktury. | od 4 500 zł netto | 2–4 dni |
+| Konsultacja decyzyjna | Robocza analiza umowy SLA, raportów wykonawcy, ryzyk technicznych albo planu przejęcia projektu zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min |
+| Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, regularna weryfikacja postępów software house'u, ocena wycen zmian i kontrola odbiorów. | od 5 000 zł netto/mies. | Współpraca ciągła |
 | Wdrożenie poprawek po audycie | Usunięcie luk bezpieczeństwa, uporządkowanie krytycznych modułów, naprawa procesu wdrożeń albo stabilizacja produkcji. | Wycena indywidualna | Zależnie od zakresu |
 
-Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [weryfikacji wykonawcy i kodu](/uslugi/audyt-aplikacji-i-kosztow) od 6 500 zł netto w 3–5 dni, ponieważ szybko daje ona zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
+Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [weryfikacji wykonawcy i kodu](/uslugi/audyt-aplikacji-i-kosztow) od 6 500 zł netto w 3–5 dni, ponieważ szybko daje ona zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
 
-Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firmie bez własnego CTO, sprawdza się [doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto/mies. Samo wdrożenie poprawek po audycie zawsze wyceniam indywidualnie po poznaniu stanu kodu, skali długu technicznego i priorytetów biznesowych – rzetelna cena bez wglądu w repozytorium byłaby zgadywaniem. Aby wstępnie dobrać zakres niezależnego przeglądu, możesz skorzystać z [konfiguratora wyceny audytu wykonawcy](/wycena?t=audit&p=vendor_verify).
+Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firmie bez własnego CTO, sprawdza się [doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto/mies. Samo wdrożenie poprawek po audycie zawsze wyceniam indywidualnie po poznaniu stanu kodu, skali długu technicznego i priorytetów biznesowych – rzetelna cena bez wglądu w repozytorium byłaby zgadywaniem. Aby wstępnie dobrać zakres niezależnego przeglądu, możesz skorzystać z [konfiguratora wyceny audytu wykonawcy](/wycena?t=audit&p=vendor_verify).
 
 <!-- configurator-cta -->
 
@@ -56,7 +56,7 @@ Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firm
 
 W rozmowach z zarządami podkreślam, że ROI projektu IT jest ramą pomiaru, a nie gwarancją wyniku finansowego. Żaden uczciwy architekt ani software house nie zagwarantuje z góry konkretnej stopy zwrotu, bo na efekt końcowy wpływają też sprzedaż, adopcja narzędzia przez zespół oraz decyzje produktowe firmy. Dobrze dobrane metryki służą czemuś innemu: pokazują co miesiąc i co kwartał, czy budżet przekłada się na sprawne dostarczanie zmian i poprawę procesów, czy grzęźnie w łataniu usterek.
 
-Częstym błędem jest zatrzymanie kalkulacji na pierwszej fakturze za budowę i pominięcie wydatków po starcie. Sama chmura po wdrożeniu kosztuje zwykle 80–350 zł netto/mies., a opcjonalne SLA z monitoringiem i aktualizacjami bezpieczeństwa 1 500 – 3 000 zł netto/mies. Gdy jednak kod powstał bez testów i dyscypliny architektonicznej, po wdrożeniu rośnie liczba incydentów, wydłuża się MTTR, a budżet rozwojowy zaczyna finansować ciągłe naprawy. Dopiero wspólna obserwacja wszystkich siedmiu metryk z tabeli pokazuje, czy oprogramowanie realnie pracuje na firmę.
+Częstym błędem jest zatrzymanie kalkulacji na pierwszej fakturze za budowę i pominięcie wydatków po starcie. Sama chmura po wdrożeniu kosztuje zwykle 80–350 zł netto/mies., a opcjonalne SLA z monitoringiem i aktualizacjami bezpieczeństwa 1 500–3 000 zł netto/mies. Gdy jednak kod powstał bez testów i dyscypliny architektonicznej, po wdrożeniu rośnie liczba incydentów, wydłuża się MTTR, a budżet rozwojowy zaczyna finansować ciągłe naprawy. Dopiero wspólna obserwacja wszystkich siedmiu metryk z tabeli pokazuje, czy oprogramowanie realnie pracuje na firmę.
 
 ## Jak sprawdzić pracę software house'u
 

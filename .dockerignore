@@ -16,3 +16,10 @@
 .pnpm-store
 .pnpm
 pnpm-debug.log*
+tmp
+coverage
+reports
+test-results
+playwright-report
+.stryker-tmp
+api/build_local

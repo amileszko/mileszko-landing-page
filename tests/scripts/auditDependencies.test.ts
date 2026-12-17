@@ -43,7 +43,10 @@ describe(
         const code = await runDependencyAudit({
           isCi: true,
           logger,
-          runAudit: () => JSON.stringify({ advisories: {} }),
+          runAudit: () => JSON.stringify({
+            advisories: {},
+            metadata: {},
+          }),
           sleep,
         });
 
@@ -51,6 +54,94 @@ describe(
           .toBe(0);
         expect(logger.error)
           .not.toHaveBeenCalled();
+      },
+    );
+
+    it(
+      "fails closed on registry error JSON in CI after bounded retries",
+      async () => {
+        const runAudit = vi.fn(() => JSON.stringify({
+          error: {
+            code: "ERR_PNPM_AUDIT_BAD_RESPONSE",
+            message: "503 Service Unavailable",
+          },
+        }));
+        const code = await runDependencyAudit({
+          isCi: true,
+          logger,
+          retries: 2,
+          runAudit,
+          sleep,
+        });
+
+        expect(code)
+          .toBe(1);
+        expect(runAudit)
+          .toHaveBeenCalledTimes(3);
+        expect(sleep)
+          .toHaveBeenCalledTimes(2);
+        expect(logger.error)
+          .toHaveBeenCalledWith(
+            expect.stringContaining("failing closed"),
+          );
+        expect(logger.error)
+          .toHaveBeenCalledWith(
+            expect.stringContaining("503 Service Unavailable"),
+          );
+        expect(logger.log)
+          .not.toHaveBeenCalled();
+      },
+    );
+
+    it(
+      "skips registry error JSON locally after bounded retries",
+      async () => {
+        const runAudit = vi.fn(() => JSON.stringify({
+          error: {
+            code: "ERR_PNPM_AUDIT_BAD_RESPONSE",
+            message: "503 Service Unavailable",
+          },
+        }));
+        const code = await runDependencyAudit({
+          isCi: false,
+          logger,
+          retries: 2,
+          runAudit,
+          sleep,
+        });
+
+        expect(code)
+          .toBe(0);
+        expect(runAudit)
+          .toHaveBeenCalledTimes(3);
+        expect(sleep)
+          .toHaveBeenCalledTimes(2);
+        expect(logger.warn)
+          .toHaveBeenCalledWith(
+            expect.stringContaining("skipping locally"),
+          );
+        expect(logger.log)
+          .not.toHaveBeenCalled();
+      },
+    );
+
+    it(
+      "fails closed in CI when advisories are missing",
+      async () => {
+        const code = await runDependencyAudit({
+          isCi: true,
+          logger,
+          retries: 0,
+          runAudit: () => "{}",
+          sleep,
+        });
+
+        expect(code)
+          .toBe(1);
+        expect(logger.error)
+          .toHaveBeenCalledWith(
+            expect.stringContaining("missing advisories object"),
+          );
       },
     );
 

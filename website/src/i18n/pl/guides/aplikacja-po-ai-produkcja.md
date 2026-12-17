@@ -40,32 +40,32 @@ Biznesowo najdotkliwsze są usterki na styku płatności, kluczy zewnętrznych i
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
-| Diagnoza repozytorium 48 h | Przegląd kodu, bazy, uprawnień, kluczy, płatności i infrastruktury z pisemnym raportem priorytetów oraz planem naprawy. | 2 500 zł netto (100% odliczam przy naprawie w 30 dni) | 2 dni robocze (48 h) |
-| Naprawa i utwardzenie | Uszczelnienie krytycznego obszaru (np. RLS i uprawnień, uwierzytelniania albo płatności i webhooków) wraz z weryfikacją. | od 6 500 zł netto | zwykle 1–2 tygodnie |
-| Przejęcie projektu po wykonawcy | Dokończenie niedokończonej aplikacji po freelancerze lub agencji, uporządkowanie repozytorium i doprowadzenie do stabilnego wdrożenia. | od 10 000 zł netto | 2–3 tygodnie |
-| Przebudowa na MVP | Odtworzenie rdzenia aplikacji na czystej architekturze, jeśli naprawa modelu danych jest droższa niż budowa fundamentu. | od 35 000 zł netto | 4–6 tygodni |
-| Audyt bezpieczeństwa, kodu lub kosztów | Niezależna ocena repozytorium, konfiguracji chmury, ochrony danych lub źródeł zawyżonych rachunków za infrastrukturę. | od 4 500 zł netto | 2–4 dni |
-| Chmura po naprawie | Serwery, baza danych, kopie zapasowe i monitoring małej aplikacji. | zwykle 80–350 zł netto/mies. | rozliczenie miesięczne |
-| Opcjonalne SLA | Gwarantowany czas reakcji, nadzór nad systemem i planowe aktualizacje. | 1 500 – 3 000 zł netto/mies. | rozliczenie miesięczne |
+| Diagnoza repozytorium 48 h | Przegląd kodu, bazy, uprawnień, kluczy, płatności i infrastruktury z pisemnym raportem priorytetów oraz planem naprawy. | 2 500 zł netto (100% odliczam przy naprawie w 30 dni) | 2 dni robocze (48 h) |
+| Naprawa i utwardzenie | Uszczelnienie krytycznego obszaru (np. RLS i uprawnień, uwierzytelniania albo płatności i webhooków) wraz z weryfikacją. | od 6 500 zł netto | zwykle 1–2 tygodnie |
+| Przejęcie projektu po wykonawcy | Dokończenie niedokończonej aplikacji po freelancerze lub agencji, uporządkowanie repozytorium i doprowadzenie do stabilnego wdrożenia. | od 10 000 zł netto | 2–3 tygodnie |
+| Przebudowa na MVP | Odtworzenie rdzenia aplikacji na czystej architekturze, jeśli naprawa modelu danych jest droższa niż budowa fundamentu. | od 35 000 zł netto | 4–6 tygodni |
+| Audyt bezpieczeństwa, kodu lub kosztów | Niezależna ocena repozytorium, konfiguracji chmury, ochrony danych lub źródeł zawyżonych rachunków za infrastrukturę. | od 4 500 zł netto | 2–4 dni |
+| Chmura po naprawie | Serwery, baza danych, kopie zapasowe i monitoring małej aplikacji. | zwykle 80–350 zł netto/mies. | rozliczenie miesięczne |
+| Opcjonalne SLA | Gwarantowany czas reakcji, nadzór nad systemem i planowe aktualizacje. | 1 500–3 000 zł netto/mies. | rozliczenie miesięczne |
 
-Rzetelny kosztorys powstaje na podstawie kodu, bazy i chmury, a nie zrzutów ekranu z demo. Dlatego pracę zaczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 500 zł netto w 2 dni robocze (48 h), która wskazuje dokładną listę blokad i kolejność działań. Naprawa i utwardzenie zaczynają się od 6 500 zł netto i trwają zwykle 1–2 tygodnie, przejęcie po wykonawcy od 10 000 zł zajmuje 2–3 tygodnie, a przebudowa na MVP od 35 000 zł trwa 4–6 tygodni. Gdy potrzebujesz samej niezależnej oceny kodu, bezpieczeństwa lub rachunków chmurowych, właściwym krokiem jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni.
+Rzetelny kosztorys powstaje na podstawie kodu, bazy i chmury, a nie zrzutów ekranu z demo. Dlatego pracę zaczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 500 zł netto w 2 dni robocze (48 h), która wskazuje dokładną listę blokad i kolejność działań. Naprawa i utwardzenie zaczynają się od 6 500 zł netto i trwają zwykle 1–2 tygodnie, przejęcie po wykonawcy od 10 000 zł zajmuje 2–3 tygodnie, a przebudowa na MVP od 35 000 zł trwa 4–6 tygodni. Gdy potrzebujesz samej niezależnej oceny kodu, bezpieczeństwa lub rachunków chmurowych, właściwym krokiem jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni.
 
-Jeśli przed wejściem w kod chcesz rozstrzygnąć kierunek architektoniczny i budżetowy, sprawdza się konsultacja decyzyjna za 1 200 zł netto za 90 min z pisemną rekomendacją, a przy dłuższej współpracy stałe doradztwo od 5 000 zł netto/mies. W planie po premierze warto też ująć stałe utrzymanie małej aplikacji – zwykle 80–350 zł netto/mies. za samą chmurę oraz opcjonalne SLA 1 500 – 3 000 zł netto/mies. Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny naprawy](/wycena?t=rescue), a pełny zakres prac opisałem na stronie [dokończenie i naprawa aplikacji](/uslugi/dokonczenie-i-naprawa-aplikacji).
+Jeśli przed wejściem w kod chcesz rozstrzygnąć kierunek architektoniczny i budżetowy, sprawdza się konsultacja decyzyjna za 1 200 zł netto za 90 min z pisemną rekomendacją, a przy dłuższej współpracy stałe doradztwo od 5 000 zł netto/mies. W planie po premierze warto też ująć stałe utrzymanie małej aplikacji – zwykle 80–350 zł netto/mies. za samą chmurę oraz opcjonalne SLA 1 500–3 000 zł netto/mies. Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny naprawy](/wycena?t=rescue), a pełny zakres prac opisałem na stronie [dokończenie i naprawa aplikacji](/uslugi/dokonczenie-i-naprawa-aplikacji).
 
 ### Przykład: koszt naprawy i pierwszy rok utrzymania
 
 Aby łatwiej zaplanować budżet, rozpisuję konkretny rachunek dla prototypu, który nadaje się do naprawy bez przepisywania od zera (kwoty netto). Zawsze oddzielam jednorazowe prace przed startem od stałych kosztów utrzymania przez pierwsze dwanaście miesięcy.
 
-**Jednorazową naprawę i utwardzenie** zaczynam od diagnozy repozytorium za **2 500 zł** w 2 dni robocze (48 h). Dostajesz listę luk, ryzyk i kolejność działań, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od dalszego rozliczenia. Sama naprawa i utwardzenie prototypu kosztują **6 500 zł** i trwają **1–2 tygodnie**, więc po odliczeniu diagnozy jednorazowy wydatek zamyka się w **6 500 zł**, a nie 9 000 zł.
+**Jednorazową naprawę i utwardzenie** zaczynam od diagnozy repozytorium za **2 500 zł** w 2 dni robocze (48 h). Dostajesz listę luk, ryzyk i kolejność działań, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od dalszego rozliczenia. Sama naprawa i utwardzenie prototypu kosztują **6 500 zł** i trwają **1–2 tygodnie**, więc po odliczeniu diagnozy jednorazowy wydatek zamyka się w **6 500 zł**, a nie 9 000 zł.
 
-**Utrzymanie przez 12 miesięcy** zależy od poziomu opieki. Czysta chmura – serwer, baza danych i kopie zapasowe – to **80–350 zł/mies.** (**960–4 200 zł rocznie**). Opcjonalne SLA z gwarantowanym czasem reakcji, nadzorem i aktualizacjami kosztuje **1 500 – 3 000 zł/mies.** (**18 000 – 36 000 zł rocznie**). Razem z chmurą daje to **1 580 – 3 350 zł/mies.**, czyli **18 960 – 40 200 zł rocznie**.
+**Utrzymanie przez 12 miesięcy** zależy od poziomu opieki. Czysta chmura – serwer, baza danych i kopie zapasowe – to **80–350 zł/mies.** (**960–4 200 zł rocznie**). Opcjonalne SLA z gwarantowanym czasem reakcji, nadzorem i aktualizacjami kosztuje **1 500–3 000 zł/mies.** (**18 000–36 000 zł rocznie**). Razem z chmurą daje to **1 580–3 350 zł/mies.**, czyli **18 960–40 200 zł rocznie**.
 
 Łączny koszt pierwszego roku wynosi:
 
-- **Bez SLA (naprawa + czysta chmura):** 6 500 zł + 960–4 200 zł = **7 460 – 10 700 zł**.
-- **Z SLA (naprawa + chmura + opieka):** 6 500 zł + 18 960 – 40 200 zł = **25 460 – 46 700 zł**.
+- **Bez SLA (naprawa + czysta chmura):** 6 500 zł + 960–4 200 zł = **7 460–10 700 zł**.
+- **Z SLA (naprawa + chmura + opieka):** 6 500 zł + 18 960–40 200 zł = **25 460–46 700 zł**.
 
-Dla porównania: przejęcie kodu po poprzednim wykonawcy zaczyna się **od 10 000 zł (2–3 tygodnie)**, a pełna przebudowa MVP od podstaw to koszt **od 35 000 zł (4–6 tygodni)**.
+Dla porównania: przejęcie kodu po poprzednim wykonawcy zaczyna się **od 10 000 zł (2–3 tygodnie)**, a pełna przebudowa MVP od podstaw to koszt **od 35 000 zł (4–6 tygodni)**.
 
 <!-- configurator-cta -->
 
@@ -98,7 +98,7 @@ Równie kosztowne bywa pochopne wyrzucenie całego projektu. Jeśli interfejs zo
 ## Plan bezpiecznego wdrożenia na produkcję
 
 1. **Zamrożenie demo i zatrzymanie nowych funkcji.** Przestajesz dopisywać kolejne ekrany przez AI, aby ustabilizować kod i uniknąć nowych usterek w trakcie naprawy.
-2. **Audyt repozytorium, bazy i dostępów.** Wykonuję diagnozę w 48 h (2 500 zł netto) albo audyt bezpieczeństwa (od 4 500 zł netto w 2–4 dni), spisując luki, sekrety, integracje oraz właścicieli kont i domen.
+2. **Audyt repozytorium, bazy i dostępów.** Wykonuję diagnozę w 48 h (2 500 zł netto) albo audyt bezpieczeństwa (od 4 500 zł netto w 2–4 dni), spisując luki, sekrety, integracje oraz właścicieli kont i domen.
 3. **Zamknięcie priorytetów bezpieczeństwa.** W pierwszej kolejności usuwam ryzyka wycieku danych i kosztów: unieważniam i wymieniam ujawnione klucze API, wdrażam reguły RLS, porządkuję uwierzytelnianie, role i uprawnienia do zasobów.
 4. **Uszczelnienie płatności, logiki oraz wdrożenie podstaw RODO i umowy powierzenia danych (DPA).** Przenoszę wyliczenia na serwer, zabezpieczam webhooki płatnicze przed fałszywymi podpisami i powtórzeniami, weryfikuję umowy z dostawcami chmury i API oraz wdrażam mechanizmy retencji, usuwania konta i logowania zdarzeń.
 5. **Testy automatyczne krytycznych ścieżek.** Pokrywam testami logowanie, próby dostępu do cudzych danych, proces zakupu i zmiany planu, aby kolejne wdrożenia nie psuły kluczowych funkcji.

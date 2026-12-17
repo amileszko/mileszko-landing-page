@@ -1,20 +1,20 @@
 {
   "title": "O mnie – architekt oprogramowania z Poznania | Amadeusz Mileszko",
-  "description": "Od 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
+  "description": "Od 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
   "sections": {
     "hero": {
       "eyebrow": "O MNIE // ARCHITEKT SYSTEMÓW",
       "title": "Amadeusz Mileszko – architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
-      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm i startupów. Mój dorobek obejmuje ponad 12 uruchomionych wdrożeń – od niezależnych projektów i własnych produktów SaaS po złożone systemy korporacyjne oraz realizacje w software house'ach objęte umowami o poufności (NDA). Łączę rzemiosło inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: osobiście analizuję wymagania, podejmuję decyzje projektowe, piszę kod i odpowiadam za start produkcji, a repozytorium oraz konto chmurowe należą do Ciebie od pierwszego dnia.",
+      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm i startupów. Mój dorobek obejmuje ponad 12 uruchomionych wdrożeń – od niezależnych projektów i własnych produktów SaaS po złożone systemy korporacyjne oraz realizacje w software house'ach objęte umowami o poufności (NDA). Łączę rzemiosło inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: osobiście analizuję wymagania, podejmuję decyzje projektowe, piszę kod i odpowiadam za start produkcji, a repozytorium oraz konto chmurowe należą do Ciebie od pierwszego dnia.",
       "location": "Poznań • Polska i UE zdalnie",
       "primaryCta": {
         "label": "Skonfiguruj zakres i wycenę",
         "description": "Uporządkuj zakres projektu i sprawdź wstępne widełki budżetowe przed pierwszą rozmową."
       },
       "video": {
-        "triggerLabel": "Obejrzyj 60 s nagranie",
+        "triggerLabel": "Obejrzyj nagranie (~90s)",
         "title": "Jak pracuję w modelu 1:1 – krótkie wprowadzenie",
-        "description": "W minutę opowiadam o moim podejściu do architektury, komunikacji w projekcie oraz o tym, jak zabezpieczam własność kodu i infrastrukturę klienta.",
+        "description": "W niecałe półtorej minuty opowiadam o moim podejściu do architektury, komunikacji w projekcie oraz o tym, jak zabezpieczam własność kodu i infrastrukturę klienta.",
         "closeLabel": "Zamknij nagranie"
       },
       "avatarAlt": "Portret: Amadeusz Mileszko, architekt oprogramowania i systemów IT",
@@ -29,7 +29,7 @@
         "label": "ARCHITEKT PROWADZĄCY // WSPÓŁPRACA 1:1",
         "name": "Amadeusz Mileszko",
         "facts": [
-          "9 lat praktyki produkcyjnej w systemach dla firm, korporacji i własnych produktach SaaS (12+ wdrożeń).",
+          "9 lat praktyki produkcyjnej w systemach dla firm, korporacji i własnych produktach SaaS (12+ wdrożeń).",
           "Wykształcenie kierunkowe: Mgr inż. informatyki, Politechnika Poznańska."
         ]
       }
@@ -114,7 +114,7 @@
     "credentials": {
       "eyebrow": "03 // DOŚWIADCZENIE I CERTYFIKATY",
       "title": "Wykształcenie, certyfikaty i ścieżka zawodowa",
-      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz 9 lat praktyki przy ponad 12 produkcyjnych systemach – od własnych produktów po projekty dla dużych organizacji.",
+      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz 9 lat praktyki przy ponad 12 produkcyjnych systemach – od własnych produktów po projekty dla dużych organizacji.",
       "education": {
         "title": "Politechnika Poznańska",
         "degree": "Mgr inż. informatyki – Technologie Inżynierii Oprogramowania",
@@ -227,7 +227,7 @@
         },
         {
           "question": "Jak organizujesz czas przy równoległych projektach i jak gwarantujesz dotrzymanie terminów?",
-          "answer": "Każdy projekt prowadzę w stałych, z góry zarezerwowanych oknach czasowych – liczbę równoległych zobowiązań dopasowuję do realnej przepustowości jeszcze przed podpisaniem umowy. Bieżącą komunikację utrzymuję w ciągu dnia w godzinach pracy, a na wiadomości odpowiadam osobiście w 1 dzień roboczy. Zakres dzielimy na mierzalne, tygodniowe etapy z jasnym harmonogramem i pokazem działających postępów, dzięki czemu terminowość oraz jakość wdrożenia są przewidywalne od pierwszego tygodnia."
+          "answer": "Każdy projekt prowadzę w stałych, z góry zarezerwowanych oknach czasowych – liczbę równoległych zobowiązań dopasowuję do realnej przepustowości jeszcze przed podpisaniem umowy. Bieżącą komunikację utrzymuję w ciągu dnia w godzinach pracy, a na wiadomości odpowiadam osobiście w 1 dzień roboczy. Zakres dzielimy na mierzalne, tygodniowe etapy z jasnym harmonogramem i pokazem działających postępów, dzięki czemu terminowość oraz jakość wdrożenia są przewidywalne od pierwszego tygodnia."
         }
       ],
       "faqEyebrow": "05 // PYTANIA O WSPÓŁPRACĘ"
@@ -264,7 +264,7 @@
       "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
       "linkedinLabel": "Zobacz rekomendacje na LinkedIn",
       "badges": [
-        "9 lat praktyki: 12+ wdrożeń i własne produkty SaaS",
+        "9 lat praktyki: 12+ wdrożeń i własne produkty SaaS",
         "Mgr inż. informatyki – Politechnika Poznańska",
         "Współpraca B2B / NDA / faktury VAT"
       ],

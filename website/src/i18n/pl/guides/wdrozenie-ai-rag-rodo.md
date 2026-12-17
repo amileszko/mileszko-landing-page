@@ -28,31 +28,31 @@ Prywatne AI nie przejmuje odpowiedzialności za decyzje biznesowe ani prawne. As
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
-| Konsultacja decyzyjna | Sesja robocza o architekturze, wyborze procesu, ryzykach danych i ocenie ofert z pisemną rekomendacją (stałe doradztwo od 5 000 zł netto/mies.). | 1 200 zł netto | 90 min |
-| Pilotaż jednego procesu | Prywatna baza wiedzy RAG dla jednego obszaru, podstawowe role, cytowanie źródeł i testy jakości na realnych pytaniach zespołu. | od 9 000 zł netto | 1–2 tygodnie |
-| Pełne wdrożenie RAG | Rozwiązanie dla kilku działów: logowanie firmowe, dziedziczenie uprawnień, synchronizacja źródeł, dziennik zdarzeń i monitoring. | od 20 000 zł netto | 3–5 tygodni |
-| Audyt AI i kosztów | Niezależna weryfikacja architektury, bezpieczeństwa danych, uprawnień, jakości wyszukiwania oraz rachunków za modele i chmurę. | od 4 500 zł netto | 2–4 dni |
-| Chmura UE z tokenami | Serwery, baza wektorowa, kopie zapasowe i monitoring plus zmienne zużycie tokenów. | zwykle 100–500 zł netto/mies. | rozliczenie miesięczne |
-| Model lokalny / GPU | Dedykowany serwer z kartą graficzną i utrzymanie modelu open-weights. | zwykle 600–1 800 zł netto/mies. | rozliczenie miesięczne |
+| Konsultacja decyzyjna | Sesja robocza o architekturze, wyborze procesu, ryzykach danych i ocenie ofert z pisemną rekomendacją (stałe doradztwo od 5 000 zł netto/mies.). | 1 200 zł netto | 90 min |
+| Pilotaż jednego procesu | Prywatna baza wiedzy RAG dla jednego obszaru, podstawowe role, cytowanie źródeł i testy jakości na realnych pytaniach zespołu. | od 9 000 zł netto | 1–2 tygodnie |
+| Pełne wdrożenie RAG | Rozwiązanie dla kilku działów: logowanie firmowe, dziedziczenie uprawnień, synchronizacja źródeł, dziennik zdarzeń i monitoring. | od 20 000 zł netto | 3–5 tygodni |
+| Audyt AI i kosztów | Niezależna weryfikacja architektury, bezpieczeństwa danych, uprawnień, jakości wyszukiwania oraz rachunków za modele i chmurę. | od 4 500 zł netto | 2–4 dni |
+| Chmura UE z tokenami | Serwery, baza wektorowa, kopie zapasowe i monitoring plus zmienne zużycie tokenów. | zwykle 100–500 zł netto/mies. | rozliczenie miesięczne |
+| Model lokalny / GPU | Dedykowany serwer z kartą graficzną i utrzymanie modelu open-weights. | zwykle 600–1 800 zł netto/mies. | rozliczenie miesięczne |
 
-Właściwa kolejność działań chroni budżet przed nietrafioną inwestycją. Gdy zarząd wybiera pierwszy proces albo porównuje oferty, punktem wyjścia bywa konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją) lub stałe doradztwo od 5 000 zł netto/mies. Kolejnym krokiem jest pilotaż jednego procesu albo pojedynczej bazy wiedzy od 9 000 zł netto w 1–2 tygodnie – zespół sprawdza trafność odpowiedzi na własnych plikach, zanim uruchomi większy budżet. Szczegóły współpracy opisałem na stronie [wdrożenia AI dla firm](/uslugi/wdrozenia-ai-dla-firm).
+Właściwa kolejność działań chroni budżet przed nietrafioną inwestycją. Gdy zarząd wybiera pierwszy proces albo porównuje oferty, punktem wyjścia bywa konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją) lub stałe doradztwo od 5 000 zł netto/mies. Kolejnym krokiem jest pilotaż jednego procesu albo pojedynczej bazy wiedzy od 9 000 zł netto w 1–2 tygodnie – zespół sprawdza trafność odpowiedzi na własnych plikach, zanim uruchomi większy budżet. Szczegóły współpracy opisałem na stronie [wdrożenia AI dla firm](/uslugi/wdrozenia-ai-dla-firm).
 
 Aby zestawić ten budżet z budową pełnego produktu od podstaw, zajrzyj do [przewodnika o kosztach aplikacji internetowej i MVP](/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp), gdzie rozpisuję typowe przedziały cenowe.
 
-Pełniejsze wdrożenie prywatnego AI i RAG w firmie zaczyna się od 20 000 zł netto i zajmuje zwykle 3–5 tygodni, zależnie od liczby źródeł, uprawnień oraz integracji. Do budżetu dochodzi utrzymanie infrastruktury AI/RAG: zwykle 100–500 zł netto/mies. w chmurze UE z tokenami albo 600–1 800 zł netto/mies. przy modelu lokalnym na GPU; wysokość tych kosztów zależy od liczby zapytań oraz długości dokumentów. Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny AI](/wycena?t=ai), a istniejące rozwiązanie ocenisz przez [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni.
+Pełniejsze wdrożenie prywatnego AI i RAG w firmie zaczyna się od 20 000 zł netto i zajmuje zwykle 3–5 tygodni, zależnie od liczby źródeł, uprawnień oraz integracji. Do budżetu dochodzi utrzymanie infrastruktury AI/RAG: zwykle 100–500 zł netto/mies. w chmurze UE z tokenami albo 600–1 800 zł netto/mies. przy modelu lokalnym na GPU; wysokość tych kosztów zależy od liczby zapytań oraz długości dokumentów. Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny AI](/wycena?t=ai), a istniejące rozwiązanie ocenisz przez [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni.
 
 ### Przykład: koszt pilotażu i pełnego wdrożenia
 
 Planując budżet na prywatny RAG, zawsze oddzielam jednorazowy koszt wdrożenia od stałego kosztu utrzymania. Mieszanie tych dwóch pozycji prowadzi do nietrafionych decyzji: firma widzi wysoką kwotę na starcie albo odwrotnie – skupia się na tanim uruchomieniu i dopiero po kilku miesiącach zauważa rachunki za serwery.
 
-Zamiast od razu przeznaczać pełny budżet, proponuję podział na dwa etapy. Pierwszy to pilotaż za 9 000 zł realizowany w 1–2 tygodnie, w którym uruchamiam wyszukiwanie na jednym wybranym zestawie dokumentów i sprawdzam jakość odpowiedzi na realnych pytaniach zespołu. Drugi etap to rozbudowa do pełnego wdrożenia RAG – całość zamyka się w 20 000 zł i trwa 3–5 tygodni, obejmując podział uprawnień, automatyczną aktualizację indeksu oraz weryfikację źródeł.
+Zamiast od razu przeznaczać pełny budżet, proponuję podział na dwa etapy. Pierwszy to pilotaż za 9 000 zł realizowany w 1–2 tygodnie, w którym uruchamiam wyszukiwanie na jednym wybranym zestawie dokumentów i sprawdzam jakość odpowiedzi na realnych pytaniach zespołu. Drugi etap to rozbudowa do pełnego wdrożenia RAG – całość zamyka się w 20 000 zł i trwa 3–5 tygodni, obejmując podział uprawnień, automatyczną aktualizację indeksu oraz weryfikację źródeł.
 
 Dopiero obok budżetu wdrożenia stawiam miesięczne utrzymanie, które zależy od wybranej infrastruktury:
 
-- chmura w UE z opłatą za zużyte tokeny: 100–500 zł miesięcznie, czyli 1 200 – 6 000 zł w skali roku;
-- model lokalny uruchomiony na serwerze z kartą GPU: 600–1 800 zł miesięcznie, czyli 7 200 – 21 600 zł w skali roku.
+- chmura w UE z opłatą za zużyte tokeny: 100–500 zł miesięcznie, czyli 1 200–6 000 zł w skali roku;
+- model lokalny uruchomiony na serwerze z kartą GPU: 600–1 800 zł miesięcznie, czyli 7 200–21 600 zł w skali roku.
 
-Przy pełnym wdrożeniu RAG koszt całego pierwszego roku zamyka się więc w przedziale 21 200 – 26 000 zł w wariancie chmurowym oraz 27 200 – 41 600 zł w wariancie lokalnym z GPU. Od drugiego roku znika opłata wdrożeniowa i zostaje samo utrzymanie. Właśnie dlatego w większości małych i średnich firm zaczynam od chmury w UE, a po własne karty GPU sięgam dopiero wtedy, gdy wymagają tego umowy z klientami lub rygorystyczne przepisy branżowe.
+Przy pełnym wdrożeniu RAG koszt całego pierwszego roku zamyka się więc w przedziale 21 200–26 000 zł w wariancie chmurowym oraz 27 200–41 600 zł w wariancie lokalnym z GPU. Od drugiego roku znika opłata wdrożeniowa i zostaje samo utrzymanie. Właśnie dlatego w większości małych i średnich firm zaczynam od chmury w UE, a po własne karty GPU sięgam dopiero wtedy, gdy wymagają tego umowy z klientami lub rygorystyczne przepisy branżowe.
 
 <!-- configurator-cta -->
 
@@ -78,11 +78,11 @@ Moją rolą jako architekta jest dostarczenie twardych materiałów do takiej we
 
 1. **Wybór procesu i miernika sukcesu.** Wskazuję z klientem jeden powtarzalny proces, w którym zespół traci najwięcej czasu na szukanie informacji, i ustalam prosty sposób oceny efektów po starcie.
 2. **Audyt danych, źródeł i uprawnień.** Sprawdzam formaty plików, aktualność dokumentacji, obecność danych osobowych oraz układ uprawnień, aby odsiać nieaktualne lub zbyt wrażliwe materiały.
-3. **Prototyp i pilotaż jednego procesu.** W ramach pilotażu (od 9 000 zł netto, 1–2 tygodnie) uruchamiam prywatne środowisko dla wybranego wycinka dokumentów z indeksem wektorowym i cytowaniem źródeł.
+3. **Prototyp i pilotaż jednego procesu.** W ramach pilotażu (od 9 000 zł netto, 1–2 tygodnie) uruchamiam prywatne środowisko dla wybranego wycinka dokumentów z indeksem wektorowym i cytowaniem źródeł.
 4. **Ewaluacja jakości na realnych pytaniach.** Zespół testuje narzędzie na codziennych pytaniach; weryfikujemy trafność wyszukiwania, wierność cytowań oraz odmowy przy braku danych, a następnie poprawiamy podział dokumentów i reguły odpowiedzi.
-5. **Wdrożenie produkcyjne i szkolenie.** Po udanym pilotażu realizuję pełne wdrożenie (od 20 000 zł netto, 3–5 tygodni): integruję firmowe logowanie, dziedziczenie uprawnień, automatyczną synchronizację źródeł oraz dziennik zdarzeń i szkolę użytkowników.
+5. **Wdrożenie produkcyjne i szkolenie.** Po udanym pilotażu realizuję pełne wdrożenie (od 20 000 zł netto, 3–5 tygodni): integruję firmowe logowanie, dziedziczenie uprawnień, automatyczną synchronizację źródeł oraz dziennik zdarzeń i szkolę użytkowników.
 6. **Monitoring kosztów, bezpieczeństwa i trafności.** Po starcie kontroluję błędy, czas odpowiedzi, zużycie tokenów w podziale na działy oraz zgłoszone nieścisłości, zanim osłabią zaufanie zespołu.
-7. **Rozwój i opieka nad bazą wiedzy.** Właściciel procesu usuwa przestarzałe procedury i włącza kolejne obszary, a przy większych zmianach lub przeglądach architektonicznych można oprzeć się na audycie albo stałym doradztwie od 5 000 zł netto/mies.
+7. **Rozwój i opieka nad bazą wiedzy.** Właściciel procesu usuwa przestarzałe procedury i włącza kolejne obszary, a przy większych zmianach lub przeglądach architektonicznych można oprzeć się na audycie albo stałym doradztwie od 5 000 zł netto/mies.
 
 ### Czego nauczyły mnie wdrożenia Quick Quote, Retrivis i projekty enterprise
 
@@ -99,16 +99,16 @@ Trzecie źródło tej wiedzy to moje [doświadczenie branżowe](/projekty#doswia
 | Obszar | Typowy koszt | Jak ograniczyć |
 | --- | --- | --- |
 | Tokeny | Zmienny, zależny od liczby zapytań, długości kontekstu i klasy modelu. | Używaj pamięci podręcznej dla częstych pytań, wysyłaj tylko trafne fragmenty zamiast całych plików i kieruj proste pytania do mniejszych modeli. |
-| Wektory | Część utrzymania infrastruktury (100–500 zł netto/mies. w chmurze UE lub 600–1 800 zł netto/mies. na GPU) plus przeliczanie zmian. | Indeksuj przyrostowo wyłącznie zmienione dokumenty, usuwaj duplikaty i czyść indeks z archiwalnych plików. |
-| Infrastruktura | Zwykle 100–500 zł netto/mies. w chmurze UE z tokenami albo 600–1 800 zł netto/mies. przy modelu lokalnym na GPU. | Dobierz serwery do realnego ruchu zespołu, wyłączaj środowiska testowe po godzinach i unikaj przewymiarowanych klastrów. |
-| Monitoring | Niewielka część miesięcznego utrzymania infrastruktury (w ramach 100–500 zł netto/mies. lub 600–1 800 zł netto/mies. na GPU). | Ustaw limity i alerty zużycia tokenów na użytkownika i dział, loguj zwięzłe metryki zamiast całych plików i pilnuj retencji. |
+| Wektory | Część utrzymania infrastruktury (100–500 zł netto/mies. w chmurze UE lub 600–1 800 zł netto/mies. na GPU) plus przeliczanie zmian. | Indeksuj przyrostowo wyłącznie zmienione dokumenty, usuwaj duplikaty i czyść indeks z archiwalnych plików. |
+| Infrastruktura | Zwykle 100–500 zł netto/mies. w chmurze UE z tokenami albo 600–1 800 zł netto/mies. przy modelu lokalnym na GPU. | Dobierz serwery do realnego ruchu zespołu, wyłączaj środowiska testowe po godzinach i unikaj przewymiarowanych klastrów. |
+| Monitoring | Niewielka część miesięcznego utrzymania infrastruktury (w ramach 100–500 zł netto/mies. lub 600–1 800 zł netto/mies. na GPU). | Ustaw limity i alerty zużycia tokenów na użytkownika i dział, loguj zwięzłe metryki zamiast całych plików i pilnuj retencji. |
 | Aktualizacje modeli | Koszt testów regresji i drobnych korekt przy zmianie wersji lub dostawcy. | Oddziel kod aplikacji od jednego dostawcy API, utrzymuj zestaw pytań testowych i przechodź na tańsze modele po sprawdzeniu jakości. |
 
 Jeśli wydatki na tokeny zaczną rosnąć wraz z liczbą zapytań zespołu, w [przewodniku o obniżaniu kosztów chmury i tokenów AI](/przewodniki/jak-obnizyc-koszty-chmury-aws-i-ai) opisuję konkretne sposoby na zmniejszenie tych rachunków bez pogorszenia jakości odpowiedzi.
 
 W audytach gotowych rozwiązań AI powtarzają się te same źródła zbędnych opłat: przesyłanie całych obszernych plików zamiast wybranych akapitów, kierowanie każdego prostego pytania do najdroższego modelu bez pamięci podręcznej oraz codzienne przebudowywanie całego indeksu mimo drobnych zmian w dokumentach.
 
-Dobrze zaprojektowana architektura rozdziela stałe utrzymanie infrastruktury (100–500 zł netto/mies. w chmurze UE lub 600–1 800 zł netto/mies. na GPU) od zmiennego kosztu tokenów, który rośnie adekwatnie do realnego użycia. Gdy obecne narzędzie AI generuje zbyt wysokie rachunki, [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni szybko wskazuje źródła przecieków i plan optymalizacji.
+Dobrze zaprojektowana architektura rozdziela stałe utrzymanie infrastruktury (100–500 zł netto/mies. w chmurze UE lub 600–1 800 zł netto/mies. na GPU) od zmiennego kosztu tokenów, który rośnie adekwatnie do realnego użycia. Gdy obecne narzędzie AI generuje zbyt wysokie rachunki, [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni szybko wskazuje źródła przecieków i plan optymalizacji.
 
 ## Podsumowanie
 

@@ -1,6 +1,6 @@
 {
   "title": "Realizacje: aplikacje webowe, SaaS, AI i chmura | Amadeusz Mileszko",
-  "description": "Wdrożenia produkcyjne: wyceny głosowe AI (Quick Quote), platforma AI SaaS (Retrivis), zamówienia QR/NFC (apetit.io) i serwis mileszko.pl (< 20 zł/mies.).",
+  "description": "Wdrożenia produkcyjne: wyceny głosowe AI (Quick Quote), platforma AI SaaS (Retrivis), zamówienia QR/NFC (apetit.io) i serwis mileszko.pl (< 20 zł/mies.).",
   "sections": {
     "hero": {
       "eyebrow": "REALIZACJE // WDROŻENIA PRODUKCYJNE",
@@ -101,7 +101,7 @@
           ],
           "ctaHref": "/wycena?t=mvp",
           "liveUrl": "",
-          "imageAlt": "Strona główna Quick Quote z górną nawigacją, nagłówkiem „Twórz wyceny głosem w kilka sekund” oraz przyciskami „Rozpocznij za darmo” i „Dowiedz się więcej”.",
+          "imageAlt": "Otworzona wycena Quick Quote: nagłówek „Szczegóły wyceny” i „Wycena QQ-2026-014”, dane klienta Anny Kowalskiej, informacje o lokalizacji oraz przyciski „Utwórz ofertę”, „Zapisz zmiany” i „Usuń wycenę”.",
           "screenshot": "/projects/quick-quote.webp"
         },
         {
@@ -134,7 +134,7 @@
           ],
           "ctaHref": "/wycena?t=ai",
           "liveUrl": "https://retrivis.com",
-          "imageAlt": "Strona główna retrivis.com z ciemną sekcją hero, nawigacją, przyciskami i nagłówkiem „Odkryj Retrivis Assist – AI działającą na Twoją korzyść!”.",
+          "imageAlt": "Widget czatu Retrivis Assist w jasnym i ciemnym motywie kolorystycznym: rozmowa o ofercie z odpowiedzią asystenta, linkiem do źródła i polem wysyłania wiadomości.",
           "screenshot": "/projects/retrivis.webp"
         },
         {
@@ -158,7 +158,7 @@
           ],
           "ctaHref": "/wycena?t=mvp",
           "liveUrl": "https://apetitio.pl",
-          "imageAlt": "Polska strona główna apetitio.pl: nawigacja, zakładki dla gastronomii, zdjęcie gości w restauracji, nagłówek „Zatabaczeni?” i przycisk „Zobacz więcej”.",
+          "imageAlt": "Aplikacja apetit.io na tablecie i telefonie: widok obsługi z zamówieniami do stolika oraz telefon gościa z koszykiem zamówienia i przyciskiem „Zamów”.",
           "screenshot": "/projects/apetit-io.webp"
         },
         {
@@ -167,10 +167,10 @@
           "name": "mileszko.pl",
           "role": "Architekt i właściciel produktu",
           "industry": "Platforma własna / AWS Serverless",
-          "tagline": "Własna platforma z konfiguratorem wycen na AWS Serverless, utrzymywana poniżej 20 zł miesięcznie.",
+          "tagline": "Własna platforma z konfiguratorem wycen na AWS Serverless, utrzymywana poniżej 20 zł miesięcznie.",
           "problem": "Potrzebowałem własnej strony, która zbiera kontekst projektu, pokazuje orientacyjny zakres i prowadzi klienta do wyceny bez ręcznego przepisywania zapytań. Zależało mi na pełnej kontroli nad kodem i formularzami, bez abonamentów za zewnętrzne narzędzia i bez drogich serwerów działających na pusto.",
           "architecture": "Zbudowałem statycznie generowany frontend z warstwą SSR w Vike/React serwowany przez CloudFront i S3, zdefiniowany w AWS CDK. Zapytania z konfiguratora obsługuje API Gateway z funkcjami Lambda ARM64, zapisując zgłoszenia w DynamoDB i wysyłając powiadomienia przez SES. Panel administracyjny zabezpiecza Cognito.",
-          "result": "Miesięczny koszt utrzymania infrastruktury w AWS wynosi poniżej 20 zł. Konfigurator wycen działa produkcyjnie, zapisuje zgłoszenia w bazie i wysyła automatyczne e-maile potwierdzające bez ręcznej obsługi. Platforma służy jednocześnie jako żywy przykład architektury o niskim koszcie stałym.",
+          "result": "Miesięczny koszt utrzymania infrastruktury w AWS wynosi poniżej 20 zł. Konfigurator wycen działa produkcyjnie, zapisuje zgłoszenia w bazie i wysyła automatyczne e-maile potwierdzające bez ręcznej obsługi. Platforma służy jednocześnie jako żywy przykład architektury o niskim koszcie stałym.",
           "tech": [
             "AWS CDK",
             "CloudFront",
@@ -195,7 +195,7 @@
     "experience": {
       "eyebrow": "02 // DOŚWIADCZENIE BRANŻOWE",
       "title": "Przekrój doświadczenia architektonicznego (2017–2026)",
-      "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie z ostatnich 9 lat. Łączy ona niezależne realizacje dla firm, własne produkty SaaS oraz złożone systemy budowane w strukturach enterprise i software house'ach.",
+      "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie z ostatnich 9 lat. Łączy ona niezależne realizacje dla firm, własne produkty SaaS oraz złożone systemy budowane w strukturach enterprise i software house'ach.",
       "headers": [
         "Obszar",
         "Doświadczenie",
@@ -228,7 +228,7 @@
           "Event-driven, time-series, cloud"
         ]
       ],
-      "note": "Zestawienie obejmuje przekrój 9 lat praktyki i ponad 12 wdrożeń produkcyjnych z projektów niezależnych, własnych platform SaaS oraz realizacji enterprise i w software house'ach. Nazwy organizacji, szczegóły techniczne i dane biznesowe niepublicznych systemów pozostają objęte umowami o poufności (NDA).",
+      "note": "Zestawienie obejmuje przekrój 9 lat praktyki i ponad 12 wdrożeń produkcyjnych z projektów niezależnych, własnych platform SaaS oraz realizacji enterprise i w software house'ach. Nazwy organizacji, szczegóły techniczne i dane biznesowe niepublicznych systemów pozostają objęte umowami o poufności (NDA).",
       "scrollHint": "Przewiń tabelę w bok"
     },
     "faq": {
@@ -271,7 +271,7 @@
         {
           "eyebrow": "02 // ROZMOWA 1:1",
           "title": "Umów 30-minutową rozmowę",
-          "description": "Wybierz dogodny termin w kalendarzu, aby omówić Twój problem biznesowy lub zobaczyć wybrane wdrożenie na żywo. W 30 minut wskażę główne ryzyka architektoniczne i realny kierunek prac.",
+          "description": "Wybierz dogodny termin w kalendarzu, aby omówić Twój problem biznesowy lub zobaczyć wybrane wdrożenie na żywo. W 30 minut wskażę główne ryzyka architektoniczne i realny kierunek prac.",
           "ctaLabel": "Zarezerwuj termin",
           "target": "calendar"
         },

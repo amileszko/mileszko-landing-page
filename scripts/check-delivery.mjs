@@ -23,6 +23,12 @@ const adminApiOrigin = argument(
   "--admin-api-origin",
   process.env.ADMIN_API_ORIGIN ?? "https://api.admin.mileszko.pl",
 );
+const indexNowKey = (
+  argument(
+    "--indexnow-key",
+    process.env.INDEXNOW_KEY ?? "",
+  )
+).trim();
 
 const failures = [];
 
@@ -111,6 +117,39 @@ const expectPresentHeader = (
 ) => {
   if (!(headers.get(name) ?? "").trim()) {
     failures.push(`${label}: missing ${name}`);
+  }
+};
+
+const expectRedirect = async (
+  label,
+  targetUrl,
+  expectedPath,
+) => {
+  const response = await fetchResponse(
+    targetUrl,
+    { redirect: "manual" },
+  );
+
+  if (!response) {
+    return;
+  }
+
+  if (response.status !== 301) {
+    failures.push(`${label}: expected HTTP 301, received ${response.status}`);
+    return;
+  }
+
+  const location = response.headers.get("location");
+
+  if (!location) {
+    failures.push(`${label}: missing Location header`);
+    return;
+  }
+
+  const redirected = new URL(location);
+
+  if (redirected.pathname !== expectedPath) {
+    failures.push(`${label}: redirected to ${redirected.pathname}, expected ${expectedPath}`);
   }
 };
 
@@ -218,11 +257,37 @@ const checkRoutes = async () => {
     "/przewodniki",
     "/kontakt",
     "/o-mnie",
+    "/uslugi/budowa-aplikacji-mvp",
+    "/uslugi/wdrozenia-ai-dla-firm",
+    "/uslugi/dokonczenie-i-naprawa-aplikacji",
+    "/uslugi/audyt-aplikacji-i-kosztow",
+    "/uslugi/doradztwo-technologiczne",
   ]) {
     await expectStatus(
       route,
       url(websiteOrigin, route),
       200,
+    );
+  }
+
+  const profile = await expectStatus(
+    "/profil",
+    url(websiteOrigin, "/profil"),
+    200,
+  );
+
+  if (profile) {
+    expectHeader(
+      "/profil",
+      profile.headers,
+      "x-robots-tag",
+      "noindex",
+    );
+    expectHeader(
+      "/profil",
+      profile.headers,
+      "x-robots-tag",
+      "nofollow",
     );
   }
 
@@ -356,6 +421,10 @@ const checkStaticFiles = async () => {
     {
       contentType: "text/plain",
       path: "/llms.txt",
+    },
+    {
+      contentType: "text/plain",
+      path: "/llms-full.txt",
     },
     {
       contentType: "application/pdf",
@@ -534,6 +603,110 @@ const checkAdmin = async () => {
   }
 };
 
+const checkIndexNow = async () => {
+  if (!indexNowKey) {
+    return;
+  }
+
+  const requestPath = `/${indexNowKey}.txt`;
+  const response = await expectStatus(
+    requestPath,
+    url(websiteOrigin, requestPath),
+    200,
+  );
+
+  if (!response) {
+    return;
+  }
+
+  expectHeader(
+    requestPath,
+    response.headers,
+    "content-type",
+    "text/plain",
+  );
+
+  const body = (await response.text()).trim();
+
+  if (body !== indexNowKey) {
+    failures.push(`${requestPath}: body does not match the IndexNow key`);
+  }
+};
+
+const checkWwwCanonicalization = async () => {
+  const website = new URL(websiteOrigin);
+
+  if (
+    website.hostname === "127.0.0.1" ||
+    website.hostname === "localhost"
+  ) {
+    return;
+  }
+
+  const wwwUrl = `https://www.${website.host}/`;
+  const response = await fetchResponse(
+    wwwUrl,
+    { redirect: "manual" },
+  );
+
+  if (!response) {
+    return;
+  }
+
+  if (response.status !== 301) {
+    failures.push(`www canonicalization: expected HTTP 301, received ${response.status}`);
+    return;
+  }
+
+  const location = response.headers.get("location");
+  const expected = `${websiteOrigin.replace(/\/+$/u, "")}/`;
+
+  if (location !== expected) {
+    failures.push(`www canonicalization: Location="${location}" does not match "${expected}"`);
+  }
+};
+
+const checkLegacyRedirects = async () => {
+  const redirects = [
+    [
+      "/blog",
+      "/przewodniki",
+    ],
+    [
+      "/blog/5-pytan-ktore-musisz-zadac-zanim-wdrozysz-kolejna-funkcja-llm",
+      "/przewodniki/wdrozenie-ai-rag-w-firmie-koszty-i-rodo",
+    ],
+    [
+      "/dla-cto",
+      "/uslugi/audyt-aplikacji-i-kosztow",
+    ],
+    [
+      "/dla-foundera",
+      "/uslugi/budowa-aplikacji-mvp",
+    ],
+    [
+      "/dla-rekrutera",
+      "/profil",
+    ],
+    [
+      "/proces",
+      "/oferta",
+    ],
+    [
+      "/stack",
+      "/o-mnie",
+    ],
+  ];
+
+  for (const [from, to] of redirects) {
+    await expectRedirect(
+      from,
+      url(websiteOrigin, from),
+      to,
+    );
+  }
+};
+
 const checkApi = async () => {
   const cors = await fetchResponse(
     url(apiOrigin, "/contact/messages"),
@@ -619,6 +792,9 @@ await checkHome();
 await checkRoutes();
 await check404();
 await checkStaticFiles();
+await checkIndexNow();
+await checkWwwCanonicalization();
+await checkLegacyRedirects();
 await checkAdmin();
 await checkApi();
 

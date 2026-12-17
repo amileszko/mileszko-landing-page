@@ -27,6 +27,7 @@
       "cache": false
     },
     "synth": {
+      "cache": false,
       "outputs": [
         "cdk.out/**"
       ]

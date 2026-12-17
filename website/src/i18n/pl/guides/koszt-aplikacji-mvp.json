@@ -1,22 +1,22 @@
 {
   "title": "Koszt aplikacji webowej i MVP: widełki i terminy | Amadeusz Mileszko",
-  "description": "PoC od 12 000 zł, MVP od 35 000 zł, portal B2B 55 000 – 90 000+ zł. Sprawdź realne widełki, terminy, koszty chmury (80–350 zł/mies.) i wycenę w 3–5 dni.",
+  "description": "PoC od 12 000 zł, MVP od 35 000 zł, portal B2B 55 000–90 000+ zł. Sprawdź realne widełki, terminy, koszty chmury (80–350 zł/mies.) i wycenę w 3–5 dni.",
   "article": {
     "category": "Koszty i wyceny",
     "date": "2026-12-07",
-    "description": "PoC od 12 000 zł, MVP od 35 000 zł, portal B2B 55 000 – 90 000+ zł. Sprawdź realne widełki, terminy, koszty chmury (80–350 zł/mies.) i wycenę w 3–5 dni.",
-    "readingTime": "10 min czytania",
+    "description": "PoC od 12 000 zł, MVP od 35 000 zł, portal B2B 55 000–90 000+ zł. Sprawdź realne widełki, terminy, koszty chmury (80–350 zł/mies.) i wycenę w 3–5 dni.",
+    "readingTime": "10 min czytania",
     "title": "Ile naprawdę kosztuje aplikacja webowa, SaaS i MVP dla firmy lub startupu?",
     "lead": "Przy wycenie portali klienta, systemów operacyjnych i produktów SaaS (B2B i B2C) budżet rozjeżdża się rzadko na samych ekranach – zwykle decydują integracje, role użytkowników, RODO i utrzymanie po premierze. Niżej zestawiam realne widełki od PoC po rozbudowane platformy oraz ukryte koszty ofert, dzięki czemu zaplanujesz bezpieczny budżet przed podpisaniem umowy.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "PoC kosztuje od 12 000 zł netto (do 18 000 zł), produkcyjne MVP od 35 000 zł, platforma 6+ modułów 55 000 – 78 000 zł (6–10 tyg.), duże systemy wieloetapowe 90 000+ zł (3–6 mies.), a sama chmura po wdrożeniu to zwykle 80–350 zł/mies."
+          "value": "PoC kosztuje od 12 000 zł netto (do 18 000 zł), produkcyjne MVP od 35 000 zł, platforma 6+ modułów 55 000–78 000 zł (6–10 tyg.), duże systemy wieloetapowe 90 000+ zł (3–6 mies.), a sama chmura po wdrożeniu to zwykle 80–350 zł/mies."
         },
         {
           "label": "Czas",
-          "value": "Blueprint przygotowuję w 3–5 dni, PoC w 1–2 tygodnie, MVP w 4–6 tygodni, platformę 6+ modułów w 6–10 tygodni, a duże systemy wieloetapowe w 3–6 miesięcy."
+          "value": "Blueprint przygotowuję w 3–5 dni, PoC w 1–2 tygodnie, MVP w 4–6 tygodni, platformę 6+ modułów w 6–10 tygodni, a duże systemy wieloetapowe w 3–6 miesięcy."
         },
         {
           "label": "Największe ryzyko",
@@ -24,12 +24,12 @@
         },
         {
           "label": "Pierwszy krok",
-          "value": "Jeśli zaczynasz od zera, wybierz Blueprint za 4 500 zł netto – całą kwotę odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Jeśli masz już prototyp po AI, zamów diagnozę w 48 h za 2 500 zł netto – tę kwotę również w 100% odliczam przy naprawie rozpoczętej w ciągu 30 dni."
+          "value": "Jeśli zaczynasz od zera, wybierz Blueprint za 4 500 zł netto – całą kwotę odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Jeśli masz już prototyp po AI, zamów diagnozę w 48 h za 2 500 zł netto – tę kwotę również w 100% odliczam przy naprawie rozpoczętej w ciągu 30 dni."
         }
       ],
       "takeaways": [
         "O cenie aplikacji decyduje nie liczba ekranów, lecz złożoność logiki biznesowej, macierz ról, integracje zewnętrzne i wymogi RODO.",
-        "Budżet projektu warto liczyć łącznie z utrzymaniem po starcie – dla MVP sama chmura to zwykle 80–350 zł netto miesięcznie, a opcjonalne SLA z monitoringiem i wsparciem 1 500 – 3 000 zł netto miesięcznie.",
+        "Budżet projektu warto liczyć łącznie z utrzymaniem po starcie – dla MVP sama chmura to zwykle 80–350 zł netto miesięcznie, a opcjonalne SLA z monitoringiem i wsparciem 1 500–3 000 zł netto miesięcznie.",
         "Własność repozytorium i kont chmurowych od pierwszego dnia oraz start od etapu Blueprint chronią budżet skuteczniej niż wybór najtańszej oferty z rynku."
       ]
     },
@@ -44,19 +44,19 @@
       },
       {
         "question": "Czy potrzebuję gotowej specyfikacji, czy możemy zacząć od Blueprintu?",
-        "answer": "Nie potrzebujesz gotowej specyfikacji – wystarczy cel biznesowy i krótki opis problemu do rozwiązania. W 3–5 dni przygotowuję Blueprint za 4 500 zł netto, który obejmuje makiety kluczowych ekranów, architekturę systemu oraz konkretną wycenę wdrożenia. Jeśli zdecydujesz się na realizację w ciągu 30 dni, całą kwotę w 100% odliczam od ceny projektu."
+        "answer": "Nie potrzebujesz gotowej specyfikacji – wystarczy cel biznesowy i krótki opis problemu do rozwiązania. W 3–5 dni przygotowuję Blueprint za 4 500 zł netto, który obejmuje makiety kluczowych ekranów, architekturę systemu oraz konkretną wycenę wdrożenia. Jeśli zdecydujesz się na realizację w ciągu 30 dni, całą kwotę w 100% odliczam od ceny projektu."
       },
       {
         "question": "Ile wynosi miesięczne utrzymanie MVP po wdrożeniu na produkcję?",
-        "answer": "Koszty samej infrastruktury i opieki technicznej zawsze rozdzielam, nie łącząc ich w jedną miesięczną opłatę. Czysta chmura dla działającej aplikacji kosztuje zazwyczaj 80–350 zł/mies. Opcjonalne SLA ze stałą opieką serwisową to osobna pozycja w wysokości 1 500 – 3 000 zł netto/mies., na którą decydujesz się tylko wtedy, gdy potrzebujesz gwarantowanego wsparcia."
+        "answer": "Koszty samej infrastruktury i opieki technicznej zawsze rozdzielam, nie łącząc ich w jedną miesięczną opłatę. Czysta chmura dla działającej aplikacji kosztuje zazwyczaj 80–350 zł/mies. Opcjonalne SLA ze stałą opieką serwisową to osobna pozycja w wysokości 1 500–3 000 zł netto/mies., na którą decydujesz się tylko wtedy, gdy potrzebujesz gwarantowanego wsparcia."
       },
       {
         "question": "Kiedy wystarczy budowa MVP, a kiedy lepiej od razu planować pełny portal B2B?",
-        "answer": "MVP wystarczy, gdy chcesz szybko uruchomić jeden kluczowy proces sprzedażowy lub operacyjny w 4–6 tygodni (od 35 000 zł netto) i zweryfikować go z pierwszymi użytkownikami przed rozbudową. Pełny portal planuję od razu wtedy, gdy zastępujesz krytyczny system wielomodułowy z wieloma rolami i integracjami, którego firma nie może wdrożyć fragmentarycznie – platformę 6+ modułów realizuję w 6–10 tygodni (55 000 – 78 000 zł netto), a duże systemy wieloetapowe w 3–6 miesięcy (90 000+ zł netto). Granicę między oboma wariantami najlepiej rozstrzygnąć na etapie 3–5-dniowego Blueprintu za 4 500 zł netto."
+        "answer": "MVP wystarczy, gdy chcesz szybko uruchomić jeden kluczowy proces sprzedażowy lub operacyjny w 4–6 tygodni (od 35 000 zł netto) i zweryfikować go z pierwszymi użytkownikami przed rozbudową. Pełny portal planuję od razu wtedy, gdy zastępujesz krytyczny system wielomodułowy z wieloma rolami i integracjami, którego firma nie może wdrożyć fragmentarycznie – platformę 6+ modułów realizuję w 6–10 tygodni (55 000–78 000 zł netto), a duże systemy wieloetapowe w 3–6 miesięcy (90 000+ zł netto). Granicę między oboma wariantami najlepiej rozstrzygnąć na etapie 3–5-dniowego Blueprintu za 4 500 zł netto."
       },
       {
         "question": "Mam prototyp wygenerowany narzędziami AI – czy obniży to koszt wdrożenia?",
-        "answer": "Tak, ale tylko wtedy, gdy prototyp ma już sprawdzone przepływy ekranów (UI/UX) i poprawny fundament danych – wtedy oszczędzasz sporą część prac frontendowych, a naprawę i utwardzenie do produkcji realizuję od 6 500 zł netto w 1–2 tygodnie. Jeśli jednak schemat bazy, uprawnienia i logika są mocno splątane, łatanie wygenerowanego kodu kosztuje więcej i trwa dłużej niż budowa czystego MVP od podstaw. Żeby nie zgadywać, zaczynam od diagnozy repozytorium za 2 500 zł netto dostarczanej w 2 dni robocze (48 h) – całą tę kwotę w 100% odliczam od naprawy lub przebudowy rozpoczętej w ciągu 30 dni."
+        "answer": "Tak, ale tylko wtedy, gdy prototyp ma już sprawdzone przepływy ekranów (UI/UX) i poprawny fundament danych – wtedy oszczędzasz sporą część prac frontendowych, a naprawę i utwardzenie do produkcji realizuję od 6 500 zł netto w 1–2 tygodnie. Jeśli jednak schemat bazy, uprawnienia i logika są mocno splątane, łatanie wygenerowanego kodu kosztuje więcej i trwa dłużej niż budowa czystego MVP od podstaw. Żeby nie zgadywać, zaczynam od diagnozy repozytorium za 2 500 zł netto dostarczanej w 2 dni robocze (48 h) – całą tę kwotę w 100% odliczam od naprawy lub przebudowy rozpoczętej w ciągu 30 dni."
       }
     ],
     "updatedAt": "2026-12-08",

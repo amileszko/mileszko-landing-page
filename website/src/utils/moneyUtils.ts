@@ -8,15 +8,24 @@ const CURRENCY_SYMBOLS: Record<string, string> = {
   PLN: "zł",
 };
 
-const THOUSANDS_PATTERN = /\B(?=(\d{3})+(?!\d))/g;
+const NON_BREAKING_SPACE = "\u{00A0}";
 
-const formatAmount = (value: number): string => String(value)
-  .replaceAll(THOUSANDS_PATTERN, " ");
+const numberFormatter = new Intl.NumberFormat(
+  "pl-PL",
+  {
+    maximumFractionDigits: 2,
+    useGrouping: true,
+  },
+);
+
+const formatAmount = (value: number): string =>
+  numberFormatter.format(value)
+    .replaceAll(/\s/g, () => NON_BREAKING_SPACE);
 
 const formatMoney = (money: Money): string => {
   const currency = money.currency.toUpperCase();
 
-  return `${formatAmount(money.value)} ${CURRENCY_SYMBOLS[currency] ?? currency}`;
+  return `${formatAmount(money.value)}${NON_BREAKING_SPACE}${CURRENCY_SYMBOLS[currency] ?? currency}`;
 };
 
 export { formatMoney, type Money };

@@ -285,7 +285,7 @@ const Page = (): JSX.Element => {
     <>
       <Content>
         <Section density="hero">
-          <div className="flex max-w-3xl flex-col gap-4">
+          <div className="flex max-w-4xl flex-col gap-4">
             <div className="
               inline-flex w-fit max-w-full flex-wrap items-center
               gap-2 rounded-sm border border-border bg-surface
@@ -308,7 +308,7 @@ const Page = (): JSX.Element => {
               <Badge tone="signal">{t("configurator:hero.badge")}</Badge>
             </div>
             <H1>{t("configurator:hero.title")}</H1>
-            <PrimaryParagraph className="text-ink-secondary">
+            <PrimaryParagraph className="max-w-3xl text-ink-secondary">
               {t("configurator:hero.lead")}
             </PrimaryParagraph>
           </div>

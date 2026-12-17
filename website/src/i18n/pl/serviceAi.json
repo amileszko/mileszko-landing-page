@@ -1,6 +1,6 @@
 {
   "title": "Wdrożenia AI dla firm: prywatna baza RAG i RODO | Amadeusz Mileszko",
-  "description": "Prywatne AI i baza wiedzy RAG zgodne z RODO, bez trenowania modeli na danych firmy. Automatyzacja dokumentów i pilotaż od 9 000 zł. Wycena w 60 s.",
+  "description": "Prywatne AI i baza wiedzy RAG zgodne z RODO, bez trenowania modeli na danych firmy. Automatyzacja dokumentów i pilotaż od 9 000 zł. Wycena w 60 s.",
   "hero": {
     "kicker": "MOD. 02 // WDROŻENIA AI W FIRMIE",
     "title": "Bezpieczne wdrożenia AI w firmie – prywatna baza wiedzy i automatyzacja procesów zgodna z RODO",
@@ -10,24 +10,24 @@
       "description": "Wybierz proces, źródła danych i poziom poufności, a otrzymasz orientacyjny budżet oraz czas wdrożenia."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (30 min)",
+      "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Podczas rozmowy wskażę proces o największym sensie na start oraz ustalę, jakie dane wymagają zabezpieczenia."
     },
     "ledgerTitle": "Widełki startowe",
     "ledgerRows": [
       {
         "label": "Pilotaż 1 procesu / dokumentów",
-        "value": "od 9 000 zł netto",
-        "badge": "1–2 tyg."
+        "value": "od 9 000 zł netto",
+        "badge": "1–2 tyg."
       },
       {
         "label": "Firmowa baza wiedzy RAG / agent AI + integracje",
-        "value": "od 20 000 zł netto",
-        "badge": "3–5 tyg."
+        "value": "od 20 000 zł netto",
+        "badge": "3–5 tyg."
       },
       {
         "label": "Koszt tokenów API po starcie",
-        "value": "zwykle 100–500 zł / mies."
+        "value": "zwykle 100–500 zł/mies."
       }
     ],
     "ledgerFootnote": "Podane kwoty mają charakter orientacyjny – dokładny zakres oraz stały budżet etapu potwierdzam po krótkiej weryfikacji procesu i danych.",
@@ -102,7 +102,7 @@
         "description": "Zanim zapytanie opuści środowisko firmy, warstwa pośrednia usuwa z tekstu dane wrażliwe, dzięki czemu model w chmurze UE pracuje wyłącznie na zanonimizowanym kontekście. Pełna historia zapytań oraz dostępów ułatwia wewnętrzne kontrole i wykazanie zgodności z procedurami bezpieczeństwa.",
         "guarantee": "Maskowanie danych osobowych i pełny dziennik audytowy",
         "bestFor": "Działy kadr, finansów oraz obsługi prawnej pracujące z danymi osobowymi, umowami lub poufnymi stawkami.",
-        "cost": "Dodatek od 4 000 zł netto + zwykle 50–150 zł / mies.",
+        "cost": "Dodatek od 4 000 zł netto + zwykle 50–150 zł/mies.",
         "features": [
           "Automatyczne maskowanie danych osobowych, numerów PESEL lub NIP oraz kwot przed wysłaniem zapytania do modelu.",
           "Dziennik audytowy rejestrujący każde zapytanie, wykorzystane źródło i tożsamość użytkownika z możliwością eksportu.",
@@ -116,7 +116,7 @@
         "description": "Cały system wraz z modelem językowym działa we własnej infrastrukturze firmy (on-premise), więc dokumenty w ogóle nie opuszczają sieci wewnętrznej. Pełna izolacja spełnia najbardziej restrykcyjne wymogi regulacyjne, ale wiąże się z wyższym kosztem uruchomienia oraz utrzymania serwerów z kartami graficznymi.",
         "guarantee": "Dane nie opuszczają infrastruktury firmy",
         "bestFor": "Organizacje objęte restrykcyjnymi wymaganiami bezpieczeństwa lub regulacjami wykluczającymi wysyłanie dokumentów do chmury.",
-        "cost": "Dodatek od 9 000 zł netto + zwykle 600–1 800 zł / mies.",
+        "cost": "Dodatek od 9 000 zł netto + zwykle 600–1 800 zł/mies.",
         "features": [
           "Wdrożenie otwartego modelu językowego (np. Bielik, Mistral lub Llama) na dedykowanym serwerze GPU.",
           "Całkowity brak transmisji dokumentów i zapytań do zewnętrznych dostawców modeli.",
@@ -135,11 +135,11 @@
     "comparisonRows": [
       {
         "label": "Asystent wiedzy dla zespołu",
-        "value": "orientacyjnie 100–500 zł / mies. za tokeny API"
+        "value": "orientacyjnie 100–500 zł/mies. za tokeny API"
       },
       {
         "label": "Rozbudowany agent wieloetapowy",
-        "value": "orientacyjnie 350–900 zł / mies. za tokeny API"
+        "value": "orientacyjnie 350–900 zł/mies. za tokeny API"
       },
       {
         "label": "Abonament za każde stanowisko",
@@ -211,7 +211,7 @@
       },
       {
         "question": "Czy muszę zaczynać od pełnego wdrożenia?",
-        "answer": "Nie – najbezpieczniejszy start to pilotaż jednego procesu od 9 000 zł netto realizowany w 1–2 tygodnie. Pilotaż jest niezależnym etapem i nie podlega odliczeniu od późniejszego wdrożenia firmowej bazy wiedzy RAG ani agenta AI. Na podstawie realnych wyników i kosztów tokenów decydujesz o rozbudowie systemu. Po wdrożeniu zapewniam 30 dni gwarancji na błędy w dostarczonym zakresie, bez nowych funkcji."
+        "answer": "Nie – najbezpieczniejszy start to pilotaż jednego procesu od 9 000 zł netto realizowany w 1–2 tygodnie. Pilotaż jest niezależnym etapem i nie podlega odliczeniu od późniejszego wdrożenia firmowej bazy wiedzy RAG ani agenta AI. Na podstawie realnych wyników i kosztów tokenów decydujesz o rozbudowie systemu. Po wdrożeniu zapewniam 30 dni gwarancji na błędy w dostarczonym zakresie, bez nowych funkcji."
       }
     ]
   },

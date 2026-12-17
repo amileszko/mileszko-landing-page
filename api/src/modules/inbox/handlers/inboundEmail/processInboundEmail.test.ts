@@ -7,7 +7,7 @@ import {
 } from "@mileszko-landing-page/inbox";
 import { type S3Event } from "aws-lambda";
 import { createCipheriv, randomBytes } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   createTestAwsEnvironment,
@@ -419,6 +419,42 @@ describe(
           });
         expect(item.Quarantined)
           .toBe(true);
+      },
+    );
+
+    it(
+      "drops virus-failed emails before uploading attachments or storing a record",
+      async () => {
+        const environment = createEnvironment();
+        const handler = createInboundEmailProcessor(createDeps(environment));
+        const raw = Buffer.from(
+          multipartEmail()
+            .toString("utf8")
+            .replace(
+              "MIME-Version: 1.0",
+              "X-SES-Virus-Verdict: FAIL\r\nMIME-Version: 1.0",
+            ),
+        );
+        const warn = vi.spyOn(console, "warn")
+          .mockImplementation(() => { /* expected drop warning */ });
+
+        try {
+          await seedRawEmail(environment, raw);
+          await handler(buildEvent(RAW_KEY));
+
+          expect(items(environment))
+            .toEqual([]);
+          expect(environment.s3.keys(BUCKET))
+            .toEqual([RAW_KEY]);
+          expect(warn)
+            .toHaveBeenCalledWith({
+              event: "inbound_email_dropped_virus",
+              key: RAW_KEY,
+            });
+        }
+        finally {
+          warn.mockRestore();
+        }
       },
     );
 

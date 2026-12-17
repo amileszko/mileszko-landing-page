@@ -72,11 +72,12 @@ const adminMessageSchema = z.object({
   To: z.string(),
 });
 
+const permissiveAttachmentUrlSchema = z.string();
+
 const adminAttachmentSchema = z.object({
   filename: z.string(),
   id: z.string(),
-  // Unsafe URLs still parse so the UI can render the filename as text.
-  url: z.string(),
+  url: permissiveAttachmentUrlSchema,
 });
 
 const adminMessageDetailResponseSchema = z.object({

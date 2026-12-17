@@ -26,7 +26,6 @@ import {
   FeaturePlan,
   Mfa,
   OAuthScope,
-  StandardThreatProtectionMode,
   UserPool,
   UserPoolClient,
   UserPoolDomain,
@@ -87,7 +86,7 @@ const createAdminInbox = (
     {
       autoVerify: { email: true },
       deletionProtection: true,
-      featurePlan: FeaturePlan.PLUS,
+      featurePlan: FeaturePlan.ESSENTIALS,
       mfa: Mfa.OPTIONAL,
       mfaSecondFactor: {
         otp: true,
@@ -102,8 +101,6 @@ const createAdminInbox = (
       },
       selfSignUpEnabled: false,
       signInAliases: { email: true },
-      standardThreatProtectionMode:
-        StandardThreatProtectionMode.FULL_FUNCTION,
       userPoolName: props.adminUserPoolName,
     },
   );
@@ -314,6 +311,12 @@ const createAdminInbox = (
       id: "AwsSolutions-COG2",
       reason:
         "TOTP MFA is optional during migration so the existing admin is not locked out; it can be enrolled on next login.",
+    });
+  Validations.of(userPool)
+    .acknowledge({
+      id: "AwsSolutions-COG8",
+      reason:
+        "Single-admin private inbox stays on the Cognito Essentials free tier; threat protection (Plus tier) is intentionally omitted in favor of strong passwords, TOTP MFA, disabled self-sign-up, and API throttling.",
     });
 
   const certificate = new Certificate(

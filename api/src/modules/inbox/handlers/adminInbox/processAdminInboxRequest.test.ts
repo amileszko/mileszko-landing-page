@@ -511,6 +511,58 @@ describe(
     );
 
     it(
+      "does not presign attachments for quarantined messages",
+      async () => {
+        const environment = createEnvironment();
+        const handler = createAdminInboxHandler(createDeps(environment));
+
+        await seedMessage(
+          environment,
+          {
+            Attachments: [
+              attachment(),
+              attachment({
+                filename: "scan.pdf",
+                id: "1",
+                s3Key: "mail/message-1/1-scan.pdf",
+              }),
+            ],
+            MessageId: "message-1",
+            Quarantined: true,
+          },
+        );
+
+        const response = await handler(buildEvent({
+          path: messagePath("message-1"),
+        }));
+        const body = bodyOf<{
+          attachments: { filename: string, id: string, url: string }[]
+          message: { Quarantined?: boolean }
+        }>(response);
+
+        expect(asJson(response).statusCode)
+          .toBe(200);
+        expect(body.message.Quarantined)
+          .toBe(true);
+        expect(body.attachments)
+          .toEqual([
+            {
+              filename: "cv.pdf",
+              id: "0",
+              url: "",
+            },
+            {
+              filename: "scan.pdf",
+              id: "1",
+              url: "",
+            },
+          ]);
+        expect(environment.s3.presigned)
+          .toEqual([]);
+      },
+    );
+
+    it(
       "resolves RFC 5322 message ids containing @ and / (BUG-01)",
       async () => {
         const environment = createEnvironment();

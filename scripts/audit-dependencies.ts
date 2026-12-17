@@ -63,11 +63,39 @@ const runPnpmAudit = (): string => {
 };
 
 const parseAdvisories = (output: string): Advisory[] => {
-  const parsed = JSON.parse(output || "{}") as {
-    advisories?: Record<string, Advisory>
-  };
+  const parsed: unknown = JSON.parse(output || "{}");
 
-  return Object.values(parsed.advisories ?? {});
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Unexpected pnpm audit output: expected a JSON object");
+  }
+
+  const record = parsed as Record<string, unknown>;
+
+  if (record.error) {
+    const details = record.error as { code?: unknown, message?: unknown };
+    let summary = JSON.stringify(record.error);
+
+    if (typeof details.message === "string") {
+      summary = details.message;
+    }
+    else if (typeof details.code === "string") {
+      summary = details.code;
+    }
+
+    throw new Error(`pnpm audit failed: ${summary}`);
+  }
+
+  const advisories = record.advisories;
+
+  if (
+    advisories === null ||
+    typeof advisories !== "object" ||
+    Array.isArray(advisories)
+  ) {
+    throw new Error("Unexpected pnpm audit output: missing advisories object");
+  }
+
+  return Object.values(advisories as Record<string, Advisory>);
 };
 
 const formatBlocking = (advisories: Advisory[]): string[] => {

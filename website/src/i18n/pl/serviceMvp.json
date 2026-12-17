@@ -1,36 +1,36 @@
 {
   "title": "Dedykowane aplikacje webowe, portale i SaaS MVP | Amadeusz Mileszko",
-  "description": "Projektuję aplikacje webowe, portale klienta, systemy i SaaS MVP dla firm i startupów w 4–6 tygodni. Stały budżet etapu, kod i chmura należą do Ciebie.",
+  "description": "Projektuję aplikacje webowe, portale klienta, systemy i SaaS MVP dla firm i startupów w 4–6 tygodni. Stały budżet etapu, kod i chmura należą do Ciebie.",
   "hero": {
     "kicker": "MOD. 01 // BUDOWA APLIKACJI I MVP",
-    "title": "Budowa aplikacji webowych, portali klienta, systemów i SaaS MVP – od pomysłu do produkcji w 4–6 tygodni",
+    "title": "Budowa aplikacji webowych, portali klienta, systemów i SaaS MVP – od pomysłu do produkcji w 4–6 tygodni",
     "lead": "Pomagam właścicielom MŚP, założycielom startupów i zespołom produktowym przejść od pomysłu do działającej aplikacji – niezależnie, czy tworzysz portal klienta, wewnętrzny system operacyjny, czy komercyjny produkt SaaS (B2B, B2C lub B2B2C). Osobiście projektuję architekturę, piszę kod i uruchamiam gotowy system bez przepalania budżetu.",
     "primaryCta": {
       "label": "Skonfiguruj zakres swojej aplikacji",
       "description": "Czas realizacji, koszt utrzymania i orientacyjne widełki cenowe poznasz po wskazaniu zakresu."
     },
     "secondaryCta": {
-      "label": "Umów bezpłatną rozmowę (30 min)",
+      "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Omówimy cel biznesowy, główne ryzyka i najkrótszą drogę do pierwszej działającej wersji."
     },
     "ledgerTitle": "Widełki startowe",
     "ledgerRows": [
       {
         "label": "Blueprint (architektura i makiety)",
-        "value": "4 500 zł netto",
+        "value": "4 500 zł netto",
         "badge": "100% odliczane"
       },
       {
         "label": "Prototyp do sprawdzenia pomysłu (PoC)",
-        "value": "od 12 000 zł netto"
+        "value": "od 12 000 zł netto"
       },
       {
         "label": "Produkcyjne MVP / aplikacja lub portal",
-        "value": "od 35 000 zł netto"
+        "value": "od 35 000 zł netto"
       },
       {
         "label": "Utrzymanie po starcie (chmura i baza)",
-        "value": "zwykle 80–350 zł / mies."
+        "value": "zwykle 80–350 zł/mies."
       }
     ],
     "ledgerFootnote": "Podane kwoty są orientacyjne. Dokładny zakres i stały budżet etapu potwierdzam po krótkiej weryfikacji.",
@@ -61,32 +61,32 @@
   },
   "blueprint": {
     "eyebrow": "02 // ARCHITEKTURA WDROŻENIA",
-    "title": "Droga od pomysłu do produkcji w 4–6 tygodni",
+    "title": "Droga od pomysłu do produkcji w 4–6 tygodni",
     "lead": "Pracę dzielę na cztery jasno opisane etapy, zaczynając od projektu architektury i makiet ekranów. Co tydzień pokazuję działającą wersję systemu, dzięki czemu widzisz postępy i na bieżąco potwierdzasz kierunek prac.",
     "stages": [
       {
         "shortTitle": "Blueprint",
         "title": "Blueprint i makiety",
-        "timeline": "3–5 dni",
+        "timeline": "3–5 dni",
         "description": "Wspólnie doprecyzowujemy cel biznesowy, architekturę systemu i zakres pierwszej wersji. Dostajesz makiety kluczowych ekranów, harmonogram prac oraz stałą wycenę wdrożenia."
       },
       {
         "shortTitle": "Fundament",
         "title": "Fundament",
-        "timeline": "1 tyg.",
+        "timeline": "1 tyg.",
         "description": "Konfiguruję środowisko w chmurze, bazę danych, logowanie i role użytkowników bezpośrednio na koncie Twojej firmy. Repozytorium kodu oraz infrastruktura od pierwszego dnia należą do Ciebie."
       },
       {
         "shortTitle": "Procesy",
         "title": "Kluczowe procesy",
-        "timeline": "1,5–2,5 tyg.",
+        "timeline": "1,5–2,5 tyg.",
         "description": "Buduję kluczowe procesy biznesowe oraz integracje z ERP, KSeF lub płatnościami. Każdy tydzień kończymy pokazem działającej wersji, dzięki czemu na bieżąco weryfikujesz efekty i priorytety."
       },
       {
         "shortTitle": "Produkcja",
         "title": "Produkcja",
-        "timeline": "1–1,5 tyg.",
-        "description": "Przeprowadzam automatyczne testy całego przepływu użytkownika i wdrażam system na produkcję. Przekazuję pełną dokumentację techniczną oraz 30 dni gwarancji rozruchowej w cenie."
+        "timeline": "1–1,5 tyg.",
+        "description": "Przeprowadzam automatyczne testy całego przepływu użytkownika i wdrażam system na produkcję. Przekazuję pełną dokumentację techniczną oraz 30 dni gwarancji rozruchowej w cenie."
       }
     ]
   },
@@ -149,7 +149,7 @@
     "items": [
       {
         "question": "Czy mogę zacząć bez gotowej specyfikacji lub projektu w Figmie?",
-        "answer": "Tak. Zaczynam od Blueprintu: warsztatu, projektu architektury i makiet kluczowych ekranów. Ten etap kosztuje 4 500 zł netto i w całości odliczam go od późniejszego wdrożenia w ciągu 30 dni."
+        "answer": "Tak. Zaczynam od Blueprintu: warsztatu, projektu architektury i makiet kluczowych ekranów. Ten etap kosztuje 4 500 zł netto i w całości odliczam go od późniejszego wdrożenia w ciągu 30 dni."
       },
       {
         "question": "Kto jest właścicielem kodu, repozytorium i konta chmurowego?",
@@ -161,15 +161,15 @@
       },
       {
         "question": "Ile wynosi miesięczny koszt utrzymania aplikacji?",
-        "answer": "Sama chmura i baza danych kosztują zwykle 80–350 zł miesięcznie, zależnie od ruchu i zakresu monitoringu. Jeśli po 30 dniach gwarancji potrzebujesz stałego wsparcia, opcjonalna opieka SLA wynosi zazwyczaj 1 500 – 3 000 zł netto miesięcznie. Nie narzucam stałych pakietów – po wdrożeniu możesz rozwijać system własnym zespołem albo zgłaszać się wyłącznie przy kolejnych rozbudowach."
+        "answer": "Sama chmura i baza danych kosztują zwykle 80–350 zł miesięcznie, zależnie od ruchu i zakresu monitoringu. Jeśli po 30 dniach gwarancji potrzebujesz stałego wsparcia, opcjonalna opieka SLA wynosi zazwyczaj 1 500–3 000 zł netto miesięcznie. Nie narzucam stałych pakietów – po wdrożeniu możesz rozwijać system własnym zespołem albo zgłaszać się wyłącznie przy kolejnych rozbudowach."
       },
       {
         "question": "Czy będę mógł przejąć projekt i rozwijać go wewnętrznie?",
         "answer": "Tak. Kod, dokumentację i infrastrukturę przygotowuję tak, aby łatwo je przekazać. Możesz rozwijać system z własnym zespołem albo wrócić do mnie po kolejne etapy."
       },
       {
-        "question": "Co obejmuje 30 dni gwarancji po wdrożeniu?",
-        "answer": "Przez 30 dni bezpłatnie usuwam błędy w zakresie, który został wdrożony. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu – te wyceniam osobno."
+        "question": "Co obejmuje 30 dni gwarancji po wdrożeniu?",
+        "answer": "Przez 30 dni bezpłatnie usuwam błędy w zakresie, który został wdrożony. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu – te wyceniam osobno."
       }
     ]
   },
@@ -187,7 +187,7 @@
       {
         "eyebrow": "02 // BEZPIECZNY START",
         "title": "Zacznij od samego Blueprintu",
-        "description": "4 500 zł netto za projekt architektury i makiety – kwotę w całości odliczam od budowy w ciągu 30 dni.",
+        "description": "4 500 zł netto za projekt architektury i makiety – kwotę w całości odliczam od budowy w ciągu 30 dni.",
         "ctaLabel": "Wybierz Blueprint",
         "target": "safeStart"
       },
@@ -195,7 +195,7 @@
         "eyebrow": "03 // ROZMOWA 1:1",
         "title": "Omów projekt na 30-minutowej rozmowie",
         "description": "Sprawdzimy wykonalność, ryzyka i najkrótszą drogę do pierwszej działającej wersji.",
-        "ctaLabel": "Wybierz termin rozmowy (30 min)",
+        "ctaLabel": "Wybierz termin rozmowy (30 min)",
         "target": "calendar"
       }
     ]

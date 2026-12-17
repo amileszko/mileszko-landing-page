@@ -1,32 +1,57 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const htmlPath = process.argv[2] ?? "admin/dist/client/index.html";
-const configPath = path.join(
-  path.dirname(htmlPath),
-  "config.js",
-);
+const DEFAULT_HTML_PATHS = [
+  "admin/dist/client/404.html",
+  "admin/dist/client/index.html",
+];
+const argumentPath = process.argv[2];
+const htmlPaths = argumentPath ? [argumentPath] : DEFAULT_HTML_PATHS;
+const failures = [];
 
-if (fs.existsSync(configPath)) {
-  console.error(`${configPath} must not be part of the admin build`);
-  process.exit(1);
+for (const htmlPath of htmlPaths) {
+  const configPath = path.join(
+    path.dirname(htmlPath),
+    "config.js",
+  );
+
+  if (fs.existsSync(configPath)) {
+    failures.push(`${configPath} must not be part of the admin build`);
+  }
+
+  if (!fs.existsSync(htmlPath)) {
+    failures.push(`${htmlPath} is missing`);
+    continue;
+  }
+
+  const html = fs.readFileSync(
+    htmlPath,
+    "utf8",
+  );
+  const inlineScripts = html.matchAll(
+    /<script\b(?![^>]*\bsrc=)(?![^>]*type="application\/json")[^>]*>/giu,
+  )
+    .toArray();
+  const inlineStyles = html.matchAll(/<style\b[^>]*>/giu)
+    .toArray();
+
+  if (inlineScripts.length > 0) {
+    const tags = inlineScripts.map(match => match[0])
+      .join(", ");
+
+    failures.push(`${htmlPath}: ${tags}`);
+  }
+
+  if (inlineStyles.length > 0) {
+    const tags = inlineStyles.map(match => match[0])
+      .join(", ");
+
+    failures.push(`${htmlPath}: ${tags}`);
+  }
 }
 
-const html = fs.readFileSync(htmlPath, "utf8");
-const inlineScripts = html.matchAll(
-  /<script\b(?![^>]*\bsrc=)(?![^>]*type="application\/json")[^>]*>/gi,
-)
-  .toArray();
-const inlineStyles = html.matchAll(/<style\b[^>]*>/gi)
-  .toArray();
-
-if (inlineScripts.length > 0) {
-  console.error(inlineScripts.map(match => match[0]));
-  process.exit(1);
-}
-
-if (inlineStyles.length > 0) {
-  console.error(inlineStyles.map(match => match[0]));
+if (failures.length > 0) {
+  console.error(failures.join("\n"));
   process.exit(1);
 }
 

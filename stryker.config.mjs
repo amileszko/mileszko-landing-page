@@ -7,6 +7,7 @@ export default {
   htmlReporter: { fileName: "reports/mutation/index.html" },
   ignorePatterns: [
     "**/node_modules",
+    "**/.pnpm-store",
     "**/.turbo",
     "**/cdk.out",
     "coverage",

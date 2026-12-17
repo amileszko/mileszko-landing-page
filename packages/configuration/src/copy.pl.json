@@ -7,14 +7,14 @@
     "included": "W cenie",
     "netto": "netto",
     "oneTime": "(jednorazowo)",
-    "perMonth": "/ mies.",
-    "perMonthNetto": "/ mies. netto",
+    "perMonth": "/mies.",
+    "perMonthNetto": "/mies. netto",
     "weeks": "tyg."
   },
   "advisory": {
-    "consultTimeline": "termin w 2 dni robocze",
-    "customQuote": "Wycena indywidualna w 1 dzień roboczy",
-    "customTimeline": "wycena w 1 dzień roboczy",
+    "consultTimeline": "termin w 2 dni robocze",
+    "customQuote": "Wycena indywidualna w 1 dzień roboczy",
+    "customTimeline": "wycena w 1 dzień roboczy",
     "retainerTimeline": "stała współpraca miesięczna"
   },
   "configurator": {

@@ -22,6 +22,7 @@
   "noText": "(brak treści tekstowej)",
   "quarantineLabel": "Kwarantanna",
   "quarantineWarning": "Wiadomość oznaczona jako podejrzana przez weryfikację SPF/DKIM/DMARC lub filtr spamu. Zachowaj ostrożność.",
+  "quarantinedAttachmentsBlocked": "Pobieranie załączników zablokowane dla wiadomości w kwarantannie.",
   "replyEmpty": "Wpisz treść odpowiedzi.",
   "replyLabel": "Odpowiedź",
   "replySending": "Wysyłanie…",

@@ -1,11 +1,11 @@
 {
   "title": "Amadeusz Mileszko – Profil techniczny (Principal / Staff / B2B)",
-  "description": "Amadeusz Mileszko – profil techniczny. 9 lat (2017–2026): architektura full-stack, Cloud & AI (AWS, Azure, GCP) i systemy RAG. Role Principal/Staff i B2B.",
+  "description": "Amadeusz Mileszko – profil techniczny. 9 lat (2017–2026): architektura full-stack, Cloud & AI (AWS, Azure, GCP) i systemy RAG. Role Principal/Staff i B2B.",
   "sections": {
     "hero": {
       "eyebrow": "PROFIL TECHNICZNY // WSPÓŁPRACA B2B",
       "title": "Amadeusz Mileszko – architekt oprogramowania i systemów, Senior Full-Stack Engineer oraz specjalista Cloud & AI",
-      "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową (AWS, Azure, GCP) oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie – zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
+      "lead": "Od 9 lat (2017–2026) projektuję i rozwijam produkcyjne systemy webowe, architekturę chmurową (AWS, Azure, GCP) oraz rozwiązania oparte na AI. Łączę odpowiedzialność architektoniczną z codzienną pracą w kodzie – zarówno w dużych zespołach w projektach korporacyjnych, jak i w niezależnych realizacjach B2B.",
       "unlistedNote": "Strona nieindeksowana w wyszukiwarkach – przygotowana bezpośrednio dla rekruterów ról Principal/Staff oraz liderów technicznych B2B.",
       "primaryCta": {
         "label": "Pobierz CV (PDF)",
@@ -26,7 +26,7 @@
       "facts": [
         {
           "label": "Doświadczenie",
-          "value": "9 lat (2017–2026)"
+          "value": "9 lat (2017–2026)"
         },
         {
           "label": "Specjalizacja",
@@ -60,7 +60,7 @@
           "role": "Senior Full-Stack Engineer & AI Specialist",
           "period": "10.2025 – obecnie",
           "location": "Zdalnie (rynek USA)",
-          "description": "W zespole liczącym około 25 osób rozwijam platformę klasy enterprise do analizy i przetwarzania dokumentów (document intelligence) dla sektora farmaceutycznego na rynku USA. Współtworzę skalowanie systemu z jednego klienta do wielodostępnego modelu SaaS oraz integrację agentów AI i protokołu MCP.",
+          "description": "W zespole liczącym około 25 osób rozwijam platformę klasy enterprise do analizy i przetwarzania dokumentów (document intelligence) dla sektora farmaceutycznego na rynku USA. Współtworzę skalowanie systemu z jednego klienta do wielodostępnego modelu SaaS oraz integrację agentów AI i protokołu MCP.",
           "highlights": [
             "Współtworzę architekturę multi-tenant: panel administracyjny, izolację tenantów i onboarding nowych organizacji.",
             "Współtworzę warstwę agentów AI oraz integracje oparte na protokole MCP wspierające przetwarzanie dokumentów w środowisku regulowanym."
@@ -82,7 +82,7 @@
           "description": "Prowadzę niezależną praktykę architektoniczną i konsultingową dla firm i startupów (kontrakty B2B). Projektuję aplikacje webowe, produkty SaaS, integracje oraz architekturę chmurową (AWS, Azure, GCP, VPS), realizuję audyty kosztów chmury (FinOps) i utrzymuję własną bezserwerową platformę z konfiguratorem wycen.",
           "highlights": [
             "Prowadzę audyty kosztów chmury, które typowo przynoszą 40–80% oszczędności na infrastrukturze bez spadku wydajności.",
-            "Zaprojektowałem i utrzymuję własną platformę z konfiguratorem wycen w architekturze bezserwerowej AWS za poniżej 20 zł miesięcznie.",
+            "Zaprojektowałem i utrzymuję własną platformę z konfiguratorem wycen w architekturze bezserwerowej AWS za poniżej 20 zł miesięcznie.",
             "Realizuję dedykowane wdrożenia MVP, modernizacje systemów oraz doradztwo architektoniczne w bezpośredniej współpracy B2B."
           ],
           "tech": [
@@ -97,7 +97,7 @@
         {
           "organization": "Retrivis",
           "role": "Founder & Full-Stack Architect",
-          "period": "02.2024 – 06.2025",
+          "period": "02.2024–06.2025",
           "location": "Poznań / zdalnie",
           "description": "Zaprojektowałem, zbudowałem i uruchomiłem w AWS wielodostępną platformę SaaS z asystentem AI, obsługą kont, subskrypcjami oraz automatycznym indeksowaniem stron internetowych.",
           "highlights": [
@@ -117,13 +117,13 @@
         {
           "organization": "aveneo",
           "role": "Junior → Senior Software Engineer & Systems Architect",
-          "period": "05.2017 – 02.2024",
+          "period": "05.2017–02.2024",
           "location": "Poznań / hybrydowo",
           "description": "Przeszedłem pełną ścieżkę od młodszego programisty do starszego inżyniera oprogramowania i architekta systemów. Odpowiadałem za projektowanie rozproszonych systemów biznesowych, etapowe migracje architektury oraz podnoszenie niezawodności i tempa pracy zespołów inżynierskich.",
           "highlights": [
             "Projektowałem systemy w oparciu o DDD, CQRS i event sourcing oraz prowadziłem migrację monolitycznych modułów do architektury mikroserwisowej.",
             "Uporządkowałem architekturę i potoki CI/CD, co przyspieszyło buildy 3× oraz obniżyło liczbę incydentów produkcyjnych o 50%.",
-            "Prowadziłem mentoring 6 osób, przeglądy kodu oraz standaryzację praktyk inżynierskich w zespołach."
+            "Prowadziłem mentoring 6 osób, przeglądy kodu oraz standaryzację praktyk inżynierskich w zespołach."
           ],
           "tech": [
             ".NET / C#",
@@ -137,7 +137,7 @@
         {
           "organization": "apetit.io",
           "role": "Co-founder & Tech Lead",
-          "period": "08.2020 – 12.2022",
+          "period": "08.2020–12.2022",
           "location": "Poznań / zdalnie",
           "description": "Współtworzyłem wielodostępną platformę SaaS dla gastronomii umożliwiającą przeglądanie menu, składanie zamówień do stolika i rozliczanie rachunków przez kody QR oraz znaczniki NFC – bezpośrednio w przeglądarce telefonu, bez instalowania aplikacji.",
           "highlights": [
@@ -169,7 +169,7 @@
           "type": "certification",
           "title": "AWS Certified Solutions Architect – Associate",
           "issuer": "Amazon Web Services",
-          "period": "09.2025 – 09.2028",
+          "period": "09.2025–09.2028",
           "credentialId": "8ff6f92eba7d4866aad229182b158fcd",
           "detail": "Certyfikat potwierdzający kompetencje w projektowaniu odpornych, bezpiecznych i kosztowo zoptymalizowanych architektur w chmurze AWS."
         },

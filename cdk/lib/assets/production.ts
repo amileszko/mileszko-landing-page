@@ -67,8 +67,22 @@ const createProductionApiAssets = (): ApiAssets => {
   };
 };
 
-// fromBuild starts Docker immediately, so the image is created when the
-// source is bound. Constructing the source stays free of a build.
+const createDockerBuildImage = (
+  file: string,
+  buildArgs: Record<string, string>,
+): DockerImage => DockerImage.fromBuild(
+  "../",
+  {
+    buildArgs: {
+      NODE_IMAGE: NODE_DOCKER_IMAGE,
+      PNPM_VERSION,
+      RUNTIME_IMAGE: RUNTIME_DOCKER_IMAGE,
+      ...buildArgs,
+    },
+    file,
+  },
+);
+
 const createDockerBundledSource = ({
   buildArgs = {},
   file,
@@ -85,17 +99,9 @@ const createDockerBundledSource = ({
           "-c",
           "cp -r /output/* /asset-output",
         ],
-        image: DockerImage.fromBuild(
-          "../",
-          {
-            buildArgs: {
-              NODE_IMAGE: NODE_DOCKER_IMAGE,
-              PNPM_VERSION,
-              RUNTIME_IMAGE: RUNTIME_DOCKER_IMAGE,
-              ...buildArgs,
-            },
-            file,
-          },
+        image: createDockerBuildImage(
+          file,
+          buildArgs,
         ),
       },
     },

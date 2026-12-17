@@ -217,8 +217,8 @@ const CaseDossier = ({
           >
             <div className="overflow-hidden rounded-sm border border-border bg-surface-muted">
               <div className="
-                flex items-center gap-1.5 border-b border-border
-                bg-cockpit px-3 py-2
+                flex items-center gap-1.5 bg-cockpit px-3
+                py-2
               "
               >
                 <span className="size-2 rounded-full bg-cockpit-muted/60" />
@@ -344,7 +344,7 @@ const Page = (): JSX.Element => {
         <Section density="hero">
           <div className="flex w-full flex-col gap-6">
             <Kicker>{hero.eyebrow}</Kicker>
-            <H1>{hero.title}</H1>
+            <H1 className="max-w-4xl">{hero.title}</H1>
             <PrimaryParagraph className="max-w-3xl text-ink-secondary">
               {hero.lead}
             </PrimaryParagraph>

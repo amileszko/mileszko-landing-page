@@ -1,7 +1,5 @@
 /* eslint-disable unicorn/no-for-loop */
-// Legacy -> canonical 301 entries. Activate an entry only in the change that
-// ships its replacement route and deletes the legacy route.
-var REDIRECT_MAP = {
+var LEGACY_PATH_REDIRECTS = {
   "/blog": "/przewodniki",
   "/blog/5-pytan-ktore-musisz-zadac-zanim-wdrozysz-kolejna-funkcja-llm": "/przewodniki/wdrozenie-ai-rag-w-firmie-koszty-i-rodo",
   "/blog/50-procent-mniej-incydentow-w-3-tygodnie-bez-przepisywania-systemu": "/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny",
@@ -25,15 +23,18 @@ var REDIRECT_MAP = {
   "/stack": "/o-mnie",
 };
 
-function encodeQueryComponent(value) {
+function decodePercentEncodedValue(value) {
   try {
-    // CloudFront may hand over already-encoded values; decoding first avoids
-    // double-encoding (%20 -> %2520) while still normalizing raw characters.
-    return encodeURIComponent(decodeURIComponent(value));
+    return decodeURIComponent(value);
   }
-  catch {
-    return encodeURIComponent(value);
+  // eslint-disable-next-line no-unused-vars, unicorn/prefer-optional-catch-binding -- cloudfront-js-1.0 rejects optional catch binding
+  catch (_error) {
+    return value;
   }
+}
+
+function encodeQueryComponent(value) {
+  return encodeURIComponent(decodePercentEncodedValue(value));
 }
 
 // eslint-disable-next-line no-unused-vars
@@ -42,7 +43,7 @@ function handler(event) {
   var headers = request.headers;
   var originalUri = request.uri;
   var normalizedUri = normalizeUri(request.uri);
-  var targetUri = REDIRECT_MAP[normalizedUri] || normalizedUri;
+  var targetUri = LEGACY_PATH_REDIRECTS[normalizedUri] || normalizedUri;
   var originalQueryString = serializeQueryString(request.querystring);
   var originalHost = headers.host.value;
   var nonWwwHost = originalHost.startsWith("www.") ? originalHost.slice(4) : originalHost;

@@ -195,6 +195,17 @@ const createInboundEmailProcessor = (deps: InboundEmailProcessorDeps) => {
     key: string,
   ): Promise<void> => {
     const parsed: ParsedMail = await simpleParser(rawEmail);
+    const authVerdict = extractAuthVerdict(parsed);
+
+    if (authVerdict.virus === FAILED_VERDICT) {
+      console.warn({
+        event: "inbound_email_dropped_virus",
+        key,
+      });
+
+      return;
+    }
+
     const processedAt = now();
     const receivedAt = processedAt.toISOString();
     const sentAt = parsed.date && parsed.date <= processedAt ?
@@ -255,7 +266,6 @@ const createInboundEmailProcessor = (deps: InboundEmailProcessorDeps) => {
       });
     }
 
-    const authVerdict = extractAuthVerdict(parsed);
     const item: InboundEmailRecord = {
       Attachments: attachments,
       ...(Object.keys(authVerdict).length > 0 && { AuthVerdict: authVerdict }),

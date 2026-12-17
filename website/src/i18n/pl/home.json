@@ -5,13 +5,13 @@
     "hero": {
       "kicker": "OTWARTE TERMINY: WDROŻENIA, AUDYTY I DORADZTWO • POZNAŃ / CAŁA POLSKA",
       "title": "Buduję aplikacje webowe, wdrażam prywatne AI i naprawiam systemy, które muszą zarabiać.",
-      "lead": "Pracujesz bezpośrednio ze mną – mam 9 lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
+      "lead": "Pracujesz bezpośrednio ze mną – mam 9 lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
       "primaryCta": {
         "label": "Skonfiguruj i wyceń usługę",
-        "description": "Widełki cenowe i czas realizacji w 60 sekund, bez dzwonienia."
+        "description": "Widełki cenowe i czas realizacji w 60 sekund, bez dzwonienia."
       },
       "secondaryCta": {
-        "label": "Umów bezpłatną rozmowę (30 min)",
+        "label": "Umów bezpłatną rozmowę (30 min)",
         "description": "Krótka rozmowa wstępna o wykonalności projektu i najszybszej drodze wdrożenia."
       },
       "metrics": [
@@ -48,8 +48,8 @@
         "creditedLabel": "100% odliczane",
         "timelineLabel": "Czas realizacji",
         "ctaLabel": "Dopasuj opcje w konfiguratorze",
-        "videoLabel": "Wideo (60 s)",
-        "videoTitle": "Poznajmy się w 60 sekund",
+        "videoLabel": "Wideo (~90s)",
+        "videoTitle": "Poznajmy się przed rozmową",
         "videoDescription": "Krótkie wprowadzenie: jak pracuję, komu pomagam i czego możesz się spodziewać.",
         "videoCloseLabel": "Zamknij wideo"
       }
@@ -116,13 +116,13 @@
           "title": "mileszko.pl",
           "category": "Architektura bezserwerowa / konfigurator wyceny",
           "role": "Otwarta architektura",
-          "problem": "Potrzebowałem platformy, która w 60 sekund pokaże zakres i wycenę bez rozmów sprzedażowych i ręcznego przepisywania zapytań. Zależało mi na własności kodu, bez uzależnienia od zewnętrznego SaaS i bez rachunków za serwery działające na pusto.",
+          "problem": "Potrzebowałem platformy, która w 60 sekund pokaże zakres i wycenę bez rozmów sprzedażowych i ręcznego przepisywania zapytań. Zależało mi na własności kodu, bez uzależnienia od zewnętrznego SaaS i bez rachunków za serwery działające na pusto.",
           "solution": "Zbudowałem w bezserwerowej chmurze AWS platformę z deterministycznym konfiguratorem wyceny weryfikowanym po stronie serwera, ze stanem zapisywanym w linku URL. System obsługuje też załączniki, chroniony panel administracyjny oraz automatyczne podsumowania e-mail.",
-          "effect": "Miesięczny koszt utrzymania (OPEX) wynosi poniżej 20 zł, natychmiastowa specyfikacja działa 24/7, a serwis to otwarty wzorzec FinOps."
+          "effect": "Miesięczny koszt utrzymania (OPEX) wynosi poniżej 20 zł, natychmiastowa specyfikacja działa 24/7, a serwis to otwarty wzorzec FinOps."
         }
       ],
       "linkLabel": "Zobacz opis wdrożenia",
-      "industriesTitle": "9 lat pracy z systemami, które muszą działać",
+      "industriesTitle": "9 lat pracy z systemami, które muszą działać",
       "industries": [
         "FinTech i płatności masowe (99,95% SLA)",
         "Produkcja i IoT",
@@ -145,27 +145,27 @@
         },
         {
           "title": "Bezpieczny etap startowy w 100% odliczany od wdrożenia",
-          "description": "Plan architektury lub diagnoza repozytorium pozwalają zacząć od małego kroku i sprawdzić sposób współpracy bez dużego ryzyka. Jeśli w ciągu 30 dni zdecydujesz się na realizację projektu, całą kwotę etapu startowego odliczam od kosztu wdrożenia."
+          "description": "Plan architektury lub diagnoza repozytorium pozwalają zacząć od małego kroku i sprawdzić sposób współpracy bez dużego ryzyka. Jeśli w ciągu 30 dni zdecydujesz się na realizację projektu, całą kwotę etapu startowego odliczam od kosztu wdrożenia."
         },
         {
           "title": "Działająca wersja co tydzień – płacisz za postęp",
           "description": "Każdy tydzień kończę pokazem działającej funkcji, a nie raportem z listy zadań."
         },
         {
-          "title": "30 dni gwarancji rozruchowej w cenie",
-          "description": "Przez 30 dni po wdrożeniu bez dodatkowych opłat usuwam błędy w ramach zrealizowanego zakresu."
+          "title": "30 dni gwarancji rozruchowej w cenie",
+          "description": "Przez 30 dni po wdrożeniu bez dodatkowych opłat usuwam błędy w ramach zrealizowanego zakresu."
         }
       ],
       "comparisonLinkLabel": "Porównaj modele współpracy",
-      "videoTitle": "Poznajmy się w 60 sekund – zobacz, jak realizuję projekty",
-      "videoDescription": "W minutę wyjaśniam bez technicznego żargonu, jak wygląda współpraca krok po kroku, kiedy zobaczysz pierwsze efekty i jak rozliczamy kolejne etapy. Nagranie przygotowałem dla właścicieli firm bez własnego działu IT, którzy przed pierwszą rozmową chcą zobaczyć, z kim będą pracować.",
+      "videoTitle": "Poznajmy się przed rozmową – zobacz, jak realizuję projekty",
+      "videoDescription": "W niecałe półtorej minuty wyjaśniam bez technicznego żargonu, jak wygląda współpraca krok po kroku, kiedy zobaczysz pierwsze efekty i jak rozliczamy kolejne etapy. Nagranie przygotowałem dla właścicieli firm bez własnego działu IT, którzy przed pierwszą rozmową chcą zobaczyć, z kim będą pracować.",
       "recommendations": {
         "heading": "Zaufanie zbudowane na wdrożeniach",
         "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
         "items": [],
         "badges": [
           "Mgr inż. informatyki, Politechnika Poznańska",
-          "9 lat praktyki produkcyjnej (12+ wdrożeń)",
+          "9 lat praktyki produkcyjnej (12+ wdrożeń)",
           "Faktura VAT (PLN/EUR) i umowa NDA"
         ],
         "linkedinLabel": "Zobacz profil na LinkedIn",
@@ -191,7 +191,7 @@
         },
         {
           "question": "Ile realnie kosztuje projekt i czy mogę zacząć od małego, bezpiecznego etapu próbnego?",
-          "answer": "Orientacyjny zakres i widełki cenowe sprawdzisz w konfiguratorze. Możesz zacząć od planu architektury i makiet za 4 500 zł netto albo od diagnozy repozytorium za 2 500 zł netto – koszt tych etapów odliczam od późniejszego wdrożenia w ciągu 30 dni."
+          "answer": "Orientacyjny zakres i widełki cenowe sprawdzisz w konfiguratorze. Możesz zacząć od planu architektury i makiet za 4 500 zł netto albo od diagnozy repozytorium za 2 500 zł netto – koszt tych etapów odliczam od późniejszego wdrożenia w ciągu 30 dni."
         },
         {
           "question": "Kto jest właścicielem kodu źródłowego, bazy danych i konta chmurowego?",
@@ -212,7 +212,7 @@
       ]
     },
     "closing": {
-      "title": "Sprawdź orientacyjny budżet w 60 sekund albo porozmawiajmy o Twoim systemie",
+      "title": "Sprawdź orientacyjny budżet w 60 sekund albo porozmawiajmy o Twoim systemie",
       "actions": [
         {
           "eyebrow": "01 // SAMODZIELNIE ONLINE",
@@ -224,14 +224,14 @@
         {
           "eyebrow": "02 // ODPOWIEDŹ DO 24 H",
           "title": "Opisz problem w 3 zdaniach lub podeślij link do repozytorium",
-          "description": "Wyślij krótki opis sytuacji, link do repozytorium lub materiały do wglądu – również po podpisaniu umowy NDA. Odpowiadam osobiście w 1 dzień roboczy.",
+          "description": "Wyślij krótki opis sytuacji, link do repozytorium lub materiały do wglądu – również po podpisaniu umowy NDA. Odpowiadam osobiście w 1 dzień roboczy.",
           "ctaLabel": "Wyślij krótki opis",
           "target": "contact"
         },
         {
           "eyebrow": "03 // ROZMOWA 1:1 (30 MIN)",
           "title": "Bezpłatna rozmowa wstępna o wykonalności projektu i najszybszej drodze wdrożenia",
-          "description": "W 30 minut ocenimy zakres, ryzyka i kolejny krok. Bez prezentacji sprzedażowej.",
+          "description": "W 30 minut ocenimy zakres, ryzyka i kolejny krok. Bez prezentacji sprzedażowej.",
           "ctaLabel": "Wybierz termin w kalendarzu",
           "target": "calendar"
         }

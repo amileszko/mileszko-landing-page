@@ -59,13 +59,15 @@ const formatModuleCode = (index: number): string =>
   `MOD. ${String(index + 1)
     .padStart(2, "0")}`;
 
+const NO_BREAK_SPACE = "\u{00A0}";
+
 const formatPriceLabel = (
   price: Money,
   billing: ServiceBilling,
   isFromPrice: boolean,
 ): string => {
   const unit = billing === "monthly" ? "/mies." : "";
-  const amount = `${formatMoney(price)}${unit} netto`;
+  const amount = `${formatMoney(price)}${unit}${NO_BREAK_SPACE}netto`;
 
   return isFromPrice ? `od ${amount}` : amount;
 };
@@ -127,7 +129,6 @@ const servicesById = Object.fromEntries(
 
 const getServiceById = (id: ServiceId): ServiceDefinition => servicesById[id];
 
-// Flip each id when its /uslugi/* page ships so navigation never points at a 404.
 const PUBLISHED_SERVICE_PAGE_IDS = new Set<ServiceId>([
   "advisory",
   "ai",

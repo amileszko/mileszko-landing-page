@@ -103,18 +103,18 @@
             {
               "id": "warranty_30",
               "kind": "included",
-              "label": "30 dni gwarancji po wdrożeniu",
+              "label": "30 dni gwarancji po wdrożeniu",
               "price": {
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Przez 30 dni po wdrożeniu usuwam błędy w dostarczonym zakresie, bez prac rozwojowych. Wystarcza, jeśli po starcie utrzymujesz aplikację samodzielnie lub rozwijasz ją okazjonalnie."
+              "explainer": "Przez 30 dni po wdrożeniu usuwam błędy w dostarczonym zakresie, bez prac rozwojowych. Wystarcza, jeśli po starcie utrzymujesz aplikację samodzielnie lub rozwijasz ją okazjonalnie."
             },
             {
               "id": "sla_care",
               "kind": "care",
               "label": "Stała opieka SLA, aktualizacje i dalszy rozwój",
-              "note": "Opcjonalna opieka SLA: 1 500 – 3 000 zł / mies.",
+              "note": "Opcjonalna opieka SLA: 1 500–3 000 zł/mies.",
               "explainer": "Gdy przestój zatrzymuje Twoją sprzedaż lub planujesz ciągły rozwój po premierze, zapewniam aktualizacje, monitoring systemu i pakiet prac z gwarantowanym czasem reakcji w umowie SLA."
             }
           ],
@@ -187,7 +187,7 @@
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Zaczynam od warsztatu (4 500 zł netto), po którym otrzymujesz plan ekranów, kroków użytkownika i zasad działania; pełną kwotę odliczam od wdrożenia w ciągu 30 dni. Dobre wejście z samym opisem pomysłu."
+              "explainer": "Zaczynam od warsztatu (4 500 zł netto), po którym otrzymujesz plan ekranów, kroków użytkownika i zasad działania; pełną kwotę odliczam od wdrożenia w ciągu 30 dni. Dobre wejście z samym opisem pomysłu."
             },
             {
               "id": "ready_spec",
@@ -228,7 +228,7 @@
             {
               "id": "mvp",
               "kind": "base",
-              "label": "Produkcyjne MVP lub portal klienta (3–5 modułów, klient, administrator, dopracowany interfejs aplikacji w cenie)",
+              "label": "Produkcyjne MVP lub portal klienta (3–5 modułów, klient, administrator, dopracowany interfejs aplikacji w cenie)",
               "opex": {
                 "max": 350,
                 "min": 150
@@ -246,7 +246,7 @@
             {
               "id": "platform",
               "kind": "base",
-              "label": "Rozbudowana platforma wielodostępna (6+ modułów, wiele ról i organizacji, raporty)",
+              "label": "Rozbudowana platforma wielodostępna (6+ modułów, wiele ról i organizacji, raporty)",
               "opex": {
                 "max": 800,
                 "min": 350
@@ -487,7 +487,7 @@
             {
               "id": "team_s",
               "kind": "included",
-              "label": "Do 10 osób, poniżej 1 000 dokumentów miesięcznie",
+              "label": "Do 10 osób, poniżej 1 000 dokumentów miesięcznie",
               "price": {
                 "max": 0,
                 "min": 0
@@ -497,7 +497,7 @@
             {
               "id": "team_m",
               "kind": "addon",
-              "label": "10–50 osób, do 10 000 zapytań miesięcznie",
+              "label": "10–50 osób, do 10 000 zapytań miesięcznie",
               "opex": {
                 "max": 400,
                 "min": 150
@@ -511,7 +511,7 @@
             {
               "id": "public_247",
               "kind": "addon",
-              "label": "Powyżej 50 osób lub publiczny asystent 24/7 z ochroną antyspamową",
+              "label": "Powyżej 50 osób lub publiczny asystent 24/7 z ochroną antyspamową",
               "opex": {
                 "max": 1200,
                 "min": 400
@@ -668,7 +668,7 @@
                 "max": 5,
                 "min": 3
               },
-              "explainer": "Stabilizuję działający system bez przestojów, dodając dokumentację oraz testy i wdrożenia (CI/CD). Pierwszy etap to zwykle 16 000 – 32 000 zł, kolejne wyceniam po diagnozie – gdy awarie hamują rozwój."
+              "explainer": "Stabilizuję działający system bez przestojów, dodając dokumentację oraz testy i wdrożenia (CI/CD). Pierwszy etap to zwykle 16 000–32 000 zł, kolejne wyceniam po diagnozie – gdy awarie hamują rozwój."
             }
           ],
           "type": "single",
@@ -681,9 +681,9 @@
             {
               "id": "diag_first",
               "kind": "context",
-              "label": "Najpierw diagnoza repozytorium w 48 h",
-              "note": "Diagnoza 48 h: 2 500 zł netto – 100% odliczane przy naprawie w ciągu 30 dni.",
-              "explainer": "Najpierw dostarczam pisemną diagnozę kodu w 48 godzin z listą ryzyk i planem prac, a jej koszt odliczam od późniejszej naprawy. Bezpieczny start, jeśli nie znasz jeszcze realnej skali problemów."
+              "label": "Najpierw diagnoza repozytorium w 48 h",
+              "note": "Diagnoza 48 h: 2 500 zł netto – 100% odliczane przy naprawie w ciągu 30 dni.",
+              "explainer": "Najpierw dostarczam pisemną diagnozę kodu w 48 godzin z listą ryzyk i planem prac, a jej koszt odliczam od późniejszej naprawy. Bezpieczny start, jeśli nie znasz jeszcze realnej skali problemów."
             },
             {
               "id": "full_scope",
@@ -742,7 +742,7 @@
                 "max": 4,
                 "min": 2
               },
-              "explainer": "Gdy rachunki rosną za szybko, wskazuję zbędne wydatki w raporcie z planem oszczędności i zmian w infrastrukturze zapisanej jako kod (IaC). Od 4 500 zł dla mniejszego systemu, z dopłatą 1 500 – 3 000 zł dla średniego."
+              "explainer": "Gdy rachunki rosną za szybko, wskazuję zbędne wydatki w raporcie z planem oszczędności i zmian w infrastrukturze zapisanej jako kod (IaC). Od 4 500 zł dla mniejszego systemu, z dopłatą 1 500–3 000 zł dla średniego."
             },
             {
               "id": "vendor_verify",
@@ -783,7 +783,7 @@
             {
               "id": "scale_s",
               "kind": "included",
-              "label": "Mniejszy system, koszty poniżej 3 000 zł miesięcznie",
+              "label": "Mniejszy system, koszty poniżej 3 000 zł miesięcznie",
               "price": {
                 "max": 0,
                 "min": 0
@@ -793,23 +793,23 @@
             {
               "id": "scale_m",
               "kind": "addon",
-              "label": "Średni system SaaS/B2B, koszty 3 000 – 15 000 zł miesięcznie",
+              "label": "Średni system SaaS/B2B, koszty 3 000–15 000 zł miesięcznie",
               "price": {
                 "max": 3000,
                 "min": 1500
               },
-              "note": "Szacowane oszczędności: ok. 15 000 – 95 000 zł rocznie.",
+              "note": "Szacowane oszczędności: ok. 15 000–95 000 zł rocznie.",
               "explainer": "Badam powiązane usługi, indeksy bazy, ruch sieciowy i zużycie modeli, układając priorytety zmian pod infrastrukturę zapisaną jako kod (IaC). Opłacalne, gdy utrzymujesz kilka środowisk i walczysz o marżę."
             },
             {
               "id": "scale_l",
               "kind": "addon",
-              "label": "Rozbudowana platforma, koszty powyżej 15 000 zł miesięcznie",
+              "label": "Rozbudowana platforma, koszty powyżej 15 000 zł miesięcznie",
               "price": {
                 "max": 8000,
                 "min": 4000
               },
-              "note": "Szacowane oszczędności: ok. 70 000 – 240 000+ zł rocznie.",
+              "note": "Szacowane oszczędności: ok. 70 000–240 000+ zł rocznie.",
               "explainer": "Realizuję wielowarstwową analizę architektury rozproszonej, skalowania, transferów i kosztów jednostkowych z planem zmian dla Twojego zespołu. Dla wielu klastrów, gdzie błędy generują duże straty."
             }
           ],
@@ -885,7 +885,7 @@
             {
               "id": "consult_90m",
               "kind": "base",
-              "label": "Jednorazowa konsultacja decyzyjna 1:1 (90 min i pisemna rekomendacja)",
+              "label": "Jednorazowa konsultacja decyzyjna 1:1 (90 min i pisemna rekomendacja)",
               "price": {
                 "max": 1200,
                 "min": 1200
@@ -895,7 +895,7 @@
             {
               "id": "advisor_10h",
               "kind": "base",
-              "label": "Stały partner technologiczny (ok. 10–12 h/mies.)",
+              "label": "Stały partner technologiczny (ok. 10–12 h/mies.)",
               "price": {
                 "max": 6500,
                 "min": 5000
@@ -905,7 +905,7 @@
             {
               "id": "architect_30h",
               "kind": "base",
-              "label": "Bieżące wsparcie architekta dla zespołu (ok. 25–40 h/mies.)",
+              "label": "Bieżące wsparcie architekta dla zespołu (ok. 25–40 h/mies.)",
               "price": {
                 "max": 16000,
                 "min": 10000
@@ -915,7 +915,7 @@
             {
               "id": "b2b_dedicated",
               "kind": "base",
-              "label": "Stały kontrakt B2B – główny architekt (80–160 h/mies.)",
+              "label": "Stały kontrakt B2B – główny architekt (80–160 h/mies.)",
               "explainer": "Dołączam na stałe do Twojego zespołu na kontrakcie B2B, biorąc odpowiedzialność za architekturę i kluczowe decyzje techniczne. Zakres oraz dostępność ustalam indywidualnie pod skalę projektu."
             }
           ],
@@ -979,9 +979,9 @@
     }
   },
   "safeStartLabels": {
-    "mvp": "Start od Etapu 1 (Blueprint i makiety): 4 500 zł netto – 100% odliczane przy budowie w ciągu 30 dni.",
-    "rescue": "Start od diagnozy w 48 h: 2 500 zł netto – 100% odliczane przy naprawie w ciągu 30 dni."
+    "mvp": "Start od Etapu 1 (Blueprint i makiety): 4 500 zł netto – 100% odliczane przy budowie w ciągu 30 dni.",
+    "rescue": "Start od diagnozy w 48 h: 2 500 zł netto – 100% odliczane przy naprawie w ciągu 30 dni."
   },
-  "enterpriseGuardrailLabel": "od 90 000 zł netto (zakres złożony – dokładna wycena etapowa po weryfikacji)",
+  "enterpriseGuardrailLabel": "od 90 000 zł netto (zakres złożony – dokładna wycena etapowa po weryfikacji)",
   "trackUrlKey": "t"
 }
