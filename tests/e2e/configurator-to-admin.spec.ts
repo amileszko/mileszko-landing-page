@@ -4,7 +4,7 @@ import { dismissConsent, expect, test } from "./fixtures";
 import { API_ORIGIN } from "./helpers/apiOrigin";
 
 const WEBSITE_ORIGIN = "http://127.0.0.1:4173";
-const TOTAL_LABEL = "63\u{00A0}500–89\u{00A0}000\u{00A0}zł\u{00A0}netto";
+const TOTAL_LABEL = "52\u{00A0}500–62\u{00A0}500\u{00A0}zł\u{00A0}netto";
 
 interface SubmissionFailure {
   alert: string
@@ -87,9 +87,9 @@ test(
     );
     await dismissConsent(page);
 
-    await page.getByText(/^Rozbudowana platforma wielodostępna/)
+    await page.getByText(/^Rozbudowana platforma webowa lub SaaS/)
       .click();
-    await page.getByText(/^Płatności online, subskrypcje/)
+    await page.getByText(/^Subskrypcje i automatyczne faktury/)
       .first()
       .click();
 
@@ -102,9 +102,9 @@ test(
     )
       .toBe("platform");
     await expect.poll(
-      () => new URL(page.url()).searchParams.get("a"),
+      () => new URL(page.url()).searchParams.get("p"),
     )
-      .toBe("payments");
+      .toBe("subscriptions");
     await expect(page.getByText(TOTAL_LABEL)
       .filter({ visible: true })
       .first())
@@ -114,10 +114,7 @@ test(
 
     await expect(page.locator('input[name="scale"][value="platform"]'))
       .toBeChecked();
-    await expect(page.getByRole(
-      "checkbox",
-      { name: /Płatności online/ },
-    ))
+    await expect(page.locator('input[name="payments"][value="subscriptions"]'))
       .toBeChecked();
     await expect(page.getByText(TOTAL_LABEL)
       .filter({ visible: true })
@@ -201,8 +198,8 @@ test(
       .toBe("mvp");
     expect(resumeUrl.searchParams.get("s"))
       .toBe("platform");
-    expect(resumeUrl.searchParams.get("a"))
-      .toBe("payments");
+    expect(resumeUrl.searchParams.get("p"))
+      .toBe("subscriptions");
   },
 );
 

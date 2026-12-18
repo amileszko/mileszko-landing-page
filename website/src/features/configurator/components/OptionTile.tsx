@@ -104,19 +104,23 @@ const OptionTile = ({
               )
             }
           </span>
-          <span
-            className={
-              cn(
-                `
-                  shrink-0 font-mono text-xs font-semibold
-                  sm:ml-auto sm:text-right
-                `,
-                selected ? "text-brand" : "text-ink-secondary",
-              )
-            }
-          >
-            {priceLabel}
-          </span>
+          {
+            priceLabel && (
+              <span
+                className={
+                  cn(
+                    `
+                      shrink-0 font-mono text-xs font-semibold
+                      sm:ml-auto sm:text-right
+                    `,
+                    selected ? "text-brand" : "text-ink-secondary",
+                  )
+                }
+              >
+                {priceLabel}
+              </span>
+            )
+          }
         </span>
       </label>
       {

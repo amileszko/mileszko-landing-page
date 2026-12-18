@@ -12,11 +12,11 @@
       "items": [
         {
           "label": "Budżet",
-          "value": "Zaczynam od diagnozy repozytorium za 2 500 zł netto (100% kwoty odliczam przy modernizacji rozpoczętej w ciągu 30 dni), a większe systemy sprawdzam w ramach Audytu 360° od 9 500 zł netto. Etapową modernizację wyceniam od 16 000 zł netto, stałe doradztwo prowadzę od 5 000 zł netto/mies., a utrzymanie po wdrożeniu rozdzielam na czystą chmurę (80–350 zł/mies.) i opcjonalne SLA (1 500–3 000 zł netto/mies.)."
+          "value": "Zaczynam od diagnozy repozytorium za 2 500 zł netto (100% odliczam przy modernizacji w 30 dni), a większe systemy sprawdzam w ramach Audytu 360° od 9 500 zł netto. Pierwszy etap modernizacji legacy wyceniam na 16 000–20 000 zł netto (2,5–3,5 tyg.), stałe doradztwo (10 h/mies.) to 3 500 zł/mies., a utrzymanie rozdzielam na chmurę (80–350 zł/mies.) i opcjonalną opiekę (1 500 / 3 500 zł/mies.)."
         },
         {
           "label": "Czas",
-          "value": "Diagnozę dostarczam w 2 dni robocze (48 h), Audyt 360° realizuję w 5–8 dni, a modernizację prowadzę etapami po 3–5 tygodni na jeden etap."
+          "value": "Diagnozę dostarczam w 2 dni robocze (48 h), Audyt 360° realizuję w 5–6 dni (+1–2 dni dla większej skali), a modernizację prowadzę etapami po 2,5–3,5 tygodnia za etap."
         },
         {
           "label": "Największe ryzyko",
@@ -44,7 +44,7 @@
       },
       {
         "question": "Ile kosztuje diagnoza i modernizacja systemu legacy oraz od czego zależą widełki?",
-        "answer": "Każdą współpracę zaczynam od diagnozy kodu za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz modernizację w ciągu 30 dni. Dla rozbudowanych monolitów proponuję pogłębiony Audyt 360° od 9 500 zł netto realizowany w 5–8 dni. Właściwą modernizację wyceniam i prowadzę etapowo od 16 000 zł netto, dzięki czemu kontrolujesz budżet i zakres przed każdym kolejnym krokiem. Po wdrożeniu koszt utrzymania rozdzielam na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne SLA (1 500–3 000 zł netto/mies.), a przy stałym nadzorze nad zespołem prowadzę doradztwo od 5 000 zł netto/mies."
+        "answer": "Każdą współpracę zaczynam od diagnozy kodu za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz modernizację w ciągu 30 dni. Dla rozbudowanych monolitów proponuję pogłębiony Audyt 360° od 9 500 zł netto realizowany w 5–6 dni (+1–2 dni dla większej skali). Pierwszy etap modernizacji legacy kosztuje 16 000–20 000 zł netto (2,5–3,5 tygodnia), dzięki czemu kontrolujesz budżet i zakres przed każdym kolejnym krokiem. Po wdrożeniu koszt utrzymania rozdzielam na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalną opiekę (1 500 zł/mies. utrzymaniową lub 3 500 zł/mies. SLA z rozwojem)."
       },
       {
         "question": "Czy każdą modernizację systemu legacy da się przeprowadzić całkowicie bez przestoju?",
@@ -56,10 +56,10 @@
       },
       {
         "question": "Jak sprawdzić po modernizacji, czy inwestycja faktycznie zmniejszyła dług techniczny?",
-        "answer": "Zamiast opierać się na subiektywnych odczuciach, porównuję stan przed i po pracach w siedmiu konkretnych metrykach: czasie budowania aplikacji, częstotliwości wdrożeń, czasie od decyzji biznesowej do wdrożenia (lead time), liczbie incydentów, czasie przywrócenia systemu po awarii (MTTR), pokryciu kluczowych procesów testami oraz koszcie chmury. Dobrze przeprowadzona modernizacja skraca drogę zmian na produkcję, ogranicza liczbę awarii po publikacjach i stabilizuje wydatki na infrastrukturę. W dłuższej perspektywie pomagam pilnować tych wskaźników w ramach stałego doradztwa technologicznego od 5 000 zł netto/mies."
+        "answer": "Zamiast opierać się na subiektywnych odczuciach, porównuję stan przed i po pracach w siedmiu konkretnych metrykach: czasie budowania aplikacji, częstotliwości wdrożeń, czasie od decyzji biznesowej do wdrożenia (lead time), liczbie incydentów, czasie przywrócenia systemu po awarii (MTTR), pokryciu kluczowych procesów testami oraz koszcie chmury. Dobrze przeprowadzona modernizacja skraca drogę zmian na produkcję, ogranicza liczbę awarii po publikacjach i stabilizuje wydatki na infrastrukturę. W dłuższej perspektywie pomagam pilnować tych wskaźników w ramach stałego doradztwa technologicznego za 3 500 zł/mies. netto (10 h/mies.)."
       }
     ],
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-17",
     "relatedGuides": [
       {
         "articleId": "aplikacja-po-ai-produkcja"

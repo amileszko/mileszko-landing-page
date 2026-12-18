@@ -7,6 +7,7 @@ import {
 } from "../seo/schema";
 import { type Money } from "../utils/moneyUtils";
 import {
+  formatTierPriceLabel,
   getServiceById,
   getServicePublicPath,
   type ServiceId,
@@ -47,8 +48,8 @@ describe(
         expect(servicesCatalog.map(service => service.id))
           .toEqual([
             "mvp",
-            "ai",
             "rescue",
+            "ai",
             "audit",
             "advisory",
           ]);
@@ -96,7 +97,7 @@ describe(
                 tier.priceLabel,
                 tier.priceFrom,
                 service.billing,
-                true,
+                tier.isFromPrice ?? true,
               );
             }
             else {
@@ -296,12 +297,68 @@ describe(
 
         expect(advisoryOffers.length)
           .toBeGreaterThan(0);
-        expect(advisoryOffers
-          .filter(item => item.name !== servicesById.advisory.entryTier.name)
+        const advisoryMonthlyOffers = advisoryOffers
+          .filter(item => item.name !== servicesById.advisory.entryTier.name);
+
+        expect(advisoryMonthlyOffers.map(item =>
+          item.priceSpecification.minPrice))
+          .toEqual([
+            1800,
+            3500,
+            8500,
+          ]);
+        expect(advisoryMonthlyOffers
           .every(item =>
             item.priceSpecification["@type"] === "UnitPriceSpecification" &&
             item.priceSpecification.unitCode === "MON"))
           .toBe(true);
+      },
+    );
+
+    it(
+      "formats fixed-price tiers without the 'od' prefix when isFromPrice is false",
+      () => {
+        expect(formatTierPriceLabel(
+          {
+            id: "vibe-guard",
+            isFromPrice: false,
+            name: "Stała opieka",
+            priceFrom: {
+              currency: "PLN",
+              value: 1800,
+            },
+            timeline: "5 h/mies.",
+          },
+          "monthly",
+        ))
+          .toBe("1\u{00A0}800\u{00A0}zł/mies.\u{00A0}netto");
+        expect(formatTierPriceLabel(
+          {
+            id: "audit-360",
+            isFromPrice: false,
+            name: "Audyt 360°",
+            priceFrom: {
+              currency: "PLN",
+              value: 9500,
+            },
+            timeline: "5–6 dni",
+          },
+          "project",
+        ))
+          .toBe("9\u{00A0}500\u{00A0}zł\u{00A0}netto");
+        expect(formatTierPriceLabel(
+          {
+            id: "mvp",
+            name: "MVP",
+            priceFrom: {
+              currency: "PLN",
+              value: 29_000,
+            },
+            timeline: "3,5–5 tyg.",
+          },
+          "project",
+        ))
+          .toBe("od 29\u{00A0}000\u{00A0}zł\u{00A0}netto");
       },
     );
   },

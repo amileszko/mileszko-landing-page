@@ -1,9 +1,9 @@
 {
-  "title": "Audyt kodu, bezpieczeństwa i kosztów chmury | Amadeusz Mileszko",
-  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) oraz kosztów chmury i AI. Raport z priorytetami napraw i wyceną oszczędności w 2–8 dni, od 4 500 zł.",
+  "title": "Audyt kodu, bezpieczeństwa i kosztów infrastruktury | Amadeusz Mileszko",
+  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) i kosztów infrastruktury, chmury oraz API/AI. Stałe ceny od 4 500 zł i raport już w 2–6 dni.",
   "hero": {
     "kicker": "MOD. 04 // AUDYT KODU, BEZPIECZEŃSTWA I KOSZTÓW",
-    "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów utrzymania systemu – konkrety na liczbach w kilka dni",
+    "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury oraz API – konkrety na liczbach w kilka dni",
     "lead": "Zanim zapłacisz kolejną fakturę wykonawcy, przejmiesz projekt lub zaakceptujesz rosnące rachunki za serwery, sprawdź twarde fakty. Audyt pokazuje, gdzie leżą realne ryzyka techniczne oraz ile możesz zaoszczędzić w skali roku. Oceniam kod, bezpieczeństwo, architekturę i koszty utrzymania bez konfliktu interesów. Otrzymujesz niezależny raport z priorytetami, który może wdrożyć obecny zespół.",
     "primaryCta": {
       "label": "Skonfiguruj zakres audytu online",
@@ -13,40 +13,40 @@
       "label": "Umów bezpłatną rozmowę (30 min)",
       "description": "Podczas krótkiej rozmowy dobiorę właściwy zakres: audyt kosztów, weryfikację wykonawcy albo pełne due diligence."
     },
-    "ledgerTitle": "Widełki startowe",
+    "ledgerTitle": "Stałe ceny bazowe",
     "ledgerRows": [
       {
-        "label": "Szybki audyt kosztów chmury / AI",
-        "value": "od 4 500 zł netto",
-        "badge": "2–4 dni"
+        "label": "Audyt kosztów infrastruktury, chmury i AI (FinOps)",
+        "value": "4 500 zł netto",
+        "badge": "2–3 dni"
       },
       {
         "label": "Niezależna weryfikacja wykonawcy / kodu",
-        "value": "od 6 500 zł netto",
-        "badge": "3–5 dni"
+        "value": "6 500 zł netto",
+        "badge": "3–4 dni"
       },
       {
         "label": "Kompleksowy audyt 360° / due diligence",
-        "value": "od 9 500 zł netto",
-        "badge": "5–8 dni"
+        "value": "9 500 zł netto",
+        "badge": "5–6 dni"
       },
       {
         "label": "Typowy zwrot z optymalizacji chmury",
         "value": "1–3 miesiące"
       }
     ],
-    "ledgerFootnote": "Kwoty są orientacyjne – dokładny zakres i stałą cenę potwierdzam po krótkiej weryfikacji systemu oraz celu audytu.",
+    "ledgerFootnote": "Stałe ceny netto (+23% VAT) dla mniejszego systemu (1 główna aplikacja). Dla średniego systemu dopłata wynosi +1 500 zł (+1 dzień), a dla rozbudowanej platformy +3 500 zł (+2 dni).",
     "ledgerCtaLabel": "Skonfiguruj audyt"
   },
   "situations": {
     "eyebrow": "01 // SCENARIUSZE AUDYTU",
-    "title": "Audyt kodu, koszty chmury i weryfikacja wykonawcy – najczęstsze powody",
+    "title": "Audyt kodu, koszty infrastruktury i API oraz weryfikacja wykonawcy – najczęstsze powody",
     "lead": "Audyt ma sens wtedy, gdy jedna decyzja lub jedna faktura może kosztować więcej niż całe jego wykonanie.",
     "items": [
       {
         "label": "Sytuacja 01",
-        "title": "Rosnące rachunki za chmurę i AI",
-        "description": "Rachunki za AWS, Azure, GCP, Vercel lub Supabase rosną szybciej niż przychody, a zespół nie ma czasu szukać przyczyny. Najczęściej pieniądze uciekają przez przewymiarowane instancje, puste zasoby, kosztowny transfer danych między strefami (NAT) oraz nieoptymalne zapytania do modeli językowych (LLM). Porządkuję zarządzanie kosztami chmury (FinOps) i przygotowuję listę zmian z wyceną miesięcznych oszczędności."
+        "title": "Rosnące koszty infrastruktury, serwerów i zewnętrznych API",
+        "description": "Rachunki za AWS, Azure, GCP, Vercel, Supabase lub zewnętrzne API (w tym modele AI) rosną szybciej niż przychody, a zespół nie ma czasu szukać przyczyny. Najczęściej pieniądze uciekają przez zbyt duże serwery, nieużywane zasoby, zbędny transfer danych oraz nieoptymalne zapytania do baz danych i modeli AI. Porządkuję koszty infrastruktury (FinOps) i przygotowuję listę zmian z wyceną miesięcznych oszczędności."
       },
       {
         "label": "Sytuacja 02",
@@ -70,13 +70,13 @@
         "number": "01 / WNIOSKI DLA ZARZĄDU",
         "meta": "2 STRONY",
         "title": "Podsumowanie dla zarządu",
-        "description": "Dwustronicowa ocena systemu w skali czerwony, bursztynowy i zielony, główne ryzyka biznesowe oraz lista rekomendacji w kolejności wpływu bez technicznego żargonu."
+        "description": "Dwustronicowa ocena stanu systemu z jasnym podziałem na problemy krytyczne, ważne i opcjonalne, opis głównych ryzyk biznesowych oraz rekomendacje ułożone według priorytetu – bez technicznego żargonu."
       },
       {
         "number": "02 / REJESTR LUK",
-        "meta": "PLIKI I LINIE",
+        "meta": "KOD I KONFIGURACJA",
         "title": "Bezpieczeństwo i jakość kodu",
-        "description": "Priorytetowy rejestr luk bezpieczeństwa i jakości kodu: autoryzacja, RODO, wycieki sekretów oraz wąskie gardła PostgreSQL i API ze wskazaniem konkretnych plików."
+        "description": "Lista luk bezpieczeństwa i jakości kodu ułożona według priorytetu: logowanie i uprawnienia, RODO, ujawnione klucze API i hasła w kodzie oraz wąskie gardła bazy danych i API ze wskazaniem konkretnych miejsc w projekcie."
       },
       {
         "number": "03 / OSZCZĘDNOŚCI",
@@ -88,14 +88,14 @@
         "number": "04 / WYCENA NAPRAW",
         "meta": "DNI ROBOCZE",
         "title": "Realistyczny plan napraw",
-        "description": "Niezależna wycena czasu usunięcia usterek w dniach roboczych oraz 60-minutowe spotkanie omówieniowe z zarządem lub zespołem technicznym."
+        "description": "Niezależna wycena czasu usunięcia usterek w dniach roboczych oraz 60-minutowe spotkanie z omówieniem wniosków dla zarządu lub zespołu technicznego."
       }
     ],
     "footnote": "Raport pozostaje Twoją własnością i możesz przekazać go obecnemu zespołowi, inwestorowi albo nowemu wykonawcy."
   },
   "proof": {
     "eyebrow": "03 // PRZYKŁADY I EFEKTY",
-    "title": "Efekty audytu w liczbach – optymalizacja kosztów chmury i FinOps w praktyce",
+    "title": "Efekty audytu w liczbach – optymalizacja kosztów infrastruktury i API w praktyce",
     "lead": "Sam utrzymuję produkcyjną platformę w chmurze, więc wiem z praktyki, gdzie powstają zbędne opłaty. Poniższe liczby to przykłady z moich wdrożeń, a nie gwarancja identycznego wyniku w każdym projekcie.",
     "metrics": [
       {
@@ -104,7 +104,7 @@
       },
       {
         "value": "40–80%",
-        "label": "Obniżka kosztów chmury po optymalizacji"
+        "label": "Obniżka kosztów infrastruktury po optymalizacji"
       },
       {
         "value": "3×",
@@ -125,8 +125,8 @@
     "note": "Potencjał oszczędności zawsze liczę na Twoich rzeczywistych danych i fakturach, z podziałem na pozycje oraz jawne założenia.",
     "patternsTitle": "Typowe źródła oszczędności w firmowych systemach",
     "patterns": [
-      "Przewymiarowane bazy danych i środowiska testowe działające całą dobę.",
-      "Niepotrzebny transfer danych między strefami przez bramy NAT.",
+      "Zbyt duże serwery i bazy danych oraz środowiska testowe działające całą dobę.",
+      "Niepotrzebny, płatny transfer danych między usługami i serwerami.",
       "Powtarzalne, niebuforowane zapytania do modeli językowych (LLM)."
     ],
     "commercialNote": "W komercyjnych modernizacjach systemów produkcyjnych uporządkowanie architektury oraz potoków CI/CD przyspieszyło budowanie aplikacji 3× i ograniczyło liczbę incydentów na produkcji o 50%."
@@ -138,7 +138,7 @@
     "points": [
       "Raport jest Twoją własnością i możesz przekazać go obecnemu wykonawcy, inwestorowi lub nowemu zespołowi.",
       "Na życzenie pomagam wdrożyć poprawki, ale wyłącznie jako osobny zakres wyceniany po Twojej decyzji.",
-      "Pracuję wyłącznie w trybie odczytu, po podpisaniu NDA i bez zatrzymywania środowiska produkcyjnego.",
+      "Analizę prowadzę po podpisaniu NDA, bez ingerencji w kod i bez zatrzymywania środowiska produkcyjnego.",
       "Nie oceniam ludzi ani intencji – weryfikuję wyłącznie kod, konfigurację, proces i koszty."
     ]
   },
@@ -148,19 +148,19 @@
     "items": [
       {
         "question": "Czy audyt wymaga dostępu do kodu i chmury?",
-        "answer": "Tak, po podpisaniu NDA proszę o dostęp wyłącznie w trybie odczytu do repozytorium, bazy danych i wybranych zasobów chmury. Nie potrzebuję uprawnień do zapisu ani ingerencji w produkcję. Dokładny zakres dostępów określam przed startem, a wszystkie dane pozostają poufne."
+        "answer": "Tak, po podpisaniu NDA proszę o bezpieczny dostęp do wglądu w repozytorium, bazę danych i wybrane zasoby infrastruktury – nie potrzebuję uprawnień do zmian ani ingerencji w produkcję. Dokładny zakres dostępów określam przed startem, a wszystkie dane pozostają poufne."
       },
       {
         "question": "Czy audyt zakłóci działanie produkcji?",
-        "answer": "Nie. Całą analizę prowadzę w trybie odczytu, bez wdrażania zmian i bez obciążania produkcji testami wydajnościowymi. Jeśli potrzebne są dodatkowe pomiary, uzgadniam je osobno i wykonuję poza godzinami szczytu."
+        "answer": "Nie. Całą analizę prowadzę bez wdrażania zmian i bez obciążania produkcji. Jeśli potrzebne są dodatkowe testy wydajnościowe, przeprowadzam je na środowisku testowym albo w uzgodnionym spokojnym oknie czasowym."
       },
       {
-        "question": "Czy audytujesz tylko AWS?",
-        "answer": "Nie. Audytuję środowiska na AWS, Azure, GCP, Vercel, Supabase oraz własnych serwerach VPS. Analizuję również koszty API modeli AI i zużycia tokenów, między innymi w OpenAI. Zakres techniczny dobieram do Twojego systemu, a nie do jednego dostawcy."
+        "question": "Jakie technologie, chmury i dostawców obejmuje audyt?",
+        "answer": "Audytuję aplikacje webowe i backendowe niezależnie od dostawcy – środowiska w AWS, Azure, GCP, Vercel, Supabase oraz na własnych serwerach VPS czy on-premise. Analizuję też rachunki i zużycie zewnętrznych API, baz danych oraz modeli AI (m.in. OpenAI, Anthropic, Google). Zakres dobieram do Twojej infrastruktury, a nie jednego narzędzia."
       },
       {
-        "question": "Jak zareaguje mój obecny software house?",
-        "answer": "Raport opiera się wyłącznie na mierzalnych faktach z kodu, architektury i infrastruktury, a nie na ocenach personalnych. Nie zakładam z góry złej woli obecnego wykonawcy – celem przeglądu jest ustalenie stanu faktycznego, ryzyk i priorytetów naprawczych. Dzięki rzeczowej formie dokument ułatwia konstruktywną rozmowę z zespołem i podjęcie świadomej decyzji o dalszej współpracy."
+        "question": "Czy raport z audytu mogę przekazać obecnemu wykonawcy lub zespołowi?",
+        "answer": "Tak – raport tworzę właśnie z myślą o tym, żeby Twój zespół lub obecny wykonawca mógł od razu wdrożyć zalecenia. Dokument opiera się wyłącznie na konkretnych faktach z kodu, architektury i kosztów, bez ocen personalnych, dzięki czemu ułatwia rzeczową rozmowę o priorytetach i dalszym rozwoju systemu."
       },
       {
         "question": "Czy możesz wdrożyć optymalizacje po audycie?",
@@ -168,7 +168,7 @@
       },
       {
         "question": "Jak szybko otrzymam raport?",
-        "answer": "Szybki audyt kosztów chmury, AI lub wybranego modułu trwa zwykle 2–4 dni. Niezależna weryfikacja wykonawcy albo kodu zajmuje 3–5 dni, a kompleksowy audyt 360° 5–8 dni. Dokładny termin potwierdzam po otrzymaniu dostępów, a przy pilnych projektach inwestorskich uzgadniam priorytet startu osobno."
+        "answer": "Dla mniejszego systemu audyt kosztów infrastruktury, chmury i AI (FinOps) trwa 2–3 dni, niezależna weryfikacja wykonawcy albo kodu 3–4 dni, a kompleksowy audyt 360° 5–6 dni. Przy średnich systemach dochodzi 1 dzień, a przy rozbudowanych platformach 2 dni robocze. Dokładny termin potwierdzam od razu po otrzymaniu dostępów."
       }
     ]
   },
@@ -177,7 +177,7 @@
     "title": "Wybierz zakres audytu i sprawdź budżet",
     "actions": [
       {
-        "eyebrow": "01 // KOSZTY CHMURY",
+        "eyebrow": "01 // KOSZTY INFRASTRUKTURY I API",
         "title": "Sprawdź, gdzie przepłacasz",
         "description": "Audyt kosztów AWS, Azure, GCP, Vercel, Supabase lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
         "ctaLabel": "Wyceń audyt kosztów",
@@ -198,8 +198,8 @@
         "target": "audit360"
       }
     ],
-    "ndaLead": "W przypadku wrażliwego audytu lub technicznego due diligence podpisuję umowę o poufności (NDA) jeszcze przed pierwszą rozmową.",
-    "ndaLabel": "Umów rozmowę pod NDA"
+    "ndaLead": "W przypadku wrażliwego audytu lub technicznego due diligence możemy podpisać umowę o poufności (NDA) jeszcze przed pierwszą rozmową.",
+    "ndaLabel": "Umów bezpłatną rozmowę"
   },
   "relatedGuides": {
     "eyebrow": "05 // PRZEWODNIKI DECYZYJNE",
@@ -221,8 +221,8 @@
   "crossLink": {
     "eyebrow": "MOD. 05 // STAŁE WSPARCIE",
     "title": "Stały nadzór architekta po zakończeniu audytu",
-    "description": "Audyt daje punktowy obraz stanu kodu i kosztów w konkretnym momencie. Stałe doradztwo technologiczne zapewnia bieżący nadzór nad wykonawcą, podejmowanie decyzji architektonicznych oraz regularne wsparcie CTO.",
+    "description": "Audyt to jednorazowa diagnoza stanu kodu i kosztów na dziś. Jeśli potrzebujesz bieżącego nadzoru nad wykonawcą i wsparcia w kolejnych decyzjach technicznych, wybierz stałe doradztwo technologiczne.",
     "advisoryLabel": "Zobacz doradztwo technologiczne",
-    "contactLabel": "Omów audyt pod NDA"
+    "contactLabel": "Skontaktuj się w sprawie audytu"
   }
 }

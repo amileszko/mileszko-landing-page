@@ -17,30 +17,30 @@ test(
       .toHaveCount(5);
     await expect(page.getByRole(
       "button",
-      { name: /Aplikacja \/ MVP/ },
+      { name: /Budowa aplikacji/ },
     ))
       .toHaveAttribute("aria-pressed", "true");
 
     const transitions = [
       {
-        label: /Prywatne AI/,
-        price: "od 20 000 zł netto",
+        label: /Vibecoding i naprawa/,
+        price: "od 3 500 zł netto",
       },
       {
-        label: /Naprawa po AI/,
-        price: "od 6 500 zł netto",
+        label: /Automatyzacja AI/,
+        price: "od 8 000 zł netto",
       },
       {
         label: /Audyt i koszty/,
         price: "od 4 500 zł netto",
       },
       {
-        label: /Doradztwo CTO/,
-        price: "od 5 000 zł/mies. netto",
+        label: /Doradztwo i opieka/,
+        price: "od 1 800 zł/mies. netto",
       },
       {
-        label: /Aplikacja \/ MVP/,
-        price: "od 35 000 zł netto",
+        label: /Budowa aplikacji/,
+        price: "od 7 500 zł netto",
       },
     ];
 
@@ -147,7 +147,7 @@ test(
     );
     const aiTab = page.getByRole(
       "tab",
-      { name: "Prywatne AI i Automatyzacja" },
+      { name: "Automatyzacja i wdrożenia AI" },
     );
 
     await expect(page.locator("article"))
@@ -222,12 +222,12 @@ test(
 
     await page.getByRole(
       "button",
-      { name: "Prywatne AI i RODO" },
+      { name: "Wdrożenia AI i RODO" },
     )
       .click();
     await expect(guideCards)
       .toHaveCount(1);
-    await expect(page.getByText("Prywatne AI i RAG w firmie")
+    await expect(page.getByText("Bezpieczne wdrożenia AI i baza wiedzy RAG")
       .filter({ visible: true })
       .first())
       .toBeVisible();

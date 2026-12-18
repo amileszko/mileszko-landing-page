@@ -1,22 +1,22 @@
 {
   "title": "Software house, freelancer czy architekt IT: wybór | Amadeusz Mileszko",
-  "description": "Blueprint 4 500 zł, MVP od 35 000 zł: liczę pełne TCO software house'u, freelancera i architekta IT. Pokazuję, jak zabezpieczyć własność kodu i budżet.",
+  "description": "Porównuję realny koszt budowy i rocznego utrzymania aplikacji: software house, freelancer czy architekt IT. Zobacz, jak zabezpieczyć kod i budżet.",
   "article": {
     "category": "Chmura i wykonawcy",
     "date": "2026-12-07",
-    "description": "Blueprint 4 500 zł, MVP od 35 000 zł: liczę pełne TCO software house'u, freelancera i architekta IT. Pokazuję, jak zabezpieczyć własność kodu i budżet.",
+    "description": "Porównuję realny koszt budowy i rocznego utrzymania aplikacji: software house, freelancer czy architekt IT. Zobacz, jak zabezpieczyć kod i budżet.",
     "readingTime": "10 min czytania",
     "title": "Software house, freelancer czy niezależny architekt IT: porównanie kosztów i ryzyk",
-    "lead": "Stawka godzinowa mówi niewiele o realnym koszcie projektu – o wyniku przesądzają całkowity koszt posiadania i utrzymania (TCO), jasna odpowiedzialność za architekturę oraz kontrola nad kodem i chmurą. Porównuję software house, freelancera i bezpośrednią współpracę 1:1 na konkretnych widełkach i ryzykach, dzięki czemu świadomie dobierzesz model pracy przed podpisaniem umowy.",
+    "lead": "Stawka godzinowa mówi niewiele o realnym koszcie projektu – o wyniku przesądzają łączny koszt budowy i utrzymania w skali roku, jasna odpowiedzialność za architekturę oraz kontrola nad kodem i infrastrukturą. Porównuję software house, freelancera i bezpośrednią współpracę 1:1 na konkretnych widełkach i ryzykach, dzięki czemu świadomie dobierzesz model pracy przed podpisaniem umowy.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Blueprint wyceniam na 4 500 zł netto, produkcyjne MVP od 35 000 zł netto (4–6 tyg.), platformę 6+ modułów na 55 000–78 000 zł netto (6–10 tyg.), a duże systemy wieloetapowe na 90 000+ zł netto (3–6 mies.); po wdrożeniu czysta chmura to 80–350 zł/mies., a opcjonalne SLA 1 500–3 000 zł netto/mies."
+          "value": "Blueprint wyceniam na 4 500 zł netto, fundament pod vibecoding na 7 500–9 000 zł, prostą aplikację na 15 000–19 000 zł, produkcyjne MVP od 29 000 zł (3,5–5 tyg.), platformę 6+ modułów na 48 000–58 000 zł (6–8 tyg.), a duże systemy wieloetapowe na 75 000+ zł. Czysta chmura to 80–350 zł/mies., a opcjonalna opieka od 1 500 zł/mies. netto."
         },
         {
           "label": "Czas",
-          "value": "Blueprint 3–5 dni, audyt 2–4 dni, produkcyjne MVP 4–6 tygodni, platforma 6+ modułów 6–10 tygodni, duże systemy wieloetapowe 3–6 miesięcy, konsultacja decyzyjna 90 min."
+          "value": "Blueprint 3–5 dni, fundament pod vibecoding 1–1,5 tyg., audyt 2–6 dni, produkcyjne MVP 3,5–5 tygodni, platforma 6+ modułów 6–8 tygodni, duże systemy wieloetapowe 3–6 miesięcy, konsultacja decyzyjna 90 min."
         },
         {
           "label": "Największe ryzyko",
@@ -44,7 +44,7 @@
       },
       {
         "question": "Dlaczego nie warto wybierać wykonawcy IT wyłącznie na podstawie najniższej wyceny?",
-        "answer": "Najniższa wycena rzadko wynika z większej sprawności wykonawcy – zwykle oznacza pominięcie testów automatycznych, osobnego środowiska testowego, dokumentacji i zabezpieczeń RODO. Te braki wracają po uruchomieniu jako drogie poprawki architektury albo zawyżone rachunki za źle dobraną infrastrukturę. W moich projektach zawsze rozdzielam koszt utrzymania po wdrożeniu na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne SLA ze stałą opieką serwisową za 1 500–3 000 zł netto/mies."
+        "answer": "Najniższa wycena rzadko wynika z większej sprawności wykonawcy – zwykle oznacza pominięcie testów automatycznych, osobnego środowiska testowego, dokumentacji i zabezpieczeń RODO. Te braki wracają po uruchomieniu jako drogie poprawki architektury albo zawyżone rachunki za źle dobraną infrastrukturę. W moich projektach zawsze rozdzielam koszt utrzymania po wdrożeniu na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalną opiekę serwisową (1 500 zł/mies. utrzymaniowa lub 3 500 zł/mies. SLA i rozwój)."
       },
       {
         "question": "Jak zabezpieczyć pełną własność kodu, chmury i uchronić się przed ryzykiem bus factor?",
@@ -52,14 +52,14 @@
       },
       {
         "question": "Jak bezpiecznie sprawdzić wykonawcę przed zaangażowaniem pełnego budżetu?",
-        "answer": "Zamiast oceniać wykonawcę po prezentacji sprzedażowej albo płacić za wielotygodniową fazę analizy, zacznij od Blueprintu za 4 500 zł netto, który przygotowuję w 3–5 dni. W tym czasie dostajesz makiety kluczowych ekranów, architekturę systemu i konkretną wycenę wdrożenia, a jeśli zdecydujesz się na realizację w ciągu 30 dni, całą kwotę w 100% odliczam od ceny projektu. Jeśli porównujesz już gotowe oferty z rynku, 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją pozwala spokojnie zweryfikować założenia przed podpisaniem umowy."
+        "answer": "Zamiast oceniać wykonawcę po obietnicach na spotkaniu albo płacić za wielotygodniową fazę analizy, zacznij od Blueprintu za 4 500 zł netto, który przygotowuję w 3–5 dni. W tym czasie dostajesz makiety kluczowych ekranów, architekturę systemu i konkretną wycenę wdrożenia, a jeśli zdecydujesz się na realizację w ciągu 30 dni, całą kwotę w 100% odliczam od ceny projektu. Jeśli porównujesz już gotowe oferty z rynku, 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją pozwala spokojnie zweryfikować założenia przed podpisaniem umowy."
       },
       {
         "question": "Kiedy lepiej wybrać niezależnego senior architekta, a kiedy software house?",
-        "answer": "Jako niezależny architekt sprawdzam się najlepiej przy budowie MVP od 35 000 zł netto w 4–6 tygodni, braku wewnętrznego dyrektora technicznego, audycie od 4 500 zł netto (2–4 dni) lub ratowaniu aplikacji po poprzednim wykonawcy. Software house daje przewagę dopiero przy dużej platformie albo projekcie regulowanym, który wymaga kilku równoległych zespołów i całodobowej pierwszej linii wsparcia. Oba podejścia możesz też połączyć, zlecając mi stałe doradztwo techniczne od 5 000 zł netto/mies. jako niezależny nadzór nad pracą zewnętrznej agencji."
+        "answer": "Jako niezależny architekt sprawdzam się najlepiej przy budowie fundamentu pod vibecoding (7 500–9 000 zł), MVP od 29 000 zł netto w 3,5–5 tygodni, braku wewnętrznego lidera technicznego, audycie od 4 500 zł netto (2–3 dni) lub ratowaniu aplikacji po poprzednim wykonawcy. Software house daje przewagę dopiero przy dużej platformie albo projekcie regulowanym, który wymaga kilku równoległych zespołów i całodobowej pierwszej linii wsparcia. Oba podejścia możesz też połączyć, zlecając mi stałe doradztwo technologiczne za 3 500 zł/mies. netto (10 h/mies.) jako niezależny nadzór nad pracą zewnętrznej agencji."
       }
     ],
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-17",
     "relatedGuides": [
       {
         "articleId": "koszt-aplikacji-mvp"

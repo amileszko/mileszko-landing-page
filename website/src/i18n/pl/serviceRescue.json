@@ -1,13 +1,13 @@
 {
-  "title": "Dokończenie aplikacji po AI i modernizacja legacy | Amadeusz Mileszko",
-  "description": "Dokończę prototyp po AI, przejmę projekt po wykonawcy lub zmodernizuję system legacy bez przestojów. Diagnoza repozytorium w 48 h za 2 500 zł netto.",
+  "title": "Vibecoding, dokończenie po AI i naprawa | Amadeusz Mileszko",
+  "description": "Odblokuję i zabezpieczę na produkcję aplikację z Lovable, Bolt lub Cursor, przejmę projekt po wykonawcy albo zmodernizuję legacy. Diagnoza 48 h: 2 500 zł.",
   "hero": {
-    "kicker": "MOD. 03 // RATUNEK PO AI I PRZEJĘCIE PROJEKTU",
-    "title": "Dokończenie aplikacji po AI, przejęcie projektu IT i modernizacja legacy bez przestojów",
-    "lead": "Prototyp zbudowany w Lovable, Bolt lub Cursor pozwala szybko sprawdzić pomysł i oszczędza tygodnie pracy. Ostatnie 20% przed prawdziwymi klientami oraz płatnościami wymaga jednak solidnego zabezpieczenia danych, logowania i infrastruktury. Wchodzę w istniejący kod bez oceniania wcześniejszych decyzji, naprawiam krytyczne ścieżki i doprowadzam aplikację do bezpiecznej produkcji.",
+    "kicker": "MOD. 02 // VIBECODING, DOKOŃCZENIE PO AI I NAPRAWA",
+    "title": "Wsparcie vibecodingu, dokończenie aplikacji po AI i naprawa systemów bez przestojów",
+    "lead": "Prototyp zbudowany w Lovable, Bolt, Cursor, Replit albo Claude Code pozwala szybko sprawdzić pomysł i oszczędza tygodnie pracy. Ostatnie 20% przed prawdziwymi klientami i płatnościami wymaga jednak solidnego zabezpieczenia danych, logowania i infrastruktury. Wchodzę w istniejący kod bez oceniania wcześniejszych decyzji – od szybkiego rozwiązania jednego problemu po pełne przygotowanie na produkcję albo modernizację legacy.",
     "primaryCta": {
       "label": "Wyceń naprawę i dokończenie",
-      "description": "Wskaż pochodzenie kodu oraz blokady, a zobaczysz orientacyjny budżet i czas naprawy."
+      "description": "Wskaż, czy potrzebujesz diagnozy 48 h, odblokowania 1 problemu czy zabezpieczenia aplikacji po AI na produkcję."
     },
     "secondaryCta": {
       "label": "Umów bezpłatną rozmowę (30 min)",
@@ -16,47 +16,52 @@
     "ledgerTitle": "Widełki startowe",
     "ledgerRows": [
       {
-        "label": "Diagnoza repozytorium w 48 h",
+        "label": "Diagnoza kodu w 48 h",
         "value": "2 500 zł netto",
         "badge": "100% odliczane"
       },
       {
-        "label": "Pakiet uszczelnienia i wdrożenia po AI",
-        "value": "od 6 500 zł netto",
-        "badge": "1–2 tyg."
+        "label": "Odblokowanie 1 problemu po AI",
+        "value": "3 500 zł netto",
+        "badge": "2–4 dni"
       },
       {
-        "label": "Przejęcie po freelancerze / software house",
-        "value": "od 10 000 zł netto"
+        "label": "Zabezpieczenie aplikacji po AI na produkcję",
+        "value": "od 7 500 zł netto",
+        "badge": "1–1,5 tyg."
       },
       {
-        "label": "Modernizacja legacy",
-        "value": "od 16 000 zł netto (etapowo)",
-        "badge": "3–5 tyg."
+        "label": "Przejęcie po wykonawcy / agencji",
+        "value": "od 12 000 zł netto"
+      },
+      {
+        "label": "Modernizacja systemu legacy",
+        "value": "od 16 000 zł netto",
+        "badge": "2,5–3,5 tyg."
       }
     ],
-    "ledgerFootnote": "Kwoty są orientacyjne, a dokładny zakres i stałą cenę etapu potwierdzam po diagnozie repozytorium.",
+    "ledgerFootnote": "Podane kwoty są cenami netto (+23% VAT). Dokładny zakres i stałą cenę etapu potwierdzam po diagnozie repozytorium.",
     "ledgerCtaLabel": "Wyceń naprawę"
   },
   "scenarios": {
     "eyebrow": "01 // SYTUACJE AWARYJNE",
-    "title": "Trzy sytuacje: prototyp po AI, przejęcie projektu i modernizacja legacy",
+    "title": "Trzy sytuacje: vibecoding po AI, przejęcie projektu i modernizacja legacy",
     "lead": "Każda z nich ma inny punkt startu, ale ten sam cel – działająca aplikacja bez ryzyka dla danych i płatności.",
     "items": [
       {
         "label": "Scenariusz A",
-        "title": "Prototyp z narzędzia AI",
-        "description": "Aplikacja z Lovable, Bolt, Cursor, Replit lub v0 działa w podglądzie, ale gubi sesje, a kolejne poprawki psują wcześniejsze funkcje. Baza danych i płatności nie są jeszcze zabezpieczone przed ruchem prawdziwych klientów. Porządkuję kod i uszczelniam krytyczne ścieżki bez wyrzucania działającego interfejsu."
+        "title": "Vibecoding i aplikacja po AI",
+        "description": "Aplikacja z Lovable, Bolt, Cursor, Replit lub v0 działa w podglądzie, ale utknęła na logowaniu, uprawnieniach i bazie danych, płatnościach albo publikacji. Mogę szybko rozwiązać 1 konkretny problem za 3 500 zł netto (2–4 dni), dokończyć i zabezpieczyć cały system na produkcję od 7 500 zł netto albo przejąć stałą opiekę architekta nad vibecodingiem (1 800 zł/mies. netto, 5 h/mies.)."
       },
       {
         "label": "Scenariusz B",
         "title": "Niedokończony projekt po wykonawcy",
-        "description": "Projekt zatrzymał się bez dokumentacji, z niejasnym repozytorium i kontami założonymi na prywatny adres poprzedniej osoby. Przejmuję dostępy na Twoją firmę i porządkuję projekt spokojnie, bez oceniania wcześniejszych decyzji. Doprowadzam system do stabilnego wdrożenia i pełnej kontroli po Twojej stronie."
+        "description": "Projekt zatrzymał się bez dokumentacji, z niejasnym repozytorium i kontami założonymi na prywatny adres poprzedniej osoby. Przejmuję dostępy na Twoją firmę i porządkuję projekt spokojnie, bez oceniania wcześniejszych decyzji. Doprowadzam system do stabilnego wdrożenia od 12 000 zł netto i pełnej kontroli po Twojej stronie."
       },
       {
         "label": "Scenariusz C",
         "title": "Działający system legacy",
-        "description": "Działający od lat system utrzymuje codzienną pracę firmy, ale zwalnia, zawodzi przy wdrożeniach i utrudnia dodawanie nowych funkcji. Modernizuję go etapami i bez przestojów: porządkuję zależności oraz sposób wprowadzania zmian w bazie danych (migracje). Każdy krok ma z góry ustalony zakres i jasną wycenę, więc wiesz, za co płacisz, i unikasz kosztownego przepisywania całości od zera."
+        "description": "Działający od lat system utrzymuje codzienną pracę firmy, ale zwalnia, zawodzi przy wdrożeniach i utrudnia dodawanie nowych funkcji. Modernizuję go etapami i bez przestojów (16 000–20 000 zł netto za pierwszy etap w 2,5–3,5 tyg.): porządkuję zależności, testy oraz sposób wprowadzania zmian w bazie danych (migracje), bez kosztownego przepisywania całości od zera."
       }
     ]
   },
@@ -73,9 +78,9 @@
     ],
     "items": [
       {
-        "gap": "Otwarta baza danych bez reguł izolacji wierszy (RLS) w Supabase lub Firebase",
+        "gap": "Otwarta baza danych i brak ochrony dostępu do danych",
         "risk": "Każdy zalogowany użytkownik może podejrzeć cudze dane, konta i faktury.",
-        "fix": "Wdrażam reguły RLS, izolację ról oraz zasady dostępu zgodne z RODO i wymogami umowy powierzenia danych (DPA)."
+        "fix": "Wdrażam twardą kontrolę dostępu po stronie serwera i bazy (m.in. reguły izolacji wierszy RLS w Supabase), podział ról oraz zasady zgodne z RODO i umową powierzenia danych (DPA)."
       },
       {
         "gap": "Klucze do Stripe, OpenAI lub poczty (SMTP) zapisane w kodzie przeglądarki",
@@ -85,7 +90,7 @@
       {
         "gap": "Niedziałające powiadomienia z bramki płatności (webhooki) i obsługa subskrypcji",
         "risk": "Klient płaci bez otrzymania dostępu, a rozliczenia i księgowość tracą spójność.",
-        "fix": "Wdrażam odporną na powtórzenia obsługę webhooków płatności, subskrypcji i e-faktur."
+        "fix": "Wdrażam niezawodną obsługę powiadomień z bramki płatności (webhooków), subskrypcji i e-faktur – bez podwójnych naliczeń i utraconych dostępów."
       },
       {
         "gap": "Brak jednego źródła prawdy w GitHubie i kopii zapasowych",
@@ -111,12 +116,12 @@
     "lead": "Zamiast zgadywać, dostajesz rzetelną diagnozę tego, co blokuje bezpieczne wdrożenie aplikacji. Pisemny raport otrzymujesz w 2 dni robocze (48 h) od podpisania NDA i przekazania dostępów – od razu wiesz, ile potrwa i będzie kosztować naprawa oraz czy cokolwiek wymaga przepisania.",
     "steps": [
       {
-        "title": "NDA i dostęp tylko do odczytu",
-        "description": "Podpisuję umowę o poufności przed wglądem w projekt. Otrzymuję dostęp do repozytorium, bazy i chmury wyłącznie w trybie odczytu."
+        "title": "NDA i przekazanie dostępów",
+        "description": "Podpisuję umowę o poufności przed wglądem w projekt, a następnie przekazujesz mi bezpieczny dostęp do repozytorium, bazy i infrastruktury – na etapie diagnozy nie wprowadzam żadnych zmian na produkcji."
       },
       {
         "title": "Przegląd kodu i infrastruktury",
-        "description": "Sprawdzam reguły izolacji wierszy (RLS), klucze API, logowanie, płatności, kopie zapasowe oraz zależność projektu od zewnętrznych kont."
+        "description": "Sprawdzam strukturę i utrzymywalność kodu, bazę danych, logowanie, uprawnienia i klucze API, poprawność płatności oraz kluczowych integracji. Oceniam też wydajność, obsługę błędów, testy i proces wdrożeń (CI/CD), kopie zapasowe, zgodność z RODO oraz koszty i zależność infrastruktury od zewnętrznych kont."
       },
       {
         "title": "Raport w 48 h",
@@ -157,7 +162,7 @@
     "note": "Jeśli któregoś dostępu brakuje, pomagam go odzyskać albo odtworzyć w bezpiecznej kolejności.",
     "proof": {
       "title": "Modernizacja legacy i stabilizacja produkcji w praktyce",
-      "description": "W ramach 9 lat ciągłej praktyki produkcyjnej przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych w komercyjnej firmie tworzącej oprogramowanie (software house), gdzie odpowiadałem także za mentoring 6-osobowego zespołu i przeglądy kodu. Kluczową częścią tej pracy były etapowe modernizacje architektury oraz porządkowanie potoków CI/CD w działających aplikacjach – przyspieszyły one budowanie 3× i ograniczyły liczbę incydentów produkcyjnych o 50%. Dziś bezpieczna modernizacja systemów bez przestojów pozostaje moją aktywną specjalizacją, wspartą dodatkowo programem Devstyle Legacy Fighter. Pełny przebieg ścieżki zawodowej i szczegóły wdrożeń znajdziesz w opisie doświadczenia.",
+      "description": "W ramach ponad 9 lat ciągłej praktyki produkcyjnej przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych w komercyjnej firmie tworzącej oprogramowanie (software house), gdzie odpowiadałem także za mentoring 6-osobowego zespołu i przeglądy kodu. Kluczową częścią tej pracy były etapowe modernizacje architektury oraz porządkowanie potoków CI/CD w działających aplikacjach – przyspieszyły one budowanie 3× i ograniczyły liczbę incydentów produkcyjnych o 50%. Dziś bezpieczna modernizacja systemów bez przestojów pozostaje moją aktywną specjalizacją, wspartą dodatkowo programem Devstyle Legacy Fighter. Pełny przebieg ścieżki zawodowej i szczegóły wdrożeń znajdziesz w opisie doświadczenia.",
       "metrics": [
         "3× szybsze budowanie",
         "↓ 50% incydentów",
@@ -168,57 +173,57 @@
   },
   "faq": {
     "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
-    "title": "Najczęstsze pytania o ratunek projektu",
+    "title": "Najczęstsze pytania o vibecoding i naprawę projektu",
     "items": [
       {
         "question": "Czy powiesz, że trzeba przepisać wszystko od zera?",
-        "answer": "Nie. Domyślnie naprawiam i utwardzam to, co działa, zamiast przepisywać aplikację od zera. Przepisanie rekomenduję tylko wtedy, gdy koszt i ryzyko naprawy są wyższe niż przebudowa. Taką decyzję zawsze opisuję z uzasadnieniem w raporcie z diagnozy."
+        "answer": "Nie. Domyślnie naprawiam i zabezpieczam to, co już działa, zamiast przepisywać aplikację od zera. Przepisanie rekomenduję tylko wtedy, gdy koszt i ryzyko naprawy są wyższe niż przebudowa. Taką decyzję zawsze opisuję z uzasadnieniem w raporcie z diagnozy."
       },
       {
-        "question": "Czy mogę nadal używać Cursor lub Lovable do drobnych zmian?",
-        "answer": "Tak. Po uszczelnieniu aplikacji i wdrożeniu CI/CD możesz nadal używać Cursor lub Lovable do drobnych zmian interfejsu, najlepiej na osobnej gałęzi w GitHubie. Zmiany w płatnościach, logowaniu i regułach RLS wymagają jednak przeglądu przed wdrożeniem."
+        "question": "Czy mogę nadal używać Cursor, Lovable albo Claude Code po naprawie?",
+        "answer": "Tak. Po uszczelnieniu aplikacji i wdrożeniu CI/CD możesz dalej dokładać ekrany w Cursorze, Lovable czy Claude Code na osobnych gałęziach w GitHubie. Jeśli chcesz mieć stałego architekta pilnującego bezpieczeństwa zmian AI w bazie, logowaniu i płatnościach, dostępna jest opcjonalna opieka nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.)."
       },
       {
         "question": "Co jeśli poprzedni wykonawca nie chce współpracować?",
         "answer": "W większości przypadków wystarczy dostęp do repozytorium i domeny po stronie firmy. Jeśli go brakuje, pomagam odzyskać kontrolę przez rejestratora domeny, dostawcę chmury lub kopie zapasowe. Dopiero gdy odzyskanie kodu jest niemożliwe, przygotowuję plan odtworzenia aplikacji z dostępnych materiałów."
       },
       {
-        "question": "Jak szybko możesz zacząć pilny ratunek?",
-        "answer": "Diagnozę rozpoczynam po podpisaniu NDA i otrzymaniu dostępów tylko do odczytu, a gotowy raport przekazuję w 48 h. Pilne blokady, takie jak niedziałające płatności lub ryzyko wycieku danych, traktuję priorytetowo i mogę zabezpieczyć od razu po ustaleniu zakresu."
+        "question": "Jak szybko możesz zacząć pilny ratunek albo odblokować 1 problem?",
+        "answer": "Diagnozę rozpoczynam od razu po podpisaniu NDA i przekazaniu dostępów, a gotowy raport dostarczam w 48 h. Pojedyncze blokady (bezpieczeństwo bazy i danych, płatności, logowanie lub wdrożenie) zamykam w stałej cenie 3 500 zł netto w 2–4 dni."
       },
       {
         "question": "Czy mogę pokazać kod dopiero po podpisaniu NDA?",
-        "answer": "Tak. Umowę o poufności podpisuję przed przekazaniem jakichkolwiek dostępów. Podczas diagnozy pracuję wyłącznie w trybie odczytu, a kod oraz wszystkie ustalenia pozostają poufne."
+        "answer": "Tak. Umowę o poufności podpisuję przed przekazaniem jakichkolwiek dostępów. Podczas diagnozy nie ingeruję w działający system, a kod i wszystkie ustalenia pozostają poufne."
       },
       {
         "question": "Co obejmuje 30 dni gwarancji po naprawie?",
-        "answer": "Przez 30 dni od wdrożenia usuwam błędy wykryte w dostarczonym i naprawionym zakresie. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu. Stałą opiekę techniczną, monitoring i gwarantowany czas reakcji ustalam osobno w umowie serwisowej."
+        "answer": "Przez 30 dni od wdrożenia usuwam błędy wykryte w dostarczonym i naprawionym zakresie. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu – po starcie możesz dobrać opcjonalną opiekę utrzymaniową (1 500 zł/mies.), opiekę nad vibecodingiem (1 800 zł/mies.) lub opiekę SLA z rozwojem (3 500 zł/mies.)."
       }
     ]
   },
   "closing": {
     "eyebrow": "NASTĘPNY KROK",
-    "title": "Wybierz sposób rozpoczęcia ratunku",
+    "title": "Wybierz sposób rozpoczęcia naprawy",
     "actions": [
       {
         "eyebrow": "01 // DIAGNOZA 48 H",
         "title": "Zacznij od diagnozy repozytorium",
         "description": "2 500 zł netto za pisemny raport w 48 h. Koszt odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
-        "ctaLabel": "Zamów diagnozę",
+        "ctaLabel": "Zamów diagnozę 48 h",
         "target": "diag"
       },
       {
-        "eyebrow": "02 // PRZEJĘCIE PROJEKTU",
-        "title": "Przejmij projekt po wykonawcy",
-        "description": "Wskaż pochodzenie kodu i blokady, a zobaczysz orientacyjny budżet oraz czas uporządkowania projektu.",
-        "ctaLabel": "Wyceń przejęcie",
-        "target": "takeover"
+        "eyebrow": "02 // ODBLOKOWANIE 1 PROBLEMU",
+        "title": "Usuń 1 krytyczną blokadę po AI",
+        "description": "3 500 zł netto (stała cena, 2–4 dni) za zabezpieczenie bazy i uprawnień, naprawę logowania, płatności lub publikację w chmurze UE.",
+        "ctaLabel": "Odblokuj 1 problem",
+        "target": "single"
       },
       {
-        "eyebrow": "03 // ROZMOWA POD NDA",
-        "title": "Pokaż kod poufnie",
-        "description": "Opisz sytuację i rodzaj projektu. Rozmowę oraz przekazanie repozytorium obejmuję umową o poufności.",
-        "ctaLabel": "Omów projekt pod NDA",
+        "eyebrow": "03 // ROZMOWA 1:1",
+        "title": "Porozmawiaj o projekcie",
+        "description": "Opisz sytuację i rodzaj projektu. Na życzenie rozmowę oraz przekazanie repozytorium obejmujemy umową o poufności (NDA).",
+        "ctaLabel": "Skontaktuj się",
         "target": "contact"
       }
     ]

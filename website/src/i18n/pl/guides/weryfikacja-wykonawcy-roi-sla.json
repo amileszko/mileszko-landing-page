@@ -1,10 +1,10 @@
 {
   "title": "Weryfikacja wykonawcy, SLA i ROI w projekcie IT | Amadeusz Mileszko",
-  "description": "Weryfikuję wykonawcę IT w 3–5 dni od 6 500 zł netto, a Audyt 360° prowadzę od 9 500 zł netto. Pokazuję, jak zapisać SLA i SLI oraz mierzyć ROI.",
+  "description": "Niezależna weryfikacja wykonawcy IT w stałej cenie od 6 500 zł (3–4 dni) i Audyt 360° od 9 500 zł. Pokazuję, jak zapisać SLA i SLI oraz mierzyć ROI.",
   "article": {
     "category": "Chmura i wykonawcy",
     "date": "2026-12-07",
-    "description": "Weryfikuję wykonawcę IT w 3–5 dni od 6 500 zł netto, a Audyt 360° prowadzę od 9 500 zł netto. Pokazuję, jak zapisać SLA i SLI oraz mierzyć ROI.",
+    "description": "Niezależna weryfikacja wykonawcy IT w stałej cenie od 6 500 zł (3–4 dni) i Audyt 360° od 9 500 zł. Pokazuję, jak zapisać SLA i SLI oraz mierzyć ROI.",
     "readingTime": "10 min czytania",
     "title": "Weryfikacja software house'u, SLA i ROI – jak sprawdzam pracę wykonawcy i opłacalność projektu IT",
     "lead": "Regularne faktury i sprawne prezentacje ze spotkań statusowych nie gwarantują, że kod jest bezpieczny, utrzymywalny i realnie buduje wartość biznesową. Przekładam SLA, SLO i budżet błędów na proste zasady umowne, podaję osiem twardych kontroli w pracy wykonawcy oraz konkretny sposób pomiaru zwrotu z inwestycji (ROI).",
@@ -12,11 +12,11 @@
       "items": [
         {
           "label": "Budżet",
-          "value": "Weryfikację wykonawcy realizuję w 3–5 dni od 6 500 zł netto, pogłębiony Audyt 360° w 5–8 dni od 9 500 zł netto, a audyt kosztów w 2–4 dni od 4 500 zł netto. Prowadzę też stałe doradztwo od 5 000 zł netto/mies. oraz 90-minutową konsultację decyzyjną za 1 200 zł netto."
+          "value": "Weryfikacja wykonawcy ma stałą cenę 6 500 / 8 000 / 10 000 zł netto (mały / średni / duży system, 3–6 dni), Audyt 360° od 9 500 zł netto (5–6 dni), audyt kosztów od 4 500 zł netto (2–3 dni), a stałe doradztwo (10 h/mies.) to 3 500 zł/mies. netto."
         },
         {
           "label": "Czas",
-          "value": "Weryfikacja wykonawcy 3–5 dni, Audyt 360° 5–8 dni, audyt kosztów 2–4 dni, konsultacja decyzyjna 90 min."
+          "value": "Weryfikacja wykonawcy 3–4 dni (mały system) do 5–6 dni (duża platforma), Audyt 360° 5–6 dni (+1–2 dni dla większej skali), audyt kosztów 2–3 dni, konsultacja 90 min."
         },
         {
           "label": "Największe ryzyko",
@@ -24,7 +24,7 @@
         },
         {
           "label": "Pierwszy krok",
-          "value": "Niezależny audyt repozytorium i zapisów SLA od 6 500 zł netto (3–5 dni) albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto przed kolejnym etapem umowy"
+          "value": "Niezależny audyt repozytorium i zapisów SLA w stałej cenie od 6 500 zł netto (3–4 dni) albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto"
         }
       ],
       "takeaways": [
@@ -44,7 +44,7 @@
       },
       {
         "question": "Ile kosztuje niezależna weryfikacja software house'u i jak długo trwa?",
-        "answer": "Niezależną weryfikację wykonawcy wyceniam od 6 500 zł netto i dostarczam w 3–5 dni bez zatrzymywania pracy zespołu. Przy rozbudowanych systemach lub przed przejęciem kodu prowadzę pogłębiony Audyt 360° od 9 500 zł netto, który zajmuje 5–8 dni. Jeśli chcesz sprawdzić same wydatki na chmurę i architekturę, realizuję audyt kosztów od 4 500 zł netto w 2–4 dni."
+        "answer": "Niezależna weryfikacja wykonawcy ma stałą cenę zależną od skali systemu: 6 500 zł netto (3–4 dni) dla mniejszego systemu, 8 000 zł netto (4–5 dni) dla średniego systemu SaaS oraz 10 000 zł netto (5–6 dni) dla rozbudowanej platformy. Przy kompleksowym due diligence prowadzę Audyt 360° od 9 500 zł netto (5–6 dni), a dla samych rachunków za chmurę i AI – audyt kosztów od 4 500 zł netto (2–3 dni)."
       },
       {
         "question": "Jak sprawdzić jakość pracy software house'u, gdy nie mam własnego działu IT?",
@@ -52,14 +52,14 @@
       },
       {
         "question": "Jak mierzyć ROI projektu IT i dlaczego nie warto oczekiwać jego gwarancji?",
-        "answer": "ROI traktuję jako ramę pomiaru łączącą efekt biznesowy z całkowitym kosztem systemu, tempem dostarczania zmian, liczbą incydentów i czasem przywracania usługi MTTR. W rachunku zawsze rozdzielam utrzymanie na czystą chmurę (80–350 zł/mies.) oraz opcjonalne wsparcie SLA (1 500–3 000 zł netto/mies.), żeby oddzielić koszt infrastruktury od obsługi. Nie daję gwarancji konkretnej stopy zwrotu, ponieważ wynik zależy także od sprzedaży i procesów w firmie, ale regularny pomiar szybko pokazuje, czy budżet IT buduje wartość."
+        "answer": "ROI traktuję jako ramę pomiaru łączącą efekt biznesowy z całkowitym kosztem systemu, tempem dostarczania zmian, liczbą incydentów i czasem przywracania usługi MTTR. W rachunku zawsze rozdzielam utrzymanie na czystą chmurę (zwykle 80–350 zł/mies.) oraz opcjonalne wsparcie: opiekę utrzymaniową (1 500 zł/mies. netto, do 4 h) lub SLA z rozwojem (3 500 zł/mies. netto, do 10 h). Nie daję gwarancji konkretnej stopy zwrotu, bo wynik zależy też od sprzedaży, ale regularny pomiar pokazuje, czy budżet buduje wartość."
       },
       {
         "question": "Co powinien zawierać rzetelny raport z audytu pracy wykonawcy?",
         "answer": "Dobry raport łączy perspektywę zarządczą i techniczną, opisując jasno zakres przeglądu, zastosowaną metodologię oraz konkretne znaleziska poparte przykładami z kodu, środowisk lub umowy SLA. Powinien przekładać wykryte uchybienia na ryzyka biznesowe, nadawać im priorytety i wskazywać konkretne rekomendacje naprawcze. Kluczowym uzupełnieniem jest szacunek kosztów uporządkowania priorytetowych obszarów oraz uporządkowany plan działań dla zarządu i zespołu technicznego."
       }
     ],
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-17",
     "relatedGuides": [
       {
         "articleId": "wybor-wykonawcy-it"

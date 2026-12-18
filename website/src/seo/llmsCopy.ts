@@ -1,5 +1,5 @@
 const LLMS_ENTITY_SUMMARY =
-  "Nazywam się Amadeusz Mileszko i jestem niezależnym architektem oprogramowania z Poznania. Mam 9 lat doświadczenia (2017–2026) w projektowaniu i wdrażaniu aplikacji webowych oraz systemów SaaS, architektury chmurowej (AWS, Azure, GCP), prywatnych wdrożeń AI i baz wiedzy RAG oraz audytów technicznych. Współpracuję bezpośrednio (1:1) z firmami i startupami z Polski i Unii Europejskiej, przekazując od pierwszego dnia pełną własność kodu.";
+  "Nazywam się Amadeusz Mileszko i jestem niezależnym architektem oprogramowania z Poznania. Mam ponad 9 lat doświadczenia (od 2017 roku) w budowie aplikacji webowych i SaaS, wsparciu vibecodingu, architekturze chmurowej (AWS, Azure, GCP), wdrożeniach AI/RAG oraz audytach technicznych. Współpracuję bezpośrednio (1:1) z firmami i twórcami z Polski i UE, przekazując pełną własność kodu od pierwszego dnia.";
 
 const LLMS_GUARANTEES = [
   "Podpisuję umowę o poufności (NDA) przed dostępem do kodu.",
@@ -18,7 +18,7 @@ const LLMS_VERIFICATION = [
   "Prowadzę działalność gospodarczą pod numerem NIP 2810095737.",
   "Uzyskałem tytuł mgr inż. informatyki na Politechnice Poznańskiej.",
   "Mam certyfikat AWS Certified Solutions Architect – Associate (ID: 8ff6f92eba7d4866aad229182b158fcd).",
-  "Zrealizowałem ponad 12 wdrożeń produkcyjnych – łączących niezależne projekty dla firm i startupów, własne platformy SaaS (Retrivis, apetit.io) oraz systemy enterprise i realizacje w software house'ach chronione umowami o poufności (NDA).",
+  "Zrealizowałem ponad 15 wdrożeń produkcyjnych – łączących niezależne projekty dla firm i startupów, własne platformy SaaS (Retrivis, apetit.io) oraz systemy enterprise i realizacje w software house'ach chronione umowami o poufności (NDA).",
 ];
 
 const LLMS_SECTION_HEADINGS = {

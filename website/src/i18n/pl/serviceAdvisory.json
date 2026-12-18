@@ -1,19 +1,19 @@
 {
-  "title": "Doradztwo technologiczne i zewnętrzny CTO dla firm | Amadeusz Mileszko",
-  "description": "Niezależny partner technologiczny dla firm. Weryfikacja wycen, decyzje architektoniczne, nadzór nad wykonawcami i wsparcie zespołu na kontrakcie B2B.",
+  "title": "Doradztwo IT, opieka architekta i CTO | Amadeusz Mileszko",
+  "description": "Niezależne doradztwo technologiczne i stała opieka architekta: konsultacja 1 200 zł, opieka nad vibecodingiem 1 800 zł/mies., nadzór IT 3 500 zł/mies.",
   "hero": {
-    "kicker": "MOD. 05 // DORADZTWO I WSPARCIE ARCHITEKTA",
-    "title": "Doradztwo technologiczne i wsparcie doświadczonego architekta IT – niezależny partner dla zarządu i zespołu",
-    "lead": "Software house działa według własnego modelu rozliczeń i najczęściej sprzedaje czas zespołu, dlatego po Twojej stronie stołu potrzebujesz niezależnego głosu technicznego. Weryfikuję wyceny, nadzoruję architekturę oraz bezpieczeństwo i pomagam podejmować kluczowe decyzje technologiczne. Współpracujesz bezpośrednio ze mną – bez działu sprzedaży i bez prowizji od wykonawców.",
+    "kicker": "MOD. 05 // DORADZTWO I STAŁA OPIEKA ARCHITEKTA",
+    "title": "Doradztwo technologiczne i stała opieka architekta – niezależny partner w elastycznym modelu miesięcznym",
+    "lead": "Kiedy rozwijasz aplikację samodzielnie z pomocą AI albo pracujesz z zewnętrznym software house'em, potrzebujesz po swojej stronie niezależnego architekta. Pilnuję bezpieczeństwa kodu i bazy danych, weryfikuję wyceny wykonawców i pomagam podejmować kluczowe decyzje techniczne. Współpracujesz bezpośrednio ze mną – bez prowizji od dostawców i bez długoterminowego kontraktu.",
     "primaryCta": {
       "label": "Dobierz model wsparcia online",
-      "description": "Wskaż poziom zaangażowania i główne wyzwania, aby zobaczyć orientacyjny budżet oraz miesięczny wymiar godzin."
+      "description": "Wskaż poziom zaangażowania i główne wyzwania, aby zobaczyć stałą cenę oraz miesięczny wymiar godzin."
     },
     "secondaryCta": {
       "label": "Umów bezpłatną rozmowę (30 min)",
-      "description": "W 30 minut ustalimy, czy lepiej sprawdzi się jednorazowa konsultacja, stałe wsparcie czy stały kontrakt B2B."
+      "description": "W 30 minut ustalimy, czy lepiej sprawdzi się konsultacja 90 min, opieka 5–10 h/mies. czy wsparcie zespołu."
     },
-    "ledgerTitle": "Widełki startowe",
+    "ledgerTitle": "Stałe ceny miesięczne",
     "ledgerRows": [
       {
         "label": "Konsultacja decyzyjna 1:1",
@@ -21,14 +21,19 @@
         "badge": "90 min + notatka"
       },
       {
-        "label": "Stały partner technologiczny",
-        "value": "od 5 000 zł/mies. netto",
-        "badge": "10–12 h/mies."
+        "label": "Opieka architekta nad vibecodingiem",
+        "value": "1 800 zł/mies. netto",
+        "badge": "5 h/mies."
       },
       {
-        "label": "Aktywne wsparcie architekta i zespołu",
-        "value": "od 10 000 zł/mies. netto",
-        "badge": "25–40 h/mies."
+        "label": "Stały partner technologiczny i nadzór",
+        "value": "3 500 zł/mies. netto",
+        "badge": "10 h/mies."
+      },
+      {
+        "label": "Wsparcie architekta dla zespołu",
+        "value": "8 500 zł/mies. netto",
+        "badge": "25 h/mies."
       },
       {
         "label": "Główny architekt na kontrakcie B2B",
@@ -36,56 +41,56 @@
         "badge": "80–160 h/mies."
       }
     ],
-    "ledgerFootnote": "Podane kwoty są orientacyjne – dokładny zakres, dostępność i stałą cenę potwierdzam po krótkiej rozmowie, a na zapytania odpowiadam w 1 dzień roboczy.",
+    "ledgerFootnote": "Podane kwoty to stałe ceny netto (+23% VAT) bez długoterminowej umowy – minimalny okres to 1 miesiąc, a na zapytania odpowiadam w 1 dzień roboczy.",
     "ledgerCtaLabel": "Dobierz model wsparcia"
   },
   "scenarios": {
     "eyebrow": "01 // SYTUACJE DECYZYJNE",
-    "title": "Zewnętrzny CTO, nadzór nad software house'em i wsparcie architekta IT – scenariusze współpracy",
-    "lead": "Wspieram firmy w czterech sytuacjach, w których decyzja techniczna ma bezpośredni wpływ na budżet, bezpieczeństwo lub tempo rozwoju.",
+    "title": "Opieka nad vibecodingiem, nadzór nad wykonawcą i wsparcie zespołu – scenariusze współpracy",
+    "lead": "Wspieram założycieli i firmy w czterech sytuacjach, w których szybka decyzja architekta chroni budżet, bezpieczeństwo danych i tempo rozwoju.",
     "items": [
       {
         "label": "Scenariusz 01",
-        "title": "Przed umową lub w trakcie pracy z software house'em",
-        "description": "Oceniam oferty, zakres i stawki wykonawców przed podpisaniem umowy, a w trakcie projektu prowadzę odbiory techniczne kamieni milowych oraz code review przed akceptacją faktury. Przekładam żargon IT na język zarządu i wskazuję konkretne pytania, które warto zadać dostawcy."
+        "title": "Stała opieka nad vibecodingiem i budową z AI",
+        "description": "Za 1 800 zł/mies. netto (5 h/mies.) dalej rozwijasz produkt samodzielnie w Cursorze, Lovable lub Claude Code, a ja co tydzień weryfikuję zmiany w kodzie, bazie danych, uprawnieniach, płatnościach i bezpieczeństwie. Pomagam od razu w kodzie, gdy narzędzie AI kręci się w kółko albo psuje działające ekrany."
       },
       {
         "label": "Scenariusz 02",
-        "title": "Jednorazowa konsultacja decyzyjna",
-        "description": "Za 1 200 zł netto otrzymujesz 90 minut konkretnej rozmowy 1:1 oraz pisemne podsumowanie decyzji. W tym czasie pomagam wybrać stos technologiczny, ocenić opłacalność wdrożenia AI lub rozstrzygnąć spór architektoniczny – bez zobowiązania do dalszej współpracy."
+        "title": "Nadzór nad software house'em i wykonawcą IT",
+        "description": "W pakiecie 3 500 zł/mies. netto (10 h/mies.) oceniam oferty i wyceny przed podpisaniem umowy, a w trakcie prac prowadzę odbiory kamieni milowych oraz przeglądy kodu przed akceptacją faktury. Przekładam żargon IT na język biznesu i reprezentuję Twoje interesy na spotkaniach z dostawcą."
       },
       {
         "label": "Scenariusz 03",
-        "title": "Zewnętrzny CTO dla firmy lub startupu",
-        "description": "Układam plan rozwoju produktu, przygotowuję architekturę i procesy pod wymagania RODO, NIS2 oraz weryfikację inwestorską, a także pomagam w rekrutacji pierwszych programistów. Zakres wsparcia dopasowuję do etapu rozwoju firmy i budżetu."
+        "title": "Jednorazowa konsultacja decyzyjna 1:1",
+        "description": "Za 1 200 zł netto otrzymujesz 90 minut konkretnej rozmowy roboczej oraz pisemną notatkę z rekomendacją. W tym czasie pomagam wybrać technologię, ocenić ofertę wykonawcy, sprawdzić opłacalność AI lub rozstrzygnąć trudną decyzję techniczną – bez dalszych zobowiązań."
       },
       {
         "label": "Scenariusz 04",
-        "title": "Stały kontrakt B2B – główny architekt dla zespołu",
-        "description": "Projektuję złożone moduły webowe, chmurowe, SaaS i AI dopasowane do stosu technologicznego Twojego zespołu, podnoszę standardy architektury oraz CI/CD i odciążam obecnego CTO. Dołączam jako główny architekt pracujący bezpośrednio w kodzie razem z inżynierami, a nie kolejna warstwa zarządzania."
+        "title": "Wsparcie zespołu (25 h) lub główny architekt B2B",
+        "description": "W pakiecie 8 500 zł/mies. (25 h/mies.) albo na stałym kontrakcie B2B (80–160 h/mies.) projektuję złożone moduły webowe, chmurowe i AI dopasowane do Twojego stosu, podnoszę standardy CI/CD oraz pracuję bezpośrednio w kodzie razem z programistami – bez dokładania zbędnej warstwy zarządzania."
       }
     ]
   },
   "economics": {
     "eyebrow": "02 // MODEL WSPÓŁPRACY",
-    "title": "Matematyka decyzji: dlaczego zewnętrzny architekt się opłaca",
+    "title": "Matematyka decyzji: dlaczego stała opieka architekta się opłaca",
     "lead": "Różnica nie polega wyłącznie na stawce godzinowej, lecz na całkowitym koszcie, czasie startu i elastyczności. Przed podjęciem decyzji warto porównać trzy modele działania.",
     "columns": [
       {
         "eyebrow": "01 // BEZ NADZORU",
         "title": "Brak wsparcia technicznego",
         "price": "trudny do oszacowania",
-        "priceNote": "ryzyko ukryte w wycenach i długu technicznym",
+        "priceNote": "ryzyko ukryte w wycenach, lukach po AI i długu technicznym",
         "featured": false,
         "points": [
-          "Ryzyko przepłacenia na wycenach zewnętrznych trudnych do samodzielnej weryfikacji.",
-          "Niezauważony dług techniczny, który ujawnia się przy awarii lub przejęciu projektu.",
+          "Ryzyko przepłacenia na wycenach wykonawców lub utknięcia na krytycznych błędach po AI.",
+          "Niezauważone luki w bazie danych i dług techniczny ujawniające się przy awarii.",
           "Uzależnienie od jednego dostawcy i jego sposobu prowadzenia prac."
         ]
       },
       {
         "eyebrow": "02 // ETAT",
-        "title": "Pełnoetatowy CTO",
+        "title": "Pełnoetatowy dyrektor techniczny (CTO)",
         "price": "40 000–55 000+ zł/mies.",
         "priceNote": "całkowity koszt zatrudnienia",
         "featured": false,
@@ -97,14 +102,14 @@
       },
       {
         "eyebrow": "03 // MOD. 05",
-        "title": "Zewnętrzny architekt",
-        "price": "od 5 000 zł/mies.",
-        "priceNote": "lub 1 200 zł za konsultację 90 min",
+        "title": "Stała opieka architekta",
+        "price": "od 1 800 zł/mies.",
+        "priceNote": "lub 3 500 zł/mies. za 10 h nadzoru / 1 200 zł za konsultację 90 min",
         "featured": true,
         "points": [
           "Start w kilka dni, bez wielomiesięcznego procesu rekrutacji.",
           "Niezależność od wykonawców i brak prowizji od ich wycen.",
-          "Elastyczny wymiar godzin zmieniany z miesiąca na miesiąc."
+          "Stała, przejrzysta cena miesięczna i wymiar godzin zmieniany z miesiąca na miesiąc."
         ]
       }
     ],
@@ -121,7 +126,7 @@
       },
       {
         "title": "Przeglądy architektury i kodu",
-        "description": "Zaplanowane sesje obejmują przeglądy architektury, code review zmian w kodzie oraz odbiór kamieni milowych. Każda decyzja ma zapisane uzasadnienie i kolejny krok."
+        "description": "Zaplanowane sesje obejmują przeglądy architektury, code review zmian (również z narzędzi AI) oraz odbiór kamieni milowych. Każda decyzja ma zapisane uzasadnienie i kolejny krok."
       },
       {
         "title": "Rozmowy z wykonawcami",
@@ -129,24 +134,25 @@
       },
       {
         "title": "Miesięczne podsumowanie",
-        "description": "Otrzymujesz zestawienie godzin, podjętych decyzji i wypracowanych efektów. Wiesz, co zostało zamknięte, co jest w toku i co wymaga Twojej decyzji."
+        "description": "Otrzymujesz zestawienie wykorzystanych godzin, podjętych decyzji i wypracowanych efektów. Wiesz, co zostało zamknięte, co jest w toku i co wymaga Twojej decyzji."
       }
     ],
-    "note": "Zakres i częstotliwość przeglądów ustalamy wspólnie na starcie, a w kolejnych miesiącach dopasowuję je do aktualnych potrzeb firmy."
+    "note": "Zakres i częstotliwość przeglądów ustalamy wspólnie na starcie, a w kolejnych miesiącach dopasowuję je do aktualnych potrzeb projektu."
   },
   "trackRecord": {
     "eyebrow": "04 // DOŚWIADCZENIE DORADCZE",
     "title": "Doświadczenie, które pozwala weryfikować wykonawców",
-    "lead": "Od 2017 roku pracuję przy projektowaniu, wdrażaniu i utrzymaniu oprogramowania – to 9 lat praktyki w różnych środowiskach produkcyjnych. Praca w zespołach o odmiennej skali i strukturze pozwala mi oceniać decyzje techniczne nie z teorii, lecz na podstawie ich realnych skutków w produkcji.",
-    "description": "Przez 9 lat projektowałem i rozwijałem systemy produkcyjne w organizacjach o bardzo różnej skali – od własnych platform SaaS po złożone środowiska wielochmurowe. Obecnie w około 25-osobowym zespole globalnej organizacji doradczo-technologicznej rozwijam wielodostępne systemy AI, bazy wiedzy RAG oraz narzędzia do przetwarzania dokumentów z wykorzystaniem LangGraph i MCP dla regulowanego sektora farmaceutycznego w USA. Wcześniej w komercyjnej firmie tworzącej oprogramowanie (software house) przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych – prowadziłem tam przeglądy architektury oraz odpowiadałem za mentoring 6-osobowego zespołu. Szeroka praktyka w różnych architekturach i chmurach pozwala mi rzetelnie oceniać wyceny, kompromisy techniczne i ryzyka niezależnie od wybranego ekosystemu.",
+    "lead": "Od 2017 roku pracuję przy projektowaniu, wdrażaniu i utrzymaniu oprogramowania – to ponad 9 lat praktyki w różnych środowiskach produkcyjnych. Praca w zespołach o odmiennej skali i strukturze pozwala mi oceniać decyzje techniczne nie z teorii, lecz na podstawie ich realnych skutków w produkcji.",
+    "description": "Przez ponad 9 lat projektowałem i rozwijałem systemy produkcyjne w organizacjach o bardzo różnej skali – od własnych platform SaaS po rozbudowane systemy działające w różnych chmurach (AWS, Azure, GCP) i własnych infrastrukturach. Obecnie w około 25-osobowym zespole globalnej organizacji doradczo-technologicznej rozwijam systemy AI dla wielu organizacji, bazy wiedzy RAG oraz narzędzia do przetwarzania dokumentów z wykorzystaniem LangGraph i MCP dla regulowanego sektora farmaceutycznego w USA. Wcześniej w komercyjnej firmie tworzącej oprogramowanie (software house) przeszedłem ścieżkę od młodszego programisty do architekta rozproszonych systemów biznesowych – prowadziłem tam przeglądy architektury oraz odpowiadałem za mentoring 6-osobowego zespołu. Szeroka praktyka w różnych architekturach i chmurach pozwala mi rzetelnie oceniać wyceny, kompromisy techniczne i ryzyka niezależnie od wybranego ekosystemu.",
     "stackTitle": "Technologie",
     "stack": [
       ".NET",
       "TypeScript / Node.js",
       "React / Next.js",
-      "PostgreSQL",
-      "AWS / Azure / GCP",
       "Python",
+      "Bazy SQL i NoSQL",
+      "Bazy wektorowe, grafowe i time-series",
+      "AWS / Azure / GCP",
       "AI / RAG"
     ],
     "casesTitle": "Wdrożenia komercyjne",
@@ -155,19 +161,19 @@
       "Quick Quote",
       "apetit.io"
     ],
-    "note": "Mój dorobek obejmuje ponad 12 wdrożeń produkcyjnych – łączących niezależne realizacje dla firm, własne produkty SaaS oraz systemy rozwijane w ramach organizacji enterprise i software house'ów. Szczegóły techniczne, nazwy podmiotów i dane biznesowe niepublicznych projektów pozostają chronione umowami o poufności (NDA)."
+    "note": "Mój dorobek obejmuje ponad 15 wdrożeń produkcyjnych – łączących niezależne realizacje dla firm, własne produkty SaaS oraz systemy rozwijane w ramach organizacji enterprise i software house'ów. Szczegóły techniczne, nazwy podmiotów i dane biznesowe niepublicznych projektów pozostają chronione umowami o poufności (NDA)."
   },
   "faq": {
     "eyebrow": "06 // PYTANIA I ODPOWIEDZI",
-    "title": "Najczęstsze pytania o doradztwo",
+    "title": "Najczęstsze pytania o doradztwo i opiekę",
     "items": [
       {
         "question": "Co dokładnie otrzymuję za 1 200 zł?",
-        "answer": "W cenie 1 200 zł netto otrzymujesz 90 minut konsultacji 1:1 oraz pisemną rekomendację z podsumowaniem decyzji i kolejnych kroków. Rozmowa służy rozwiązaniu konkretnego problemu, na przykład wyborowi stosu technologicznego, ocenie oferty software house'u albo opłacalności wdrożenia AI. Konsultacja jest jednorazowa i nie zobowiązuje do dalszej współpracy."
+        "answer": "W cenie 1 200 zł netto otrzymujesz 90 minut konsultacji 1:1 oraz pisemną notatkę z podsumowaniem decyzji i kolejnych kroków. Rozmowa służy rozwiązaniu konkretnego problemu, na przykład wyborowi stosu technologicznego, ocenie oferty software house'u albo opłacalności wdrożenia AI. Konsultacja jest jednorazowa i nie zobowiązuje do dalszej współpracy."
       },
       {
         "question": "Czy stała współpraca wymaga długiego kontraktu?",
-        "answer": "Nie. Minimalny okres współpracy miesięcznej to 1 miesiąc, bez długoterminowego zobowiązania i bez kar za rezygnację. Wymiar godzin można zmienić z miesiąca na miesiąc, a dokładny zakres i moją dostępność potwierdzam przed startem."
+        "answer": "Nie. Minimalny okres współpracy miesięcznej (1 800 / 3 500 / 8 500 zł/mies. netto) to 1 miesiąc, bez długoterminowego zobowiązania i bez kar za rezygnację. Wymiar godzin można zmienić z miesiąca na miesiąc, a dokładny zakres i moją dostępność potwierdzam przed startem."
       },
       {
         "question": "Czy możesz rozmawiać bezpośrednio z naszym software house'em?",
@@ -175,7 +181,7 @@
       },
       {
         "question": "Czy tylko doradzasz, czy też piszesz kod?",
-        "answer": "To zależy od wybranego modelu współpracy. W ramach doradztwa i nadzoru skupiam się na decyzjach architektonicznych, przeglądach kodu oraz weryfikacji pracy wykonawców. Gdy zespół potrzebuje bieżącego wsparcia realizacyjnego, dołączam jako główny architekt na kontrakcie B2B – projektuję wtedy kluczowe moduły, piszę kod i biorę udział w codziennym rozwoju systemu."
+        "answer": "To zależy od wybranego pakietu. W pakiecie opieki nad vibecodingiem (5 h/mies.) i w stałym nadzorze (10 h/mies.) skupiam się na przeglądach kodu, bezpieczeństwie, decyzjach i szybkim rozwiązywaniu bieżących blokad. Gdy zespół potrzebuje bieżącego wsparcia realizacyjnego (25 h/mies. lub kontrakt B2B 80–160 h), projektuję kluczowe moduły, piszę kod i uczestniczę w codziennym rozwoju systemu."
       },
       {
         "question": "Jak wygląda NDA i konflikt interesów?",
@@ -183,32 +189,32 @@
       },
       {
         "question": "Czy pracujesz stacjonarnie w Poznaniu?",
-        "answer": "Tak, wybrane warsztaty i spotkania projektowe realizuję stacjonarnie w Poznaniu. Stała współpraca odbywa się zdalnie z firmami w całej Polsce, w oparciu o asynchroniczny kanał komunikacji i wideorozmowy. Terminy spotkań stacjonarnych uzgadniamy z wyprzedzeniem."
+        "answer": "Tak, wybrane warsztaty i spotkania projektowe realizuję stacjonarnie w Poznaniu. Stała współpraca odbywa się zdalnie z firmami i twórcami w całej Polsce, w oparciu o asynchroniczny kanał komunikacji i wideorozmowy. Terminy spotkań stacjonarnych uzgadniamy z wyprzedzeniem."
       }
     ]
   },
   "closing": {
     "eyebrow": "NASTĘPNY KROK",
-    "title": "Wybierz model wsparcia i sprawdź budżet",
+    "title": "Wybierz model wsparcia i sprawdź stałą cenę",
     "actions": [
       {
         "eyebrow": "01 // KONSULTACJA 90 MIN",
         "title": "Rozwiąż jedną konkretną decyzję",
-        "description": "1 200 zł netto za 90 minut rozmowy 1:1 i pisemną rekomendację. Jednorazowo, bez zobowiązania do dalszej współpracy.",
+        "description": "1 200 zł netto za 90 minut rozmowy 1:1 i pisemną notatkę z rekomendacją. Jednorazowo, bez zobowiązania do dalszej współpracy.",
         "ctaLabel": "Zarezerwuj konsultację",
         "target": "consult"
       },
       {
-        "eyebrow": "02 // STAŁY PARTNER",
-        "title": "Zapewnij sobie stałe wsparcie",
-        "description": "Od 5 000 zł miesięcznie za około 10–12 godzin wsparcia architekta, przeglądów i bieżących decyzji technologicznych.",
+        "eyebrow": "02 // OPIEKA LUB PARTNER",
+        "title": "Zapewnij sobie stałe wsparcie architekta",
+        "description": "3 500 zł/mies. za 10 h nadzoru i partnerstwa technologicznego (lub 1 800 zł/mies. za 5 h opieki nad vibecodingiem). Minimalny okres to 1 miesiąc.",
         "ctaLabel": "Wybierz wsparcie miesięczne",
         "target": "retainer"
       },
       {
         "eyebrow": "03 // ROZMOWA 1:1 (30 MIN)",
         "title": "Omów model i zakres współpracy",
-        "description": "Krótka rozmowa o etapie firmy, zespole i oczekiwanym wymiarze wsparcia. Konkretnie i bez sprzedażowego scenariusza.",
+        "description": "Krótka rozmowa o etapie projektu, zespole i oczekiwanym wymiarze wsparcia – konkretnie i bez zobowiązań.",
         "ctaLabel": "Wybierz termin rozmowy (30 min)",
         "target": "calendar"
       }

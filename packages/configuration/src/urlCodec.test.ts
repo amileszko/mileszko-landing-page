@@ -37,20 +37,22 @@ describe(
         const customStates: ConfiguratorState[] = [
           {
             addons: [
-              "payments",
-              "ai_feature",
+              "api_simple",
+              "i18n",
             ],
-            care: "sla_care",
+            aiModule: "ai_basic",
+            care: "vibe_guard_care",
             hosting: "cloud_dpa",
+            payments: "subscriptions",
             readiness: "ready_spec",
-            safeStart: true,
             scale: "platform",
             t: "mvp",
           },
           {
+            care: "sla_ai",
             dataSources: [
-              "files_base",
-              "erp_crm",
+              "api_simple",
+              "erp_ksef",
               "custom_portal",
             ],
             privacy: "on_prem_llm",
@@ -60,11 +62,13 @@ describe(
           },
           {
             blockers: [
-              "security_rls",
-              "auth_payments",
+              "fix_auth",
+              "fix_payments",
               "prod_deploy",
             ],
+            care: "vibe_guard_care",
             origin: "legacy_app",
+            singleFocus: "focus_rls",
             startMode: "full_scope",
             t: "rescue",
           },
@@ -75,10 +79,11 @@ describe(
           },
           {
             challenges: [
+              "vibecoding_support",
               "supervision",
               "tech_debt",
             ],
-            engagement: "b2b_dedicated",
+            engagement: "architect_25h",
             t: "advisory",
           },
         ];
@@ -94,17 +99,18 @@ describe(
       "decodes the documented MVP query shape and fills defaults",
       () => {
         expect(parseConfiguratorQuery(
-          "?t=mvp&r=idea&s=mvp&a=payments,ai_feature&h=cloud_dpa",
+          "?t=mvp&r=idea&s=mvp&p=one_time&m=ai_basic&a=api_simple,i18n&h=cloud_dpa",
         ))
           .toEqual({
             addons: [
-              "payments",
-              "ai_feature",
+              "api_simple",
+              "i18n",
             ],
+            aiModule: "ai_basic",
             care: "warranty_30",
             hosting: "cloud_dpa",
+            payments: "one_time",
             readiness: "idea",
-            safeStart: false,
             scale: "mvp",
             t: "mvp",
           });
@@ -126,7 +132,7 @@ describe(
           .toBeUndefined();
         expect(parseConfiguratorQuery("t=mvp&s=enterprise"))
           .toBeUndefined();
-        expect(parseConfiguratorQuery("t=mvp&a=payments,payments"))
+        expect(parseConfiguratorQuery("t=mvp&a=api_simple,api_simple"))
           .toBeUndefined();
         expect(parseConfiguratorQuery("t=advisory&e=unknown"))
           .toBeUndefined();
@@ -138,7 +144,8 @@ describe(
       () => {
         const state = {
           ...DEFAULT_CONFIGURATOR_STATES.mvp,
-          addons: ["payments"],
+          addons: ["api_simple"],
+          payments: "one_time",
         };
         const path = buildConfiguratorResumePath(state);
 

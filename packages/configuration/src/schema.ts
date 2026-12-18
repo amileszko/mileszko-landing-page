@@ -13,6 +13,7 @@ interface AdvisoryState {
 }
 
 interface AiState {
+  care: string
   dataSources: string[]
   privacy: string
   process: string
@@ -43,17 +44,20 @@ interface DefaultConfiguratorStates {
 
 interface MvpState {
   addons: string[]
+  aiModule: string
   care: string
   hosting: string
+  payments: string
   readiness: string
-  safeStart: boolean
   scale: string
   t: "mvp"
 }
 
 interface RescueState {
   blockers: string[]
+  care: string
   origin: string
+  singleFocus: string
   startMode: string
   t: "rescue"
 }
@@ -74,13 +78,6 @@ const buildTrackSchema = (trackId: TrackId) => {
 
   for (const field of Object.values(track.fields)) {
     const defaultValue = defaults[field.id];
-
-    if (field.type === "boolean") {
-      shape[field.id] = z.boolean()
-        .default(defaultValue as boolean);
-      continue;
-    }
-
     const ids = optionIds((field.options ?? []).map(option => option.id));
     const schema = field.type === "multi" ?
       uniqueArray(z.enum(ids)) :

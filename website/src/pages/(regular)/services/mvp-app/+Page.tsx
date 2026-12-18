@@ -304,7 +304,7 @@ const Page = (): JSX.Element => {
             href: action.target === "configurator" ?
               "/wycena?t=mvp" :
               (action.target === "safeStart" ?
-                "/wycena?t=mvp&g=1" :
+                "/wycena?t=mvp&s=blueprint_only" :
                 calendarHref),
             title: action.title,
             trackingPlacement: action.target === "calendar" ?

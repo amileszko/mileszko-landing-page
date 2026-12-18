@@ -327,7 +327,7 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
             <img class="avatar" src="data:image/webp;base64,${avatar}" alt="">
           </div>
           <div class="metrics">
-            <div class="metric"><b>12+</b><span>WDROŻEŃ MVP</span></div>
+            <div class="metric"><b>15+</b><span>WDROŻEŃ MVP</span></div>
             <div class="metric"><b>6 tyg.</b><span>DO PRODUKCJI</span></div>
             <div class="metric"><b>↓ do 80%</b><span>KOSZTÓW CHMURY</span></div>
           </div>

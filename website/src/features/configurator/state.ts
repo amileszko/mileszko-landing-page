@@ -1,4 +1,9 @@
-import { type ConfiguratorState, TRACK_CATALOG } from "./index";
+import {
+  type ConfiguratorState,
+  getVisibleSteps,
+  TRACK_CATALOG,
+  type TrackDefinition,
+} from "./index";
 
 const setFieldValue = (
   state: ConfiguratorState,
@@ -14,12 +19,27 @@ const getFieldValue = (
   fieldId: string,
 ): unknown => (state as unknown as Record<string, unknown>)[fieldId];
 
+const getVisibleFields = (
+  state: ConfiguratorState,
+  track: TrackDefinition,
+) => getVisibleSteps(
+  track,
+  state,
+)
+  .flatMap(step => step.fields.map(fieldId => track.fields[fieldId]));
+
 const selectOption = (
   state: ConfiguratorState,
   fieldId: string,
   optionId: string,
+  track: TrackDefinition = TRACK_CATALOG[state.t],
 ): ConfiguratorState => {
-  const field = TRACK_CATALOG[state.t].fields[fieldId];
+  const field = track.fields[fieldId];
+  const option = field.options?.find(candidate => candidate.id === optionId);
+
+  if (option?.kind === "baseline") {
+    return state;
+  }
 
   if (field.type === "multi") {
     const current = getFieldValue(
@@ -38,20 +58,22 @@ const selectOption = (
     );
   }
 
-  return field.type === "single" ?
-    setFieldValue(
-      state,
-      fieldId,
-      optionId,
-    ) :
-    state;
+  return setFieldValue(
+    state,
+    fieldId,
+    optionId,
+  );
 };
 
 const canRemoveLineItem = (
   state: ConfiguratorState,
   optionId: string,
+  track: TrackDefinition = TRACK_CATALOG[state.t],
 ): boolean => {
-  for (const field of Object.values(TRACK_CATALOG[state.t].fields)) {
+  for (const field of getVisibleFields(
+    state,
+    track,
+  )) {
     const option = field.options?.find(
       candidate => candidate.id === optionId,
     );
@@ -60,17 +82,12 @@ const canRemoveLineItem = (
       continue;
     }
 
-    if (field.type === "multi") {
-      return true;
-    }
-
-    if (field.type === "single") {
-      return Boolean(field.options?.some(
+    return option.kind !== "baseline" && (
+      field.type === "multi" ||
+      Boolean(field.options?.some(
         candidate => candidate.kind === "included",
-      ));
-    }
-
-    return false;
+      ))
+    );
   }
 
   return false;
@@ -79,14 +96,22 @@ const canRemoveLineItem = (
 const removeLineItem = (
   state: ConfiguratorState,
   optionId: string,
+  track: TrackDefinition = TRACK_CATALOG[state.t],
 ): ConfiguratorState => {
-  for (const field of Object.values(TRACK_CATALOG[state.t].fields)) {
+  for (const field of getVisibleFields(
+    state,
+    track,
+  )) {
     const option = field.options?.find(
       candidate => candidate.id === optionId,
     );
 
     if (!option) {
       continue;
+    }
+
+    if (option.kind === "baseline") {
+      return state;
     }
 
     if (field.type === "multi") {
@@ -103,41 +128,17 @@ const removeLineItem = (
       );
     }
 
-    if (field.type === "single") {
-      const fallback = field.options?.find(
-        candidate => candidate.kind === "included",
-      );
+    const fallback = field.options?.find(
+      candidate => candidate.kind === "included",
+    );
 
-      if (fallback) {
-        return setFieldValue(
-          state,
-          field.id,
-          fallback.id,
-        );
-      }
-    }
-
-    return state;
-  }
-
-  return state;
-};
-
-const toggleSafeStart = (state: ConfiguratorState): ConfiguratorState => {
-  if (state.t === "mvp") {
-    return {
-      ...state,
-      safeStart: !state.safeStart,
-    };
-  }
-
-  if (state.t === "rescue") {
-    return {
-      ...state,
-      startMode: state.startMode === "diag_first" ?
-        "full_scope" :
-        "diag_first",
-    };
+    return fallback ?
+      setFieldValue(
+        state,
+        field.id,
+        fallback.id,
+      ) :
+      state;
   }
 
   return state;
@@ -148,5 +149,4 @@ export {
   getFieldValue,
   removeLineItem,
   selectOption,
-  toggleSafeStart,
 };

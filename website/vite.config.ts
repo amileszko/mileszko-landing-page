@@ -46,6 +46,14 @@ export default defineConfig(({ command }) => {
                 name: "lucide-icons",
                 test: /node_modules\/lucide-react/,
               },
+              {
+                name: "vendor-radix",
+                test: /node_modules\/@radix-ui/,
+              },
+              {
+                name: "vendor-zod",
+                test: /node_modules\/zod/,
+              },
             ],
           },
         },

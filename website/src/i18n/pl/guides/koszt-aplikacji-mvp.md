@@ -27,30 +27,31 @@ Aplikacja przetwarzająca dane klientów wymaga szyfrowania, dziennika zdarzeń,
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
 | Blueprint (architektura i makiety) | Analiza procesu, makiety kluczowych ekranów, projekt architektury, lista ryzyk i wiążąca wycena pierwszej wersji (odliczana od wdrożenia w ciągu 30 dni). | 4 500 zł netto | 3–5 dni |
-| Prototyp PoC | Weryfikacja jednego kluczowego procesu lub pomysłu w działającym prototypie, bez pełnej macierzy ról i docelowych integracji. | 12 000–18 000 zł netto | 1–2 tygodnie |
-| Budowa MVP | Pierwsza wersja produkcyjna na jeden kluczowy proces: logowanie, podstawowe role, niezbędne integracje i wdrożenie w chmurze. | od 35 000 zł netto | 4–6 tygodni |
-| Rozbudowana platforma (6+ modułów) | Wiele ról i uprawnień, złożone obiegi danych, raportowanie, kilka integracji zewnętrznych oraz osobne środowiska testowe i produkcyjne. | 55 000–78 000 zł netto | 6–10 tygodni |
-| Duży system wieloetapowy | Rozległy system dla wielu działów lub organizacji, zaawansowane integracje (np. ERP, księgowość, KSeF), migracja danych i wdrożenie w kolejnych etapach. | 90 000+ zł netto | 3–6 miesięcy |
+| Fundament pod vibecoding | Bezpieczny szkielet pod Cursor, Lovable lub Claude Code: logowanie, bezpieczna baza danych i uprawnienia, CI/CD i reguły dla narzędzi AI. | 7 500–9 000 zł netto | 1–1,5 tyg. |
+| Prosta aplikacja na start | Jeden główny proces biznesowy, 1–2 role, web + telefon (PWA), baza danych, testy i gotowe wdrożenie na Twoim koncie. | 15 000–19 000 zł netto | 2–3 tygodnie |
+| Budowa MVP | Pierwsza pełna wersja produkcyjna (3–5 modułów): strefa klienta, panel administratora, niezbędne integracje, testy i wdrożenie w chmurze. | od 29 000 zł netto (29 000–35 000 zł) | 3,5–5 tygodni |
+| Rozbudowana platforma (6+ modułów) | Wiele ról i organizacji, złożone obiegi danych, raportowanie, kilka integracji zewnętrznych oraz osobne środowiska testowe i produkcyjne. | 48 000–58 000 zł netto | 6–8 tygodni |
+| Duży system wieloetapowy | Rozległy system dla wielu działów lub firm, zaawansowane integracje (np. ERP, księgowość, KSeF), migracja danych i wdrożenie etapami. | 75 000+ zł netto | 3–6 miesięcy |
 | Diagnoza prototypu po AI | Ocena aplikacji wygenerowanej narzędziami AI pod kątem bezpieczeństwa, skali i decyzji, co zostawić, a co przepisać. | 2 500 zł netto | 2 dni robocze (48 h), 100% odliczane przy naprawie w 30 dni |
 
-Najważniejszy wniosek z tabeli dotyczy kolejności decyzji. Rzadko polecam uruchamianie pełnego budżetu bez etapu Blueprint za 4 500 zł netto. W 3–5 dni porządkuję wymagania, rysuję makiety, projektuję architekturę i podaję realistyczną wycenę pierwszej wersji – a jeśli w ciągu 30 dni zdecydujesz się na wdrożenie, kwotę odliczam od budżetu budowy. Gdy z kolei masz już prototyp zbudowany narzędziami AI, diagnoza za 2 500 zł netto w 48 h daje chłodną odpowiedź, czy kod nadaje się do naprawy, czy taniej postawić fundament od nowa.
+Najważniejszy wniosek z tabeli dotyczy kolejności decyzji. Rzadko polecam uruchamianie pełnego budżetu bez etapu Blueprint za 4 500 zł netto. W 3–5 dni porządkuję wymagania, rysuję makiety, projektuję architekturę i podaję realistyczną wycenę pierwszej wersji – a jeśli w ciągu 30 dni zdecydujesz się na wdrożenie, kwotę w całości odliczam od budżetu budowy. Gdy chcesz rozwijać produkt samodzielnie z AI, fundament pod vibecoding (7 500–9 000 zł netto) daje bezpieczny punkt startu bez typowych luk prototypów. Gdy z kolei masz już prototyp zbudowany narzędziami AI, diagnoza za 2 500 zł netto w 48 h daje chłodną odpowiedź, czy kod nadaje się do naprawy, czy taniej postawić fundament od nowa.
 
 Cały proces przejścia z prototypu z Lovable, Bolta czy Cursora na wersję produkcyjną opisałem w [przewodniku o wdrożeniu aplikacji po AI na produkcję](/przewodniki/jak-wdrozyc-prototyp-ai-lovable-cursor-na-produkcje).
 
-Różnica między MVP od 35 000 zł netto (4–6 tygodni), rozbudowaną platformą 6+ modułów za 55 000–78 000 zł netto (6–10 tygodni) a dużym systemem wieloetapowym za 90 000+ zł netto (3–6 miesięcy) nie polega na „gorszym kodzie” tańszej wersji. Dobrze zaprojektowane MVP ma solidną architekturę, lecz świadomie rozwiązuje jeden kluczowy problem biznesowy. Pełna platforma lub wieloetapowy system od pierwszego dnia mają sens dopiero przy migracji działającego narzędzia, bez którego firma nie może pracować. Jeśli na starcie porównujesz oferty albo wahasz się między wariantami, pomocna bywa rozmowa o zakresie i ryzykach przed uruchomieniem większego budżetu.
+Różnica między prostą aplikacją (15 000–19 000 zł netto, 2–3 tygodnie), MVP (od 29 000 zł netto, 3,5–5 tygodni), rozbudowaną platformą 6+ modułów (48 000–58 000 zł netto, 6–8 tygodni) a dużym systemem wieloetapowym (75 000+ zł netto, 3–6 miesięcy) nie polega na „gorszym kodzie” tańszej wersji. Dobrze zaprojektowane MVP ma solidną architekturę, lecz świadomie rozwiązuje jeden kluczowy problem biznesowy. Pełna platforma lub wieloetapowy system od pierwszego dnia mają sens dopiero przy migracji działającego narzędzia, bez którego firma nie może pracować. Jeśli na starcie porównujesz oferty albo wahasz się między wariantami, pomocna bywa rozmowa o zakresie i ryzykach przed uruchomieniem większego budżetu.
 
 ### Przykład: budżet MVP w praktyce
 
 Aby nie opierać się wyłącznie na widełkach, rozpiszę konkretny rachunek dla pierwszej wersji aplikacji internetowej. Zawsze oddzielam w nim jednorazowy budżet wdrożenia od kosztów utrzymania w pierwszych dwunastu miesiącach.
 
-**Budżet wdrożenia (jednorazowy)** składa się z dwóch kroków. Zaczynam od etapu Blueprint za 4 500 zł, w ramach którego porządkuję wymagania, rozpisuję ścieżki użytkownika i zamykam zakres techniczny. Kolejny etap to budowa MVP, której cena zaczyna się od 35 000 zł. Jeśli ruszamy z realizacją w ciągu 30 dni, 100% kwoty za Blueprint odliczam od wdrożenia. Jednorazowy koszt zamyka się wtedy w **35 000 zł**, a nie 39 500 zł.
+**Budżet wdrożenia (jednorazowy)** składa się z dwóch kroków. Zaczynam od etapu Blueprint za 4 500 zł, w ramach którego porządkuję wymagania, rozpisuję ścieżki użytkownika i zamykam zakres techniczny. Kolejny etap to budowa MVP, której cena zaczyna się od 29 000 zł. Jeśli ruszamy z realizacją w ciągu 30 dni, 100% kwoty za Blueprint odliczam od wdrożenia. Jednorazowy koszt zamyka się wtedy w **29 000 zł**, a nie 33 500 zł.
 
-**Budżet utrzymania (12 miesięcy)** zależy od wybranego poziomu opieki. Czysta chmura – serwer, baza danych i kopie zapasowe – to wydatek **80–350 zł miesięcznie**, czyli **960–4 200 zł rocznie**. Opcjonalne SLA, obejmujące gwarantowany czas reakcji, nadzór nad systemem i aktualizacje, kosztuje **1 500–3 000 zł miesięcznie** (**18 000–36 000 zł rocznie**). Razem z chmurą daje to **1 580–3 350 zł miesięcznie**, czyli **18 960–40 200 zł rocznie**.
+**Budżet utrzymania (12 miesięcy)** zależy od wybranego poziomu opieki. Czysta chmura – serwer, baza danych i kopie zapasowe – to wydatek **80–350 zł miesięcznie**, czyli **960–4 200 zł rocznie**. Opcjonalna opieka utrzymaniowa (aktualizacje, monitoring, do 4 h/mies.) kosztuje **1 500 zł/mies.** (**18 000 zł rocznie**), opieka architekta nad vibecodingiem (5 h/mies.) **1 800 zł/mies.**, a pełna opieka SLA z rozwojem (do 10 h/mies.) **3 500 zł/mies.** (**42 000 zł rocznie**).
 
-Koszt całego pierwszego roku w obu wariantach wynosi więc:
+Koszt całego pierwszego roku w podstawowym wariancie utrzymaniowym wynosi więc:
 
-- **Bez SLA (wdrożenie + czysta chmura):** 35 000 zł + 960–4 200 zł = **35 960–39 200 zł**.
-- **Z SLA (wdrożenie + chmura + opieka):** 35 000 zł + 18 960–40 200 zł = **53 960–75 200 zł**.
+- **Bez opieki (wdrożenie + czysta chmura):** 29 000 zł + 960–4 200 zł = **29 960–33 200 zł**.
+- **Z opieką utrzymaniową (wdrożenie + chmura + 1 500 zł/mies.):** 29 000 zł + 960–4 200 zł + 18 000 zł = **47 960–51 200 zł**.
 
 Dzięki takiemu rozdzieleniu od razu widzisz, ile płacisz za stworzenie narzędzia, a ile za jego bieżące działanie.
 
@@ -62,12 +63,12 @@ Dzięki takiemu rozdzieleniu od razu widzisz, ile płacisz za stworzenie narzęd
 | --- | --- | --- |
 | Chmura | 80–350 zł netto miesięcznie za same serwery, bazę danych i kopie zapasowe (zależnie od ruchu). | Czy konta są na Twoją firmę, czy ustawiono limity wydatków i czy ujęto środowisko testowe. |
 | Monitoring i poczta | W ramach kosztu chmury lub niewielka dopłata do dostawcy. | Alerty awarii, zbieranie błędów aplikacji, czas przechowywania logów oraz rekordy SPF, DKIM i DMARC (wpisy DNS potwierdzające nadawcę i chroniące przed podszywaniem się). |
-| Opcjonalne SLA | 1 500–3 000 zł netto miesięcznie, jeśli potrzebujesz stałej opieki i gwarantowanego czasu reakcji. | Zakres wsparcia, czas reakcji na błąd krytyczny i zasady aktualizacji zależności. |
+| Opcjonalna opieka / SLA | 1 500 zł/mies. netto (utrzymanie do 4 h), 1 800 zł/mies. (vibecoding, 5 h) lub 3 500 zł/mies. (SLA + rozwój do 10 h). | Zakres wsparcia, czas reakcji na błąd krytyczny i zasady aktualizacji zależności. |
 | Integracje | Orientacyjnie dodatkowe prace wdrożeniowe oraz osobne opłaty dostawców API. | Kto opłaca licencje API, jak aplikacja znosi awarię dostawcy i kto obsługuje zmiany interfejsu. |
 | RODO i AI Act | Orientacyjnie dodatkowe dni prac architektonicznych i prawnych (lub audyt od 4 500 zł netto). | Umowy powierzenia przetwarzania danych (DPA) z dostawcami chmury i AI, dane w UE, retencja logów i nadzór nad wynikami AI. |
-| Audyt bezpieczeństwa | Od 4 500 zł netto (2–4 dni dla zakresu podstawowego). | Weryfikacja uprawnień, izolacji danych między firmami, sekretów w kodzie i odporności bazy danych. |
+| Audyt bezpieczeństwa i kosztów | Od 4 500 zł netto (2–3 dni dla zakresu bazowego). | Weryfikacja uprawnień, izolacji danych między firmami, ujawnionych kluczy API w kodzie i odporności bazy danych. |
 
-Wielu przedsiębiorców liczy budżet wyłącznie do dnia premiery i dopiero po starcie poznaje koszty bieżące. Sama chmura i infrastruktura MVP to zwykle 80–350 zł netto miesięcznie, zależnie od ruchu i liczby usług. Osobno wyceniam opcjonalne SLA za 1 500–3 000 zł netto miesięcznie, jeśli chcesz mieć stałą opiekę i gwarantowany czas reakcji. To przewidywalny wydatek, jeśli architektura pasuje do skali firmy. W audytach często widzę proste systemy na przewymiarowanej chmurze lub z niekontrolowanym zużyciem modeli AI – wtedy [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni szybko wskazuje konkretne oszczędności.
+Wielu przedsiębiorców liczy budżet wyłącznie do dnia premiery i dopiero po starcie poznaje koszty bieżące. Sama chmura i infrastruktura MVP to zwykle 80–350 zł netto miesięcznie, zależnie od ruchu i liczby usług. Osobno wyceniam opcjonalną opiekę po 30 dniach gwarancji: 1 500 zł/mies. netto za utrzymanie (do 4 h/mies.), 1 800 zł/mies. netto za opiekę architekta nad vibecodingiem (5 h/mies.) albo 3 500 zł/mies. netto za opiekę SLA z rozwojem (do 10 h/mies.). To przewidywalny wydatek, jeśli architektura pasuje do skali firmy. W audytach często widzę proste systemy na zbyt rozbudowanej i drogiej infrastrukturze lub z niekontrolowanym zużyciem modeli AI – wtedy [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–3 dni szybko wskazuje konkretne oszczędności.
 
 Drugim źródłem niespodzianek są przepisy i zewnętrzne zależności. Przy danych osobowych lub funkcjach AI trzeba zawczasu ułożyć zgodność z RODO oraz AI Act: lokalizację danych, brak trenowania modeli na danych klientów i retencję logów. Dostawcy płatności czy księgowości też zmieniają swoje interfejsy, więc roczna rezerwa na aktualizacje chroni firmę przed przestojami.
 
@@ -77,7 +78,7 @@ Te założenia nie biorą się z teorii, lecz z systemów, które sam zaprojekto
 
 W projekcie [Quick Quote](/projekty#quick-quote) skupiłem się na jednej, konkretnej ścieżce pracy fachowca: nagranie notatki głosowej podczas oględzin u klienta zamienia się w uporządkowane pozycje kosztorysowe, a system generuje z nich czytelny dokument PDF i obsługuje płatności przez Stripe. Zamiast budować rozległy system zarządzania firmą, domknąłem rdzeń procesu, który realnie skraca przygotowanie wyceny i pozwala szybciej zamykać zlecenia.
 
-Podobne podejście zastosowałem w [apetit.io](/projekty#apetit-io). Zamiast tworzyć kosztowną aplikację mobilną wymagającą pobierania ze sklepu, postawiłem na lekkie menu otwierane przez kod QR lub znacznik NFC prosto w przeglądarce telefonu. Rozwiązanie działa już w ponad 10 lokalach i przyniosło spadek odrzuceń o 30%. W obu wdrożeniach oparłem się na moich [standardach technologicznych](/o-mnie#standardy-technologiczne), dzięki czemu zakres MVP udało się domknąć bez przepalania budżetu, a sam kod pozostaje gotowy na dalszą rozbudowę.
+Podobne podejście zastosowałem w [apetit.io](/projekty#apetit-io). Zamiast tworzyć kosztowną aplikację mobilną wymagającą pobierania ze sklepu, postawiłem na lekkie menu otwierane przez kod QR lub znacznik NFC prosto w przeglądarce telefonu. Rozwiązanie działa już w ponad 10 lokalach i zmniejszyło liczbę porzuconych zamówień o 30%. W obu wdrożeniach oparłem się na moich [standardach technologicznych](/o-mnie#standardy-technologiczne), dzięki czemu zakres MVP udało się domknąć bez przepalania budżetu, a sam kod pozostaje gotowy na dalszą rozbudowę.
 
 ## Jak porównywać oferty wykonawców
 
@@ -88,8 +89,8 @@ Podobne podejście zastosowałem w [apetit.io](/projekty#apetit-io). Zamiast two
 | Chmura | System działa na wspólnym serwerze wykonawcy bez dostępu administracyjnego dla klienta. | Konta chmurowe, domeny i bazy danych założone na Twoją firmę z pełnymi uprawnieniami właściciela. |
 | Testy | Brak testów automatycznych i zapewnienie, że „wszystko przeklikamy przed wdrożeniem”. | Testy kluczowych procesów i uprawnień, osobne środowisko testowe i weryfikacja zmian przed produkcją. |
 | RODO | Odkładanie tematu na sam koniec oraz brak kopii zapasowych, szyfrowania i dziennika zdarzeń. | Ochrona danych, izolacja między firmami, szyfrowanie i kopie zapasowe zaprojektowane od początku. |
-| Utrzymanie | Brak kalkulacji kosztów po starcie, brak dokumentacji uruchomieniowej i uzależnienie od jednej firmy. | Realistyczna prognoza samej chmury (80–350 zł netto miesięcznie) oraz opcjonalnego SLA (1 500–3 000 zł netto miesięcznie) i kompletna dokumentacja. |
-| Tempo | Tygodnie bez podglądu postępów albo obietnica dużego portalu B2B w trzy tygodnie. | Regularne pokazy działającej wersji i uczciwy harmonogram: 4–6 tygodni dla MVP, 3–6 miesięcy dla portalu. |
+| Utrzymanie | Brak kalkulacji kosztów po starcie, brak dokumentacji uruchomieniowej i uzależnienie od jednej firmy. | Realistyczna prognoza samej chmury (80–350 zł netto miesięcznie) oraz opcjonalnej opieki (1 500 / 1 800 / 3 500 zł/mies. netto) i kompletna dokumentacja. |
+| Tempo | Tygodnie bez podglądu postępów albo obietnica dużego portalu B2B w trzy tygodnie. | Regularne pokazy działającej wersji i uczciwy harmonogram: 3,5–5 tygodni dla MVP, 6–8 tygodni dla platformy. |
 
 Zanim zaczniesz porównywać konkretne wyceny, sprawdź różnice między modelami współpracy – zebrałem je w [przewodniku o wyborze wykonawcy IT](/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac).
 
@@ -103,8 +104,8 @@ Równie uważnie sprawdzam możliwość przejęcia projektu. Jeśli repozytorium
 2. **Sprawdź wstępne widełki online.** Skorzystaj z [konfiguratora wyceny MVP](/wycena?t=mvp), aby zestawić planowany zakres, role i integracje z realistycznym budżetem oraz czasem wdrożenia.
 3. **Odetnij funkcje z drugiego etapu.** Oddziel to, bez czego klient nie użyje produktu w pierwszym dniu, od listy życzeń. To najprostszy sposób, by zmieścić się w budżecie MVP zamiast płacić od razu za rozbudowany portal.
 4. **Rozpocznij od płatnego etapu Blueprint.** Zamów 3–5 dniowy blueprint za 4 500 zł netto (odliczany od wdrożenia w ciągu 30 dni), zanim uruchomisz główny budżet. Szczegóły współpracy opisałem na stronie [budowa aplikacji MVP](/uslugi/budowa-aplikacji-mvp).
-5. **Zweryfikuj gotowy prototyp lub oferty z rynku.** Jeśli masz prototyp po AI, zrób diagnozę za 2 500 zł netto w 48 h; przy ocenie istniejącego systemu lub ofert wykonawców wybierz konsultację decyzyjną (1 200 zł netto za 90 min z pisemną rekomendacją) albo [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto.
-6. **Zabezpiecz budżet na pierwszy rok utrzymania.** Do kosztu budowy dolicz z góry samą chmurę (zwykle 80–350 zł netto miesięcznie) oraz ewentualne SLA (1 500–3 000 zł netto miesięcznie) i rezerwę na drobne korekty po pierwszych wdrożeniach u klientów.
+5. **Zweryfikuj gotowy prototyp lub oferty z rynku.** Jeśli masz prototyp po AI, zrób diagnozę za 2 500 zł netto w 48 h. Przy ocenie istniejącego systemu lub ofert wykonawców wybierz konsultację decyzyjną (1 200 zł netto za 90 min z pisemną rekomendacją) albo [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto.
+6. **Zabezpiecz budżet na pierwszy rok utrzymania.** Do kosztu budowy dolicz z góry samą chmurę (zwykle 80–350 zł netto miesięcznie) oraz ewentualną opiekę (1 500 / 1 800 / 3 500 zł/mies. netto) i rezerwę na drobne korekty po pierwszych wdrożeniach u klientów.
 
 ## Podsumowanie
 

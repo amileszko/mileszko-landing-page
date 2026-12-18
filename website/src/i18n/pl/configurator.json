@@ -1,11 +1,11 @@
 {
   "title": "Kalkulator wyceny aplikacji, wdrożeń AI i audytu IT | Amadeusz Mileszko",
-  "description": "Wyceń aplikację webową, wdrożenie AI z RODO, naprawę systemu lub audyt IT. Sprawdź widełki cenowe, czas realizacji i koszt utrzymania bez dzwonienia.",
+  "description": "Wyceń aplikację webową, wdrożenie AI z RODO, naprawę systemu lub audyt IT. Sprawdź widełki cenowe, czas realizacji i koszt utrzymania od razu online.",
   "hero": {
     "badge": "BEZ ZOBOWIĄZAŃ",
     "eyebrow": "SPECYFIKACJA ONLINE // KONFIGURATOR WYCENY",
     "title": "Skonfiguruj zakres i sprawdź wycenę aplikacji webowej, wdrożeń AI i audytu IT",
-    "lead": "Wybierz obszar, określ zakres i od razu sprawdź orientacyjne widełki cenowe, czas realizacji oraz koszt utrzymania. Bez podawania adresu e-mail na początku."
+    "lead": "Wybierz obszar, określ zakres i od razu sprawdź wąskie widełki albo stałą cenę, czas realizacji oraz koszt utrzymania. Bez podawania adresu e-mail na początku – od konsultacji za 1 200 zł i wsparcia vibecodingu po pełne wdrożenia aplikacji i AI."
   },
   "trackSelector": {
     "label": "Wybierz rodzaj usługi"
@@ -13,7 +13,8 @@
   "step": {
     "kicker": "Krok {{number}}",
     "singleHint": "Wybierz jedną opcję.",
-    "multiHint": "Możesz wybrać kilka opcji."
+    "multiHint": "Możesz wybrać kilka opcji.",
+    "includedBadge": "W cenie"
   },
   "option": {
     "explainer": "Wyjaśnienie",
@@ -42,7 +43,7 @@
     "attachmentsPlaceholder": "Przeciągnij tutaj pliki lub wybierz je z dysku.",
     "submit": "Wyślij konfigurację",
     "submitting": "Wysyłanie…",
-    "disclaimer": "Wycena jest orientacyjna i nie stanowi oferty handlowej.",
+    "disclaimer": "Kwoty netto (+23% VAT). Wycena jest orientacyjna i nie stanowi oferty handlowej.",
     "jumpToSubmit": "Odbierz specyfikację na e-mail",
     "showMoreItems_one": "Pokaż {{count}} pozostałą pozycję",
     "showMoreItems_few": "Pokaż {{count}} pozostałe pozycje",
@@ -77,8 +78,8 @@
         "description": "Wysłanie konfiguracji służy wyłącznie do przygotowania oferty i do niczego nie zobowiązuje."
       },
       {
-        "title": "Pełna własność kodu i chmury",
-        "description": "Kod źródłowy i infrastruktura chmurowa od pierwszego dnia są bezpośrednio na Twoim koncie."
+        "title": "Pełna własność kodu i infrastruktury",
+        "description": "Kod źródłowy, baza danych i serwery od pierwszego dnia są zarejestrowane na Twoją firmę."
       }
     ]
   },
@@ -103,6 +104,10 @@
         "answer": "Na wycenę wpływają źródła danych, poziom poufności, sposób anonimizacji i skala zapytań. Osobno pokazuję koszt wdrożenia i utrzymania."
       },
       {
+        "question": "Dlaczego warto zapłacić architektowi, skoro AI potrafi wygenerować aplikację – i jak mogę skorzystać z Twojego wsparcia bez dużego budżetu?",
+        "answer": "Sam na co dzień pracuję z narzędziami AI, dzięki czemu dostarczam aplikacje szybciej i bez narzutu agencji – ale biorę odpowiedzialność za kluczowe 20%, na których samo AI najczęściej się wykłada: bezpieczeństwo bazy i uprawnień, płatności i powiadomienia z bramek (Stripe, BLIK, Przelewy24), integracje ERP/KSeF, zgodność z RODO/DPA i niskie rachunki chmurowe. Nie musisz też zaczynać od dużego budżetu: możesz wybrać konsultację za 1 200 zł, stałą opiekę architekta nad vibecodingiem za 1 800 zł/mies. (5 h), diagnozę kodu w 48 h za 2 500 zł, odblokowanie 1 problemu za 3 500 zł albo fundament pod vibecoding (7 500–9 000 zł)."
+      },
+      {
         "question": "Co się dzieje po wysłaniu konfiguracji?",
         "answer": "Otrzymujesz kopię specyfikacji na e-mail. W 1 dzień roboczy odpisuję z osobistą weryfikacją zakresu i propozycją kolejnego kroku."
       }
@@ -111,6 +116,6 @@
   "submitStep": {
     "eyebrow": "WYŚLIJ I ODBIERZ SPECYFIKACJĘ",
     "title": "Podaj e-mail – otrzymasz kopię specyfikacji i osobistą weryfikację zakresu",
-    "lead": "Wystarczy Twój adres e-mail; opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć NDA – przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
+    "lead": "Wystarczy Twój adres e-mail. Opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć NDA – przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
   }
 }

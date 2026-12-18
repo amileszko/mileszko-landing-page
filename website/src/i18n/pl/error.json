@@ -9,7 +9,7 @@
   "500": {
     "code": "500 // BŁĄD SERWERA",
     "title": "Wystąpił błąd po stronie serwera",
-    "info": "Serwer nie obsłużył tego żądania poprawnie po mojej stronie. Odśwież stronę za chwilę lub przejdź do jednej z poniższych sekcji; jeśli problem się powtarza, daj mi znać przez formularz kontaktowy.",
+    "info": "Serwer nie obsłużył tego żądania poprawnie po mojej stronie. Odśwież stronę za chwilę lub przejdź do jednej z poniższych sekcji. Jeśli problem się powtarza, daj mi znać przez formularz kontaktowy.",
     "description": "Wystąpił chwilowy błąd serwera w serwisie mileszko.pl (kod 500). Odśwież stronę za chwilę lub wróć później, a w pilnej sprawie napisz do mnie."
   },
   "recovery": {
@@ -28,7 +28,7 @@
         "eyebrow": "02 // OFERTA CENOWA",
         "target": "offer",
         "title": "Sprawdź zakres usług i cennik",
-        "description": "Zobacz, jak buduję aplikacje webowe, wdrażam prywatne AI, naprawiam systemy i rozliczam współpracę."
+        "description": "Zobacz, jak buduję aplikacje webowe, wdrażam automatyzacje i asystentów AI, naprawiam systemy i rozliczam współpracę."
       },
       {
         "eyebrow": "03 // PRZEWODNIKI",

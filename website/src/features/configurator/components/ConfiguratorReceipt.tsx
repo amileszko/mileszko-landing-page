@@ -1,6 +1,12 @@
 import { ActionLabel, Button, CockpitPanel } from "@components";
 import { cn } from "@mileszko-landing-page/ui/classNames";
-import { Check, ChevronDown, Copy, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  Copy,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
@@ -11,7 +17,6 @@ import {
   buildConfiguratorResumePath,
   type ConfiguratorState,
   type ConfiguratorSummary,
-  SAFE_START_LABELS,
   TRACK_CATALOG,
 } from "../index";
 import { canRemoveLineItem } from "../state";
@@ -22,7 +27,6 @@ interface ConfiguratorReceiptProps {
   mode?: "full" | "summary"
   onJumpToSubmit?: () => void
   onRemoveLineItem: (optionId: string) => void
-  onToggleSafeStart: () => void
   showTab?: boolean
   state: ConfiguratorState
   summary: ConfiguratorSummary
@@ -33,7 +37,6 @@ const ConfiguratorReceipt = ({
   mode = "summary",
   onJumpToSubmit,
   onRemoveLineItem,
-  onToggleSafeStart,
   showTab = true,
   state,
   summary,
@@ -95,12 +98,13 @@ const ConfiguratorReceipt = ({
     [lineItemIdsKey, state.t],
   );
 
+  const track = TRACK_CATALOG[state.t];
   const baseItem = summary.lineItems.find(item =>
-    Object.values(TRACK_CATALOG[state.t].fields)
+    Object.values(track.fields)
       .some(field => field.options?.some(option =>
         option.id === item.id && option.kind === "base"))) ??
-        summary.lineItems[0];
-  const previewIds = new Set<string>([baseItem.id]);
+        (summary.lineItems.length > 0 ? summary.lineItems[0] : undefined);
+  const previewIds = new Set<string>(baseItem ? [baseItem.id] : []);
 
   for (const id of recentIds) {
     if (previewIds.size >= VISIBLE_COLLAPSED_COUNT) {
@@ -139,13 +143,6 @@ const ConfiguratorReceipt = ({
     summary.contextItems;
   const hiddenContextCount = summary.contextItems.length -
     visibleContextItems.length;
-
-  const safeStartLabel = state.t === "mvp" ?
-    SAFE_START_LABELS.mvp :
-    (state.t === "rescue" ? SAFE_START_LABELS.rescue : undefined);
-  const safeStartChecked = state.t === "mvp" ?
-    state.safeStart :
-    (state.t === "rescue" && state.startMode === "diag_first");
 
   const handleCopyLink = async () => {
     try {
@@ -371,21 +368,26 @@ const ConfiguratorReceipt = ({
       </div>
 
       {
-        safeStartLabel && (
-          <label className="
-            mt-4 flex cursor-pointer items-start gap-3
-            rounded-sm border border-cockpit-border bg-cockpit-card p-3
-            text-xs leading-5 text-cockpit-muted
+        summary.safeStartLabel && (
+          <div className="
+            mt-4 flex items-start gap-2.5 rounded-sm
+            border border-cockpit-border bg-cockpit-card p-3 text-xs
+            leading-5 text-cockpit-muted
           "
           >
-            <input
-              checked={safeStartChecked}
-              className="mt-0.5 size-4 shrink-0 accent-brand-bright"
-              onChange={onToggleSafeStart}
-              type="checkbox"
+            <ShieldCheck
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-brand-bright"
+              strokeWidth={2}
             />
-            <span>{safeStartLabel}</span>
-          </label>
+            <p>
+              <span className="font-mono font-semibold text-cockpit-ink uppercase">
+                {t("configurator:receipt.safeStart")}
+                {": "}
+              </span>
+              {summary.safeStartLabel}
+            </p>
+          </div>
         )
       }
 

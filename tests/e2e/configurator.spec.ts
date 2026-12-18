@@ -12,7 +12,7 @@ const wcagTags = [
 ];
 
 const configuratorUrl =
-  "/wycena?t=ai&d=files_base&p=rag_kb&s=eu_dpa&z=team_s";
+  "/wycena?t=ai&p=rag_kb&s=eu_dpa&z=scale_s";
 
 const acceptCookies = async (page: Page) => {
   const accept = page.getByRole("button", { name: "Zaakceptuj wszystkie" });
@@ -71,11 +71,11 @@ test(
     await page.goto(configuratorUrl);
     await acceptCookies(page);
 
-    await expect(page.getByRole("button", { name: /Wdrożenie AI/ }))
+    await expect(page.getByRole("button", { name: /Automatyzacja AI/ }))
       .toHaveAttribute("aria-pressed", "true");
     await expectVisibleText(
       page,
-      "20 000–28 000 zł netto",
+      "18 000–22 000 zł netto",
     );
 
     await page.getByRole("button", { name: /Audyt i koszty/ })
@@ -83,26 +83,40 @@ test(
     await clickLocator(page.locator('input[value="scale_l"]'));
     await expectVisibleText(
       page,
-      "8 500–15 000 zł netto",
+      "8 000 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "4–5 dni",
     );
 
     let receipt = openReceipt(page);
+
+    await expect(receipt.getByText(/Typowy potencjał oszczędności FinOps/))
+      .toBeVisible();
     await receipt.getByRole("button", { name: /Usuń: Rozbudowana platforma/ })
       .click();
     await expectVisibleText(
       page,
-      "4 500–7 000 zł netto",
+      "4 500 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "2–3 dni",
     );
 
-    await page.getByRole("button", { name: /Aplikacja i MVP/ })
+    await page.getByRole("button", { name: /Budowa aplikacji/ })
       .click();
-    await clickLocator(page.getByRole("radio", { name: /Stała opieka SLA/ }));
+    await expectVisibleText(
+      page,
+      "29 000–35 000 zł netto",
+    );
+    await clickLocator(page.getByRole("radio", { name: /Opieka utrzymaniowa/ }));
     receipt = openReceipt(page);
-    await expect(receipt.getByText("Opcjonalna opieka SLA: 1 500–3 000 zł/mies."))
+    await expect(receipt.getByText("Opcjonalna opieka utrzymaniowa: 1 500 zł/mies. netto (do 4 h/mies.)."))
       .toBeVisible();
-    await clickLocator(receipt.getByRole("checkbox", { name: /Start od Etapu 1/ }));
-    await expect(receipt.getByRole("checkbox", { name: /Start od Etapu 1/ }))
-      .toBeChecked();
+    await expect(receipt.getByText(/Bezpieczny start – Blueprint i makiety/))
+      .toBeVisible();
 
     await receipt.getByRole("button", { name: "Kopiuj link do wyceny" })
       .click();
@@ -180,11 +194,11 @@ test(
     await acceptCookies(page);
 
     const tracks = [
-      { field: "Dodatkowe funkcje i integracje", name: /Aplikacja i MVP/ },
-      { field: "Źródła danych i interfejs", name: /Wdrożenie AI/ },
-      { field: "Blokady przed wdrożeniem produkcyjnym", name: /Ratunek po AI/ },
+      { field: "Płatności, moduł AI i integracje", name: /Budowa aplikacji/ },
+      { field: "Co wymaga naprawy lub wdrożenia?", name: /Vibecoding i naprawa/ },
+      { field: "Źródła danych i interfejs", name: /Automatyzacja AI/ },
       { field: "Główny cel audytu", name: /Audyt i koszty/ },
-      { field: "Główne wyzwania", name: /Doradztwo/ },
+      { field: "Główne wyzwania", name: /Doradztwo i opieka/ },
     ];
 
     for (const track of tracks) {
@@ -207,7 +221,7 @@ test(
     await page.goto(configuratorUrl);
     await acceptCookies(page);
 
-    const aiButton = page.getByRole("button", { name: /Wdrożenie AI/ });
+    const aiButton = page.getByRole("button", { name: /Automatyzacja AI/ });
 
     await expect(aiButton)
       .toHaveAttribute("aria-pressed", "true");
@@ -228,14 +242,14 @@ test(
 );
 
 test(
-  "toggles an add-on and Safe-Start in the receipt",
+  "toggles an add-on and updates declarative Safe-Start in the receipt",
   async ({ page }) => {
     await page.goto("/wycena");
     await acceptCookies(page);
 
     const addon = page.getByRole(
       "checkbox",
-      { name: /Płatności online/ },
+      { name: /Połączenie z 1\s+systemem/ },
     );
 
     await clickLocator(addon);
@@ -243,17 +257,270 @@ test(
       .toBeChecked();
 
     const receipt = openReceipt(page);
-    const safeStart = receipt.getByRole(
-      "checkbox",
-      { name: /Start od Etapu 1/ },
-    );
 
-    await expect(receipt.getByText(/Płatności online/)
+    await expect(receipt.getByText(/Połączenie z 1\s+systemem/)
       .first())
       .toBeVisible();
-    await clickLocator(safeStart);
-    await expect(safeStart)
-      .toBeChecked();
+    await expect(receipt.getByText(/Bezpieczny start – Blueprint i makiety/))
+      .toBeVisible();
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Mam gotowe makiety/ },
+    ));
+    await expect(receipt.getByText(/Bezpieczny start – Blueprint i makiety/))
+      .toBeHidden();
+  },
+);
+
+test(
+  "hides irrelevant steps for standalone blueprint_only and vibe_starter",
+  async ({ page }) => {
+    await page.goto("/wycena?t=mvp&s=blueprint_only");
+    await acceptCookies(page);
+
+    await expectVisibleText(
+      page,
+      "4 500 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "3–5 dni",
+    );
+    await expect(page.getByRole("heading", { name: "Od czego zaczynamy?" }))
+      .toBeHidden();
+    await expect(page.getByRole("heading", { name: "Płatności, moduł AI i integracje" }))
+      .toBeHidden();
+    await expect(openReceipt(page)
+      .getByText(/Sam Blueprint/))
+      .toBeVisible();
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Fundament pod vibecoding/ },
+    ));
+    await expect(page.getByRole("heading", { name: "Od czego zaczynamy?" }))
+      .toBeHidden();
+    await expect(page.getByRole("heading", { name: "Płatności, moduł AI i integracje" }))
+      .toBeVisible();
+    await expectVisibleText(
+      page,
+      "7 500–9 000 zł netto",
+    );
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Płatności jednorazowe/ },
+    ));
+    await expectVisibleText(
+      page,
+      "10 000–11 500 zł netto",
+    );
+  },
+);
+
+test(
+  "handles MOD. 02 diag_only, single_blocker context, and vibe_harden baseline",
+  async ({ page }) => {
+    await page.goto("/wycena?t=rescue&o=diag_only");
+    await acceptCookies(page);
+
+    await expectVisibleText(
+      page,
+      "2 500 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "2 dni",
+    );
+    await expect(page.getByRole("heading", { name: "Jaki problem odblokowujemy?" }))
+      .toBeHidden();
+    await expect(page.getByRole("heading", { name: "Co wymaga naprawy lub wdrożenia?" }))
+      .toBeHidden();
+    await expect(openReceipt(page)
+      .getByText(/Diagnoza kodu w 48\s+h/))
+      .toBeVisible();
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Szybkie odblokowanie 1\s+konkretnego problemu po AI/ },
+    ));
+    await expectVisibleText(
+      page,
+      "3 500 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "2–4 dni",
+    );
+    await expect(page.getByRole("heading", { name: "Jaki problem odblokowujemy?" }))
+      .toBeVisible();
+    await expect(page.getByRole("heading", { name: "Co wymaga naprawy lub wdrożenia?" }))
+      .toBeHidden();
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Naprawa lub podpięcie płatności i webhooków/ },
+    ));
+    await expect(openReceipt(page)
+      .getByText(/Naprawa lub podpięcie płatności i webhooków/))
+      .toBeVisible();
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Dokończenie i zabezpieczenie aplikacji z vibecodingu/ },
+    ));
+    await expectVisibleText(
+      page,
+      "7 500–9 000 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "W cenie: przegląd kodu, zabezpieczenie bazy i uprawnień, kluczy API oraz podstawy RODO",
+    );
+    await expect(page.getByRole("checkbox", { name: /Naprawa logowania, sesji i ról/ }))
+      .toBeVisible();
+    await expect(page.getByRole("checkbox", { name: /Naprawa lub podpięcie płatności/ }))
+      .toBeVisible();
+    const startModeLabel = page.locator("label", {
+      hasText: /Najpierw diagnoza kodu w 48\s+h/,
+    });
+
+    await expect(startModeLabel)
+      .toContainText("Etap startowy");
+    await expect(startModeLabel)
+      .not.toContainText("W cenie");
+  },
+);
+
+test(
+  "handles MOD. 03 baseline, b2c_assistant, scale_m OPEX label, and sla_ai care",
+  async ({ page }) => {
+    await page.goto(configuratorUrl);
+    await acceptCookies(page);
+
+    await expectVisibleText(
+      page,
+      "18 000–22 000 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "W cenie: pobieranie plików PDF, Word, Excel, e-maili lub treści strony WWW",
+    );
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Asystent AI dla klientów na stronę WWW/ },
+    ));
+    await expectVisibleText(
+      page,
+      "9 000–11 000 zł netto",
+    );
+
+    const scaleMLabel = page.locator("label", {
+      hasText: /1\s+500–10\s+000 zapytań miesięcznie/,
+    });
+
+    await expect(scaleMLabel)
+      .toContainText("+0 zł wdrożenie");
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /1\s+500–10\s+000 zapytań miesięcznie/ },
+    ));
+    await expectVisibleText(
+      page,
+      "300–750 zł/mies.",
+    );
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Opieka nad systemem AI/ },
+    ));
+    const receipt = openReceipt(page);
+
+    await expect(
+      receipt.getByText(/Opcjonalna opieka AI: 1\s+500\s+zł\/mies\.\s+netto/),
+    )
+      .toBeVisible();
+  },
+);
+
+test(
+  "handles MOD. 04 fixed audit pricing and gates FinOps note on vendor_verify",
+  async ({ page }) => {
+    await page.goto("/wycena?t=audit&p=vendor_verify");
+    await acceptCookies(page);
+
+    await expectVisibleText(
+      page,
+      "6 500 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "3–4 dni",
+    );
+
+    await clickLocator(page.locator('input[value="scale_l"]'));
+    await expectVisibleText(
+      page,
+      "10 000 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "5–6 dni",
+    );
+    await expect(page.getByText(/Typowy potencjał oszczędności FinOps/))
+      .toBeHidden();
+
+    await clickLocator(page.locator('input[value="audit_360"]'));
+    await expectVisibleText(
+      page,
+      "13 000 zł netto",
+    );
+    await expectVisibleText(
+      page,
+      "7–8 dni",
+    );
+    await expect(
+      openReceipt(page)
+        .getByText(/Typowy potencjał oszczędności FinOps/),
+    )
+      .toBeVisible();
+  },
+);
+
+test(
+  "handles MOD. 05 fixed monthly ladder and omits included badges on challenges",
+  async ({ page }) => {
+    await page.goto("/wycena?t=advisory");
+    await acceptCookies(page);
+
+    await expectVisibleText(
+      page,
+      "3 500 zł/mies. netto",
+    );
+
+    await clickLocator(page.locator('input[value="vibe_guard"]'));
+    await expectVisibleText(
+      page,
+      "1 800 zł/mies. netto",
+    );
+
+    await clickLocator(page.locator('input[value="architect_25h"]'));
+    await expectVisibleText(
+      page,
+      "8 500 zł/mies. netto",
+    );
+
+    const challengesGroup = page.getByRole(
+      "group",
+      { name: "Główne wyzwania" },
+    );
+
+    await expect(challengesGroup.locator('input[type="checkbox"]'))
+      .toHaveCount(6);
+    await expect(challengesGroup.getByText("W cenie"))
+      .toHaveCount(0);
   },
 );
 
@@ -305,7 +572,7 @@ test(
 
     await clickLocator(page.getByRole(
       "checkbox",
-      { name: /Indywidualny panel WWW/ },
+      { name: /Własny panel WWW/ },
     ));
 
     await page.evaluate(() => {
@@ -344,12 +611,19 @@ test(
 
     await clickLocator(page.getByRole(
       "radio",
+      { name: /Subskrypcje i automatyczne faktury/ },
+    ));
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Zaawansowany moduł AI/ },
+    ));
+    await clickLocator(page.getByRole(
+      "radio",
       { name: /Izolowany serwer/ },
     ));
     for (const name of [
-      /Płatności online/,
-      /Moduł AI \(głos/,
-      /Integracja z systemami firmy/,
+      /Połączenie z 1\s+systemem/,
+      /Integracja z ERP/,
       /Wersja wielojęzyczna/,
       /Powiadomienia SMS/,
     ]) {
@@ -367,7 +641,7 @@ test(
     await expect(toggle)
       .toHaveAttribute("aria-expanded", "false");
     await expect(toggle)
-      .toContainText("Pokaż 6 pozostałych pozycji");
+      .toContainText("Pokaż 7 pozostałych pozycji");
     await expect(lineItems)
       .toHaveCount(2);
     await expect(aside.getByText(/Powiadomienia SMS/))
@@ -398,7 +672,7 @@ test(
     await expect(aside.getByRole("button", { name: "Zwiń listę pozycji" }))
       .toBeVisible();
     await expect(lineItems)
-      .toHaveCount(8);
+      .toHaveCount(9);
     await expect(lineItems.nth(0))
       .toContainText(previewLabels[0] ?? "");
     await expect(lineItems.nth(1))

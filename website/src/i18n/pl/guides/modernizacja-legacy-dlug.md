@@ -19,43 +19,44 @@ Zanim zaangażujesz budżet w wielotygodniowe prace w kodzie, oddziel szybką di
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
 | Diagnoza repozytorium | Przegląd kodu, bazy danych, testów, procesu wdrożeń i głównych ryzyk z pisemnym planem modernizacji. | 2 500 zł netto (100% odliczam przy modernizacji w 30 dni) | 2 dni robocze (48 h) |
-| Modernizacja systemu legacy | Etapowe usuwanie blokad, testy krytycznych ścieżek, porządkowanie modułów, aktualizacja zależności i automatyzacja wdrożeń. | od 16 000 zł netto (etapowo) | 3–5 tygodni na etap |
-| Audyt 360° | Pogłębiona analiza kodu, bezpieczeństwa, architektury i kosztów chmury z listą priorytetów. | od 9 500 zł netto | 5–8 dni |
-| Audyt kosztów chmury | Analiza samych rachunków i wykorzystania infrastruktury. | od 4 500 zł netto | 2–4 dni |
+| Modernizacja systemu legacy | Etapowe usuwanie blokad, testy krytycznych ścieżek, porządkowanie modułów, aktualizacja zależności i automatyzacja wdrożeń. | 16 000–20 000 zł netto | 2,5–3,5 tygodnia na etap |
+| Audyt 360° | Pogłębiona analiza kodu, bezpieczeństwa, architektury i kosztów chmury z listą priorytetów. | od 9 500 zł netto | 5–6 dni (+1–2 dni dla większej skali) |
+| Audyt kosztów chmury | Analiza samych rachunków i wykorzystania infrastruktury. | od 4 500 zł netto | 2–3 dni |
 | Konsultacja decyzyjna | Spotkanie robocze o architekturze, wyborze ścieżki modernizacji lub weryfikacji ofert wykonawców z pisemną rekomendacją. | 1 200 zł netto | 90 min + pisemna rekomendacja |
 | Chmura po modernizacji | Serwery, baza danych, kopie zapasowe i monitoring. | zwykle 80–350 zł netto/mies. | rozliczenie miesięczne |
-| Opcjonalne SLA | Gwarantowany czas reakcji, nadzór i planowe aktualizacje. | 1 500–3 000 zł netto/mies. | rozliczenie miesięczne |
+| Opcjonalna opieka / SLA | Opieka utrzymaniowa (1 500 zł/mies., do 4 h) lub opieka SLA z rozwojem (3 500 zł/mies., do 10 h). | 1 500 / 3 500 zł netto/mies. | rozliczenie miesięczne |
 
-Ostateczny budżet i czas modernizacji zależą od zakresu, liczby powiązanych modułów, stanu bazy danych oraz obecności testów automatycznych. Dlatego przy [dokończeniu i naprawie aplikacji](/uslugi/dokonczenie-i-naprawa-aplikacji) zaczynam zazwyczaj od diagnozy repozytorium za 2 500 zł netto w 2 dni robocze (48 h). Zamienia ona ogólne poczucie bałaganu w konkretną mapę ryzyk i kolejność zadań.
+Ostateczny budżet i czas modernizacji zależą od zakresu, liczby powiązanych modułów, stanu bazy danych oraz obecności testów automatycznych. Dlatego przy [vibecodingu, dokończeniu po AI i naprawie aplikacji](/uslugi/vibecoding-i-naprawa-aplikacji) zaczynam zazwyczaj od diagnozy repozytorium za 2 500 zł netto w 2 dni robocze (48 h). Zamienia ona ogólne poczucie bałaganu w konkretną mapę ryzyk i kolejność zadań.
 
 Jeśli zamiast wieloletniego systemu legacy porządkujesz szybki prototyp wygenerowany w Lovable, Bolt albo Cursor, typowe luki bezpieczeństwa i koszt doprowadzenia go do sprzedaży opisałem w [przewodniku o przygotowaniu aplikacji po AI na produkcję](/przewodniki/jak-wdrozyc-prototyp-ai-lovable-cursor-na-produkcje).
 
-Gdy głównym problemem są luki bezpieczeństwa, niejasna architektura po wykonawcy lub zawyżone rachunki za infrastrukturę, właściwym startem bywa [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni. Firmy z własnym zespołem często wybierają konsultację decyzyjną za 1 200 zł netto (90 minut z pisemną rekomendacją) albo [stałe doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto/mies. Wstępny zakres możesz też przejrzeć w [konfiguratorze wyceny modernizacji systemu legacy](/wycena?t=rescue&o=legacy_app).
+Gdy głównym problemem są luki bezpieczeństwa, niejasna architektura po wykonawcy lub zawyżone rachunki za infrastrukturę, właściwym startem bywa [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–3 dni. Firmy z własnym zespołem często wybierają konsultację decyzyjną za 1 200 zł netto (90 minut z pisemną notatką) albo [stałe doradztwo technologiczne](/uslugi/doradztwo-technologiczne) za 3 500 zł/mies. netto (10 h/mies.). Wstępny zakres możesz też przejrzeć w [konfiguratorze wyceny modernizacji systemu legacy](/wycena?t=rescue&o=legacy_app).
 
 ### Przykład: budżet etapowej modernizacji
 
 Aby łatwiej zaplanować budżet, rozpisuję konkretny rachunek dla działającego systemu, który porządkuję etapami zamiast pisać od zera (wszystkie kwoty netto). Zawsze rozdzielam koszt jednorazowego wejścia i pierwszego etapu prac od stałych opłat za utrzymanie w pierwszych dwunastu miesiącach.
 
-**Start i pierwszy etap modernizacji** zaczynam od diagnozy repozytorium za **2 500 zł** w 2 dni robocze (48 h). Podczas tego przeglądu mapuję wąskie gardła, ryzyka bezpieczeństwa i kolejność zmian, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od rozliczenia wdrożenia. Pierwszy etap modernizacji kosztuje **16 000–32 000 zł** i trwa **3–5 tygodni** – obejmuje zabezpieczenie krytycznych ścieżek testami, automatyzację wdrożeń oraz uporządkowanie najbardziej problematycznego modułu. Dzięki pełnemu odliczeniu diagnozy jednorazowy wydatek zamyka się w **16 000–32 000 zł**, a nie 18 500–34 500 zł.
+**Start i pierwszy etap modernizacji** zaczynam od diagnozy repozytorium za **2 500 zł** w 2 dni robocze (48 h). Podczas tego przeglądu mapuję wąskie gardła, ryzyka bezpieczeństwa i kolejność zmian, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od rozliczenia wdrożenia. Pierwszy etap modernizacji kosztuje **16 000–20 000 zł** i trwa **2,5–3,5 tygodnia** – obejmuje zabezpieczenie krytycznych ścieżek testami, automatyzację wdrożeń oraz uporządkowanie najbardziej problematycznego modułu. Dzięki pełnemu odliczeniu diagnozy jednorazowy wydatek zamyka się w **16 000–20 000 zł**, a nie 18 500–22 500 zł.
 
-**Utrzymanie przez pierwsze 12 miesięcy** zależy od tego, czy opiekę bierzesz na swój zespół. Sama chmura po uporządkowaniu zasobów kosztuje zwykle **80–350 zł/mies.** (**960–4 200 zł rocznie**). Jeśli potrzebujesz gwarantowanego czasu reakcji, bieżącego nadzoru i aktualizacji bezpieczeństwa, opcjonalne SLA to **1 500–3 000 zł/mies.** (**18 000–36 000 zł rocznie**). Po doliczeniu chmury łączny koszt wynosi **1 580–3 350 zł/mies.** (**18 960–40 200 zł rocznie**).
+**Utrzymanie przez pierwsze 12 miesięcy** zależy od tego, czy opiekę bierzesz na swój zespół. Sama chmura po uporządkowaniu zasobów kosztuje zwykle **80–350 zł/mies.** (**960–4 200 zł rocznie**). Opcjonalna opieka utrzymaniowa (monitoring, aktualizacje, do 4 h/mies.) to **1 500 zł/mies.** (**18 000 zł rocznie**), a pełna opieka SLA z rozwojem (do 10 h/mies.) to **3 500 zł/mies.** (**42 000 zł rocznie**).
 
 Łączny koszt pierwszego roku:
 
-- **Bez SLA (etap modernizacji + czysta chmura):** 16 000–32 000 zł + 960–4 200 zł = **16 960–36 200 zł**.
-- **Z SLA (etap modernizacji + chmura + opieka):** 16 000–32 000 zł + 18 960–40 200 zł = **34 960–72 200 zł**.
+- **Bez opieki (pierwszy etap + czysta chmura):** 16 000–20 000 zł + 960–4 200 zł = **16 960–24 200 zł**.
+- **Z opieką utrzymaniową (pierwszy etap + chmura + 1 500 zł/mies.):** 16 000–20 000 zł + 960–4 200 zł + 18 000 zł = **34 960–42 200 zł**.
+- **Z opieką SLA i rozwojem (pierwszy etap + chmura + 3 500 zł/mies.):** 16 000–20 000 zł + 960–4 200 zł + 42 000 zł = **58 960–66 200 zł**.
 
-Przy dużym, wieloletnim monolicie, gdzie 48 h nie wystarcza na pełną ocenę architektury, bazy i bezpieczeństwa, zaczynam od **Audytu 360°** za **9 500 zł** (**5–8 dni**).
+Przy dużym, wieloletnim monolicie, gdzie 48 h nie wystarcza na pełną ocenę architektury, bazy i bezpieczeństwa, zaczynam od **Audytu 360°** od **9 500 zł** (**5–6 dni**, +1–2 dni dla rozbudowanych platform).
 
 <!-- configurator-cta -->
 
 ### Komercyjna praktyka modernizacji systemów produkcyjnych bez przestojów
 
-Etapowa przebudowa zastanych systemów nie jest dla mnie ani teorią, ani zamkniętym rozdziałem – to aktywna specjalizacja oparta na 9 latach ciągłej praktyki produkcyjnej. W jej ramach przeszedłem w komercyjnej firmie wytwarzającej oprogramowanie drogę od młodszego programisty do architekta systemów. Obok projektowania rozproszonych systemów biznesowych i mentoringu 6-osobowego zespołu inżynierów prowadziłem tam etapowe modernizacje architektury oraz automatycznych testów i wdrożeń (CI/CD) w aplikacjach, z których użytkownicy korzystali bez przerwy. Zamiast zatrzymywać rozwój biznesu na wielomiesięczne przepisywanie od zera, dzieliłem zmiany na bezpieczne kroki i przeprowadzałem migracje bez przestojów – tę samą metodykę stosuję w modernizacjach realizowanych dziś.
+Etapowa przebudowa zastanych systemów nie jest dla mnie ani teorią, ani zamkniętym rozdziałem – to aktywna specjalizacja oparta na ponad 9 latach ciągłej praktyki produkcyjnej. W jej ramach przeszedłem w komercyjnej firmie wytwarzającej oprogramowanie drogę od młodszego programisty do architekta systemów. Obok projektowania rozproszonych systemów biznesowych i mentoringu 6-osobowego zespołu inżynierów prowadziłem tam etapowe modernizacje architektury oraz automatycznych testów i wdrożeń (CI/CD) w aplikacjach, z których użytkownicy korzystali bez przerwy. Zamiast zatrzymywać rozwój biznesu na wielomiesięczne przepisywanie od zera, dzieliłem zmiany na bezpieczne kroki i przeprowadzałem migracje bez przestojów – tę samą metodykę stosuję w modernizacjach realizowanych dziś.
 
 Największą różnicę dało połączenie porządków w architekturze z automatyzacją budowania i wdrażania. Rozbicie splątanych zależności, dopisanie testów w krytycznych miejscach oraz usprawnienie potoków CI/CD sprawiło, że budowanie aplikacji przyspieszyło 3×, a liczba incydentów produkcyjnych spadła o 50%. Zespół przestał traktować każde wydanie jak ryzykowne wydarzenie, a odzyskany czas wrócił do pracy nad funkcjami dla odbiorców.
 
-Metodykę bezpiecznego wydzielania modułów i pracy z zastanym kodem uporządkowałem dodatkowo w programie Devstyle Legacy Fighter. Mój 9-letni dorobek łączy niezależne wdrożenia dla firm i startupów, własne produkty SaaS oraz projekty w organizacjach enterprise i firmach programistycznych objęte umowami o poufności (NDA). Ich kontekst opisałem w podsumowaniu [doświadczenia](/projekty#doswiadczenie-branzowe), a zasady, na których opieram dzisiejsze modernizacje, zebrałem na liście [standardów](/o-mnie#standardy-technologiczne).
+Metodykę bezpiecznego wydzielania modułów i pracy z zastanym kodem uporządkowałem dodatkowo w programie Devstyle Legacy Fighter. Mój ponad 9-letni dorobek łączy niezależne wdrożenia dla firm i startupów, własne produkty SaaS oraz projekty w organizacjach enterprise i firmach programistycznych objęte umowami o poufności (NDA). Ich kontekst opisałem w podsumowaniu [doświadczenia](/projekty#doswiadczenie-branzowe), a zasady, na których opieram dzisiejsze modernizacje, zebrałem na liście [standardów](/o-mnie#standardy-technologiczne).
 
 ## Naprawiać, dzielić czy przepisywać – jak wybrać
 
@@ -107,7 +108,7 @@ Modernizacja bez pomiaru szybko zamienia się w niekończące się porządki bez
 
 Te metryki łączą język programistów z perspektywą zarządu. Zamiast spierać się, czy kod jest ładniejszy, sprawdzamy, czy firma szybciej dostarcza zmiany, rzadziej gasi pożary i nie przepala budżetu chmurowego na maskowanie wolnych zapytań.
 
-Po głównym etapie warto utrzymać podstawową higienę. Aplikacja bez aktualizacji bezpieczeństwa, przeglądów logów i kontroli kopii zapasowych z czasem znowu obrośnie zaległościami. W małej aplikacji sama chmura po modernizacji kosztuje zwykle 80–350 zł netto/mies., opcjonalne SLA 1 500–3 000 zł netto/mies., a w większych zespołach jakość wspiera stałe doradztwo technologiczne od 5 000 zł netto/mies.
+Po głównym etapie warto utrzymać podstawową higienę. Aplikacja bez aktualizacji bezpieczeństwa, przeglądów logów i kontroli kopii zapasowych z czasem znowu obrośnie zaległościami. W małej aplikacji sama chmura po modernizacji kosztuje zwykle 80–350 zł netto/mies., opcjonalna opieka 1 500 zł/mies. (utrzymaniowa) lub 3 500 zł/mies. (SLA + rozwój), a w większych zespołach jakość wspiera stałe doradztwo technologiczne (3 500 zł/mies. za 10 h lub 8 500 zł/mies. za 25 h).
 
 ## Podsumowanie
 

@@ -32,7 +32,7 @@
             "Nie (wymaga zgody)",
             "Rozróżnianie unikalnych odwiedzających w statystykach ruchu za pomocą losowego, spseudonimizowanego identyfikatora (client_id).",
             "HTTP Cookie (domena .mileszko.pl, ustawiany przez GA4)",
-            "Do 2 lat (maks. 400 dni w przeglądarkach takich jak Chrome; do wycofania zgody)",
+            "Do 2 lat (maks. 400 dni w przeglądarkach takich jak Chrome lub do wycofania zgody)",
             "Google Ireland Limited (Google Analytics 4)"
           ],
           [
@@ -41,14 +41,14 @@
             "Nie (wymaga zgody)",
             "Utrzymanie stanu sesji i zliczanie wizyt (session_id) w ramach usługi Google Analytics 4 (G-4WRF2V4BF2).",
             "HTTP Cookie (domena .mileszko.pl, ustawiany przez GA4)",
-            "Do 2 lat (maks. 400 dni w przeglądarkach takich jak Chrome; do wycofania zgody)",
+            "Do 2 lat (maks. 400 dni w przeglądarkach takich jak Chrome lub do wycofania zgody)",
             "Google Ireland Limited (Google Analytics 4)"
           ],
           [
             "window.dataLayer (gtm.js)",
             "Statystyczne",
             "Nie (ładowany po wyrażeniu zgody)",
-            "Kontener Google Tag Manager (GTM-P7Z4GMRJ) przekazujący stan zgody (Consent Mode v2) i uruchamiający tagi GA4; nie zapisuje trwałych plików na dysku.",
+            "Kontener Google Tag Manager (GTM-P7Z4GMRJ) przekazujący stan zgody (Consent Mode v2) i uruchamiający tagi GA4 – nie zapisuje trwałych plików na dysku.",
             "Pamięć ulotna JavaScript (na czas otwarcia karty)",
             "Do zamknięcia lub odświeżenia karty przeglądarki",
             "Google Ireland Limited (Google Tag Manager)"

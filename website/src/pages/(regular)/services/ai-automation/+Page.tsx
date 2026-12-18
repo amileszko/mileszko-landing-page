@@ -16,7 +16,7 @@ import {
   ServiceRelatedGuides,
   type ServiceRelatedGuidesContent,
 } from "@components";
-import { BookOpenCheck, FileSpreadsheet, Workflow } from "lucide-react";
+import { BookOpenCheck, FileSpreadsheet, MessageSquare } from "lucide-react";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -108,8 +108,8 @@ interface UseCasesContent {
 
 const USE_CASE_ICONS = [
   FileSpreadsheet,
+  MessageSquare,
   BookOpenCheck,
-  Workflow,
 ] as const;
 
 const Page = (): JSX.Element => {

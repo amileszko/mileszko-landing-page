@@ -18,7 +18,6 @@ import { ConfiguratorReceipt } from "./ConfiguratorReceipt";
 interface MobileReceiptBarProps {
   hidden?: boolean
   onRemoveLineItem: (optionId: string) => void
-  onToggleSafeStart: () => void
   state: ConfiguratorState
   summary: ConfiguratorSummary
 }
@@ -26,7 +25,6 @@ interface MobileReceiptBarProps {
 const MobileReceiptBar = ({
   hidden = false,
   onRemoveLineItem,
-  onToggleSafeStart,
   state,
   summary,
 }: MobileReceiptBarProps) => {
@@ -138,7 +136,6 @@ const MobileReceiptBar = ({
               <ConfiguratorReceipt
                 mode="full"
                 onRemoveLineItem={onRemoveLineItem}
-                onToggleSafeStart={onToggleSafeStart}
                 showTab={false}
                 state={state}
                 summary={summary}

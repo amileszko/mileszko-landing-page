@@ -7,7 +7,7 @@
       "title": "Skonsultuj projekt – przygotuję konkretny plan działania w 1 dzień roboczy",
       "lead": "Masz specyfikację, repozytorium do przeglądu, zapytanie ofertowe albo chcesz najpierw podpisać NDA? Wyślij zgłoszenie lub zarezerwuj krótką rozmowę. Każde zapytanie analizuję osobiście.",
       "triage": {
-        "label": "Wycena bez rozmowy",
+        "label": "Szybka wycena online",
         "description": "Chcesz najpierw samodzielnie policzyć orientacyjne widełki cenowe i czas realizacji? Konfigurator przeprowadzi Cię przez pytania i od razu pokaże wynik.",
         "ctaLabel": "Otwórz konfigurator wyceny (60 s)"
       }
@@ -46,11 +46,11 @@
           "label": "Preferowany model współpracy",
           "placeholder": "Wybierz model współpracy",
           "options": [
-            "Budowa aplikacji webowej, SaaS, portalu klienta lub MVP",
-            "Bezpieczne wdrożenie AI i automatyzacja procesów",
-            "Dokończenie aplikacji po AI lub modernizacja systemu",
-            "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
-            "Doradztwo technologiczne lub wsparcie architekta",
+            "Budowa aplikacji webowej, MVP lub fundamentu pod vibecoding",
+            "Wsparcie vibecodingu, dokończenie po AI lub naprawa systemu",
+            "Bezpieczne wdrożenie AI, asystent AI na stronę WWW lub automatyzacja (RODO)",
+            "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury",
+            "Doradztwo technologiczne i stała opieka architekta",
             "Inny temat – chcę najpierw ustalić zakres"
           ],
           "validation": {
@@ -153,7 +153,7 @@
         },
         {
           "question": "Czy wystawiasz faktury B2B i unijne?",
-          "answer": "Tak. Wystawiam faktury VAT dla firm z Polski i Unii Europejskiej, w tym z mechanizmem odwrotnego obciążenia. Komplet danych rejestrowych znajdziesz w sekcji z danymi do faktury."
+          "answer": "Tak. Wystawiam faktury VAT (PLN i EUR) dla firm z Polski oraz Unii Europejskiej (VAT UE). Komplet danych rejestrowych znajdziesz w sekcji z danymi do faktury."
         },
         {
           "question": "Czy spotykasz się stacjonarnie w Poznaniu?",

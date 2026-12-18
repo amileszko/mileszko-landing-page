@@ -1,8 +1,10 @@
 import { cn } from "@mileszko-landing-page/ui/classNames";
+import { Check } from "lucide-react";
 import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 
 interface DossierStepCardProps {
+  baselineLabel?: string
   children: ReactNode
   className?: string
   hint?: string
@@ -11,6 +13,7 @@ interface DossierStepCardProps {
 }
 
 const DossierStepCard = ({
+  baselineLabel,
   children,
   className,
   hint,
@@ -57,6 +60,29 @@ const DossierStepCard = ({
         )
       }
       <div className="mt-5 space-y-4">
+        {
+          baselineLabel && (
+            <div className="
+              flex items-start justify-between gap-3 rounded-sm
+              border border-brand-border bg-brand-soft/60 px-4 py-3
+            "
+            >
+              <span className="flex min-w-0 items-start gap-2.5">
+                <Check
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0 text-brand"
+                  strokeWidth={2.25}
+                />
+                <span className="text-sm leading-5 font-medium text-ink">
+                  {baselineLabel}
+                </span>
+              </span>
+              <span className="shrink-0 font-mono text-xs font-semibold text-brand">
+                {t("step.includedBadge")}
+              </span>
+            </div>
+          )
+        }
         {children}
       </div>
     </section>

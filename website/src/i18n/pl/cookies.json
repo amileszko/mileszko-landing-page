@@ -63,7 +63,7 @@
         },
         "gtm": {
           "name": "window.dataLayer (gtm.js)",
-          "description": "Kontener Google Tag Manager (GTM-P7Z4GMRJ) przekazujący stan zgody (Consent Mode v2) i uruchamiający tagi GA4; nie zapisuje trwałych plików na urządzeniu.",
+          "description": "Kontener Google Tag Manager (GTM-P7Z4GMRJ) przekazujący stan zgody (Consent Mode v2) i uruchamiający tagi GA4 – nie zapisuje trwałych plików na urządzeniu.",
           "duration": "Do zamknięcia lub odświeżenia karty przeglądarki",
           "type": "Pamięć ulotna JavaScript"
         }

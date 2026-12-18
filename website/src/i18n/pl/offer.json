@@ -9,7 +9,7 @@
       "lead": "Projektuję i wdrażam oprogramowanie dla firm (MŚP) oraz startupów: aplikacje SaaS, produkty dla użytkowników końcowych, portale klienta i systemy wewnętrzne. Pracujesz bezpośrednio ze mną, bez pośredników – w krótkich etapach z ustaloną ceną i cotygodniowym demo. Współpracę zabezpieczają umowa o poufności (NDA), zgodność z RODO, umowa powierzenia przetwarzania danych (DPA) i 30 dni gwarancji.",
       "trustBadges": [
         "Zamknięty budżet etapu",
-        "Kod i chmura Twoje od 1. dnia",
+        "Kod i infrastruktura Twoje od 1. dnia",
         "NDA, RODO/DPA i 30 dni gwarancji"
       ],
       "primaryCta": {
@@ -18,13 +18,13 @@
       },
       "secondaryCta": {
         "label": "Umów bezpłatną rozmowę 1:1 (30 min)",
-        "description": "Omów architekturę, wymagania i ryzyka bezpośrednio ze mną, bez działu sprzedaży."
+        "description": "Omów architekturę, wymagania i ryzyka bezpośrednio ze mną – bez pośredników."
       }
     },
     "packages": {
       "eyebrow": "01 // MODELE WSPÓŁPRACY",
       "title": "Modele współpracy i cennik usług IT: aplikacje webowe, wdrożenia AI i audyt",
-      "lead": "Wybór spośród pięciu modułów (MOD. 01–05) zależy od etapu Twojego projektu – pierwsze kroki wyceniam od 1 200 zł netto, w tym diagnozę za 2 500 zł i analizę za 4 500 zł. Końcową kwotę kształtują termin, liczba integracji i rozwiązania AI, takie jak prywatna baza wiedzy na dokumentach firmy (RAG).",
+      "lead": "Wybór spośród pięciu modułów (MOD. 01–05) zależy od etapu Twojego projektu – możesz zacząć bez dużego budżetu od konsultacji 90 min (1 200 zł), stałej opieki nad vibecodingiem (1 800 zł/mies.), diagnozy kodu w 48 h (2 500 zł), odblokowania 1 problemu po AI (3 500 zł) albo Blueprintu (4 500 zł). W większych wdrożeniach – takich jak aplikacja MVP, asystent AI na stronę WWW czy firmowa baza wiedzy (RAG) – na końcową kwotę wpływają termin, integracje i wymagania RODO/DPA.",
       "catalogName": "Usługi IT",
       "entryLabel": "Bezpieczny start",
       "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
@@ -47,33 +47,33 @@
       "rows": [
         {
           "criterion": "Kto odpowiada za architekturę i kod",
-          "softwareHouse": "Zespół z podziałem ról; projekt prowadzi lead, ale bieżący kod często piszą młodsi programiści.",
-          "freelancer": "Jedna osoba bez wsparcia albo samo AI; wysokie ryzyko niespójnej architektury i błędów w kodzie.",
+          "softwareHouse": "Zespół z podziałem ról. Projekt prowadzi lead, ale bieżący kod często piszą młodsi programiści.",
+          "freelancer": "Jedna osoba bez wsparcia albo samo AI – wysokie ryzyko niespójnej architektury i błędów w kodzie.",
           "senior": "Osobiście projektuję architekturę, piszę kod i odpowiadam za jakość całości – bez przekazywania prac młodszym programistom."
         },
         {
           "criterion": "Szybkość startu i wdrożenia",
-          "softwareHouse": "Start wydłużają umowy i faza analizy; większy zespół pomaga głównie w rozbudowanych projektach.",
-          "freelancer": "Prototyp powstaje w kilka dni, ale wdrożenie stabilnej wersji produkcyjnej często się przeciąga.",
-          "senior": "Wchodzę w projekt w kilka dni bez zbędnych procedur, a działającą wersję produkcyjną dostarczam Ci zwykle w kilka tygodni."
+          "softwareHouse": "Start wydłużają umowy i faza analizy. Większy zespół pomaga głównie w rozbudowanych projektach.",
+          "freelancer": "Prototyp powstaje w kilka dni, ale zabezpieczenie danych, płatności i stabilna publikacja często grzęzną na tygodnie.",
+          "senior": "Łączę szybkość pracy wspieranej AI z architekturą produkcyjną – wchodzę w kilka dni, a gotowy fundament lub działającą wersję oddaję w 1–5 tygodni."
         },
         {
           "criterion": "Bezpieczeństwo danych, RODO i umowy DPA",
           "softwareHouse": "Ustalone procedury, wsparcie prawne i standardowe umowy DPA, choć ich negocjacje wydłużają start.",
-          "freelancer": "Często pomijane; brak umów DPA oraz ryzyko wysyłania wrażliwych danych do publicznych modeli AI.",
+          "freelancer": "Często pomijane – brak umów DPA oraz ryzyko wysyłania wrażliwych danych do publicznych modeli AI.",
           "senior": "Podpisuję umowę powierzenia przetwarzania danych (DPA), utrzymuję Twoje środowisko w UE i konfiguruję API wykluczające trenowanie modeli AI."
         },
         {
           "criterion": "Przewidywalność budżetu",
-          "softwareHouse": "Stawki obejmują narzut na zarządzanie i biuro; przy rozliczeniu godzinowym budżet łatwo rośnie.",
-          "freelancer": "Niski koszt startu, ale poprawki lub przepisanie wadliwego kodu często podnoszą wydatki końcowe.",
-          "senior": "Kontrolujesz budżet od startu – nie płacisz narzutu agencyjnego, a zakres zamykam w krótkich etapach ze stałą wyceną."
+          "softwareHouse": "Stawki obejmują narzut na zarządzanie i biuro, a przy rozliczeniu godzinowym budżet łatwo rośnie.",
+          "freelancer": "Niski koszt startu, ale poprawki po AI lub przepisanie wadliwego kodu często podnoszą wydatki końcowe.",
+          "senior": "Nie płacisz narzutu agencyjnego, zamykam etapy w wąskich widełkach lub stałych cenach – możesz też połączyć własny vibecoding z moją opieką (1 800 zł/mies.) lub fundamentem (7 500–9 000 zł)."
         },
         {
-          "criterion": "Własność repozytorium i kont chmurowych",
-          "softwareHouse": "Prawa przechodzą po opłaceniu faktur, lecz kod i środowiska bywają początkowo na kontach agencji.",
-          "freelancer": "Kod i klucze API często zostają na prywatnych kontach wykonawcy, co utrudnia odzyskanie kontroli.",
-          "senior": "Od pierwszego dnia pracuję na Twoim repozytorium i koncie chmurowym – pełne prawa oraz kontrola dostępu zostają u Ciebie."
+          "criterion": "Własność repozytorium i infrastruktury",
+          "softwareHouse": "Prawa przechodzą po opłaceniu faktur, lecz kod i serwery bywają początkowo w infrastrukturze agencji.",
+          "freelancer": "Kod i klucze API często zostają w prywatnych środowiskach wykonawcy, co utrudnia odzyskanie kontroli.",
+          "senior": "Od pierwszego dnia repozytorium, serwery i usługi w chmurze są zarejestrowane na Twoją firmę – pełne prawa i kontrola dostępu zostają u Ciebie."
         },
         {
           "criterion": "Koszty utrzymania po starcie (serwery i tokeny AI)",
@@ -83,14 +83,14 @@
         },
         {
           "criterion": "Komunikacja i widoczność postępów",
-          "softwareHouse": "Kontakt przez Project Managera i cykliczne spotkania; ustalenia trafiają do zespołu pośrednio.",
+          "softwareHouse": "Kontakt przez Project Managera i cykliczne spotkania, przez co ustalenia trafiają do zespołu pośrednio.",
           "freelancer": "Kontakt bywa nieregularny, a przy pracy z samym AI weryfikacja postępu i jakości spada na klienta.",
           "senior": "Rozmawiasz wprost ze mną, bez pośredników – co tydzień pokazuję Ci działające przyrosty i daję stały dostęp do środowiska testowego."
         },
         {
           "criterion": "Gwarancja i łatwość przekazania systemu dalej",
           "softwareHouse": "Formalna gwarancja i zastępowalność w zespole, lecz rozbudowany kod bywa trudny do przejęcia.",
-          "freelancer": "Zwykle brak gwarancji, testów i dokumentacji; kolejny programista często woli zacząć od zera.",
+          "freelancer": "Zwykle brak gwarancji, testów i dokumentacji, więc kolejny programista często woli zacząć od zera.",
           "senior": "Dostajesz 30 dni gwarancji, automatyczne testy i wdrożenia (CI/CD) oraz dokumentację, więc każdy zespół płynnie przejmie Twój system."
         }
       ],
@@ -131,7 +131,7 @@
             "description": "Poufność zabezpieczam formalnie, zanim przekażesz dostęp do kodu, danych firmowych lub planów produktowych."
           },
           {
-            "title": "Konta chmurowe i Git po stronie klienta od 1. dnia",
+            "title": "Infrastruktura i repozytorium należą do Ciebie od 1. dnia",
             "description": "Od pierwszego dnia repozytoria, domeny oraz zasoby chmurowe są zakładane bezpośrednio na Twoją firmę."
           },
           {
@@ -140,7 +140,7 @@
           },
           {
             "title": "Faktury VAT PLN/EUR bez ukrytych opłat",
-            "description": "Rozliczam się przejrzyście w złotówkach lub euro według ustalonego harmonogramu, bez doliczania nieuzgodnionych pozycji."
+            "description": "Rozliczam się przejrzyście w złotówkach lub euro według ustalonego harmonogramu, bez doliczania nieuzgodnionych kosztów."
           },
           {
             "title": "Dokumentacja techniczna do łatwego przejęcia",
@@ -190,7 +190,7 @@
         },
         {
           "question": "Jak wygląda wsparcie i SLA po upływie 30 dni gwarancji?",
-          "answer": "Po upływie 30 dni gwarancji możesz samodzielnie przejąć utrzymanie systemu albo zdecydować się na opcjonalne wsparcie SLA w przedziale 1 500–3 000 zł netto/mies. Umowa obejmuje gwarantowany czas reakcji, aktualizacje bezpieczeństwa, stały nadzór nad działaniem aplikacji oraz uzgodnioną pulę godzin na rozwój. Zakres dopasowuję do roli systemu w Twojej firmie, bez narzucania sztywnych ani zbędnych pakietów."
+          "answer": "Po upływie 30 dni gwarancji możesz samodzielnie przejąć utrzymanie systemu albo wybrać opcjonalną opiekę: utrzymaniową za 1 500 zł/mies. netto (do 4 h/mies.), opiekę architekta nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.) albo opiekę SLA z rozwojem za 3 500 zł/mies. netto (do 10 h/mies.). Zakres dopasowuję do roli systemu w Twojej firmie, bez narzucania zbędnych pakietów."
         },
         {
           "question": "Czy mogę zmienić priorytety w trakcie realizacji etapu?",

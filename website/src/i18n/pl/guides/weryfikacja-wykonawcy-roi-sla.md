@@ -27,18 +27,20 @@ W systemie fintech z gwarancją 99,95% SLA cały miesięczny budżet na przestoj
 
 ## Ile kosztuje weryfikacja wykonawcy i audyt SLA
 
-| Etap | Zakres | Widełki netto | Czas |
+| Etap | Zakres | Stała cena netto | Czas |
 | --- | --- | --- | --- |
-| Weryfikacja wykonawcy i kodu | Niezależny przegląd repozytorium, architektury, testów, bezpieczeństwa i zapisów SLA wraz z raportem i listą priorytetów. | od 6 500 zł netto | 3–5 dni |
-| Audyt 360° | Kod, architektura, bezpieczeństwo, chmura i koszty w jednym raporcie. | od 9 500 zł netto | 5–8 dni |
-| Audyt kosztów chmury i AI | Analiza samych rachunków i wykorzystania infrastruktury. | od 4 500 zł netto | 2–4 dni |
+| Weryfikacja wykonawcy i kodu (mały system) | 1 główna aplikacja – przegląd repozytorium, architektury, testów, bezpieczeństwa i zapisów SLA z raportem. | 6 500 zł netto | 3–4 dni |
+| Weryfikacja wykonawcy (średni system / SaaS) | Kilka usług lub średni system firmowy (+1 500 zł, +1 dzień). | 8 000 zł netto | 4–5 dni |
+| Weryfikacja wykonawcy (rozbudowana platforma) | Wiele środowisk i architektura rozproszona (+3 500 zł, +2 dni). | 10 000 zł netto | 5–6 dni |
+| Audyt 360° | Kod, architektura, bezpieczeństwo (OWASP, RODO), chmura i koszty w jednym raporcie (+1 500 / +3 500 zł dla większej skali). | 9 500 zł netto | 5–6 dni |
+| Audyt kosztów chmury i AI (FinOps) | Analiza samych rachunków i wykorzystania infrastruktury (+1 500 / +3 500 zł dla większej skali). | 4 500 zł netto | 2–3 dni |
 | Konsultacja decyzyjna | Robocza analiza umowy SLA, raportów wykonawcy, ryzyk technicznych albo planu przejęcia projektu zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min |
-| Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, regularna weryfikacja postępów software house'u, ocena wycen zmian i kontrola odbiorów. | od 5 000 zł netto/mies. | Współpraca ciągła |
+| Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, weryfikacja postępów software house'u, ocena wycen i kontrola odbiorów (10 h/mies.). | 3 500 zł/mies. netto | Współpraca ciągła |
 | Wdrożenie poprawek po audycie | Usunięcie luk bezpieczeństwa, uporządkowanie krytycznych modułów, naprawa procesu wdrożeń albo stabilizacja produkcji. | Wycena indywidualna | Zależnie od zakresu |
 
-Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [weryfikacji wykonawcy i kodu](/uslugi/audyt-aplikacji-i-kosztow) od 6 500 zł netto w 3–5 dni, ponieważ szybko daje ona zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
+Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [weryfikacji wykonawcy i kodu](/uslugi/audyt-aplikacji-i-kosztow) w stałej cenie 6 500 zł netto w 3–4 dni (8 000 zł dla średniego systemu, 10 000 zł dla dużej platformy), ponieważ szybko daje ona zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
 
-Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firmie bez własnego CTO, sprawdza się [doradztwo technologiczne](/uslugi/doradztwo-technologiczne) od 5 000 zł netto/mies. Samo wdrożenie poprawek po audycie zawsze wyceniam indywidualnie po poznaniu stanu kodu, skali długu technicznego i priorytetów biznesowych – rzetelna cena bez wglądu w repozytorium byłaby zgadywaniem. Aby wstępnie dobrać zakres niezależnego przeglądu, możesz skorzystać z [konfiguratora wyceny audytu wykonawcy](/wycena?t=audit&p=vendor_verify).
+Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów bez własnego działu technicznego, sprawdza się [doradztwo technologiczne](/uslugi/doradztwo-technologiczne) za 3 500 zł/mies. netto (10 h/mies.). Samo wdrożenie poprawek po audycie zawsze wyceniam indywidualnie po poznaniu stanu kodu, skali długu technicznego i priorytetów biznesowych – rzetelna cena bez wglądu w repozytorium byłaby zgadywaniem. Aby wstępnie dobrać zakres niezależnego przeglądu, możesz skorzystać z [konfiguratora wyceny audytu wykonawcy](/wycena?t=audit&p=vendor_verify).
 
 <!-- configurator-cta -->
 
@@ -56,7 +58,7 @@ Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów w firm
 
 W rozmowach z zarządami podkreślam, że ROI projektu IT jest ramą pomiaru, a nie gwarancją wyniku finansowego. Żaden uczciwy architekt ani software house nie zagwarantuje z góry konkretnej stopy zwrotu, bo na efekt końcowy wpływają też sprzedaż, adopcja narzędzia przez zespół oraz decyzje produktowe firmy. Dobrze dobrane metryki służą czemuś innemu: pokazują co miesiąc i co kwartał, czy budżet przekłada się na sprawne dostarczanie zmian i poprawę procesów, czy grzęźnie w łataniu usterek.
 
-Częstym błędem jest zatrzymanie kalkulacji na pierwszej fakturze za budowę i pominięcie wydatków po starcie. Sama chmura po wdrożeniu kosztuje zwykle 80–350 zł netto/mies., a opcjonalne SLA z monitoringiem i aktualizacjami bezpieczeństwa 1 500–3 000 zł netto/mies. Gdy jednak kod powstał bez testów i dyscypliny architektonicznej, po wdrożeniu rośnie liczba incydentów, wydłuża się MTTR, a budżet rozwojowy zaczyna finansować ciągłe naprawy. Dopiero wspólna obserwacja wszystkich siedmiu metryk z tabeli pokazuje, czy oprogramowanie realnie pracuje na firmę.
+Częstym błędem jest zatrzymanie kalkulacji na pierwszej fakturze za budowę i pominięcie wydatków po starcie. Sama chmura po wdrożeniu kosztuje zwykle 80–350 zł netto/mies., opcjonalna opieka utrzymaniowa (monitoring i aktualizacje bezpieczeństwa, do 4 h/mies.) 1 500 zł netto/mies., a pełne SLA z rozwojem (do 10 h/mies.) 3 500 zł netto/mies. Gdy jednak kod powstał bez testów i dyscypliny architektonicznej, po wdrożeniu rośnie liczba incydentów, wydłuża się MTTR, a budżet rozwojowy zaczyna finansować ciągłe naprawy. Dopiero wspólna obserwacja wszystkich siedmiu metryk z tabeli pokazuje, czy oprogramowanie realnie pracuje na firmę.
 
 ## Jak sprawdzić pracę software house'u
 
@@ -88,7 +90,7 @@ Niezależny audyt ma wartość dopiero wtedy, gdy prowadzi do konkretnych decyzj
 
 Tak przygotowany raport nie służy szukaniu winnych, lecz przywróceniu równowagi informacyjnej. Zarząd otrzymuje zwięzłą podstawę do decyzji o budżecie i umowie, a zespół techniczny – konkretną listę punktów do rozliczenia.
 
-Jeśli obecny wykonawca zawodzi i musisz przejąć od niego kod oraz utrzymanie systemu, szczegóły współpracy opisałem na stronie [dokończenie i naprawa aplikacji](/uslugi/dokonczenie-i-naprawa-aplikacji). W kolejnym kroku możesz też sięgnąć po moje teksty o [wyborze wykonawcy IT](/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac) oraz [optymalizacji kosztów chmury](/przewodniki/jak-obnizyc-koszty-chmury-aws-i-ai), w których rozwijam temat oceny ofert i kontroli budżetu infrastruktury.
+Jeśli obecny wykonawca zawodzi i musisz przejąć od niego kod oraz utrzymanie systemu, szczegóły współpracy opisałem na stronie [vibecoding, dokończenie po AI i naprawa aplikacji](/uslugi/vibecoding-i-naprawa-aplikacji). W kolejnym kroku możesz też sięgnąć po moje teksty o [wyborze wykonawcy IT](/przewodniki/software-house-freelancer-czy-architekt-kogo-wybrac) oraz [optymalizacji kosztów chmury](/przewodniki/jak-obnizyc-koszty-chmury-aws-i-ai), w których rozwijam temat oceny ofert i kontroli budżetu infrastruktury.
 
 ## Podsumowanie
 

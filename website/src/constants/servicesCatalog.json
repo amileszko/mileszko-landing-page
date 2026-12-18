@@ -2,23 +2,23 @@
   "services": [
     {
       "id": "mvp",
-      "name": "Budowa aplikacji webowych i SaaS MVP",
-      "description": "Aplikacje webowe, portale klienta i produkty SaaS (B2B i B2C) dla firm i startupów – od architektury po wdrożenie produkcyjne.",
+      "name": "Budowa aplikacji webowych, MVP i fundamentów pod vibecoding",
+      "description": "Aplikacje webowe, portale klienta, produkty SaaS (B2B i B2C) oraz bezpieczne fundamenty pod vibecoding – od architektury po wdrożenie produkcyjne.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
-        "value": 35000
+        "value": 7500
       },
-      "primaryTimeline": "4–6 tyg.",
+      "primaryTimeline": "1–5 tyg.",
       "path": "/uslugi/budowa-aplikacji-mvp",
       "deliverables": [
-        "Warsztat celu, zakresu i metryk MVP",
-        "Architektura, stack i plan sprintów",
-        "Działający produkt: automatyczne testy i wdrożenia (CI/CD), infrastruktura zapisana jako kod (IaC) i dokumentacja",
-        "Wdrożenie produkcyjne i 30 dni wsparcia"
+        "Makiety ekranów, architektura i kosztorys utrzymania (Blueprint)",
+        "Bezpieczny fundament lub pełna aplikacja (web + telefon PWA)",
+        "Automatyczne testy i wdrożenia (CI/CD), infrastruktura zapisana jako kod (IaC) i dokumentacja",
+        "Wdrożenie produkcyjne na Twoim koncie i 30 dni gwarancji"
       ],
       "entryTier": {
-        "name": "Blueprint Architektury i Makiet",
+        "name": "Blueprint: architektura i makiety",
         "price": {
           "currency": "PLN",
           "value": 4500
@@ -29,83 +29,62 @@
       },
       "tiers": [
         {
-          "id": "poc",
-          "name": "Prototyp weryfikacyjny (PoC) – kluczowy proces, 1–2 moduły",
+          "id": "vibe_starter",
+          "name": "Fundament pod vibecoding (Cursor, Lovable, Claude Code)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 12000
+            "value": 7500
           },
-          "timeline": "1–2 tyg."
+          "timeline": "1–1,5 tyg."
+        },
+        {
+          "id": "simple_app",
+          "name": "Prosta aplikacja na start – 1 proces, web + telefon (PWA)",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 15000
+          },
+          "timeline": "2–3 tyg."
         },
         {
           "id": "mvp",
-          "name": "Produkcyjne MVP – aplikacja webowa, portal klienta lub SaaS",
+          "name": "Pierwsza pełna wersja aplikacji (MVP) lub portal klienta",
           "priceFrom": {
             "currency": "PLN",
-            "value": 35000
+            "value": 29000
           },
-          "timeline": "4–6 tyg."
-        }
-      ]
-    },
-    {
-      "id": "ai",
-      "name": "Bezpieczne wdrożenia AI i automatyzacje w firmie",
-      "description": "Prywatna baza wiedzy na dokumentach firmy (RAG), agenci AI i automatyzacje procesów z integracją ERP, CRM i KSeF.",
-      "billing": "project",
-      "priceFrom": {
-        "currency": "PLN",
-        "value": 20000
-      },
-      "primaryTimeline": "3–5 tyg.",
-      "path": "/uslugi/wdrozenia-ai-dla-firm",
-      "deliverables": [
-        "Wybór procesu i modelu AI pod realny zwrot",
-        "Prywatna baza wiedzy (RAG) na danych firmy lub agent AI",
-        "Integracje ERP, CRM i KSeF z kontrolą uprawnień",
-        "Kontrola kosztów, wdrożenie zgodne z RODO i umowa powierzenia przetwarzania danych (DPA)"
-      ],
-      "entryTier": {
-        "name": "Pilotaż / pojedynczy proces AI",
-        "price": {
-          "currency": "PLN",
-          "value": 9000
+          "timeline": "3,5–5 tyg."
         },
-        "isFromPrice": true,
-        "timeline": "1–2 tyg.",
-        "creditedOnProceed": false
-      },
-      "tiers": [
         {
-          "id": "rag",
-          "name": "Firmowa baza wiedzy (RAG) / agent AI",
+          "id": "platform",
+          "name": "Rozbudowana platforma webowa lub SaaS (6+ modułów)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 20000
+            "value": 48000
           },
-          "timeline": "3–5 tyg."
+          "timeline": "6–8 tyg."
         }
       ]
     },
     {
       "id": "rescue",
-      "name": "Dokończenie aplikacji po AI i modernizacja systemów",
-      "description": "Wyprowadzenie prototypów z Lovable, Bolt i Cursor na produkcję oraz modernizacja legacy bez przestojów.",
+      "name": "Wsparcie vibecodingu, dokończenie po AI i naprawa systemów",
+      "description": "Odblokowanie, dokończenie i zabezpieczenie aplikacji z Lovable, Bolt, Cursor i Claude Code na produkcję, przejęcie projektów po wykonawcach oraz modernizacja legacy bez przestojów.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
-        "value": 6500
+        "value": 3500
       },
-      "primaryTimeline": "1–2 tyg.",
-      "path": "/uslugi/dokonczenie-i-naprawa-aplikacji",
+      "primaryTimeline": "2 dni–1,5 tyg.",
+      "path": "/uslugi/vibecoding-i-naprawa-aplikacji",
       "deliverables": [
-        "Diagnoza repozytorium i lista ryzyk",
-        "Plan naprawy z zamkniętym budżetem etapu",
-        "Zabezpieczenie logowania, uprawnień, kluczy i płatności",
-        "Wdrożenie na produkcję z testami i monitoringiem"
+        "Diagnoza repozytorium i plan naprawy w 48 h",
+        "Zabezpieczenie bazy danych, uprawnień, kluczy API, logowania i RODO",
+        "Naprawa płatności, błędów wydajności i stabilna publikacja w chmurze UE",
+        "Automatyczne testy, CI/CD, dokumentacja i 30 dni gwarancji"
       ],
       "entryTier": {
-        "name": "Diagnoza repozytorium i plan ratunkowy",
+        "name": "Diagnoza kodu i plan naprawy w 48 h",
         "price": {
           "currency": "PLN",
           "value": 2500
@@ -116,59 +95,126 @@
       },
       "tiers": [
         {
-          "id": "rescue",
-          "name": "Pakiet zabezpieczenia i wdrożenia produkcyjnego",
+          "id": "single_blocker",
+          "name": "Szybkie odblokowanie 1 konkretnego problemu po AI",
           "priceFrom": {
             "currency": "PLN",
-            "value": 6500
+            "value": 3500
           },
-          "timeline": "1–2 tyg."
+          "isFromPrice": false,
+          "timeline": "2–4 dni"
+        },
+        {
+          "id": "vibe_harden",
+          "name": "Dokończenie i zabezpieczenie aplikacji z vibecodingu na produkcję",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 7500
+          },
+          "timeline": "1–1,5 tyg."
         },
         {
           "id": "takeover",
-          "name": "Przejęcie projektu po poprzednim wykonawcy",
+          "name": "Przejęcie i dokończenie projektu po wykonawcy",
           "priceFrom": {
             "currency": "PLN",
-            "value": 10000
+            "value": 12000
           },
           "timeline": "2–3 tyg."
         },
         {
           "id": "legacy",
-          "name": "Modernizacja systemów legacy",
+          "name": "Stabilizacja i modernizacja działającego systemu (legacy)",
           "priceFrom": {
             "currency": "PLN",
             "value": 16000
           },
-          "timeline": "3–5 tyg."
+          "timeline": "2,5–3,5 tyg."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "Bezpieczne wdrożenia AI i automatyzacje (RODO)",
+      "description": "Automatyzacja dokumentów i kosztorysów, asystenci AI dla klientów na stronę WWW, prywatne bazy wiedzy (RAG) oraz agenci z integracją CRM, ERP i KSeF.",
+      "billing": "project",
+      "priceFrom": {
+        "currency": "PLN",
+        "value": 8000
+      },
+      "primaryTimeline": "1–4 tyg.",
+      "path": "/uslugi/wdrozenia-ai-dla-firm",
+      "deliverables": [
+        "Wybór procesu i modelu AI pod mierzalny zwrot oraz niskie koszty tokenów",
+        "Automatyzacja dokumentów, asystent AI na stronę WWW lub firmowa baza wiedzy (RAG)",
+        "Integracje API (CRM, sklep, kalendarz) lub ERP, magazyn i KSeF z kontrolą ról",
+        "Wdrożenie w chmurze UE z umową powierzenia (DPA), testy i 30 dni gwarancji"
+      ],
+      "entryTier": {
+        "name": "Automatyzacja 1 procesu AI",
+        "price": {
+          "currency": "PLN",
+          "value": 8000
+        },
+        "isFromPrice": true,
+        "timeline": "1–1,5 tyg.",
+        "creditedOnProceed": false
+      },
+      "tiers": [
+        {
+          "id": "b2c_assistant",
+          "name": "Asystent AI dla klientów na stronę WWW (24/7)",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 9000
+          },
+          "timeline": "1,5–2 tyg."
+        },
+        {
+          "id": "rag",
+          "name": "Prywatna baza wiedzy firmowej (RAG ze wskazaniem źródeł)",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 18000
+          },
+          "timeline": "2,5–4 tyg."
+        },
+        {
+          "id": "agent",
+          "name": "Wieloetapowy agent AI łączący działy i systemy",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 28000
+          },
+          "timeline": "4–5,5 tyg."
         }
       ]
     },
     {
       "id": "audit",
-      "name": "Audyt kodu, bezpieczeństwa i kosztów utrzymania",
-      "description": "Niezależna ocena kodu, architektury, bezpieczeństwa i kosztów chmury oraz weryfikacja obecnego wykonawcy.",
+      "name": "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury",
+      "description": "Niezależna ocena kodu, architektury, bezpieczeństwa (OWASP, RODO) i kosztów infrastruktury, chmury oraz API/AI – plus weryfikacja wykonawcy w stałej cenie.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
         "value": 4500
       },
-      "primaryTimeline": "2–4 dni",
+      "primaryTimeline": "2–3 dni",
       "path": "/uslugi/audyt-aplikacji-i-kosztow",
       "deliverables": [
-        "Przegląd kodu, architektury i bezpieczeństwa",
-        "Analiza bieżących i całkowitych kosztów chmury i AI",
-        "Lista ryzyk i rekomendacje w kolejności wpływu",
-        "Plan usprawnień z estymacją nakładu"
+        "Przegląd kodu, architektury i bezpieczeństwa (OWASP, RODO)",
+        "Analiza bieżących i całkowitych kosztów infrastruktury, chmury i API/AI (FinOps)",
+        "Lista ryzyk i rekomendacje ułożone według priorytetu",
+        "Plan usprawnień z orientacyjnym czasem i kosztem wdrożenia"
       ],
       "entryTier": {
-        "name": "Szybki audyt kosztów chmury/AI lub modułu",
+        "name": "Audyt kosztów infrastruktury, chmury i AI (FinOps)",
         "price": {
           "currency": "PLN",
           "value": 4500
         },
-        "isFromPrice": true,
-        "timeline": "2–4 dni",
+        "isFromPrice": false,
+        "timeline": "2–3 dni",
         "creditedOnProceed": false
       },
       "tiers": [
@@ -179,35 +225,37 @@
             "currency": "PLN",
             "value": 6500
           },
-          "timeline": "3–5 dni"
+          "isFromPrice": false,
+          "timeline": "3–4 dni"
         },
         {
           "id": "audit-360",
-          "name": "Audyt 360°",
+          "name": "Kompleksowy audyt 360°",
           "priceFrom": {
             "currency": "PLN",
             "value": 9500
           },
-          "timeline": "5–8 dni"
+          "isFromPrice": false,
+          "timeline": "5–6 dni"
         }
       ]
     },
     {
       "id": "advisory",
-      "name": "Doradztwo technologiczne i wsparcie architekta",
-      "description": "Decyzje techniczne, kontrola kosztów i wsparcie architekta dla zarządów i zespołów.",
+      "name": "Doradztwo technologiczne i stała opieka architekta",
+      "description": "Konsultacje decyzyjne 1:1, stała opieka architekta nad vibecodingiem (5 h/mies.), nadzór nad wykonawcą IT i elastyczne wsparcie zespołu.",
       "billing": "monthly",
       "priceFrom": {
         "currency": "PLN",
-        "value": 5000
+        "value": 1800
       },
       "primaryTimeline": "miesięcznie",
       "path": "/uslugi/doradztwo-technologiczne",
       "deliverables": [
-        "Sesje decyzyjne 1:1 z architektem",
-        "Przegląd architektury, kosztów i roadmapy",
-        "Wsparcie zespołu w przeglądach i porządkowaniu kodu",
-        "Miesięczny raport z liczbami i rekomendacjami"
+        "Sesje decyzyjne 1:1 i stały kanał doradczy z architektem",
+        "Przegląd zmian po AI (vibecoding), architektury, kosztów i roadmapy",
+        "Nadzór nad wykonawcą IT, odbiory techniczne i przeglądy kodu",
+        "Miesięczny raport podjętych decyzji, wykorzystanych godzin i rekomendacji"
       ],
       "entryTier": {
         "name": "Konsultacja decyzyjna 1:1",
@@ -216,27 +264,39 @@
           "value": 1200
         },
         "isFromPrice": false,
-        "timeline": "90 min + pisemna rekomendacja",
+        "timeline": "90 min + pisemna notatka",
         "creditedOnProceed": false
       },
       "tiers": [
         {
-          "id": "retainer",
-          "name": "Stały partner technologiczny",
+          "id": "vibe_guard",
+          "name": "Stała opieka architekta nad vibecodingiem",
           "priceFrom": {
             "currency": "PLN",
-            "value": 5000
+            "value": 1800
           },
-          "timeline": "10–12 h/mies."
+          "isFromPrice": false,
+          "timeline": "5 h/mies."
+        },
+        {
+          "id": "retainer",
+          "name": "Stały partner technologiczny i nadzór nad wykonawcą",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 3500
+          },
+          "isFromPrice": false,
+          "timeline": "10 h/mies."
         },
         {
           "id": "support",
-          "name": "Aktywne wsparcie architekta i zespołu",
+          "name": "Bieżące wsparcie architekta dla zespołu",
           "priceFrom": {
             "currency": "PLN",
-            "value": 10000
+            "value": 8500
           },
-          "timeline": "25–40 h/mies."
+          "isFromPrice": false,
+          "timeline": "25 h/mies."
         },
         {
           "id": "principal",

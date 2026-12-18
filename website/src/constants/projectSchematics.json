@@ -55,8 +55,8 @@
   },
   "retrivis": {
     "title": "Schemat automatycznego pobierania danych ze stron",
-    "summaryBadge": "AWS Multi-Tenant + ECS",
-    "description": "Retrivis to modułowa platforma SaaS do konfiguracji domen, obsługi asystenta AI i cyklicznego indeksowania stron ze ścisłą izolacją danych każdej organizacji. Rozdzielony rdzeń SaaS i indeksowania uzupełnia dedykowany serwis wyszukiwania wektorowego i RAG (Python/LangChain/Qdrant/Temporal), przygotowany do pełnej integracji z platformą oraz dedykowanych wdrożeń firmowych i enterprise.",
+    "summaryBadge": "AWS SaaS + ECS",
+    "description": "Retrivis to modułowa platforma SaaS do konfiguracji domen, obsługi asystenta AI i cyklicznego indeksowania stron ze ścisłą izolacją danych każdej organizacji. Uzupełnia go niezależny silnik wyszukiwania wektorowego i RAG (Python, LangChain, Qdrant, Temporal), wykorzystywany zarówno do rozwoju platformy, jak i jako gotowy fundament pod dedykowane wdrożenia baz wiedzy w firmach.",
     "stages": [
       {
         "step": "01",
@@ -73,7 +73,7 @@
         "step": "02",
         "layerLabel": "API I BEZPIECZEŃSTWO",
         "icon": "ShieldCheck",
-        "title": "Wielodostępne API i role",
+        "title": "API, izolacja danych i role",
         "stack": [
           "API Gateway",
           "Express",
@@ -112,8 +112,8 @@
   },
   "apetit": {
     "title": "Schemat składania zamówień przez kod QR i NFC",
-    "summaryBadge": ".NET + React Multi-Tenant SaaS",
-    "description": "apetit.io to wielodostępny system zamówień gastronomicznych rozwijany w latach 2020–2022 i wdrożony w ponad 10 lokalach bez konieczności instalowania aplikacji przez gości. Architektura obejmuje interfejs uruchamiany kodem QR lub NFC, .NET/C# REST API oraz silnik sesji stolika obsługujący zamówienia w czasie rzeczywistym. Brak instalacji aplikacji przyniósł spadek odrzuceń o 30%.",
+    "summaryBadge": ".NET + React SaaS",
+    "description": "apetit.io to system zamówień gastronomicznych dla wielu lokali rozwijany w latach 2020–2022 i wdrożony w ponad 10 lokalach bez konieczności instalowania aplikacji przez gości. Architektura obejmuje interfejs uruchamiany kodem QR lub NFC, .NET/C# REST API oraz silnik sesji stolika obsługujący zamówienia w czasie rzeczywistym. Brak instalacji aplikacji zmniejszył liczbę porzuconych zamówień o 30%.",
     "stages": [
       {
         "step": "01",
@@ -130,12 +130,12 @@
         "step": "02",
         "layerLabel": "API I BEZPIECZEŃSTWO",
         "icon": "Server",
-        "title": "Wielodostępne API zamówień",
+        "title": "API zamówień dla wielu lokali",
         "stack": [
           ".NET / C# REST API",
           "Izolacja lokali"
         ],
-        "detail": "REST API w .NET/C# obsługuje wielodostępność, izolację lokali, autoryzację personelu, sesje stolika oraz zamówienia na miejscu, na wynos i z dostawą."
+        "detail": "REST API w .NET/C# obsługuje wiele lokali z pełną izolacją danych, autoryzację personelu, sesje stolika oraz zamówienia na miejscu, na wynos i z dostawą."
       },
       {
         "step": "03",
@@ -182,19 +182,19 @@
         "step": "02",
         "layerLabel": "API I BEZPIECZEŃSTWO",
         "icon": "ShieldCheck",
-        "title": "Walidacja kontraktów i ochrona formularzy",
+        "title": "Walidacja danych i uwierzytelnianie",
         "stack": [
           "API Gateway",
           "Zod / OpenAPI",
           "AWS Cognito"
         ],
-        "detail": "API Gateway ze schematami Zod/OpenAPI i Cognito realizuje ochronę formularzy oraz logowanie admina, wykorzystując wspólny silnik wyceny klient-serwer."
+        "detail": "API Gateway ze schematami Zod/OpenAPI i AWS Cognito weryfikuje przesyłane dane, chroni endpointy przed nadużyciami oraz obsługuje logowanie do panelu admina."
       },
       {
         "step": "03",
         "layerLabel": "SILNIK I PRZETWARZANIE",
         "icon": "Cpu",
-        "title": "Obsługa zgłoszeń bez serwerów stałych",
+        "title": "Bezserwerowe przetwarzanie zgłoszeń",
         "stack": [
           "AWS Lambda ARM64",
           "Node.js"
@@ -205,7 +205,7 @@
         "step": "04",
         "layerLabel": "DANE, WYNIK I UTRZYMANIE",
         "icon": "MailCheck",
-        "title": "Dossier w bazie i poczta SES",
+        "title": "Zapis zgłoszeń i poczta SES",
         "stack": [
           "DynamoDB",
           "Amazon SES",

@@ -1,30 +1,30 @@
 {
   "title": "Prototyp z Lovable/Bolt/Cursor na produkcję: 7 luk | Amadeusz Mileszko",
-  "description": "Pokazuję 7 luk blokujących wdrożenie prototypu na produkcję. Diagnoza w 2 dni robocze (48 h) to 2 500 zł netto (100% odliczam), naprawa od 6 500 zł.",
+  "description": "Pokazuję 7 luk blokujących premierę aplikacji po AI. Diagnoza 48 h to 2 500 zł, odblokowanie 1 problemu 3 500 zł, zabezpieczenie na produkcję od 7 500 zł.",
   "article": {
     "category": "Bezpieczeństwo i produkcja",
     "date": "2026-12-07",
-    "description": "Pokazuję 7 luk blokujących wdrożenie prototypu na produkcję. Diagnoza w 2 dni robocze (48 h) to 2 500 zł netto (100% odliczam), naprawa od 6 500 zł.",
+    "description": "Pokazuję 7 luk blokujących premierę aplikacji po AI. Diagnoza 48 h to 2 500 zł, odblokowanie 1 problemu 3 500 zł, zabezpieczenie na produkcję od 7 500 zł.",
     "readingTime": "11 min czytania",
     "title": "Prototyp z Lovable, Bolt lub Cursor na produkcję: 7 luk i realny koszt naprawy",
-    "lead": "Działające demo z Lovable, Bolt lub Cursor potrafi wyglądać jak gotowy produkt, a jednocześnie ukrywać brak izolacji danych (RLS), klucze API w przeglądarce i dziurawe płatności. Wskazuję siedem najgroźniejszych blokad premiery, realne widełki diagnozy i naprawy oraz jasne kryteria decyzji, kiedy ratować kod, a kiedy przepisać rdzeń od podstaw.",
+    "lead": "Działające demo z Lovable, Bolt lub Cursor potrafi wyglądać jak gotowy produkt, a jednocześnie ukrywać brak kontroli dostępu do danych, klucze API w przeglądarce i dziurawe płatności. Wskazuję siedem najgroźniejszych blokad premiery, realne widełki diagnozy i naprawy oraz jasne kryteria decyzji, kiedy ratować kod, a kiedy przepisać rdzeń od podstaw.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Zaczynam od diagnozy za 2 500 zł netto (100% kwoty odliczam przy naprawie rozpoczętej w ciągu 30 dni); naprawa i utwardzenie kosztują od 6 500 zł, przejęcie po wykonawcy od 10 000 zł, a przebudowa na MVP od 35 000 zł – po starcie sama chmura to 80–350 zł/mies., a opcjonalne SLA 1 500–3 000 zł netto/mies."
+          "value": "Zaczynam od diagnozy za 2 500 zł netto (100% odliczam przy naprawie w 30 dni). Odblokowanie 1 problemu to 3 500 zł, dokończenie i zabezpieczenie po AI 7 500–9 000 zł, przejęcie po wykonawcy 12 000–15 000 zł, a przebudowa na MVP od 29 000 zł – po starcie infrastruktura to 80–350 zł/mies., a opcjonalna opieka 1 500 / 1 800 / 3 500 zł/mies."
         },
         {
           "label": "Czas",
-          "value": "Diagnozę dostarczam w 2 dni robocze (48 h), naprawę i utwardzenie realizuję w 1–2 tygodnie, przejęcie po wykonawcy zajmuje 2–3 tygodnie, a przebudowa na MVP trwa 4–6 tygodni."
+          "value": "Diagnozę dostarczam w 2 dni robocze (48 h), odblokowanie 1 problemu w 2–4 dni, dokończenie i zabezpieczenie po AI w 1–1,5 tygodnia, przejęcie po wykonawcy w 2–3 tygodnie, a przebudowa na MVP trwa 3,5–5 tygodni."
         },
         {
           "label": "Największe ryzyko",
-          "value": "Brak reguł RLS i izolacji danych, klucze API w przeglądarce, dziurawe uprawnienia, nieobsłużone webhooki płatności oraz brak RODO i monitoringu"
+          "value": "Brak kontroli dostępu i izolacji danych w bazie, klucze API w przeglądarce, dziurawe uprawnienia, nieobsłużone powiadomienia z bramki płatności oraz brak RODO i monitoringu"
         },
         {
           "label": "Pierwszy krok",
-          "value": "Zamrożenie demo i diagnoza repozytorium w 48 h za 2 500 zł netto albo konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją"
+          "value": "Zamrożenie demo i diagnoza repozytorium w 48 h za 2 500 zł netto albo szybkie rozwiązanie 1 problemu za 3 500 zł netto"
         }
       ],
       "takeaways": [
@@ -44,22 +44,22 @@
       },
       {
         "question": "Ile kosztuje i jak długo trwa doprowadzenie aplikacji po AI do produkcji?",
-        "answer": "Każdy projekt zaczynam od diagnozy repozytorium za 2 500 zł netto, którą dostarczam w 2 dni robocze (48 h) i w 100% odliczam, jeśli zlecisz naprawę w ciągu 30 dni. Na tej podstawie realizuję wybrany wariant: naprawa i utwardzenie kosztują od 6 500 zł netto (1–2 tygodnie), przejęcie projektu po poprzednim wykonawcy od 10 000 zł netto (2–3 tygodnie), a przebudowa na MVP od 35 000 zł netto (4–6 tygodni). Po uruchomieniu czysta chmura to zwykle 80–350 zł/mies., a opcjonalne SLA ze stałym wsparciem wyceniam na 1 500–3 000 zł netto/mies."
+        "answer": "Diagnoza repozytorium kosztuje 2 500 zł netto (2 dni robocze / 48 h) i w 100% odliczam ją od naprawy rozpoczętej w ciągu 30 dni. Szybkie odblokowanie 1 problemu to stała cena 3 500 zł netto (2–4 dni), dokończenie i zabezpieczenie po AI to 7 500–9 000 zł (1–1,5 tyg.), przejęcie po wykonawcy 12 000–15 000 zł (2–3 tyg.), a przebudowa na MVP od 29 000 zł (3,5–5 tyg.). Po starcie infrastruktura to 80–350 zł/mies., a opcjonalna opieka kosztuje 1 500 zł/mies. (utrzymaniowa), 1 800 zł/mies. (opieka nad vibecodingiem, 5 h) lub 3 500 zł/mies. (SLA + rozwój)."
       },
       {
         "question": "Kiedy lepiej naprawiać kod po AI, a kiedy przepisać system od zera?",
-        "answer": "Naprawę i utwardzenie rekomenduję wtedy, gdy interfejs dobrze działa i spełnia potrzeby użytkowników, a poprawy wymagają głównie zabezpieczenia, uprawnienia oraz stabilność. Przebudowę na MVP proponuję natomiast wtedy, gdy model danych jest mocno splątany, a łatanie istniejącego kodu kosztowałoby więcej niż zbudowanie czystych fundamentów. Konkretną rekomendację przedstawiam po diagnozie, dzięki czemu decyzję podejmujesz na podstawie faktów z własnego kodu, a nie domysłów."
+        "answer": "Naprawę i zabezpieczenie na produkcję rekomenduję wtedy, gdy interfejs dobrze działa i spełnia potrzeby użytkowników, a poprawy wymagają głównie zabezpieczenia, uprawnienia oraz stabilność. Przebudowę na MVP proponuję natomiast wtedy, gdy model danych jest mocno splątany, a łatanie istniejącego kodu kosztowałoby więcej niż zbudowanie czystych fundamentów. Konkretną rekomendację przedstawiam po diagnozie, dzięki czemu decyzję podejmujesz na podstawie faktów z własnego kodu, a nie domysłów."
       },
       {
         "question": "Dlaczego brak reguł RLS i klucze API w kodzie klienta są tak groźne?",
-        "answer": "RLS to reguły izolacji wierszy w bazie danych, które gwarantują, że każdy użytkownik ma dostęp wyłącznie do swoich rekordów. Bez nich, szczególnie gdy prototyp ujawnia klucze dostępowe w przeglądarce, jeden klient może łatwo odczytać lub zmienić dane innych firm. W ramach utwardzania zawsze zamykam te luki po stronie bazy i serwera, ponieważ nieautoryzowany dostęp do danych klientów oznacza poważne naruszenie RODO."
+        "answer": "RLS to reguły izolacji wierszy w bazie danych, które gwarantują, że każdy użytkownik ma dostęp wyłącznie do swoich rekordów. Bez nich, szczególnie gdy prototyp ujawnia klucze dostępowe w przeglądarce, jeden klient może łatwo odczytać lub zmienić dane innych firm. Podczas przygotowania aplikacji na produkcję zawsze zamykam te luki po stronie bazy i serwera, ponieważ nieautoryzowany dostęp do danych klientów oznacza poważne naruszenie RODO."
       },
       {
         "question": "Czy przed naprawą mogę najpierw skonsultować kierunek albo zlecić sam audyt?",
-        "answer": "Tak – przed naprawą możesz wybrać 90-minutową konsultację decyzyjną za 1 200 zł netto (z pisemną rekomendacją), diagnozę repozytorium w 48 h za 2 500 zł netto albo niezależny audyt bezpieczeństwa i kosztów od 4 500 zł netto (2–4 dni). Kwotę diagnozy w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni, więc nie płacisz za wstępną ocenę dwukrotnie. Po uruchomieniu aplikacji na produkcji mogę dodatkowo wspierać rozwój w ramach opcjonalnego doradztwa technologicznego od 5 000 zł netto/mies."
+        "answer": "Tak – przed naprawą możesz wybrać 90-minutową konsultację decyzyjną za 1 200 zł netto (z pisemną rekomendacją), diagnozę repozytorium w 48 h za 2 500 zł netto albo niezależny audyt bezpieczeństwa i kosztów od 4 500 zł netto (2–4 dni). Kwotę diagnozy w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni, więc nie płacisz za wstępną ocenę dwukrotnie. Po starcie możesz też korzystać ze stałej opieki architekta nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.)."
       }
     ],
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-17",
     "relatedGuides": [
       {
         "articleId": "koszt-aplikacji-mvp"

@@ -25,7 +25,7 @@ Wielu założycieli zgłasza się do mnie, gdy każda nowa zmiana wprowadzana pr
 | Luka | Ryzyko | Co zrobić |
 | --- | --- | --- |
 | Brak izolacji danych i reguł RLS (reguły izolacji wierszy w bazie) | Zalogowany użytkownik może odczytać, zmienić lub usunąć rekordy innych klientów bezpośrednio w bazie. | Włączyć i przetestować reguły RLS w bazie danych oraz przypisać każdy rekord do konta lub organizacji. |
-| Klucze API w kodzie klienta | Każdy może odczytać sekrety w przeglądarce, przejąć konta zewnętrzne lub wygenerować wysokie rachunki za modele AI i pocztę. | Przenieść klucze na serwer do zmiennych środowiskowych, wywoływać płatne usługi przez serwer i unieważnić ujawnione klucze. |
+| Klucze API w kodzie klienta | Każdy może odczytać klucze dostępowe w przeglądarce, przejąć konta zewnętrzne lub wygenerować wysokie rachunki za modele AI i pocztę. | Przenieść klucze na serwer do zmiennych środowiskowych, wywoływać płatne usługi przez serwer i unieważnić ujawnione klucze. |
 | Brak poprawnego uwierzytelniania i ról | Przejęcie sesji, słaby reset hasła, brak rozdziału ról użytkownika i administratora oraz sprawdzanie dostępu wyłącznie w widoku. | Wdrożyć bezpieczne sesje, poprawny reset hasła, role po stronie serwera i twarde odrzucanie nieautoryzowanych żądań. |
 | Brak kontroli uprawnień do zasobów | Podmiana identyfikatora w adresie lub żądaniu API pozwala otworzyć cudzy dokument, fakturę albo ustawienia innego zespołu. | Weryfikować własność zasobu i uprawnienia na serwerze przy każdej operacji odczytu, zapisu i usuwania. |
 | Nieobsłużone płatności i webhooki | Aktywacja planu bez opłaty, brak dostępu po wpłacie, podwójne księgowanie przy ponowieniu powiadomienia lub ufanie cenie z przeglądarki. | Pobierać ceny wyłącznie na serwerze, sprawdzać podpisy kryptograficzne webhooków i obsłużyć powtórzenia bez duplikatów. |
@@ -34,58 +34,61 @@ Wielu założycieli zgłasza się do mnie, gdy każda nowa zmiana wprowadzana pr
 
 W praktyce te siedem luk rzadko występuje osobno – najczęściej wzajemnie się wzmacniają. Typowy przypadek w prototypach po AI wygląda tak: warstwa wizualna ukrywa panel administratora lub przycisk usuwania, ale punkt końcowy na serwerze albo tabela w bazie przyjmuje żądanie od każdego zalogowanego konta. Podczas zwykłego klikania ekranów wszystko wydaje się poprawne, lecz wystarczy podgląd ruchu sieciowego w przeglądarce, aby ominąć zabezpieczenia.
 
-Biznesowo najdotkliwsze są usterki na styku płatności, kluczy zewnętrznych i RODO. Jedno ujawnione połączenie z płatnym API potrafi szybko wyczerpać budżet, a wadliwe webhooki od razu psują doświadczenie pierwszych płacących klientów. Dlatego przed premierą zawsze uszczelniam najpierw bazę, uprawnienia i rozliczenia, a dopiero później dopracowuję poboczne widoki.
+Biznesowo najdotkliwsze są błędy dotyczące płatności, kluczy API i zgodności z RODO. Jedno ujawnione połączenie z płatnym API potrafi szybko wyczerpać budżet, a wadliwe webhooki od razu psują doświadczenie pierwszych płacących klientów. Dlatego przed premierą zawsze uszczelniam najpierw bazę, uprawnienia i rozliczenia, a dopiero później dopracowuję poboczne widoki.
 
 ## Ile kosztuje diagnoza i naprawa aplikacji po AI
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
 | Diagnoza repozytorium 48 h | Przegląd kodu, bazy, uprawnień, kluczy, płatności i infrastruktury z pisemnym raportem priorytetów oraz planem naprawy. | 2 500 zł netto (100% odliczam przy naprawie w 30 dni) | 2 dni robocze (48 h) |
-| Naprawa i utwardzenie | Uszczelnienie krytycznego obszaru (np. RLS i uprawnień, uwierzytelniania albo płatności i webhooków) wraz z weryfikacją. | od 6 500 zł netto | zwykle 1–2 tygodnie |
-| Przejęcie projektu po wykonawcy | Dokończenie niedokończonej aplikacji po freelancerze lub agencji, uporządkowanie repozytorium i doprowadzenie do stabilnego wdrożenia. | od 10 000 zł netto | 2–3 tygodnie |
-| Przebudowa na MVP | Odtworzenie rdzenia aplikacji na czystej architekturze, jeśli naprawa modelu danych jest droższa niż budowa fundamentu. | od 35 000 zł netto | 4–6 tygodni |
-| Audyt bezpieczeństwa, kodu lub kosztów | Niezależna ocena repozytorium, konfiguracji chmury, ochrony danych lub źródeł zawyżonych rachunków za infrastrukturę. | od 4 500 zł netto | 2–4 dni |
+| Odblokowanie 1 problemu po AI | Szybkie usunięcie jednej krytycznej blokady: zabezpieczenie bazy i kluczy API, logowania, płatności (Stripe/BLIK) albo publikacji w chmurze UE. | 3 500 zł netto (stała cena) | 2–4 dni |
+| Dokończenie i zabezpieczenie aplikacji po AI | Zabezpieczenie bazy i uprawnień, kluczy API, RODO, uporządkowanie krytycznych ścieżek i przygotowanie bezpiecznej publikacji. | 7 500–9 000 zł netto | 1–1,5 tygodnia |
+| Fundament pod vibecoding (od zera) | Bezpieczny szkielet (logowanie, bezpieczna baza i uprawnienia, płatności, CI/CD i reguły dla narzędzi AI), na którym dokładasz ekrany bez psucia produkcji. | 7 500–9 000 zł netto | 1–1,5 tygodnia |
+| Przejęcie projektu po wykonawcy | Dokończenie niedokończonej aplikacji po freelancerze lub agencji, uporządkowanie repozytorium i doprowadzenie do stabilnego wdrożenia. | 12 000–15 000 zł netto | 2–3 tygodnie |
+| Przebudowa na MVP | Odtworzenie rdzenia aplikacji na czystej architekturze, jeśli naprawa modelu danych jest droższa niż budowa fundamentu. | od 29 000 zł netto | 3,5–5 tygodni |
+| Audyt bezpieczeństwa, kodu lub kosztów | Niezależna ocena repozytorium, konfiguracji chmury, ochrony danych lub źródeł zawyżonych rachunków za infrastrukturę. | od 4 500 zł netto | 2–3 dni |
 | Chmura po naprawie | Serwery, baza danych, kopie zapasowe i monitoring małej aplikacji. | zwykle 80–350 zł netto/mies. | rozliczenie miesięczne |
-| Opcjonalne SLA | Gwarantowany czas reakcji, nadzór nad systemem i planowe aktualizacje. | 1 500–3 000 zł netto/mies. | rozliczenie miesięczne |
+| Opcjonalna opieka po starcie | Opieka utrzymaniowa (1 500 zł, do 4 h), opieka architekta nad vibecodingiem (1 800 zł, 5 h) lub SLA + rozwój (3 500 zł, do 10 h). | 1 500 / 1 800 / 3 500 zł netto/mies. | rozliczenie miesięczne |
 
-Rzetelny kosztorys powstaje na podstawie kodu, bazy i chmury, a nie zrzutów ekranu z demo. Dlatego pracę zaczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 500 zł netto w 2 dni robocze (48 h), która wskazuje dokładną listę blokad i kolejność działań. Naprawa i utwardzenie zaczynają się od 6 500 zł netto i trwają zwykle 1–2 tygodnie, przejęcie po wykonawcy od 10 000 zł zajmuje 2–3 tygodnie, a przebudowa na MVP od 35 000 zł trwa 4–6 tygodni. Gdy potrzebujesz samej niezależnej oceny kodu, bezpieczeństwa lub rachunków chmurowych, właściwym krokiem jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni.
+Rzetelny kosztorys powstaje na podstawie kodu, bazy i infrastruktury, a nie zrzutów ekranu z demo. Dlatego pracę zaczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 500 zł netto w 2 dni robocze (48 h), która wskazuje dokładną listę blokad i kolejność działań. Jeśli aplikacja utknęła na jednym konkretnym elemencie, rozwiązuję ten problem za 3 500 zł netto w 2–4 dni. Dokończenie i zabezpieczenie aplikacji po AI to 7 500–9 000 zł netto (1–1,5 tyg.), przejęcie po wykonawcy 12 000–15 000 zł (2–3 tyg.), a przebudowa na MVP zaczyna się od 29 000 zł (3,5–5 tyg.). Gdy potrzebujesz samej niezależnej oceny kodu, bezpieczeństwa lub kosztów infrastruktury, właściwym krokiem jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–3 dni.
 
-Jeśli przed wejściem w kod chcesz rozstrzygnąć kierunek architektoniczny i budżetowy, sprawdza się konsultacja decyzyjna za 1 200 zł netto za 90 min z pisemną rekomendacją, a przy dłuższej współpracy stałe doradztwo od 5 000 zł netto/mies. W planie po premierze warto też ująć stałe utrzymanie małej aplikacji – zwykle 80–350 zł netto/mies. za samą chmurę oraz opcjonalne SLA 1 500–3 000 zł netto/mies. Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny naprawy](/wycena?t=rescue), a pełny zakres prac opisałem na stronie [dokończenie i naprawa aplikacji](/uslugi/dokonczenie-i-naprawa-aplikacji).
+Jeśli przed wejściem w kod chcesz rozstrzygnąć kierunek architektoniczny i budżetowy, sprawdza się konsultacja decyzyjna za 1 200 zł netto za 90 min z pisemną rekomendacją, a jeśli po premierze chcesz dalej rozwijać aplikację z AI pod okiem senior architekta – opieka nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.). W planie po premierze warto też ująć stałe utrzymanie małej aplikacji: zwykle 80–350 zł netto/mies. za samą chmurę oraz opcjonalną opiekę utrzymaniową (1 500 zł/mies.) lub SLA + rozwój (3 500 zł/mies.). Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny naprawy](/wycena?t=rescue), a pełny zakres prac opisałem na stronie [vibecoding, dokończenie po AI i naprawa aplikacji](/uslugi/vibecoding-i-naprawa-aplikacji).
 
 ### Przykład: koszt naprawy i pierwszy rok utrzymania
 
 Aby łatwiej zaplanować budżet, rozpisuję konkretny rachunek dla prototypu, który nadaje się do naprawy bez przepisywania od zera (kwoty netto). Zawsze oddzielam jednorazowe prace przed startem od stałych kosztów utrzymania przez pierwsze dwanaście miesięcy.
 
-**Jednorazową naprawę i utwardzenie** zaczynam od diagnozy repozytorium za **2 500 zł** w 2 dni robocze (48 h). Dostajesz listę luk, ryzyk i kolejność działań, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od dalszego rozliczenia. Sama naprawa i utwardzenie prototypu kosztują **6 500 zł** i trwają **1–2 tygodnie**, więc po odliczeniu diagnozy jednorazowy wydatek zamyka się w **6 500 zł**, a nie 9 000 zł.
+**Jednorazową naprawę i przygotowanie na produkcję** zaczynam od diagnozy repozytorium za **2 500 zł** w 2 dni robocze (48 h). Dostajesz listę luk, ryzyk i kolejność działań, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od dalszego rozliczenia. Dokończenie i zabezpieczenie aplikacji po AI zaczyna się od **7 500 zł** i trwa **1–1,5 tygodnia**, więc po odliczeniu diagnozy jednorazowy wydatek zamyka się w **7 500 zł**, a nie 10 000 zł.
 
-**Utrzymanie przez 12 miesięcy** zależy od poziomu opieki. Czysta chmura – serwer, baza danych i kopie zapasowe – to **80–350 zł/mies.** (**960–4 200 zł rocznie**). Opcjonalne SLA z gwarantowanym czasem reakcji, nadzorem i aktualizacjami kosztuje **1 500–3 000 zł/mies.** (**18 000–36 000 zł rocznie**). Razem z chmurą daje to **1 580–3 350 zł/mies.**, czyli **18 960–40 200 zł rocznie**.
+**Utrzymanie przez 12 miesięcy** zależy od poziomu opieki. Sama infrastruktura – serwer, baza danych i kopie zapasowe – to **80–350 zł/mies.** (**960–4 200 zł rocznie**). Opcjonalna opieka utrzymaniowa (do 4 h/mies.) kosztuje **1 500 zł/mies.** (**18 000 zł rocznie**), a opieka architekta nad vibecodingiem (5 h/mies.) **1 800 zł/mies.** (**21 600 zł rocznie**).
 
 Łączny koszt pierwszego roku wynosi:
 
-- **Bez SLA (naprawa + czysta chmura):** 6 500 zł + 960–4 200 zł = **7 460–10 700 zł**.
-- **Z SLA (naprawa + chmura + opieka):** 6 500 zł + 18 960–40 200 zł = **25 460–46 700 zł**.
+- **Bez opieki (zabezpieczenie na produkcję + infrastruktura):** 7 500 zł + 960–4 200 zł = **8 460–11 700 zł**.
+- **Z opieką utrzymaniową (zabezpieczenie + infrastruktura + 1 500 zł/mies.):** 7 500 zł + 960–4 200 zł + 18 000 zł = **26 460–29 700 zł**.
+- **Z opieką nad vibecodingiem (zabezpieczenie + infrastruktura + 1 800 zł/mies.):** 7 500 zł + 960–4 200 zł + 21 600 zł = **30 060–33 300 zł**.
 
-Dla porównania: przejęcie kodu po poprzednim wykonawcy zaczyna się **od 10 000 zł (2–3 tygodnie)**, a pełna przebudowa MVP od podstaw to koszt **od 35 000 zł (4–6 tygodni)**.
+Dla porównania: szybkie odblokowanie 1 problemu po AI kosztuje **3 500 zł (2–4 dni)**, przejęcie kodu po poprzednim wykonawcy zaczyna się **od 12 000 zł (2–3 tygodnie)**, a pełna przebudowa MVP od podstaw to koszt **od 29 000 zł (3,5–5 tygodni)**.
 
 <!-- configurator-cta -->
 
 ### Co potwierdza wdrożenie Quick Quote
 
-Granicę między prototypem z generatora a systemem gotowym na sprzedaż najłatwiej zobaczyć na konkretnym wdrożeniu. W projekcie [Quick Quote](/projekty#quick-quote) zbudowałem wielodostępną aplikację dla firm usługowych i wykonawczych, która zamienia notatkę głosową z oględzin w uporządkowaną wycenę i gotową ofertę PDF. Sam interfejs takiego narzędzia można złożyć w dwa dni, ale o tym, czy produkt utrzyma płacących klientów, przesądza warstwa pod ekranami.
+Granicę między prototypem z generatora a systemem gotowym na sprzedaż najłatwiej zobaczyć na konkretnym wdrożeniu. W projekcie [Quick Quote](/projekty#quick-quote) zbudowałem aplikację SaaS dla firm usługowych i wykonawczych, która zamienia notatkę głosową z oględzin w uporządkowaną wycenę i gotową ofertę PDF. Sam interfejs takiego narzędzia można złożyć w dwa dni, ale o tym, czy produkt utrzyma płacących klientów, przesądza warstwa pod ekranami.
 
-W Quick Quote każde konto i firma działają w ścisłej izolacji danych, a dostęp do wycen oraz załączników sprawdzam wyłącznie po stronie serwera. Płatności i subskrypcje obsługuje Stripe: ceny oraz uprawnienia wynikają ze stanu zapisanego na serwerze, a webhooki Stripe przechodzą weryfikację podpisu i są odporne na wielokrotne dostarczenie tego samego powiadomienia. Przetwarzanie nagrań głosowych, wyodrębnianie pozycji kosztorysowych i skład pliku PDF działają w bezserwerowej architekturze AWS, więc klucze zewnętrznych usług nie trafiają do przeglądarki, a rachunek za chmurę rośnie dopiero wraz z liczbą tworzonych wycen.
+W Quick Quote każde konto i firma działają w ścisłej izolacji danych, a dostęp do wycen oraz załączników sprawdzam wyłącznie po stronie serwera. Płatności i subskrypcje obsługuje Stripe: ceny oraz uprawnienia wynikają ze stanu zapisanego na serwerze, a webhooki Stripe przechodzą weryfikację podpisu i są odporne na wielokrotne dostarczenie tego samego powiadomienia. Przetwarzanie nagrań głosowych, wyodrębnianie pozycji kosztorysowych i skład pliku PDF działają w bezserwerowej architekturze AWS, więc klucze zewnętrznych usług nie trafiają do przeglądarki, a rachunek za infrastrukturę rośnie dopiero wraz z liczbą tworzonych wycen.
 
-Podobną wielodostępność oraz ścisłe rozdzielenie danych organizacji wdrożyłem w platformie [Retrivis](/projekty#retrivis). W obu realizacjach oparłem się na zasadach opisanych jako moje [standardy technologiczne](/o-mnie#standardy-technologiczne) – tych samych, które wprowadzam, gdy utwardzam prototypy przed otwarciem sprzedaży.
+Podobną architekturę dla wielu klientów i ścisłe rozdzielenie danych każdej firmy wdrożyłem w platformie [Retrivis](/projekty#retrivis). W obu realizacjach oparłem się na zasadach opisanych jako moje [standardy technologiczne](/o-mnie#standardy-technologiczne) – tych samych, które wprowadzam, gdy zabezpieczam prototypy po AI przed otwarciem sprzedaży.
 
 ## Kiedy naprawiać, a kiedy przepisać od zera
 
 | Sytuacja | Rekomendacja | Uzasadnienie |
 | --- | --- | --- |
-| Działający prototyp z dobrym UI | Naprawiać etapami | Sprawdzony interfejs ma realną wartość; zazwyczaj wystarczy uszczelnić bazę, uprawnienia, płatności i logikę serwerową bez wyrzucania ekranów. |
-| Brak testów i chaotyczna baza | Decyzja po diagnozie | Jeśli schemat tabel da się bezpiecznie uporządkować, naprawa bywa szybsza; gdy relacje przeczą logice biznesowej, czysty model oszczędza koszty. |
-| Klucze i dane poza kontrolą | Pilne uszczelnienie, potem dalsza decyzja | Wyciek sekretów i otwarta baza wymagają natychmiastowej wymiany kluczy i blokady luk niezależnie od późniejszej decyzji o reszcie kodu. |
+| Działający prototyp z dobrym UI | Naprawiać etapami | Sprawdzony interfejs ma realną wartość – zazwyczaj wystarczy uszczelnić bazę, uprawnienia, płatności i logikę serwerową bez wyrzucania ekranów. |
+| Brak testów i chaotyczna baza | Decyzja po diagnozie | Jeśli schemat tabel da się bezpiecznie uporządkować, naprawa bywa szybsza. Gdy relacje przeczą logice biznesowej, czysty model oszczędza koszty. |
+| Klucze i dane poza kontrolą | Pilne uszczelnienie, potem dalsza decyzja | Ujawnione klucze API i otwarta baza wymagają natychmiastowej wymiany kluczy i blokady luk niezależnie od późniejszej decyzji o reszcie kodu. |
 | Kod bez właściciela | Najpierw przejęcie kont i repozytorium | Gdy domena, chmura, baza i kod zależą od cudzych kont lub zamkniętego narzędzia, przed inwestycją trzeba odzyskać pełną własność aktywów. |
-| System już zarabia | Naprawiać przyrostowo bez przestoju | Przepisanie działającej usługi naraz grozi utratą klientów; bezpieczniej zamknąć krytyczne luki, dodać testy i wymieniać najsłabsze moduły po kolei. |
+| System już zarabia | Naprawiać przyrostowo bez przestoju | Przepisanie działającej usługi naraz grozi utratą klientów. Bezpieczniej zamknąć krytyczne luki, dodać testy i wymieniać najsłabsze moduły po kolei. |
 
 Jeśli diagnoza pokaże, że ratowanie kodu się nie opłaca i rozsądniej zbudować produkt od podstaw, konkretne widełki oraz plan prac opisałem w [przewodniku o kosztach aplikacji internetowej i MVP](/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp).
 
@@ -93,13 +96,13 @@ Nie zakładam z góry, że każdy prototyp po AI da się rozsądnie uratować, i
 
 Gdy system obsługuje już płacących klientów i trzeba go porządkować etapami bez przestoju, szczegółową ścieżkę działania opisałem w [przewodniku o modernizacji działających systemów i długu technicznym](/przewodniki/modernizacja-systemow-legacy-i-dlug-techniczny).
 
-Równie kosztowne bywa pochopne wyrzucenie całego projektu. Jeśli interfejs został zweryfikowany z odbiorcami, a główne blokady dotyczą reguł RLS (izolacji wierszy), kluczy w przeglądarce i niedomkniętych webhooków, celowana naprawa doprowadzi produkt do sprzedaży znacznie szybciej niż budowa od zera. Krótka diagnoza pozwala podjąć tę decyzję na podstawie stanu kodu, a nie przeczucia.
+Równie kosztowne bywa pochopne wyrzucenie całego projektu. Jeśli interfejs został zweryfikowany z odbiorcami, a główne blokady dotyczą zabezpieczenia bazy i uprawnień, kluczy w przeglądarce i niedomkniętych powiadomień z bramek płatności, celowana naprawa doprowadzi produkt do sprzedaży znacznie szybciej niż budowa od zera. Krótka diagnoza pozwala podjąć tę decyzję na podstawie stanu kodu, a nie przeczucia.
 
 ## Plan bezpiecznego wdrożenia na produkcję
 
 1. **Zamrożenie demo i zatrzymanie nowych funkcji.** Przestajesz dopisywać kolejne ekrany przez AI, aby ustabilizować kod i uniknąć nowych usterek w trakcie naprawy.
-2. **Audyt repozytorium, bazy i dostępów.** Wykonuję diagnozę w 48 h (2 500 zł netto) albo audyt bezpieczeństwa (od 4 500 zł netto w 2–4 dni), spisując luki, sekrety, integracje oraz właścicieli kont i domen.
-3. **Zamknięcie priorytetów bezpieczeństwa.** W pierwszej kolejności usuwam ryzyka wycieku danych i kosztów: unieważniam i wymieniam ujawnione klucze API, wdrażam reguły RLS, porządkuję uwierzytelnianie, role i uprawnienia do zasobów.
+2. **Audyt repozytorium, bazy i dostępów.** Wykonuję diagnozę w 48 h (2 500 zł netto) albo audyt (od 4 500 zł netto w 2–3 dni), spisując luki, ujawnione klucze dostępowe, integracje oraz właścicieli kont i domen.
+3. **Zamknięcie priorytetów bezpieczeństwa.** W pierwszej kolejności usuwam ryzyka wycieku danych i kosztów: unieważniam i wymieniam ujawnione klucze API, zabezpieczam bazę danych, porządkuję uwierzytelnianie, role i uprawnienia do zasobów.
 4. **Uszczelnienie płatności, logiki oraz wdrożenie podstaw RODO i umowy powierzenia danych (DPA).** Przenoszę wyliczenia na serwer, zabezpieczam webhooki płatnicze przed fałszywymi podpisami i powtórzeniami, weryfikuję umowy z dostawcami chmury i API oraz wdrażam mechanizmy retencji, usuwania konta i logowania zdarzeń.
 5. **Testy automatyczne krytycznych ścieżek.** Pokrywam testami logowanie, próby dostępu do cudzych danych, proces zakupu i zmiany planu, aby kolejne wdrożenia nie psuły kluczowych funkcji.
 6. **Rozdzielenie środowisk i automatyzacja CI/CD.** Tworzę osobne środowisko testowe i produkcyjne z oddzielnymi bazami oraz automatyczne wdrożenia z firmowego repozytorium bez ręcznego kopiowania plików.

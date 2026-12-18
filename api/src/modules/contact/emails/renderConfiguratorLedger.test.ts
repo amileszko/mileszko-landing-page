@@ -202,6 +202,48 @@ describe(
     );
 
     it(
+      "renders non-advisory context items, fixed totals, safe start, and VAT disclaimer",
+      () => {
+        const summary: ComputedConfigurationSummary = {
+          ...buildSummary(),
+          contextItems: ["Naprawa logowania i uprawnień (RLS)"],
+          extraNoteLabel: "Zakres jednorazowy bez subskrypcji.",
+          lineItems: [
+            {
+              id: "diag_only",
+              label: "Szybka diagnoza i lista napraw (48\u{00A0}h)",
+              priceDeltaLabel: "1\u{00A0}800\u{00A0}zł",
+            },
+          ],
+          safeStartLabel: "Diagnoza odliczana od wdrożenia w 30\u{00A0}dni.",
+          timelineLabel: "2\u{00A0}dni",
+          totalLabel: "1\u{00A0}800\u{00A0}zł\u{00A0}netto",
+          totalMax: 1800,
+          totalMin: 1800,
+          track: "rescue",
+        };
+        const ledger = renderConfiguratorLedger(summary);
+
+        expect(ledger.html)
+          .toContain("Naprawa logowania i uprawnień (RLS)");
+        expect(ledger.html)
+          .toContain("1\u{00A0}800\u{00A0}zł\u{00A0}netto");
+        expect(ledger.html)
+          .toContain("Bezpieczny start");
+        expect(ledger.html)
+          .toContain("Zakres jednorazowy bez subskrypcji.");
+        expect(ledger.html)
+          .toContain("+23% VAT");
+        expect(ledger.text)
+          .toContain("Kontekst: Naprawa logowania i uprawnień (RLS)");
+        expect(ledger.text)
+          .toContain("Bezpieczny start: Diagnoza odliczana od wdrożenia");
+        expect(ledger.text)
+          .toContain("+23% VAT");
+      },
+    );
+
+    it(
       "renders a complete ledger snapshot with all optional sections",
       () => {
         const ledger = renderConfiguratorLedger(buildFullSummary());

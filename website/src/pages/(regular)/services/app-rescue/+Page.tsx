@@ -41,7 +41,7 @@ interface ClosingContent {
     ctaLabel: string
     description: string
     eyebrow: string
-    target: "contact" | "diag" | "takeover"
+    target: "contact" | "diag" | "single"
     title: string
   }[]
   eyebrow: string
@@ -119,8 +119,8 @@ const Page = (): JSX.Element => {
     string
   > = {
     contact: t("paths:contact"),
-    diag: "/wycena?t=rescue&start=diag_first",
-    takeover: "/wycena?t=rescue&o=freelancer_sh",
+    diag: "/wycena?t=rescue&o=diag_only",
+    single: "/wycena?t=rescue&o=single_blocker",
   };
 
   return (

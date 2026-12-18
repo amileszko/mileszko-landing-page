@@ -12,7 +12,7 @@ const wcagTags = [
 ];
 
 const configuratorUrl =
-  "/wycena?t=ai&d=files_base&p=rag_kb&s=eu_dpa&z=team_s";
+  "/wycena?t=ai&p=rag_kb&s=eu_dpa&z=scale_s";
 
 const openReceiptDrawer = async (page: Page) => {
   await page.getByRole("button", { name: /Podsumowanie/ })
@@ -34,7 +34,7 @@ test(
 
     await expect(drawer)
       .toBeVisible();
-    await expect(drawer.getByText("20 000–28 000 zł netto"))
+    await expect(drawer.getByText("18 000–22 000 zł netto"))
       .toBeVisible();
 
     await drawer.getByRole(

@@ -131,11 +131,11 @@ interface PillarContent {
 }
 
 const PILLAR_FILTERS: Record<string, ServiceId[]> = {
-  ai: ["ai", "advisory"],
+  ai: ["ai", "mvp"],
   all: servicesCatalog.map(service => service.id),
-  build: ["mvp", "ai"],
+  build: ["mvp", "rescue"],
   cost: ["audit", "advisory"],
-  rescue: ["rescue", "audit"],
+  rescue: ["rescue", "advisory"],
 };
 
 const GUIDE_ARTICLE_IDS = [

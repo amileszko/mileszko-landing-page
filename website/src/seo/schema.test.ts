@@ -321,7 +321,7 @@ describe(
               name: "Diagnoza repozytorium i plan ratunkowy",
               price: { currency: "PLN", value: 2500 },
               serviceName: "Dokończenie aplikacji",
-              url: "https://mileszko.pl/uslugi/dokonczenie-i-naprawa-aplikacji",
+              url: "https://mileszko.pl/uslugi/vibecoding-i-naprawa-aplikacji",
             },
             {
               billing: "monthly",

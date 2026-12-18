@@ -20,8 +20,8 @@ const acceptCookies = async (page: Page) => {
 const serviceRoutes = [
   "/oferta",
   "/uslugi/budowa-aplikacji-mvp",
+  "/uslugi/vibecoding-i-naprawa-aplikacji",
   "/uslugi/wdrozenia-ai-dla-firm",
-  "/uslugi/dokonczenie-i-naprawa-aplikacji",
   "/uslugi/audyt-aplikacji-i-kosztow",
   "/uslugi/doradztwo-technologiczne",
 ];
@@ -63,13 +63,27 @@ test(
 
     const currentService = page.getByRole("region", { name: "Usługi" })
       .getByRole("link", {
-        name: /Audyt kodu, bezpieczeństwa i kosztów utrzymania/,
+        name: /Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury/,
       });
 
     await expect(currentService)
       .toHaveAttribute("aria-current", "page");
     await expect(currentService)
       .toHaveClass(/bg-brand-soft/);
+
+    const dropdownHrefs = await page.getByRole("region", { name: "Usługi" })
+      .getByRole("link")
+      .evaluateAll(links => links.map(link => link.getAttribute("href")));
+
+    expect(dropdownHrefs.slice(0, 6))
+      .toEqual([
+        "/oferta",
+        "/uslugi/budowa-aplikacji-mvp",
+        "/uslugi/vibecoding-i-naprawa-aplikacji",
+        "/uslugi/wdrozenia-ai-dla-firm",
+        "/uslugi/audyt-aplikacji-i-kosztow",
+        "/uslugi/doradztwo-technologiczne",
+      ]);
   },
 );
 
@@ -132,7 +146,7 @@ test(
 
     const currentService = page.getByRole("region", { name: "Usługi" })
       .getByRole("link", {
-        name: /Audyt kodu, bezpieczeństwa i kosztów utrzymania/,
+        name: /Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury/,
       });
     const serviceStyle = await currentService.evaluate(element => ({
       borderLeftWidth: globalThis.getComputedStyle(element).borderLeftWidth,

@@ -96,7 +96,7 @@ test(
     await cooperation.click();
     await page.getByRole(
       "option",
-      { name: "Budowa aplikacji webowej, SaaS, portalu klienta lub MVP" },
+      { name: "Budowa aplikacji webowej, MVP lub fundamentu pod vibecoding" },
     )
       .click();
     await expect(cooperation)
@@ -105,7 +105,7 @@ test(
     await cooperation.click();
     await page.getByRole(
       "option",
-      { name: "Doradztwo technologiczne lub wsparcie architekta" },
+      { name: "Doradztwo technologiczne i stała opieka architekta" },
     )
       .click();
     await expect(cooperation)
@@ -152,7 +152,7 @@ test(
     await expect(adminInbox.body)
       .toHaveText(DESCRIPTION);
     await expect(adminInbox.metadata)
-      .toContainText("Doradztwo technologiczne i wsparcie architekta");
+      .toContainText("Doradztwo technologiczne i stała opieka architekta");
     await expect(adminInbox.replyForm.getByRole(
       "button",
       { name: "Usuń wiadomość" },
@@ -245,7 +245,7 @@ const submitContactForm = async (page: Page) => {
     .click();
   await page.getByRole(
     "option",
-    { name: "Budowa aplikacji webowej, SaaS, portalu klienta lub MVP" },
+    { name: "Budowa aplikacji webowej, MVP lub fundamentu pod vibecoding" },
   )
     .click();
   await page.getByRole(

@@ -62,11 +62,11 @@ const ContactForm = () => {
       },
       {
         label: t("contact:sections.brief.fields.cooperation.options.1"),
-        value: CooperationType.AI_AUTOMATION,
+        value: CooperationType.APP_RESCUE,
       },
       {
         label: t("contact:sections.brief.fields.cooperation.options.2"),
-        value: CooperationType.APP_RESCUE,
+        value: CooperationType.AI_AUTOMATION,
       },
       {
         label: t("contact:sections.brief.fields.cooperation.options.3"),

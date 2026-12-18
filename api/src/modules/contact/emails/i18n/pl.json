@@ -34,7 +34,7 @@
     "scheduleSuffix": "– omówimy zakres i kolejne kroki."
   },
   "ledger": {
-    "disclaimer": "Powyższe widełki mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.",
+    "disclaimer": "Podane kwoty są cenami netto (+23% VAT), mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.",
     "kicker": "{{moduleCode}} – SPECYFIKACJA Z KONFIGURATORA",
     "openLink": "Otwórz lub edytuj swoją konfigurację",
     "opex": "Szacowany miesięczny koszt utrzymania (OPEX)",

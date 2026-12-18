@@ -1,14 +1,14 @@
 {
   "title": "Architekt oprogramowania z Poznania: aplikacje i AI | Amadeusz Mileszko",
-  "description": "Aplikacje webowe, prywatne AI zgodne z RODO i niższe koszty chmury bez pośredników. Współpraca 1:1 z architektem (Poznań i cała Polska). Wycena w 60 s.",
+  "description": "Aplikacje webowe, automatyzacje i asystenci AI (RODO) oraz niższe koszty infrastruktury bez pośredników. Współpraca 1:1 z architektem. Wycena w 60 s.",
   "sections": {
     "hero": {
-      "kicker": "OTWARTE TERMINY: WDROŻENIA, AUDYTY I DORADZTWO • POZNAŃ / CAŁA POLSKA",
-      "title": "Buduję aplikacje webowe, wdrażam prywatne AI i naprawiam systemy, które muszą zarabiać.",
-      "lead": "Pracujesz bezpośrednio ze mną – mam 9 lat doświadczenia komercyjnego jako architekt systemów. Bez głuchego telefonu typowego dla software house'ów, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Twojej firmy.",
+      "kicker": "WOLNE TERMINY: WDROŻENIA, AUDYTY I DORADZTWO • POZNAŃ / CAŁA POLSKA",
+      "title": "Buduję aplikacje webowe, wdrażam automatyzacje i asystentów AI oraz naprawiam systemy, które muszą zarabiać.",
+      "lead": "Pracujesz bezpośrednio ze mną – mam ponad 9 lat doświadczenia komercyjnego jako architekt oprogramowania i łączę szybkość pracy wspieranej AI z odpowiedzialnością za kod produkcyjny. Bez pośredników software house'u, bez początkujących programistów uczących się na Twój koszt i bez ukrytych dopłat. Kod źródłowy i infrastruktura od pierwszego dnia należą do Ciebie.",
       "primaryCta": {
         "label": "Skonfiguruj i wyceń usługę",
-        "description": "Widełki cenowe i czas realizacji w 60 sekund, bez dzwonienia."
+        "description": "Widełki cenowe i czas realizacji w 60 sekund, od razu online."
       },
       "secondaryCta": {
         "label": "Umów bezpłatną rozmowę (30 min)",
@@ -16,16 +16,16 @@
       },
       "metrics": [
         {
-          "value": "9",
+          "value": "ponad 9",
           "label": "lat przy systemach produkcyjnych"
         },
         {
-          "value": "12+",
+          "value": "15+",
           "label": "wdrożonych systemów"
         },
         {
           "value": "↓ do 80%",
-          "label": "kosztów chmury"
+          "label": "kosztów infrastruktury i API"
         },
         {
           "value": "0",
@@ -37,11 +37,11 @@
         "authorRole": "Senior Full-Stack & Cloud Architect",
         "trackGroupLabel": "Wybierz obszar usługi",
         "trackLabels": {
-          "mvp": "Aplikacja / MVP",
-          "ai": "Prywatne AI",
-          "rescue": "Naprawa po AI",
+          "mvp": "Budowa aplikacji",
+          "rescue": "Vibecoding i naprawa",
+          "ai": "Automatyzacja AI",
           "audit": "Audyt i koszty",
-          "advisory": "Doradztwo CTO"
+          "advisory": "Doradztwo i opieka"
         },
         "floorLabel": "Orientacyjny budżet",
         "safeStartLabel": "Bezpieczny start",
@@ -57,7 +57,7 @@
     "pillars": {
       "eyebrow": "01 // ZAKRES USŁUG",
       "title": "Usługi IT dla firm i startupów: aplikacje webowe, wdrożenia AI i audyt – wybierz scenariusz",
-      "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji i prywatnej bazy wiedzy na dokumentach firmy (RAG) po naprawę kodu, audyt kosztów chmury i doradztwo. Pracuję zgodnie z RODO i podpisuję umowę powierzenia przetwarzania danych (DPA). Wybierz obszar najbliższy Twojej sytuacji.",
+      "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji i fundamentu pod vibecoding, przez wsparcie i zabezpieczenie projektów po AI, bezpieczne wdrożenia i automatyzacje AI (RAG), aż po niezależny audyt kosztów infrastruktury i stałą opiekę architekta. Pracuję zgodnie z RODO i podpisuję umowę powierzenia przetwarzania danych (DPA). Wybierz scenariusz najbliższy Twojej sytuacji.",
       "tabs": [
         {
           "id": "all",
@@ -65,19 +65,19 @@
         },
         {
           "id": "build",
-          "label": "Nowy system, portal klienta lub MVP"
-        },
-        {
-          "id": "ai",
-          "label": "Prywatne AI i automatyzacja pracy w firmie"
+          "label": "Nowa aplikacja, MVP lub fundament pod AI"
         },
         {
           "id": "rescue",
-          "label": "Prototyp po AI lub projekt, który utknął"
+          "label": "Vibecoding, aplikacja po AI lub projekt, który utknął"
+        },
+        {
+          "id": "ai",
+          "label": "Automatyzacja AI, asystent AI na stronę WWW lub baza wiedzy"
         },
         {
           "id": "cost",
-          "label": "Wysokie rachunki za chmurę lub weryfikacja wykonawcy"
+          "label": "Wysokie koszty infrastruktury i API lub weryfikacja wykonawcy"
         }
       ],
       "detailsLabel": "Szczegóły usługi",
@@ -94,15 +94,15 @@
           "role": "Dla klienta",
           "problem": "Ręczne przepisywanie notatek z oględzin do arkuszy kosztorysowych zabierało wykonawcom wieczory i prowadziło do pomyłek w stawkach oraz ilościach materiałów.",
           "solution": "Zaprojektowałem aplikację, która zamienia notatkę głosową z oględzin w uporządkowaną wycenę i gotową ofertę w pliku PDF. System działa w bezserwerowej chmurze AWS, a płatności i subskrypcje użytkowników obsługuje Stripe.",
-          "effect": "Powstał działający system abonamentowy, który eliminuje ręczne przepisywanie kosztorysów, skraca czas wysyłki oferty i utrzymuje koszty chmury proporcjonalne do realnego użycia."
+          "effect": "Powstał działający system abonamentowy, który eliminuje ręczne przepisywanie kosztorysów, skraca czas wysyłki oferty i utrzymuje koszty infrastruktury proporcjonalne do realnego użycia."
         },
         {
           "title": "Retrivis",
           "category": "SaaS AI / asystent wiedzy i indeksowanie stron",
           "role": "Produkt własny",
           "problem": "Firmy potrzebowały asystenta AI odpowiadającego wyłącznie na podstawie aktualnych treści ich stron internetowych, bez ręcznego aktualizowania bazy wiedzy. Rozwiązanie wymagało cyklicznego pobierania stron, izolacji danych każdego klienta oraz pełnej obsługi kont i rozliczeń.",
-          "solution": "Zbudowałem w chmurze AWS wielodostępną platformę z asystentem AI, która automatycznie indeksuje wskazane strony internetowe i izoluje dane poszczególnych firm. System obejmuje pełne zarządzanie kontami użytkowników oraz obsługę płatności abonamentowych.",
-          "effect": "Uruchomiona, wielodostępna platforma z automatycznym indeksowaniem stron i ścisłą izolacją danych każdej organizacji zebrała ponad 50 zapisów na listę oczekujących."
+          "solution": "Zbudowałem w chmurze AWS platformę SaaS z asystentem AI, która automatycznie indeksuje wskazane strony internetowe i ściśle izoluje dane każdego klienta. System obejmuje pełne zarządzanie kontami użytkowników oraz obsługę płatności abonamentowych.",
+          "effect": "Uruchomiona platforma z automatycznym indeksowaniem stron i ścisłą izolacją danych każdego klienta zebrała ponad 50 zapisów na listę oczekujących."
         },
         {
           "title": "apetit.io",
@@ -110,24 +110,26 @@
           "role": "Współzałożyciel i architekt",
           "problem": "W godzinach szczytu lokale gastronomiczne traciły czas na ręczne zbieranie zamówień i rozliczanie stolików, a goście nie chcieli instalować osobnej aplikacji tylko na jedną wizytę. Restauracje potrzebowały prostego systemu samoobsługi dostępnego od razu na telefonie.",
           "solution": "Zaprojektowałem system zamówień i płatności QR/NFC działający bezpośrednio w przeglądarce telefonu, bez konieczności instalacji aplikacji. Gość skanuje kod lub zbliża telefon przy stoliku, składa zamówienie i opłaca rachunek, a zgłoszenie trafia od razu do panelu obsługi lokalu.",
-          "effect": "System przeszedł pilotaż w ponad 10 lokalach gastronomicznych, przynosząc spadek odrzuceń o 30%."
+          "effect": "System przeszedł pilotaż w ponad 10 lokalach gastronomicznych, zmniejszając liczbę porzuconych zamówień o 30%."
         },
         {
           "title": "mileszko.pl",
           "category": "Architektura bezserwerowa / konfigurator wyceny",
           "role": "Otwarta architektura",
-          "problem": "Potrzebowałem platformy, która w 60 sekund pokaże zakres i wycenę bez rozmów sprzedażowych i ręcznego przepisywania zapytań. Zależało mi na własności kodu, bez uzależnienia od zewnętrznego SaaS i bez rachunków za serwery działające na pusto.",
+          "problem": "Potrzebowałem platformy, która w 60 sekund pokaże zakres i wycenę bez zbędnych spotkań i ręcznego opracowywania każdego zapytania od zera. Zależało mi na własności kodu, bez uzależnienia od zewnętrznego SaaS i bez płacenia za nieużywane serwery.",
           "solution": "Zbudowałem w bezserwerowej chmurze AWS platformę z deterministycznym konfiguratorem wyceny weryfikowanym po stronie serwera, ze stanem zapisywanym w linku URL. System obsługuje też załączniki, chroniony panel administracyjny oraz automatyczne podsumowania e-mail.",
-          "effect": "Miesięczny koszt utrzymania (OPEX) wynosi poniżej 20 zł, natychmiastowa specyfikacja działa 24/7, a serwis to otwarty wzorzec FinOps."
+          "effect": "Miesięczny koszt utrzymania infrastruktury wynosi poniżej 20 zł, konfigurator wycen działa 24/7, a całość jest żywym dowodem niskich kosztów w chmurze."
         }
       ],
       "linkLabel": "Zobacz opis wdrożenia",
-      "industriesTitle": "9 lat pracy z systemami, które muszą działać",
+      "industriesTitle": "Ponad 9 lat pracy z systemami, które muszą działać",
       "industries": [
-        "FinTech i płatności masowe (99,95% SLA)",
+        "FinTech i płatności masowe",
+        "Sektor farmaceutyczny (AI i dokumenty)",
         "Produkcja i IoT",
         "Logistyka",
-        "Handel internetowy"
+        "Handel internetowy",
+        "Gastronomia i usługi"
       ],
       "portfolioLabel": "Zobacz pełne opisy wdrożeń i architekturę",
       "problemLabel": "Problem",
@@ -136,12 +138,12 @@
     },
     "direct": {
       "eyebrow": "03 // BEZPOŚREDNIA WSPÓŁPRACA",
-      "title": "Dlaczego właściciele firm i CTO wybierają współpracę 1:1 ze mną zamiast software house'u?",
+      "title": "Dlaczego właściciele firm i twórcy produktów wybierają współpracę 1:1 ze mną zamiast software house'u?",
       "lead": "Od analizy wymagań po wdrożenie produkcyjne odpowiadam za projekt osobiście – rozmawiasz bezpośrednio z architektem, który podejmuje decyzje i pisze kod. Pracuję w stałym, cotygodniowym rytmie, dzięki czemu na bieżąco widzisz działające postępy i masz pełną kontrolę nad budżetem oraz harmonogramem.",
       "guarantees": [
         {
-          "title": "Kod i chmura na Twoim koncie od 1. dnia",
-          "description": "Repozytorium i infrastruktura należą do Twojej firmy, a ja pracuję na nadanych uprawnieniach."
+          "title": "Kod i infrastruktura należą do Ciebie od 1. dnia",
+          "description": "Repozytorium kodu, baza danych i serwery są od początku zarejestrowane na Twoją firmę – ja pracuję wyłącznie na nadanych uprawnieniach."
         },
         {
           "title": "Bezpieczny etap startowy w 100% odliczany od wdrożenia",
@@ -165,7 +167,7 @@
         "items": [],
         "badges": [
           "Mgr inż. informatyki, Politechnika Poznańska",
-          "9 lat praktyki produkcyjnej (12+ wdrożeń)",
+          "Ponad 9 lat praktyki produkcyjnej (15+ wdrożeń)",
           "Faktura VAT (PLN/EUR) i umowa NDA"
         ],
         "linkedinLabel": "Zobacz profil na LinkedIn",
@@ -191,15 +193,15 @@
         },
         {
           "question": "Ile realnie kosztuje projekt i czy mogę zacząć od małego, bezpiecznego etapu próbnego?",
-          "answer": "Orientacyjny zakres i widełki cenowe sprawdzisz w konfiguratorze. Możesz zacząć od planu architektury i makiet za 4 500 zł netto albo od diagnozy repozytorium za 2 500 zł netto – koszt tych etapów odliczam od późniejszego wdrożenia w ciągu 30 dni."
+          "answer": "Orientacyjny zakres i ceny sprawdzisz w konfiguratorze w 60 sekund. Możesz zacząć bez dużego budżetu: od konsultacji decyzyjnej za 1 200 zł, stałej opieki architekta nad vibecodingiem za 1 800 zł/mies. (5 h), diagnozy kodu w 48 h za 2 500 zł, odblokowania 1 problemu po AI za 3 500 zł, Blueprintu za 4 500 zł albo fundamentu pod vibecoding (7 500–9 000 zł, pełne MVP od 29 000 zł netto). Koszt diagnozy i Blueprintu w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni."
         },
         {
-          "question": "Kto jest właścicielem kodu źródłowego, bazy danych i konta chmurowego?",
-          "answer": "Repozytorium, baza danych i konta chmurowe od pierwszego dnia są zakładane na Twoją firmę, do której należy też cały kod źródłowy. Ja pracuję wyłącznie na przyznanym dostępie operacyjnym, a Ty zachowujesz pełną kontrolę."
+          "question": "Kto jest właścicielem kodu źródłowego, bazy danych i infrastruktury?",
+          "answer": "Repozytorium kodu, baza danych oraz serwery i usługi w chmurze od pierwszego dnia są zarejestrowane na Twoją firmę, do której należy też cały kod źródłowy. Ja pracuję wyłącznie na przyznanym dostępie operacyjnym, a Ty zachowujesz pełną kontrolę."
         },
         {
-          "question": "Czym różni się współpraca 1:1 z Tobą od zatrudnienia software house'u lub agencji no-code/AI?",
-          "answer": "Pracujesz bezpośrednio ze mną, bez handlowców i przekazywania projektu początkującym programistom. Osobiście projektuję architekturę, piszę kod i odpowiadam za efekt – nie jestem agencją no-code ani pośrednikiem."
+          "question": "Czym różni się współpraca 1:1 z Tobą od zatrudnienia software house'u lub budowania wyłącznie przez AI?",
+          "answer": "Pracujesz bezpośrednio ze mną – łączę tempo pracy z narzędziami AI z ponad 9-letnim doświadczeniem architekta. W przeciwieństwie do software house'u nie płacisz narzutu na handlowców i juniorów, a w przeciwieństwie do samego AI masz gwarancję bezpiecznej bazy i uprawnień, poprawnych płatności, RODO/DPA i niskich rachunków chmurowych. Jeśli budujesz samodzielnie (vibecoding), mogę też postawić bezpieczny fundament albo sprawować stałą opiekę architekta za 1 800 zł/mies."
         },
         {
           "question": "Czy podpisujesz umowę o poufności (NDA) przed analizą pomysłu lub kodu i wystawiasz fakturę VAT?",
@@ -216,7 +218,7 @@
       "actions": [
         {
           "eyebrow": "01 // SAMODZIELNIE ONLINE",
-          "title": "Skonfiguruj usługę i odbierz specyfikację na e-mail bez dzwonienia",
+          "title": "Skonfiguruj usługę i odbierz specyfikację na e-mail",
           "description": "Wybierz opcje, sprawdź widełki cenowe i czas realizacji, a kopię specyfikacji wyślij na swój adres e-mail.",
           "ctaLabel": "Otwórz konfigurator wyceny",
           "target": "configurator"
@@ -231,7 +233,7 @@
         {
           "eyebrow": "03 // ROZMOWA 1:1 (30 MIN)",
           "title": "Bezpłatna rozmowa wstępna o wykonalności projektu i najszybszej drodze wdrożenia",
-          "description": "W 30 minut ocenimy zakres, ryzyka i kolejny krok. Bez prezentacji sprzedażowej.",
+          "description": "W 30 minut ocenimy zakres, ryzyka i kolejny krok – konkretnie i bez zobowiązań.",
           "ctaLabel": "Wybierz termin w kalendarzu",
           "target": "calendar"
         }

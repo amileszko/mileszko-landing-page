@@ -1,9 +1,13 @@
 import {
+  type ConditionRule,
   ENTERPRISE_GUARDRAIL_LABEL,
+  ENTERPRISE_GUARDRAIL_MIN,
+  type OptionBilling,
   type OptionDefinition,
   type Range,
-  SAFE_START_LABELS,
+  type StepDefinition,
   TRACK_CATALOG,
+  type TrackDefinition,
   type TrackId,
 } from "./catalog";
 import { copy } from "./copy";
@@ -54,7 +58,7 @@ const formatPriceRange = (range: Range): string =>
 const formatProjectTotalLabel = (
   range: Range,
 ): string => {
-  return range.min >= 90_000 ?
+  return range.min >= ENTERPRISE_GUARDRAIL_MIN ?
     ENTERPRISE_GUARDRAIL_LABEL :
     `${formatPriceRange(range)}${NON_BREAKING_SPACE}${copy.format.netto}`;
 };
@@ -82,11 +86,33 @@ const getStateValue = (
   fieldId: string,
 ): unknown => (state as unknown as Record<string, unknown>)[fieldId];
 
-const selectedOptions = (state: ConfiguratorState): OptionDefinition[] => {
-  const track = TRACK_CATALOG[state.t];
+const isConditionMet = (
+  state: ConfiguratorState,
+  rule: ConditionRule,
+): boolean => {
+  const value = getStateValue(state, rule.field);
+
+  return Array.isArray(value) ?
+    value.some(
+      item => typeof item === "string" && rule.in.includes(item),
+    ) :
+    typeof value === "string" && rule.in.includes(value);
+};
+
+const getVisibleSteps = (
+  track: TrackDefinition,
+  state: ConfiguratorState,
+): StepDefinition[] =>
+  track.steps.filter(step =>
+    !step.visibleWhen || isConditionMet(state, step.visibleWhen));
+
+const selectedOptions = (
+  track: TrackDefinition,
+  state: ConfiguratorState,
+): OptionDefinition[] => {
   const options: OptionDefinition[] = [];
 
-  for (const step of track.steps) {
+  for (const step of getVisibleSteps(track, state)) {
     for (const fieldId of step.fields) {
       const field = track.fields[fieldId];
       const value = getStateValue(state, fieldId);
@@ -109,6 +135,18 @@ const selectedOptions = (state: ConfiguratorState): OptionDefinition[] => {
 };
 
 const formatOptionPriceLabel = (option: OptionDefinition): string => {
+  if (option.priceLabel !== undefined) {
+    return option.priceLabel;
+  }
+
+  if (option.kind === "baseline") {
+    return copy.format.included;
+  }
+
+  if (option.kind === "context") {
+    return "";
+  }
+
   if (option.kind === "care") {
     return copy.format.customQuote;
   }
@@ -129,11 +167,84 @@ const formatOptionPriceLabel = (option: OptionDefinition): string => {
 const getLineItemPriceLabel = (option: OptionDefinition): string =>
   formatOptionPriceLabel(option);
 
-const buildConfiguratorSummary = (
+const shouldIncludeOptionNote = (
+  option: OptionDefinition,
+  state: ConfiguratorState,
+): boolean =>
+  Boolean(option.note) &&
+  (!option.noteWhen || isConditionMet(state, option.noteWhen));
+
+const resolveSafeStartLabel = (
+  track: TrackDefinition,
+  state: ConfiguratorState,
+): string | undefined => {
+  if (!track.safeStartRules) {
+    return undefined;
+  }
+
+  const visibleFieldIds = new Set(
+    getVisibleSteps(track, state)
+      .flatMap(step => step.fields),
+  );
+
+  return track.safeStartRules.find(rule =>
+    visibleFieldIds.has(rule.when.field) &&
+    isConditionMet(state, rule.when))?.label;
+};
+
+const resolveBillingTotalLabel = (
+  billing: OptionBilling | undefined,
+  state: ConfiguratorState,
+  price: Range,
+): {
+  guardrailApplied: boolean
+  isCustom: boolean
+  totalLabel: string
+} => {
+  if (billing === "custom") {
+    return {
+      guardrailApplied: false,
+      isCustom: true,
+      totalLabel: copy.advisory.customQuote,
+    };
+  }
+
+  if (billing === "one_time") {
+    return {
+      guardrailApplied: false,
+      isCustom: false,
+      totalLabel: `${formatPriceRange(price)}${NON_BREAKING_SPACE}${copy.format.netto} ${copy.format.oneTime}`,
+    };
+  }
+
+  if (billing === "monthly") {
+    return {
+      guardrailApplied: false,
+      isCustom: false,
+      totalLabel: `${formatPriceRange(price)}${copy.format.perMonthNetto}`,
+    };
+  }
+
+  if (state.t === "advisory") {
+    return {
+      guardrailApplied: false,
+      isCustom: !price.max,
+      totalLabel: getAdvisoryTotalLabel(state, price),
+    };
+  }
+
+  return {
+    guardrailApplied: price.min >= ENTERPRISE_GUARDRAIL_MIN,
+    isCustom: false,
+    totalLabel: formatProjectTotalLabel(price),
+  };
+};
+
+const buildTrackSummary = (
+  track: TrackDefinition,
   state: ConfiguratorState,
 ): ConfiguratorSummary => {
-  const track = TRACK_CATALOG[state.t];
-  const options = selectedOptions(state);
+  const options = selectedOptions(track, state);
   const contextItems: string[] = [];
   const lineItems: ConfiguratorLineItem[] = [];
   const notes: string[] = [];
@@ -149,10 +260,16 @@ const buildConfiguratorSummary = (
     max: 0,
     min: 0,
   };
+  let optionBilling: OptionBilling | undefined;
+  let timelineUnitOverride: "days" | "weeks" | undefined;
 
   for (const option of options) {
+    if (option.kind === "baseline") {
+      continue;
+    }
+
     if (option.kind === "care") {
-      if (option.note) {
+      if (shouldIncludeOptionNote(option, state) && option.note) {
         notes.push(option.note);
       }
 
@@ -160,7 +277,7 @@ const buildConfiguratorSummary = (
     }
 
     if (option.kind === "context") {
-      if (state.t === "advisory") {
+      if (option.includeInContext ?? state.t === "advisory") {
         contextItems.push(option.label);
       }
 
@@ -190,31 +307,37 @@ const buildConfiguratorSummary = (
       opex.max += option.opex.max;
     }
 
-    if (option.note) {
+    if (option.billing) {
+      optionBilling = option.billing;
+    }
+
+    if (option.timelineUnitOverride) {
+      timelineUnitOverride = option.timelineUnitOverride;
+    }
+
+    if (shouldIncludeOptionNote(option, state) && option.note) {
       notes.push(option.note);
     }
   }
 
   const isAdvisory = state.t === "advisory";
-  const totalLabel = isAdvisory ?
-    getAdvisoryTotalLabel(state, price) :
-    formatProjectTotalLabel(price);
+  const { guardrailApplied, isCustom, totalLabel } = resolveBillingTotalLabel(
+    optionBilling,
+    state,
+    price,
+  );
   const timelineLabel = isAdvisory ?
     getAdvisoryTimelineLabel(state) :
     formatTimeline(
       timeline,
-      track.timelineUnit === "days" ? "days" : "weeks",
+      timelineUnitOverride ?? (track.timelineUnit === "days" ? "days" : "weeks"),
     );
-  const safeStartLabel = state.t === "mvp" && state.safeStart ?
-    SAFE_START_LABELS.mvp :
-    (state.t === "rescue" && state.startMode === "diag_first" ?
-      SAFE_START_LABELS.rescue :
-      undefined);
+  const safeStartLabel = resolveSafeStartLabel(track, state);
 
   return {
     contextItems,
     extraNoteLabel: notes.length > 0 ? notes.join(" ") : undefined,
-    guardrailApplied: !isAdvisory && price.min >= 90_000,
+    guardrailApplied,
     lineItems,
     moduleCode: track.moduleCode,
     moduleTitle: track.moduleTitle,
@@ -222,11 +345,15 @@ const buildConfiguratorSummary = (
     safeStartLabel,
     timelineLabel,
     totalLabel,
-    totalMax: isAdvisory && !price.max ? undefined : price.max,
-    totalMin: isAdvisory && !price.min ? undefined : price.min,
+    totalMax: isCustom ? undefined : price.max,
+    totalMin: isCustom ? undefined : price.min,
     track: state.t,
   };
 };
+
+const buildConfiguratorSummary = (
+  state: ConfiguratorState,
+): ConfiguratorSummary => buildTrackSummary(TRACK_CATALOG[state.t], state);
 
 const getAdvisoryTimelineLabel = (
   state: Extract<ConfiguratorState, { t: "advisory" }>,
@@ -288,10 +415,13 @@ export {
   buildComputedConfigurationSummary,
   buildConfiguratorSummary,
   buildConfiguratorTopic,
+  buildTrackSummary,
   type ComputedConfigurationSummary,
   CONFIGURATOR_INBOX_FALLBACK,
   type ConfiguratorLineItem,
   type ConfiguratorSummary,
   formatOptionPriceLabel,
   formatProjectTotalLabel,
+  getVisibleSteps,
+  isConditionMet,
 };

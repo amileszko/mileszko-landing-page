@@ -1,13 +1,51 @@
 import { describe, expect, it } from "vitest";
 
 import { TRACK_COOPERATION } from "./cooperation";
-import { DEFAULT_CONFIGURATOR_STATES, TRACK_IDS } from "./index";
 import {
-  canRemoveLineItem,
-  removeLineItem,
-  selectOption,
-  toggleSafeStart,
-} from "./state";
+  DEFAULT_CONFIGURATOR_STATES,
+  TRACK_CATALOG,
+  TRACK_IDS,
+  type TrackDefinition,
+} from "./index";
+import { canRemoveLineItem, removeLineItem, selectOption } from "./state";
+
+const buildConditionalTrack = (): TrackDefinition => ({
+  ...TRACK_CATALOG.mvp,
+  fields: {
+    ...TRACK_CATALOG.mvp.fields,
+    addons: {
+      ...TRACK_CATALOG.mvp.fields.addons,
+      options: [
+        {
+          id: "core_baseline",
+          kind: "baseline",
+          label: "Bazowa konfiguracja",
+        },
+        ...(TRACK_CATALOG.mvp.fields.addons.options ?? []),
+      ],
+    },
+  },
+  safeStartRules: [
+    {
+      label: "Start od planu",
+      when: {
+        field: "readiness",
+        in: ["idea"],
+      },
+    },
+  ],
+  steps: TRACK_CATALOG.mvp.steps.map(step => (
+    step.fields.includes("addons") ?
+      {
+        ...step,
+        visibleWhen: {
+          field: "scale",
+          in: ["mvp", "platform"],
+        },
+      } :
+      step
+  )),
+});
 
 describe(
   "configurator state helpers",
@@ -18,15 +56,15 @@ describe(
         const withAddon = selectOption(
           DEFAULT_CONFIGURATOR_STATES.mvp,
           "addons",
-          "payments",
+          "api_simple",
         );
 
         expect(withAddon)
-          .toMatchObject({ addons: ["payments"] });
+          .toMatchObject({ addons: ["api_simple"] });
         expect(selectOption(
           withAddon,
           "addons",
-          "payments",
+          "api_simple",
         ))
           .toMatchObject({ addons: [] });
         expect(selectOption(
@@ -39,19 +77,36 @@ describe(
     );
 
     it(
-      "removes multi-select items and restores the included single-select option",
+      "removes multi-select items and restores included single-select defaults",
       () => {
-        const withAddon = selectOption(
-          DEFAULT_CONFIGURATOR_STATES.mvp,
-          "addons",
-          "payments",
-        );
+        const withExtras = {
+          ...DEFAULT_CONFIGURATOR_STATES.mvp,
+          addons: ["api_simple"],
+          aiModule: "ai_basic",
+          hosting: "cloud_dpa",
+          payments: "one_time",
+        };
 
         expect(removeLineItem(
-          withAddon,
-          "payments",
+          withExtras,
+          "api_simple",
         ))
           .toMatchObject({ addons: [] });
+        expect(removeLineItem(
+          withExtras,
+          "one_time",
+        ))
+          .toMatchObject({ payments: "none" });
+        expect(removeLineItem(
+          withExtras,
+          "ai_basic",
+        ))
+          .toMatchObject({ aiModule: "none" });
+        expect(removeLineItem(
+          withExtras,
+          "cloud_dpa",
+        ))
+          .toMatchObject({ hosting: "cloud_eu" });
         expect(removeLineItem(
           DEFAULT_CONFIGURATOR_STATES.mvp,
           "idea",
@@ -75,7 +130,17 @@ describe(
           .toBe(true);
         expect(canRemoveLineItem(
           DEFAULT_CONFIGURATOR_STATES.mvp,
-          "payments",
+          "api_simple",
+        ))
+          .toBe(true);
+        expect(canRemoveLineItem(
+          DEFAULT_CONFIGURATOR_STATES.mvp,
+          "one_time",
+        ))
+          .toBe(true);
+        expect(canRemoveLineItem(
+          DEFAULT_CONFIGURATOR_STATES.mvp,
+          "ai_basic",
         ))
           .toBe(true);
         expect(canRemoveLineItem(
@@ -87,14 +152,58 @@ describe(
     );
 
     it(
-      "toggles Safe-Start for the MVP and rescue tracks",
+      "keeps baseline options non-removable and ignores items in hidden conditional steps",
       () => {
-        expect(toggleSafeStart(DEFAULT_CONFIGURATOR_STATES.mvp))
-          .toMatchObject({ safeStart: true });
-        expect(toggleSafeStart(DEFAULT_CONFIGURATOR_STATES.rescue))
-          .toMatchObject({ startMode: "full_scope" });
-        expect(toggleSafeStart(DEFAULT_CONFIGURATOR_STATES.ai))
-          .toEqual(DEFAULT_CONFIGURATOR_STATES.ai);
+        const conditionalTrack = buildConditionalTrack();
+        const hiddenState = {
+          ...DEFAULT_CONFIGURATOR_STATES.mvp,
+          addons: ["api_simple"],
+          scale: "blueprint_only" as const,
+        };
+        const visibleState = {
+          ...DEFAULT_CONFIGURATOR_STATES.mvp,
+          addons: ["api_simple"],
+          scale: "mvp" as const,
+        };
+
+        expect(selectOption(
+          visibleState,
+          "addons",
+          "core_baseline",
+          conditionalTrack,
+        ))
+          .toEqual(visibleState);
+        expect(canRemoveLineItem(
+          visibleState,
+          "core_baseline",
+          conditionalTrack,
+        ))
+          .toBe(false);
+        expect(removeLineItem(
+          visibleState,
+          "core_baseline",
+          conditionalTrack,
+        ))
+          .toEqual(visibleState);
+
+        expect(canRemoveLineItem(
+          visibleState,
+          "api_simple",
+          conditionalTrack,
+        ))
+          .toBe(true);
+        expect(canRemoveLineItem(
+          hiddenState,
+          "api_simple",
+          conditionalTrack,
+        ))
+          .toBe(false);
+        expect(removeLineItem(
+          hiddenState,
+          "api_simple",
+          conditionalTrack,
+        ))
+          .toEqual(hiddenState);
       },
     );
 

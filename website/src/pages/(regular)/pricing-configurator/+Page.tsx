@@ -30,6 +30,8 @@ import {
   type ConfiguratorState,
   DEFAULT_CONFIGURATOR_STATES,
   formatOptionPriceLabel,
+  getVisibleSteps,
+  isConditionMet,
   parseConfiguratorQuery,
   TRACK_CATALOG,
   type TrackId,
@@ -48,7 +50,6 @@ import {
   getFieldValue,
   removeLineItem,
   selectOption,
-  toggleSafeStart,
 } from "../../../features/configurator/state";
 import { trackEvent } from "../../../utils/gtmUtils";
 
@@ -113,6 +114,10 @@ const Page = (): JSX.Element => {
 
   const summary = buildConfiguratorSummary(state);
   const track = TRACK_CATALOG[state.t];
+  const visibleSteps = getVisibleSteps(
+    track,
+    state,
+  );
   const trustItems = t(
     "configurator:trust.items",
     { returnObjects: true },
@@ -277,10 +282,6 @@ const Page = (): JSX.Element => {
     ));
   };
 
-  const handleToggleSafeStart = () => {
-    updateState(current => toggleSafeStart(current));
-  };
-
   return (
     <>
       <Content>
@@ -328,8 +329,9 @@ const Page = (): JSX.Element => {
               />
 
               {
-                track.steps.map((step, index) => (
+                visibleSteps.map((step, index) => (
                   <DossierStepCard
+                    baselineLabel={step.baselineLabel}
                     key={step.id}
                     number={index + 1}
                     title={step.title}
@@ -337,16 +339,18 @@ const Page = (): JSX.Element => {
                     {
                       step.fields.map((fieldId) => {
                         const field = track.fields[fieldId];
-
-                        if (field.type === "boolean") {
-                          return;
-                        }
-
                         const selectedValue = getFieldValue(
                           state,
                           field.id,
                         );
-                        const options = field.options ?? [];
+                        const options = (field.options ?? []).filter(
+                          option => option.kind !== "baseline",
+                        );
+
+                        if (options.length === 0) {
+                          return;
+                        }
+
                         const inputType = field.type === "multi" ? "multi" : "single";
 
                         return (
@@ -369,12 +373,19 @@ const Page = (): JSX.Element => {
                                   Array.isArray(selectedValue) &&
                                   selectedValue.includes(option.id) :
                                   selectedValue === option.id;
+                                const metaLabel = !option.noteWhen ||
+                                  isConditionMet(
+                                    state,
+                                    option.noteWhen,
+                                  ) ?
+                                  option.note :
+                                  undefined;
 
                                 return (
                                   <OptionTile
                                     inputType={inputType}
                                     key={option.id}
-                                    metaLabel={option.note}
+                                    metaLabel={metaLabel}
                                     name={field.id}
                                     onSelect={
                                       () => {
@@ -418,7 +429,7 @@ const Page = (): JSX.Element => {
                     t(
                       "configurator:step.kicker",
                       {
-                        number: String(track.steps.length + 1)
+                        number: String(visibleSteps.length + 1)
                           .padStart(2, "0"),
                       },
                     )
@@ -452,7 +463,6 @@ const Page = (): JSX.Element => {
               <ConfiguratorReceipt
                 onJumpToSubmit={handleJumpToSubmit}
                 onRemoveLineItem={handleRemoveLineItem}
-                onToggleSafeStart={handleToggleSafeStart}
                 state={state}
                 summary={summary}
               />
@@ -515,7 +525,6 @@ const Page = (): JSX.Element => {
       <MobileReceiptBar
         hidden={isBarHidden}
         onRemoveLineItem={handleRemoveLineItem}
-        onToggleSafeStart={handleToggleSafeStart}
         state={state}
         summary={summary}
       />

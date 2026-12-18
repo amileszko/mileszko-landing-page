@@ -5,15 +5,15 @@
     "hero": {
       "eyebrow": "REALIZACJE // WDROŻENIA PRODUKCYJNE",
       "title": "Wdrożenia produkcyjne i case studies – problem biznesowy, architektura i mierzalny efekt",
-      "lead": "Pokazuję cztery systemy, które działają produkcyjnie lub zostały wdrożone w realnym środowisku, bo dopiero produkcja oddziela działające narzędzie od prezentacyjnego demo. Każdy opis rozbijam na trzy konkrety: problem biznesowy, decyzje architektoniczne i zweryfikowany efekt. Bez marketingowych obietnic i bez pomijania ograniczeń.",
+      "lead": "Pokazuję cztery systemy, które działają produkcyjnie lub zostały wdrożone w realnym środowisku, bo dopiero produkcja oddziela działające narzędzie od prezentacyjnego demo. Każdy opis rozbijam na trzy konkrety: problem biznesowy, decyzje architektoniczne i zweryfikowany efekt – konkretnie, bez marketingowych obietnic.",
       "metrics": [
         {
-          "value": "9",
+          "value": "ponad 9",
           "label": "lat przy systemach produkcyjnych"
         },
         {
-          "value": "12+",
-          "label": "wdrożeń: 4 publiczne dossier i systemy NDA"
+          "value": "15+",
+          "label": "wdrożeń: 4 publiczne projekty i systemy objęte NDA"
         },
         {
           "value": "↓ do 80%",
@@ -36,11 +36,11 @@
         },
         {
           "id": "ai",
-          "label": "Prywatne AI i Automatyzacja"
+          "label": "Automatyzacja i wdrożenia AI"
         },
         {
           "id": "architecture",
-          "label": "Architektura i Koszty Chmury"
+          "label": "Architektura i koszty chmury"
         }
       ],
       "primaryCta": {
@@ -50,7 +50,7 @@
       },
       "secondaryCta": {
         "label": "Przejdź do opisów wdrożeń",
-        "description": "Zobacz cztery publiczne dossier z problemem biznesowym, architekturą i mierzalnym wynikiem.",
+        "description": "Zobacz cztery publiczne opisy wdrożeń z problemem biznesowym, architekturą i mierzalnym wynikiem.",
         "target": "projects"
       }
     },
@@ -110,10 +110,10 @@
           "name": "Retrivis",
           "role": "Founder i architekt platformy",
           "industry": "AI SaaS / asystent wiedzy",
-          "tagline": "Wielodostępna platforma AI SaaS z asystentem wiedzy i automatycznym indeksowaniem dynamicznych stron internetowych.",
-          "problem": "Produkt potrzebował asystenta odpowiadającego wyłącznie na podstawie aktualnych treści strony i wskazanych źródeł, bez halucynacji. Wymagało to cyklicznego pobierania stron z renderowaniem w przeglądarce oraz izolacji danych każdego klienta. Całość musiała działać jako wielodostępna platforma z kontami i rozliczeniami.",
-          "architecture": "Rdzeń platformy SaaS oparłem w chmurze AWS na frontendzie Vike/React (CloudFront, S3) oraz backendzie API Gateway z Express, Cognito, Aurora PostgreSQL (Drizzle, RDS Data API) i płatnościami Stripe. Cykliczne pobieranie i indeksowanie dynamicznych stron realizują kontenery ECS Fargate z Playwright i Scrapy, orkiestrowane przez Step Functions i kolejki SQS, ze ścisłą izolacją danych każdej organizacji w bazie i uwierzytelnianiu. Równolegle w ramach ekosystemu Retrivis zaprojektowałem wydzielony silnik wyszukiwania semantycznego i RAG (Python, LangChain, Qdrant, Temporal), przygotowany zarówno do pełnej integracji z platformą, jak i do dedykowanych wdrożeń prywatnych baz wiedzy w firmach.",
-          "result": "Uruchomiłem produkcyjnie wielodostępną platformę AI SaaS z obsługą kont, subskrypcjami Stripe i automatycznym indeksowaniem stron, zweryfikowaną pod kątem izolacji danych poszczególnych organizacji. Serwis zebrał ponad 50 zapisów na listę oczekujących, potwierdzając rynkowe zainteresowanie produktem.",
+          "tagline": "Platforma AI SaaS z asystentem wiedzy i automatycznym indeksowaniem dynamicznych stron internetowych.",
+          "problem": "Produkt potrzebował asystenta odpowiadającego wyłącznie na podstawie aktualnych treści strony i wskazanych źródeł, bez halucynacji. Wymagało to cyklicznego pobierania stron z renderowaniem w przeglądarce oraz izolacji danych każdego klienta. Całość musiała działać jako platforma SaaS z oddzielnymi kontami i rozliczeniami.",
+          "architecture": "Rdzeń platformy SaaS oparłem w chmurze AWS na frontendzie Vike/React (CloudFront, S3) oraz backendzie API Gateway z Express, Cognito, Aurora PostgreSQL (Drizzle, RDS Data API) i płatnościami Stripe. Cykliczne pobieranie i indeksowanie dynamicznych stron realizują kontenery ECS Fargate z Playwright i Scrapy, orkiestrowane przez Step Functions i kolejki SQS, ze ścisłą izolacją danych każdej organizacji w bazie i uwierzytelnianiu. Równolegle zbudowałem niezależny silnik wyszukiwania semantycznego i RAG (Python, LangChain, Qdrant, Temporal), który służy do dalszej rozbudowy Retrivis oraz jako gotowy fundament pod dedykowane bazy wiedzy dla firm.",
+          "result": "Uruchomiłem produkcyjnie platformę AI SaaS z obsługą kont, subskrypcjami Stripe i automatycznym indeksowaniem stron, zweryfikowaną pod kątem izolacji danych każdego klienta. Serwis zebrał ponad 50 zapisów na listę oczekujących, potwierdzając rynkowe zainteresowanie produktem.",
           "tech": [
             "Vike/React",
             "AWS CDK",
@@ -146,7 +146,7 @@
           "tagline": "System zamówień i obsługi stolika przez QR i NFC dla gastronomii, bez instalowania aplikacji przez gości.",
           "problem": "Lokale gastronomiczne w godzinach szczytu traciły czas na ręczne zbieranie zamówień, donoszenie kart i dzielenie rachunków, co tworzyło kolejki. Goście nie chcieli instalować dedykowanej aplikacji tylko na jedną wizytę. Restauracje potrzebowały prostego systemu samoobsługi działającego od razu w przeglądarce.",
           "architecture": "Zaprojektowałem przepływ w modelu SaaS (.NET i React): gość skanuje kod QR lub zbliża telefon do znacznika NFC, otwiera interaktywne menu i składa zamówienie do stolika, na wynos lub z dostawą. System obsługuje ponowne zamówienia, wezwanie kelnera oraz wspólny rachunek z jego podziałem. Zgłoszenia trafiają bezpośrednio do panelu obsługi lokalu.",
-          "result": "System został wdrożony w ponad 10 lokalach gastronomicznych, umożliwiając gościom zamawianie przez QR i NFC bezpośrednio w przeglądarce, bez instalowania aplikacji. Brak konieczności pobierania osobnego programu przyniósł spadek odrzuceń o 30% oraz przyspieszył obsługę stolików.",
+          "result": "System został wdrożony w ponad 10 lokalach gastronomicznych, umożliwiając gościom zamawianie przez QR i NFC bezpośrednio w przeglądarce, bez instalowania aplikacji. Brak konieczności pobierania osobnego programu zmniejszył liczbę porzuconych zamówień o 30% oraz przyspieszył obsługę stolików.",
           "tech": [
             "QR/NFC",
             ".NET",
@@ -168,7 +168,7 @@
           "role": "Architekt i właściciel produktu",
           "industry": "Platforma własna / AWS Serverless",
           "tagline": "Własna platforma z konfiguratorem wycen na AWS Serverless, utrzymywana poniżej 20 zł miesięcznie.",
-          "problem": "Potrzebowałem własnej strony, która zbiera kontekst projektu, pokazuje orientacyjny zakres i prowadzi klienta do wyceny bez ręcznego przepisywania zapytań. Zależało mi na pełnej kontroli nad kodem i formularzami, bez abonamentów za zewnętrzne narzędzia i bez drogich serwerów działających na pusto.",
+          "problem": "Potrzebowałem własnej strony, która zbiera kontekst projektu, pokazuje orientacyjny zakres i prowadzi klienta do wyceny bez żmudnej wymiany maili i ręcznego wyceniania każdego zapytania od zera. Zależało mi na pełnej kontroli nad kodem i formularzami, bez abonamentów za zewnętrzne narzędzia i bez opłat za drogie, nieużywane serwery.",
           "architecture": "Zbudowałem statycznie generowany frontend z warstwą SSR w Vike/React serwowany przez CloudFront i S3, zdefiniowany w AWS CDK. Zapytania z konfiguratora obsługuje API Gateway z funkcjami Lambda ARM64, zapisując zgłoszenia w DynamoDB i wysyłając powiadomienia przez SES. Panel administracyjny zabezpiecza Cognito.",
           "result": "Miesięczny koszt utrzymania infrastruktury w AWS wynosi poniżej 20 zł. Konfigurator wycen działa produkcyjnie, zapisuje zgłoszenia w bazie i wysyła automatyczne e-maile potwierdzające bez ręcznej obsługi. Platforma służy jednocześnie jako żywy przykład architektury o niskim koszcie stałym.",
           "tech": [
@@ -194,8 +194,8 @@
     },
     "experience": {
       "eyebrow": "02 // DOŚWIADCZENIE BRANŻOWE",
-      "title": "Przekrój doświadczenia architektonicznego (2017–2026)",
-      "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie z ostatnich 9 lat. Łączy ona niezależne realizacje dla firm, własne produkty SaaS oraz złożone systemy budowane w strukturach enterprise i software house'ach.",
+      "title": "Przekrój doświadczenia architektonicznego (od 2017 roku)",
+      "lead": "Poniższa tabela podsumowuje moje osobiste doświadczenie architektoniczne i inżynierskie z ostatnich ponad 9 lat. Łączy ona niezależne realizacje dla firm, własne produkty SaaS oraz złożone systemy budowane w strukturach enterprise i software house'ach.",
       "headers": [
         "Obszar",
         "Doświadczenie",
@@ -204,31 +204,31 @@
       "rows": [
         [
           "Enterprise AI, RAG i dokumenty",
-          "Projektuję i wdrażam wielodostępne systemy AI klasy enterprise, przetwarzanie dokumentów oraz bazy wiedzy RAG z orkiestracją agentów w LangGraph i integracjami MCP (Model Context Protocol – standardu łączenia AI z wewnętrznymi narzędziami firmy) dla regulowanego sektora farmaceutycznego w USA.",
-          "Python, LangGraph, MCP, Azure OpenAI, AWS / Azure / GCP"
+          "Projektuję i wdrażam systemy AI klasy enterprise dla wielu organizacji, przetwarzanie dokumentów oraz bazy wiedzy RAG z orkiestracją agentów w LangGraph i integracjami MCP (Model Context Protocol – standardu łączenia AI z wewnętrznymi narzędziami firmy) dla regulowanego sektora farmaceutycznego w USA. Optymalizacja architektury i przepływu zapytań skróciła opóźnienia dwukrotnie oraz zwiększyła skalowalność pięciokrotnie.",
+          "2× niższe opóźnienia, 5× większa skalowalność · Python, LangGraph, MCP, Azure OpenAI, bazy wektorowe, AWS / Azure / GCP"
         ],
         [
           "Fintech i płatności masowe",
-          "Pracowałem przy systemach rozliczeniowych i płatnościach masowych obsługujących miliony transakcji miesięcznie. Kluczowym wymaganiem była wysoka dostępność, spójność danych i przewidywalne działanie pod obciążeniem.",
-          "99,95% SLA, .NET, PostgreSQL"
+          "Pracowałem przy systemach rozliczeniowych i płatnościach masowych obsługujących miliony transakcji miesięcznie. Kluczowym wymaganiem była wysoka dostępność, spójność danych i przewidywalne działanie pod dużym obciążeniem.",
+          "99,95% SLA, miliony transakcji/mies. · .NET, rozproszone kolejki, bazy SQL i NoSQL"
         ],
         [
           "Konfiguratory B2B i ERP",
-          "Budowałem konfiguratory produktów B2B, silniki wycen oraz integracje z systemami ERP dla firm produkcyjnych. Systemy porządkowały złożone reguły cenowe i zastępowały ręczne kalkulacje w arkuszach.",
-          ".NET, React, REST/API"
+          "Budowałem konfiguratory produktów B2B, silniki wycen oraz integracje z systemami ERP dla firm produkcyjnych. Automatyzacja reguł cenowych i ofertowania wyeliminowała ręczne kalkulacje w arkuszach i błędy przy wycenach złożonych zamówień.",
+          "Koniec ręcznych wycen w arkuszach · .NET, TypeScript, React, REST/OpenAPI, integracje ERP"
         ],
         [
           "Modernizacje legacy zero-downtime",
           "Prowadziłem refaktoryzacje systemów zastanych i migracje bez przestojów produkcyjnych. Uporządkowanie architektury i procesów wdrażania skróciło czas budowania trzykrotnie oraz obniżyło liczbę incydentów o połowę.",
-          "Buildy 3× szybciej, incydenty ↓ 50%"
+          "Buildy 3× szybciej, incydenty ↓ 50% · .NET, React, DDD/CQRS, Docker, CI/CD"
         ],
         [
           "Platformy IoT i analityka czasu rzeczywistego",
-          "Tworzyłem rozwiązania dla platform IoT przetwarzających strumienie telemetrii i dane szeregów czasowych. Architektura zdarzeniowa pozwalała na bieżąco monitorować urządzenia i zasilać analitykę w chmurze.",
-          "Event-driven, time-series, cloud"
+          "Tworzyłem rozwiązania dla platform IoT przetwarzających strumienie telemetrii i dane szeregów czasowych. Architektura zdarzeniowa zapewniła bieżący monitoring rozproszonych urządzeń, szybkie wykrywanie anomalii i zasilanie analityki w chmurze.",
+          "Monitoring i alerty w czasie rzeczywistym · architektura zdarzeniowa, bazy time-series i NoSQL, chmura"
         ]
       ],
-      "note": "Zestawienie obejmuje przekrój 9 lat praktyki i ponad 12 wdrożeń produkcyjnych z projektów niezależnych, własnych platform SaaS oraz realizacji enterprise i w software house'ach. Nazwy organizacji, szczegóły techniczne i dane biznesowe niepublicznych systemów pozostają objęte umowami o poufności (NDA).",
+      "note": "Zestawienie obejmuje przekrój ponad 9 lat praktyki i ponad 15 wdrożeń produkcyjnych z projektów niezależnych, własnych platform SaaS oraz realizacji enterprise i w software house'ach. Nazwy organizacji, szczegóły techniczne i dane biznesowe niepublicznych systemów pozostają objęte umowami o poufności (NDA).",
       "scrollHint": "Przewiń tabelę w bok"
     },
     "faq": {
@@ -249,7 +249,7 @@
         },
         {
           "question": "Czy pracujesz z istniejącym stackiem?",
-          "answer": "Tak, regularnie wchodzę w istniejące systemy o zróżnicowanym stosie technologicznym – m.in. w ekosystemach TypeScript/Node.js, React/Next.js, .NET, Python oraz PostgreSQL, działających w chmurach AWS, Azure i GCP lub na własnych serwerach VPS / on-premise. Współpracę zaczynam od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia biznesowego."
+          "answer": "Tak, regularnie wchodzę w istniejące systemy o zróżnicowanym stosie technologicznym – m.in. w ekosystemach TypeScript/Node.js, React/Next.js, .NET i Python z różnymi bazami danych (SQL, NoSQL, wektorowe, grafowe, time-series), działających w chmurach AWS, Azure i GCP lub na własnych serwerach VPS / on-premise. Współpracę zaczynam od audytu kodu, architektury i kosztów utrzymania, żeby bezpiecznie przejąć rozwój bez zatrzymywania bieżącej pracy. Nie proponuję przepisywania działającej aplikacji od zera, jeśli nie ma ku temu twardego uzasadnienia biznesowego."
         },
         {
           "question": "Do kogo należy kod po wdrożeniu?",
@@ -289,7 +289,7 @@
       "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
       "linkedinLabel": "Sprawdź pełny profil na LinkedIn",
       "badges": [
-        "12+ WDROŻEŃ PRODUKCYJNYCH B2B I SAAS",
+        "15+ WDROŻEŃ PRODUKCYJNYCH B2B I SAAS",
         "Mgr inż. informatyki, Politechnika Poznańska",
         "Współpraca B2B, NDA i faktury VAT"
       ],

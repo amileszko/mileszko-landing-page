@@ -1,11 +1,11 @@
 {
   "title": "O mnie – architekt oprogramowania z Poznania | Amadeusz Mileszko",
-  "description": "Od 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
+  "description": "Od ponad 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
   "sections": {
     "hero": {
-      "eyebrow": "O MNIE // ARCHITEKT SYSTEMÓW",
-      "title": "Amadeusz Mileszko – architekt systemów, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
-      "lead": "Od 9 lat (2017–2026) projektuję i wdrażam produkcyjne systemy informatyczne dla firm i startupów. Mój dorobek obejmuje ponad 12 uruchomionych wdrożeń – od niezależnych projektów i własnych produktów SaaS po złożone systemy korporacyjne oraz realizacje w software house'ach objęte umowami o poufności (NDA). Łączę rzemiosło inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: osobiście analizuję wymagania, podejmuję decyzje projektowe, piszę kod i odpowiadam za start produkcji, a repozytorium oraz konto chmurowe należą do Ciebie od pierwszego dnia.",
+      "eyebrow": "O MNIE // ARCHITEKT OPROGRAMOWANIA",
+      "title": "Amadeusz Mileszko – architekt oprogramowania, z którym pracujesz bezpośrednio od pierwszej rozmowy do wdrożenia",
+      "lead": "Od ponad 9 lat (od 2017 roku) projektuję i wdrażam produkcyjne systemy informatyczne dla firm i startupów. Mój dorobek obejmuje ponad 15 uruchomionych wdrożeń – od niezależnych projektów i własnych produktów SaaS po złożone systemy korporacyjne oraz realizacje w software house'ach objęte umowami o poufności (NDA). Łączę rzemiosło inżynierskie z kontrolą kosztów utrzymania, dzięki czemu architektura wspiera cele biznesowe zamiast generować dług technologiczny. Pracuję w modelu 1:1: osobiście analizuję wymagania, podejmuję decyzje projektowe, piszę kod i odpowiadam za start produkcji, a repozytorium oraz konto chmurowe należą do Ciebie od pierwszego dnia.",
       "location": "Poznań • Polska i UE zdalnie",
       "primaryCta": {
         "label": "Skonfiguruj zakres i wycenę",
@@ -17,7 +17,7 @@
         "description": "W niecałe półtorej minuty opowiadam o moim podejściu do architektury, komunikacji w projekcie oraz o tym, jak zabezpieczam własność kodu i infrastrukturę klienta.",
         "closeLabel": "Zamknij nagranie"
       },
-      "avatarAlt": "Portret: Amadeusz Mileszko, architekt oprogramowania i systemów IT",
+      "avatarAlt": "Portret: Amadeusz Mileszko, architekt oprogramowania",
       "identity": {
         "role": "Senior Full-Stack & Cloud Architect",
         "linksLabel": "Profile zawodowe",
@@ -29,7 +29,7 @@
         "label": "ARCHITEKT PROWADZĄCY // WSPÓŁPRACA 1:1",
         "name": "Amadeusz Mileszko",
         "facts": [
-          "9 lat praktyki produkcyjnej w systemach dla firm, korporacji i własnych produktach SaaS (12+ wdrożeń).",
+          "Ponad 9 lat praktyki produkcyjnej w systemach dla firm, korporacji i własnych produktach SaaS (15+ wdrożeń).",
           "Wykształcenie kierunkowe: Mgr inż. informatyki, Politechnika Poznańska."
         ]
       }
@@ -71,7 +71,7 @@
           "description": "Buduję szybkie, dostępne interfejsy oparte na rynkowym standardzie, co obniża koszt utrzymania i przyspiesza wdrożenie kolejnych programistów. Przewidywalna struktura warstwy wizualnej przekłada się na stabilną codzienną pracę użytkowników.",
           "items": [
             "TypeScript",
-            "React 19",
+            "React",
             "Next.js / Vike",
             "Tailwind CSS",
             "WCAG 2.2 AA"
@@ -79,7 +79,7 @@
         },
         {
           "title": "Backend, API i integracje systemowe",
-          "description": "Projektuję odporną logikę biznesową oraz udokumentowane interfejsy programistyczne do bezpiecznej wymiany danych z systemami płatności, fakturowania i klasy ERP. Jasne kontrakty między usługami zmniejszają ryzyko błędów i koszt kolejnych integracji.",
+          "description": "Projektuję niezawodną logikę serwerową (backend) oraz dobrze udokumentowane API do bezpiecznej wymiany danych z systemami płatności, fakturowania i klasy ERP. Jasne kontrakty między usługami zmniejszają ryzyko błędów i koszt kolejnych integracji.",
           "items": [
             "Node.js",
             ".NET / C#",
@@ -92,9 +92,9 @@
           "title": "Dane, wyszukiwanie i bezpieczne AI",
           "description": "Architekturę danych i wyszukiwania opartego na AI projektuję z myślą o ochronie wiedzy firmowej, zgodności z regulacjami i kontroli kosztów zapytań. System pozostaje w pełni pod kontrolą Twojej organizacji, bez utraty nadzoru nad wrażliwymi dokumentami.",
           "items": [
-            "PostgreSQL",
-            "Redis",
-            "RAG i bazy wektorowe",
+            "Bazy SQL i NoSQL (m.in. PostgreSQL, DynamoDB, MongoDB, Redis)",
+            "Bazy wektorowe, grafowe i szeregów czasowych (time-series)",
+            "Wyszukiwanie semantyczne i RAG",
             "AWS Bedrock UE / Azure OpenAI / modele lokalne"
           ]
         },
@@ -114,7 +114,7 @@
     "credentials": {
       "eyebrow": "03 // DOŚWIADCZENIE I CERTYFIKATY",
       "title": "Wykształcenie, certyfikaty i ścieżka zawodowa",
-      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz 9 lat praktyki przy ponad 12 produkcyjnych systemach – od własnych produktów po projekty dla dużych organizacji.",
+      "lead": "Kierunkowe wykształcenie informatyczne, potwierdzone certyfikaty architektoniczne oraz ponad 9 lat praktyki przy ponad 15 produkcyjnych systemach – od własnych produktów po projekty dla dużych organizacji.",
       "education": {
         "title": "Politechnika Poznańska",
         "degree": "Mgr inż. informatyki – Technologie Inżynierii Oprogramowania",
@@ -163,13 +163,13 @@
           "period": "10.2025–obecnie",
           "title": "Senior Software Engineer / AI & Cloud",
           "organization": "Globalna organizacja doradczo-technologiczna",
-          "description": "W około 25-osobowym zespole inżynierskim rozwijam wielodostępne platformy AI klasy enterprise oraz systemy analizy dokumentów (RAG, LangGraph, MCP, Azure OpenAI) w środowisku chmurowym AWS i Azure dla regulowanego sektora farmaceutycznego w USA."
+          "description": "W około 25-osobowym zespole inżynierskim rozwijam platformy AI klasy enterprise dla wielu organizacji oraz systemy analizy dokumentów (RAG, LangGraph, MCP, Azure OpenAI) w środowisku chmurowym AWS i Azure dla regulowanego sektora farmaceutycznego w USA."
         },
         {
           "period": "2024–2025",
           "title": "Założyciel i architekt platformy",
           "organization": "Retrivis",
-          "description": "Własna wielodostępna platforma AI SaaS z automatycznym indeksowaniem dynamicznych stron i modułową architekturą wyszukiwania semantycznego (RAG). Zaprojektowałem i uruchomiłem platformę od podstaw – z obsługą kont, subskrypcji i izolacją danych organizacji – zbierając ponad 50 zapisów na listę oczekujących."
+          "description": "Własna platforma AI SaaS z automatycznym indeksowaniem dynamicznych stron i modułową architekturą wyszukiwania semantycznego (RAG). Zaprojektowałem i uruchomiłem platformę od podstaw – z obsługą kont, subskrypcji i izolacją danych każdego klienta – zbierając ponad 50 zapisów na listę oczekujących."
         },
         {
           "period": "2017–2024",
@@ -181,13 +181,13 @@
           "period": "2020–2022",
           "title": "Współzałożyciel i lider techniczny",
           "organization": "apetit.io",
-          "description": "Współtworzyłem system oparty na kodach QR i znacznikach NFC, wdrożony w ponad 10 lokalach. Odpowiadałem za architekturę oraz kierunek techniczny produktu, osiągając spadek odrzuceń o 30%."
+          "description": "Współtworzyłem system oparty na kodach QR i znacznikach NFC, wdrożony w ponad 10 lokalach. Odpowiadałem za architekturę oraz kierunek techniczny produktu, zmniejszając liczbę porzuconych zamówień o 30%."
         }
       ],
       "educationLabel": "Wykształcenie",
       "credentialsLabel": "Certyfikaty i wyróżnienia",
       "careerTitle": "Ścieżka zawodowa",
-      "careerNote": "Mój 9-letni dorobek i ponad 12 wdrożeń produkcyjnych łączą niezależne realizacje dla firm, własne produkty SaaS (Retrivis, apetit.io) oraz projekty prowadzone w ramach współpracy z organizacjami enterprise i software house'ami. Szczegóły techniczne i dane biznesowe wybranych wdrożeń pozostają objęte umowami o poufności (NDA)."
+      "careerNote": "Mój ponad 9-letni dorobek i ponad 15 wdrożeń produkcyjnych łączą niezależne realizacje dla firm, własne produkty SaaS (Retrivis, apetit.io) oraz projekty prowadzone w ramach współpracy z organizacjami enterprise i software house'ami. Szczegóły techniczne i dane biznesowe wybranych wdrożeń pozostają objęte umowami o poufności (NDA)."
     },
     "fit": {
       "eyebrow": "04 // DOPASOWANIE I OCENA RYZYKA",
@@ -197,7 +197,7 @@
       "fitItems": [
         "Potrzebujesz bezpośredniej współpracy z jednym doświadczonym architektem, który odpowiada zarówno za projekt systemu, jak i za kod produkcyjny.",
         "Zależy Ci na pełnej własności kodu i konta chmurowego od pierwszego dnia, zgodności z RODO oraz przewidywalnych kosztach utrzymania.",
-        "Planujesz aplikację webową, produkt SaaS, integrację systemową lub bezpieczne wdrożenie AI/RAG i oczekujesz rzeczowej weryfikacji zakresu przed rozpoczęciem prac."
+        "Planujesz aplikację webową, produkt SaaS, fundament lub wsparcie dla vibecodingu, integrację systemową albo bezpieczne wdrożenie AI/RAG i oczekujesz rzeczowej weryfikacji zakresu przed startem."
       ],
       "declineTitle": "Nie pasuje, gdy:",
       "declineItems": [
@@ -246,7 +246,7 @@
         {
           "eyebrow": "02 // ROZMOWA 1:1 (30 MIN)",
           "title": "Zarezerwuj 30-minutową rozmowę o projekcie",
-          "description": "Wybierz dogodny termin w kalendarzu Cal.com na 30-minutową rozmowę. Omówimy konkretne potrzeby, architekturę i możliwe podejścia techniczne – bez sprzedażowego scenariusza.",
+          "description": "Wybierz dogodny termin w kalendarzu Cal.com na 30-minutową rozmowę. Omówimy konkretne potrzeby, architekturę i możliwe podejścia techniczne – rzeczowo i bez zobowiązań.",
           "ctaLabel": "Wybierz termin w kalendarzu",
           "target": "calendar"
         },
@@ -264,7 +264,7 @@
       "verifiedLabel": "Zweryfikowana opinia na LinkedIn",
       "linkedinLabel": "Zobacz rekomendacje na LinkedIn",
       "badges": [
-        "9 lat praktyki: 12+ wdrożeń i własne produkty SaaS",
+        "Ponad 9 lat praktyki: 15+ wdrożeń i własne produkty SaaS",
         "Mgr inż. informatyki – Politechnika Poznańska",
         "Współpraca B2B / NDA / faktury VAT"
       ],

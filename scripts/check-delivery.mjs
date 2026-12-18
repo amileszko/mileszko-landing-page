@@ -258,8 +258,8 @@ const checkRoutes = async () => {
     "/kontakt",
     "/o-mnie",
     "/uslugi/budowa-aplikacji-mvp",
+    "/uslugi/vibecoding-i-naprawa-aplikacji",
     "/uslugi/wdrozenia-ai-dla-firm",
-    "/uslugi/dokonczenie-i-naprawa-aplikacji",
     "/uslugi/audyt-aplikacji-i-kosztow",
     "/uslugi/doradztwo-technologiczne",
   ]) {

@@ -41,6 +41,7 @@ interface ServiceSource {
 
 interface ServiceTier {
   id: string
+  isFromPrice?: boolean
   name: string
   priceFrom?: Money
   priceLabel: string
@@ -49,6 +50,7 @@ interface ServiceTier {
 
 interface ServiceTierSource {
   id: string
+  isFromPrice?: boolean
   name: string
   priceFrom?: Money
   priceLabel?: string
@@ -80,7 +82,7 @@ const formatTierPriceLabel = (
     return formatPriceLabel(
       tier.priceFrom,
       billing,
-      true,
+      tier.isFromPrice ?? true,
     );
   }
 
@@ -147,6 +149,7 @@ const getServicePublicPath = (
 
 export {
   type EntryTier,
+  formatTierPriceLabel,
   getServiceById,
   getServicePublicPath,
   type ServiceBilling,
@@ -155,4 +158,5 @@ export {
   servicesById,
   servicesCatalog,
   type ServiceTier,
+  type ServiceTierSource,
 };

@@ -1,6 +1,6 @@
 {
   "title": "Przewodniki kosztowe i decyzyjne: IT, AI i chmura | Amadeusz Mileszko",
-  "description": "7 przewodników IT: MVP od 35 000 zł, AI/RAG od 9 000 zł, audyt od 4 500 zł, koszty chmury oraz wdrożenie prototypu z Lovable/Cursor na produkcję.",
+  "description": "7 przewodników IT: fundament pod vibecoding od 7 500 zł, MVP od 29 000 zł, AI od 8 000 zł, audyt 4 500 zł i wdrożenie aplikacji z Lovable/Cursor.",
   "sections": {
     "hero": {
       "eyebrow": "PRZEWODNIKI // KOSZTY I DECYZJE",
@@ -12,7 +12,7 @@
       "allLabel": "Wszystkie",
       "categories": [
         "Koszty i wyceny",
-        "Prywatne AI i RODO",
+        "Wdrożenia AI i RODO",
         "Bezpieczeństwo i produkcja",
         "Chmura i wykonawcy"
       ]
@@ -33,7 +33,7 @@
       "readingTimeLabel": "Czas czytania",
       "ctaEyebrow": "KOLEJNY KROK // WYCENA LUB KONSULTACJA",
       "ctaTitle": "Chcesz odnieść te wyliczenia do swojego projektu?",
-      "ctaDescription": "Wynik wyceny zobaczysz od razu, bez rozmowy i bez rejestracji. W razie pytań napisz do mnie – odpowiadam osobiście w 1 dzień roboczy.",
+      "ctaDescription": "Wynik wyceny zobaczysz od razu online, bez zakładania konta i bez zobowiązań. W razie pytań napisz do mnie – odpowiadam osobiście w 1 dzień roboczy.",
       "ctaLabel": "Otwórz konfigurator wyceny",
       "ctaSecondaryLabel": "Napisz lub umów rozmowę"
     },
@@ -45,7 +45,7 @@
       "linksLabel": "Profile techniczne i weryfikacja",
       "githubLabel": "GitHub",
       "linkedinLabel": "LinkedIn",
-      "bio": "Od 9 lat projektuję aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) oraz prywatne AI z RAG – zgodnie z RODO i umowami DPA.",
+      "bio": "Od ponad 9 lat projektuję aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) oraz bezpieczne wdrożenia i automatyzacje AI (RAG) – zgodnie z RODO i umowami DPA.",
       "aboutLabel": "O mnie i moim doświadczeniu"
     },
     "faq": {
@@ -69,7 +69,7 @@
     "closing": {
       "eyebrow": "NASTĘPNY KROK // BUDŻET I ZAKRES",
       "title": "Oszacuj budżet swojego projektu albo skonsultuj kluczowe decyzje przed startem",
-      "lead": "W konfiguratorze sprawdzisz orientacyjne widełki i etapy prac bez rozmowy telefonicznej. Jeśli wolisz omówić konkretny problem, wycenę wykonawcy albo wątpliwości techniczne, opisz sprawę – odpowiem osobiście w 1 dzień roboczy.",
+      "lead": "W konfiguratorze sprawdzisz orientacyjne widełki i etapy prac od razu online. Jeśli wolisz omówić konkretny problem, wycenę wykonawcy albo wątpliwości techniczne, opisz sprawę – odpowiem osobiście w 1 dzień roboczy.",
       "primaryLabel": "Otwórz konfigurator wyceny",
       "secondaryLabel": "Przejdź do kontaktu"
     },
