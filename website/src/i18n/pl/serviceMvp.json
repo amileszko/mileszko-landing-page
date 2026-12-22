@@ -1,6 +1,6 @@
 {
   "title": "Budowa aplikacji webowych, MVP i PWA | Amadeusz Mileszko",
-  "description": "Buduję aplikacje webowe (PWA), MVP i fundamenty pod vibecoding (Cursor, Lovable) w 1–5 tyg. Stały budżet etapu, kod i chmura należą do Ciebie.",
+  "description": "Buduję aplikacje webowe (PWA), MVP i fundamenty pod vibecoding w 1–5 tyg. Stały budżet etapu, a kod i infrastruktura od pierwszego dnia należą do Ciebie.",
   "hero": {
     "kicker": "MOD. 01 // BUDOWA APLIKACJI",
     "title": "Budowa aplikacji webowych, MVP i fundamentów pod vibecoding – od planu do produkcji w 1–5 tygodni",
@@ -21,7 +21,7 @@
         "badge": "100% odliczane"
       },
       {
-        "label": "Fundament pod vibecoding (Cursor, Lovable)",
+        "label": "Fundament pod vibecoding (np. Cursor, Lovable)",
         "value": "od 7 500 zł netto"
       },
       {
@@ -51,15 +51,15 @@
       },
       {
         "title": "Produkty B2C / SaaS i aplikacje na telefon (PWA)",
-        "description": "Rejestracja, płatności BLIK lub Stripe, subskrypcje i wygoda działania w przeglądarce oraz na telefonie (PWA) bez czekania na akceptację sklepów z aplikacjami."
+        "description": "Rejestracja, płatności online (np. BLIK, karty, Stripe, Przelewy24), subskrypcje i wygoda działania w przeglądarce oraz na telefonie (PWA) bez czekania na akceptację sklepów z aplikacjami."
       },
       {
-        "title": "Fundament pod vibecoding (Cursor, Lovable, Claude Code)",
+        "title": "Fundament pod vibecoding (np. Cursor, Lovable, Claude Code)",
         "description": "Stawiam bezpieczny szkielet systemu – logowanie, bezpieczną bazę danych i uprawnienia, płatności, wdrożenia (CI/CD) i reguły dla narzędzi AI – żebyś mógł bezpiecznie dokładać kolejne ekrany."
       },
       {
         "title": "Systemy z modułem AI",
-        "description": "Odczyt dokumentów PDF, zamiana notatki głosowej w gotowy kosztorys albo prywatna baza wiedzy na plikach (RAG) z kontrolą kosztów i weryfikacją przez człowieka."
+        "description": "Przetwarzanie dokumentów i głosu (OCR, structured outputs), asystenci AI, prywatne bazy wiedzy (m.in. wyszukiwanie hybrydowe i RAG) albo agenci z narzędziami (MCP) – z kontrolą kosztów i weryfikacją przez człowieka."
       }
     ]
   },
@@ -114,7 +114,7 @@
       },
       {
         "title": "Regulacje branżowe i wymogi bezpieczeństwa",
-        "description": "Praca z danymi wrażliwymi, rygorystyczne wymogi RODO, dzienniki zmian (audyt) czy regulacje branżowe (np. finanse, medycyna) wymagają dodatkowych zabezpieczeń, testów i dokumentacji."
+        "description": "Praca z danymi wrażliwymi, wymogi regulacyjne i standardy bezpieczeństwa (m.in. RODO, OWASP, NIS2, AI Act czy normy w finansach i medycynie), dzienniki audytowe oraz ścisła kontrola dostępu wymagają dodatkowych zabezpieczeń, testów i dokumentacji."
       }
     ],
     "leanTitle": "Budżet trzymam pod kontrolą dzięki:",
@@ -157,7 +157,7 @@
     "items": [
       {
         "question": "Czy mogę zacząć bez gotowej specyfikacji lub projektu w Figmie?",
-        "answer": "Tak. Zaczynam od Blueprintu: warsztatu, projektu architektury i makiet kluczowych ekranów. Ten etap kosztuje 4 500 zł netto i w całości wliczam go w późniejszą budowę (od 15 000 zł dla prostej aplikacji lub od 29 000 zł dla MVP) rozpoczętą w ciągu 30 dni."
+        "answer": "Tak. Zaczynam od Blueprintu: warsztatu, projektu architektury i makiet kluczowych ekranów. Koszt tego etapu w całości wliczam w późniejszą budowę aplikacji rozpoczętą w ciągu 30 dni."
       },
       {
         "question": "Kto jest właścicielem kodu, repozytorium i konta chmurowego?",
@@ -169,11 +169,11 @@
       },
       {
         "question": "Ile wynosi miesięczny koszt utrzymania aplikacji?",
-        "answer": "Sama chmura i baza danych kosztują zwykle 80–350 zł miesięcznie, zależnie od ruchu i zakresu monitoringu. Jeśli po 30 dniach gwarancji potrzebujesz stałego wsparcia, masz trzy jasne opcje: opiekę utrzymaniową za 1 500 zł/mies. netto (do 4 h/mies.), opiekę architekta nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.) albo opiekę SLA z rozwojem za 3 500 zł/mies. netto (do 10 h/mies.)."
+        "answer": "Sama chmura i baza danych kosztują zwykle kilkadziesiąt do kilkuset złotych miesięcznie, zależnie od ruchu i zakresu monitoringu (orientacyjny koszt utrzymania sprawdzisz w tabeli powyżej i w konfiguratorze). Po 30 dniach gwarancji możesz utrzymywać system samodzielnie albo dobrać opcjonalną opiekę: utrzymaniową (do 4 h/mies.), opiekę nad vibecodingiem (5 h/mies.) lub SLA z rozwojem (do 10 h/mies.)."
       },
       {
         "question": "Czy będę mógł przejąć projekt i rozwijać go wewnętrznie lub z pomocą AI?",
-        "answer": "Tak. Kod, dokumentację i infrastrukturę przygotowuję tak, aby łatwo je przekazać. Możesz rozwijać system z własnym zespołem, dokładać funkcje z pomocą narzędzi AI na przygotowanym fundamencie (od 7 500 zł netto) albo wrócić do mnie po kolejne etapy."
+        "answer": "Tak. Kod, dokumentację i infrastrukturę przygotowuję tak, aby łatwo je przekazać. Możesz rozwijać system z własnym zespołem, dokładać funkcje z pomocą narzędzi AI na przygotowanym fundamencie albo wrócić do mnie po kolejne etapy."
       },
       {
         "question": "Co obejmuje 30 dni gwarancji po wdrożeniu?",
@@ -195,7 +195,7 @@
       {
         "eyebrow": "02 // BEZPIECZNY START",
         "title": "Zacznij od samego Blueprintu",
-        "description": "4 500 zł netto za projekt architektury i makiety w 3–5 dni – kwotę w całości odliczam od budowy rozpoczętej w ciągu 30 dni.",
+        "description": "Projekt architektury, makiety i plan wdrożenia w 3–5 dni – cały koszt etapu w 100% odliczam od budowy rozpoczętej w ciągu 30 dni.",
         "ctaLabel": "Wybierz Blueprint",
         "target": "safeStart"
       },

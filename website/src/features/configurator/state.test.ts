@@ -7,7 +7,13 @@ import {
   TRACK_IDS,
   type TrackDefinition,
 } from "./index";
-import { canRemoveLineItem, removeLineItem, selectOption } from "./state";
+import {
+  canRemoveLineItem,
+  getOptionQuantity,
+  removeLineItem,
+  selectOption,
+  setOptionQuantity,
+} from "./state";
 
 const buildConditionalTrack = (): TrackDefinition => ({
   ...TRACK_CATALOG.mvp,
@@ -204,6 +210,52 @@ describe(
           conditionalTrack,
         ))
           .toEqual(hiddenState);
+      },
+    );
+
+    it(
+      "updates quantities for countable options and removes them cleanly",
+      () => {
+        const selected = selectOption(
+          DEFAULT_CONFIGURATOR_STATES.mvp,
+          "addons",
+          "api_simple",
+        );
+
+        expect(getOptionQuantity(selected, "addons", "api_simple"))
+          .toBe(1);
+        expect(getOptionQuantity(selected, "addons", "i18n"))
+          .toBe(0);
+
+        const tripled = setOptionQuantity(
+          selected,
+          "addons",
+          "api_simple",
+          3,
+        );
+
+        expect(tripled)
+          .toMatchObject({ addons: ["api_simple:3"] });
+        expect(getOptionQuantity(tripled, "addons", "api_simple"))
+          .toBe(3);
+
+        expect(setOptionQuantity(tripled, "addons", "api_simple", 99))
+          .toMatchObject({ addons: ["api_simple:5"] });
+        expect(setOptionQuantity(tripled, "addons", "api_simple", 0))
+          .toMatchObject({ addons: ["api_simple"] });
+        expect(setOptionQuantity(tripled, "addons", "i18n", 2))
+          .toEqual(tripled);
+        expect(setOptionQuantity(
+          DEFAULT_CONFIGURATOR_STATES.mvp,
+          "addons",
+          "api_simple",
+          2,
+        ))
+          .toEqual(DEFAULT_CONFIGURATOR_STATES.mvp);
+        expect(selectOption(tripled, "addons", "api_simple"))
+          .toMatchObject({ addons: [] });
+        expect(removeLineItem(tripled, "api_simple"))
+          .toMatchObject({ addons: [] });
       },
     );
 

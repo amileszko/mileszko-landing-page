@@ -30,7 +30,7 @@
       "tiers": [
         {
           "id": "vibe_starter",
-          "name": "Fundament pod vibecoding (Cursor, Lovable, Claude Code)",
+          "name": "Fundament pod vibecoding (np. Cursor, Lovable, Claude Code)",
           "priceFrom": {
             "currency": "PLN",
             "value": 7500
@@ -69,7 +69,7 @@
     {
       "id": "rescue",
       "name": "Wsparcie vibecodingu, dokończenie po AI i naprawa systemów",
-      "description": "Odblokowanie, dokończenie i zabezpieczenie aplikacji z Lovable, Bolt, Cursor i Claude Code na produkcję, przejęcie projektów po wykonawcach oraz modernizacja legacy bez przestojów.",
+      "description": "Odblokowanie, dokończenie i zabezpieczenie aplikacji po AI (np. Lovable, Bolt, Cursor, Claude Code) na produkcję, przejęcie projektów po wykonawcach oraz modernizacja legacy bez przestojów.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -79,7 +79,7 @@
       "path": "/uslugi/vibecoding-i-naprawa-aplikacji",
       "deliverables": [
         "Diagnoza repozytorium i plan naprawy w 48 h",
-        "Zabezpieczenie bazy danych, uprawnień, kluczy API, logowania i RODO",
+        "Zabezpieczenie bazy danych, uprawnień, kluczy API, logowania i ochrony danych (m.in. OWASP, RODO)",
         "Naprawa płatności, błędów wydajności i stabilna publikacja w chmurze UE",
         "Automatyczne testy, CI/CD, dokumentacja i 30 dni gwarancji"
       ],
@@ -135,8 +135,8 @@
     },
     {
       "id": "ai",
-      "name": "Bezpieczne wdrożenia AI i automatyzacje (RODO)",
-      "description": "Automatyzacja dokumentów i kosztorysów, asystenci AI dla klientów na stronę WWW, prywatne bazy wiedzy (RAG) oraz agenci z integracją CRM, ERP i KSeF.",
+      "name": "Automatyzacja procesów, integracje i wdrożenia AI",
+      "description": "Automatyzacja procesów (kodem lub z AI), integracje systemów, asystenci AI dla klientów i zespołu, firmowe bazy wiedzy oraz agenci z narzędziami (m.in. wyszukiwanie hybrydowe, RAG, MCP).",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -145,13 +145,13 @@
       "primaryTimeline": "1–4 tyg.",
       "path": "/uslugi/wdrozenia-ai-dla-firm",
       "deliverables": [
-        "Wybór procesu i modelu AI pod mierzalny zwrot oraz niskie koszty tokenów",
-        "Automatyzacja dokumentów, asystent AI na stronę WWW lub firmowa baza wiedzy (RAG)",
-        "Integracje API (CRM, sklep, kalendarz) lub ERP, magazyn i KSeF z kontrolą ról",
+        "Dobór właściwego narzędzia – prosty kod zamiast przepalania tokenów albo bezpieczny model AI",
+        "Automatyzacja 1 procesu, asystent AI (np. WWW, e-mail, komunikatory, Slack/Teams), baza wiedzy lub agent z narzędziami",
+        "Integracje API (np. CRM, sklep, kalendarz) lub ERP, magazyn i KSeF z kontrolą ról",
         "Wdrożenie w chmurze UE z umową powierzenia (DPA), testy i 30 dni gwarancji"
       ],
       "entryTier": {
-        "name": "Automatyzacja 1 procesu AI",
+        "name": "Automatyzacja 1 procesu lub integracji",
         "price": {
           "currency": "PLN",
           "value": 8000
@@ -163,7 +163,7 @@
       "tiers": [
         {
           "id": "b2c_assistant",
-          "name": "Asystent AI dla klientów na stronę WWW (24/7)",
+          "name": "Asystent AI dla klientów lub zespołu (np. WWW, e-mail, komunikatory, 24/7)",
           "priceFrom": {
             "currency": "PLN",
             "value": 9000
@@ -172,7 +172,7 @@
         },
         {
           "id": "rag",
-          "name": "Prywatna baza wiedzy firmowej (RAG ze wskazaniem źródeł)",
+          "name": "Firmowa baza wiedzy i wyszukiwanie w dokumentach (m.in. wyszukiwanie hybrydowe, RAG)",
           "priceFrom": {
             "currency": "PLN",
             "value": 18000
@@ -181,7 +181,7 @@
         },
         {
           "id": "agent",
-          "name": "Wieloetapowy agent AI łączący działy i systemy",
+          "name": "Wieloetapowa automatyzacja lub agent AI z narzędziami (m.in. MCP)",
           "priceFrom": {
             "currency": "PLN",
             "value": 28000
@@ -193,7 +193,7 @@
     {
       "id": "audit",
       "name": "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury",
-      "description": "Niezależna ocena kodu, architektury, bezpieczeństwa (OWASP, RODO) i kosztów infrastruktury, chmury oraz API/AI – plus weryfikacja wykonawcy w stałej cenie.",
+      "description": "Niezależna ocena kodu, architektury, bezpieczeństwa (m.in. OWASP, RODO, kontrola dostępu) i kosztów infrastruktury, chmury oraz API/AI – plus weryfikacja wykonawcy w stałej cenie.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -202,7 +202,7 @@
       "primaryTimeline": "2–3 dni",
       "path": "/uslugi/audyt-aplikacji-i-kosztow",
       "deliverables": [
-        "Przegląd kodu, architektury i bezpieczeństwa (OWASP, RODO)",
+        "Przegląd kodu, architektury i bezpieczeństwa (m.in. OWASP, RODO, szyfrowanie i uprawnienia)",
         "Analiza bieżących i całkowitych kosztów infrastruktury, chmury i API/AI (FinOps)",
         "Lista ryzyk i rekomendacje ułożone według priorytetu",
         "Plan usprawnień z orientacyjnym czasem i kosztem wdrożenia"

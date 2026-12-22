@@ -35,11 +35,13 @@ interface OptionDefinition {
   includeInContext?: boolean
   kind: "addon" | "base" | "baseline" | "care" | "context" | "included"
   label: string
+  maxQuantity?: number
   note?: string
   noteWhen?: ConditionRule
   opex?: OpexRange
   price?: PriceRange
   priceLabel?: string
+  quantityLabel?: string
   timeline?: Range
   timelineUnitOverride?: "days" | "weeks"
 }

@@ -1,6 +1,6 @@
 {
   "title": "Audyt kodu, bezpieczeństwa i kosztów infrastruktury | Amadeusz Mileszko",
-  "description": "Niezależny audyt kodu, bezpieczeństwa (OWASP, RODO) i kosztów infrastruktury, chmury oraz API/AI. Stałe ceny od 4 500 zł i raport już w 2–6 dni.",
+  "description": "Niezależny audyt kodu, bezpieczeństwa (m.in. OWASP, RODO) i kosztów infrastruktury, chmury oraz API/AI. Stałe ceny i konkretny raport już w 2–6 dni.",
   "hero": {
     "kicker": "MOD. 04 // AUDYT KODU, BEZPIECZEŃSTWA I KOSZTÓW",
     "title": "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury oraz API – konkrety na liczbach w kilka dni",
@@ -46,7 +46,7 @@
       {
         "label": "Sytuacja 01",
         "title": "Rosnące koszty infrastruktury, serwerów i zewnętrznych API",
-        "description": "Rachunki za AWS, Azure, GCP, Vercel, Supabase lub zewnętrzne API (w tym modele AI) rosną szybciej niż przychody, a zespół nie ma czasu szukać przyczyny. Najczęściej pieniądze uciekają przez zbyt duże serwery, nieużywane zasoby, zbędny transfer danych oraz nieoptymalne zapytania do baz danych i modeli AI. Porządkuję koszty infrastruktury (FinOps) i przygotowuję listę zmian z wyceną miesięcznych oszczędności."
+        "description": "Rachunki za infrastrukturę (np. AWS, Azure, GCP, Vercel, Supabase) lub zewnętrzne API i modele AI rosną szybciej niż przychody, a zespół nie ma czasu szukać przyczyny. Najczęściej pieniądze uciekają przez zbyt duże serwery, nieużywane zasoby, zbędny transfer danych oraz nieoptymalne zapytania do baz danych i modeli AI. Porządkuję koszty infrastruktury (FinOps) i przygotowuję listę zmian z wyceną miesięcznych oszczędności."
       },
       {
         "label": "Sytuacja 02",
@@ -56,7 +56,7 @@
       {
         "label": "Sytuacja 03",
         "title": "Due diligence i bezpieczeństwo przed decyzją",
-        "description": "Przed rundą inwestycyjną, sprzedażą spółki lub kontraktem z dużym klientem korporacyjnym potrzebujesz rzetelnego sprawdzenia produktu. Przeprowadzam przegląd najczęstszych luk bezpieczeństwa aplikacji (OWASP), weryfikuję zgodność przetwarzania danych z RODO, umowy powierzenia danych (DPA) oraz ryzyka związane z licencjami bibliotek. Otrzymujesz dokument gotowy na techniczne due diligence oraz jasną listę poprawek do zamknięcia przed podpisaniem umowy."
+        "description": "Przed rundą inwestycyjną, sprzedażą spółki lub kontraktem z dużym klientem korporacyjnym potrzebujesz rzetelnego sprawdzenia produktu. Przeprowadzam przegląd luk bezpieczeństwa aplikacji (m.in. OWASP Top 10), weryfikuję ochronę danych (m.in. RODO, umowy DPA, kontrolę dostępu, dzienniki audytowe) oraz ryzyka związane z licencjami bibliotek. Otrzymujesz dokument gotowy na techniczne due diligence oraz jasną listę poprawek do zamknięcia przed podpisaniem umowy."
       }
     ]
   },
@@ -76,7 +76,7 @@
         "number": "02 / REJESTR LUK",
         "meta": "KOD I KONFIGURACJA",
         "title": "Bezpieczeństwo i jakość kodu",
-        "description": "Lista luk bezpieczeństwa i jakości kodu ułożona według priorytetu: logowanie i uprawnienia, RODO, ujawnione klucze API i hasła w kodzie oraz wąskie gardła bazy danych i API ze wskazaniem konkretnych miejsc w projekcie."
+        "description": "Lista luk bezpieczeństwa i jakości kodu ułożona według priorytetu: logowanie i uprawnienia, standardy bezpieczeństwa (m.in. OWASP, RODO), ujawnione klucze API i hasła w kodzie oraz wąskie gardła bazy danych i API ze wskazaniem konkretnych miejsc w projekcie."
       },
       {
         "number": "03 / OSZCZĘDNOŚCI",
@@ -156,7 +156,7 @@
       },
       {
         "question": "Jakie technologie, chmury i dostawców obejmuje audyt?",
-        "answer": "Audytuję aplikacje webowe i backendowe niezależnie od dostawcy – środowiska w AWS, Azure, GCP, Vercel, Supabase oraz na własnych serwerach VPS czy on-premise. Analizuję też rachunki i zużycie zewnętrznych API, baz danych oraz modeli AI (m.in. OpenAI, Anthropic, Google). Zakres dobieram do Twojej infrastruktury, a nie jednego narzędzia."
+        "answer": "Audytuję aplikacje webowe i backendowe niezależnie od dostawcy – środowiska chmurowe (m.in. AWS, Azure, GCP, Vercel, Supabase) oraz własne serwery VPS czy infrastrukturę firmową (on-premise). Analizuję też rachunki i zużycie zewnętrznych API, baz danych oraz modeli AI (m.in. OpenAI, Anthropic, Google). Zakres dobieram do Twojej infrastruktury, a nie jednego narzędzia."
       },
       {
         "question": "Czy raport z audytu mogę przekazać obecnemu wykonawcy lub zespołowi?",
@@ -179,7 +179,7 @@
       {
         "eyebrow": "01 // KOSZTY INFRASTRUKTURY I API",
         "title": "Sprawdź, gdzie przepłacasz",
-        "description": "Audyt kosztów AWS, Azure, GCP, Vercel, Supabase lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
+        "description": "Audyt kosztów chmury (np. AWS, Azure, GCP, Vercel, Supabase), serwerów lub API modeli AI. Otrzymasz listę konkretnych zmian i wyliczenie oszczędności w PLN rocznie.",
         "ctaLabel": "Wyceń audyt kosztów",
         "target": "cost"
       },

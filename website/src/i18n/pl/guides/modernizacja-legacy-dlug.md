@@ -22,7 +22,7 @@ Zanim zaangażujesz budżet w wielotygodniowe prace w kodzie, oddziel szybką di
 | Modernizacja systemu legacy | Etapowe usuwanie blokad, testy krytycznych ścieżek, porządkowanie modułów, aktualizacja zależności i automatyzacja wdrożeń. | 16 000–20 000 zł netto | 2,5–3,5 tygodnia na etap |
 | Audyt 360° | Pogłębiona analiza kodu, bezpieczeństwa, architektury i kosztów chmury z listą priorytetów. | od 9 500 zł netto | 5–6 dni (+1–2 dni dla większej skali) |
 | Audyt kosztów chmury | Analiza samych rachunków i wykorzystania infrastruktury. | od 4 500 zł netto | 2–3 dni |
-| Konsultacja decyzyjna | Spotkanie robocze o architekturze, wyborze ścieżki modernizacji lub weryfikacji ofert wykonawców z pisemną rekomendacją. | 1 200 zł netto | 90 min + pisemna rekomendacja |
+| Konsultacja decyzyjna | Indywidualna konsultacja o architekturze, wyborze ścieżki modernizacji lub weryfikacji ofert wykonawców z pisemną rekomendacją. | 1 200 zł netto | 90 min + pisemna rekomendacja |
 | Chmura po modernizacji | Serwery, baza danych, kopie zapasowe i monitoring. | zwykle 80–350 zł netto/mies. | rozliczenie miesięczne |
 | Opcjonalna opieka / SLA | Opieka utrzymaniowa (1 500 zł/mies., do 4 h) lub opieka SLA z rozwojem (3 500 zł/mies., do 10 h). | 1 500 / 3 500 zł netto/mies. | rozliczenie miesięczne |
 

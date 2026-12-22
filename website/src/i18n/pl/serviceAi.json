@@ -1,32 +1,32 @@
 {
-  "title": "Wdrożenia AI, asystenci i bazy RAG (RODO) | Amadeusz Mileszko",
-  "description": "Bezpieczne wdrożenia AI i bazy wiedzy RAG (RODO) bez trenowania modeli. Automatyzacja dokumentów od 8 000 zł i asystent AI na stronę WWW od 9 000 zł.",
+  "title": "Automatyzacja procesów, integracje i AI | Amadeusz Mileszko",
+  "description": "Automatyzacja procesów i bezpieczne wdrożenia AI (m.in. RODO, DPA, AI Act): integracje, asystenci AI, bazy wiedzy, agenci i MCP bez trenowania modeli.",
   "hero": {
-    "kicker": "MOD. 03 // AUTOMATYZACJA AI I BAZY WIEDZY (RODO)",
-    "title": "Bezpieczne wdrożenia AI i automatyzacje – od jednego procesu po asystenta AI na stronę WWW i bazę wiedzy firmy (RODO)",
-    "lead": "Pomagam firmom i twórcom zastąpić ręczne przepisywanie dokumentów oraz chaotyczne wklejanie plików do publicznych czatów bezpiecznym systemem AI. Wdrażam automatyzacje jednego procesu, asystentów AI dla klientów na stronę WWW oraz prywatne bazy wiedzy (RAG) podające dokładne cytaty ze wskazanych dokumentów. Ograniczasz ryzyko wycieku danych, kontrolujesz koszt tokenów i zyskujesz czas każdego tygodnia.",
+    "kicker": "MOD. 03 // AUTOMATYZACJE, INTEGRACJE I AI",
+    "title": "Automatyzacja procesów, integracje i bezpieczne wdrożenia AI – od jednego procesu po asystentów i agentów",
+    "lead": "Pomagam firmom i twórcom zastąpić ręczne przepisywanie danych, powtarzalną pracę między systemami oraz wklejanie plików do publicznych czatów niezawodną automatyzacją. Tam, gdzie reguły są stałe, stawiam szybki kod, a tam, gdzie liczy się praca z dokumentami, głosem lub zapytaniami – dobieram właściwe techniki AI (m.in. ekstrakcję danych, wyszukiwanie hybrydowe i RAG, asystentów czy agentów z protokołem MCP) w chmurze UE.",
     "primaryCta": {
-      "label": "Skonfiguruj wdrożenie AI",
+      "label": "Skonfiguruj automatyzację lub AI",
       "description": "Wybierz proces, źródła danych i poziom poufności, a otrzymasz orientacyjny budżet oraz czas wdrożenia."
     },
     "secondaryCta": {
       "label": "Umów bezpłatną rozmowę (30 min)",
-      "description": "Podczas rozmowy wybierzemy proces, od którego najlepiej zacząć, i ustalimy, jakie dane wymagają szczególnej ochrony."
+      "description": "Podczas rozmowy wybierzemy proces, od którego najlepiej zacząć, i ustalimy, czy wystarczy czysty kod, czy warto dodać AI."
     },
     "ledgerTitle": "Widełki startowe",
     "ledgerRows": [
       {
-        "label": "Automatyzacja 1 procesu / dokumentów",
+        "label": "Automatyzacja 1 procesu / integracji",
         "value": "od 8 000 zł netto",
         "badge": "1–1,5 tyg."
       },
       {
-        "label": "Asystent AI dla klientów na stronę WWW",
+        "label": "Asystent AI dla klientów lub zespołu (24/7)",
         "value": "od 9 000 zł netto",
         "badge": "1,5–2 tyg."
       },
       {
-        "label": "Firmowa baza wiedzy RAG / agent AI",
+        "label": "Baza wiedzy lub wieloetapowy agent AI",
         "value": "od 18 000 zł netto",
         "badge": "2,5–4 tyg."
       },
@@ -36,30 +36,30 @@
       }
     ],
     "ledgerFootnote": "Podane kwoty to orientacyjne ceny netto (+23% VAT) – dokładny zakres oraz stały budżet etapu potwierdzam po krótkiej weryfikacji procesu i danych.",
-    "ledgerCtaLabel": "Skonfiguruj wdrożenie AI"
+    "ledgerCtaLabel": "Skonfiguruj automatyzację"
   },
   "useCases": {
-    "eyebrow": "01 // ZASTOSOWANIA AI",
-    "title": "Zastosowania AI: automatyzacja dokumentów, asystent AI na stronę WWW i baza wiedzy",
-    "lead": "Zaczynam od procesów pochłaniających najwięcej ręcznej pracy albo pytań powtarzanych przez klientów, a nie od kosztownych eksperymentów bez zwrotu. Poniżej trzy obszary, w których wdrożenie AI daje mierzalny efekt już po pierwszych tygodniach.",
+    "eyebrow": "01 // ZASTOSOWANIA AUTOMATYZACJI I AI",
+    "title": "Automatyzacja procesów, asystenci AI w wybranych kanałach, bazy wiedzy i agenci",
+    "lead": "Zaczynam od procesów pochłaniających najwięcej ręcznej pracy albo powtarzalnych pytań klientów – bez dokładania AI na siłę tam, gdzie prosty kod działa szybciej, taniej i bez błędów.",
     "items": [
       {
-        "title": "Kosztorysy, oferty i dane z dokumentów",
-        "description": "Wdrażam automatyczne wyciąganie danych z plików PDF, wiadomości e-mail oraz nagrań głosowych bezpośrednio do uporządkowanych kosztorysów, ofert albo wpisów w CRM. Ograniczasz ręczne przepisywanie powtarzalnych informacji, a każdą ofertę przed wysłaniem zatwierdza człowiek."
+        "title": "Automatyzacja dokumentów, integracji i ofert",
+        "description": "Automatyzuję wymianę danych między narzędziami (np. CRM, fakturowanie, sklep, ERP, KSeF) oraz przetwarzanie dokumentów PDF, skanów (OCR), e-maili i nagrań głosowych w ustrukturyzowane dane (structured outputs), kosztorysy lub wpisy w systemie. Każdą krytyczną operację może przed wysłaniem zatwierdzać człowiek (human-in-the-loop)."
       },
       {
-        "title": "Asystent AI dla klientów na stronę WWW (24/7)",
-        "description": "Buduję asystenta osadzonego na Twojej stronie internetowej (B2C i B2B), który odpowiada wyłącznie na podstawie aktualnej oferty, cennika, regulaminu i FAQ. Zbiera kontakty oraz kwalifikuje zapytania przez całą dobę, z ochroną przed manipulacją i twardym limitem miesięcznych kosztów API."
+        "title": "Asystenci AI dla klientów i zespołu (24/7)",
+        "description": "Buduję asystentów AI działających tam, gdzie piszą klienci lub pracownicy – np. na stronie WWW, w poczcie e-mail, komunikatorach (Messenger, WhatsApp), systemach zgłoszeń albo w narzędziach zespołu (Slack, Microsoft Teams). Odpowiadają wyłącznie na podstawie aktualnej oferty, FAQ lub procedur, z ochroną przed manipulacją i twardym limitem kosztów API."
       },
       {
-        "title": "Prywatna baza wiedzy (RAG) i agenci z ERP, CRM i KSeF",
-        "description": "RAG wyszukuje właściwe fragmenty w umowach, procedurach i cennikach, a potem buduje odpowiedź wyłącznie na ich podstawie – z cytatem pliku i numeru strony. W rozbudowanym wariancie łączę agenta AI z ERP, CRM, magazynem i KSeF pod ścisłą kontrolą uprawnień według ról."
+        "title": "Bazy wiedzy i agenci AI z narzędziami (m.in. RAG, MCP)",
+        "description": "Łączę wyszukiwanie hybrydowe i semantyczne (RAG) z cytowaniem konkretnego pliku i strony, a w rozbudowanych wdrożeniach buduję agentów AI korzystających z narzędzi firmy (tool calling, protokół MCP) i wieloetapowe przepływy pracy spięte z systemami (np. ERP, CRM, magazyn, KSeF) – pod ścisłą kontrolą uprawnień i z automatycznymi testami jakości (evals)."
       }
     ]
   },
   "matrix": {
     "eyebrow": "02 // MACIERZ DECYZYJNA",
-    "title": "Bezpieczeństwo danych i RODO we wdrożeniach AI – trzy poziomy ochrony",
+    "title": "Bezpieczeństwo danych i zgodność (m.in. RODO, DPA, AI Act) – trzy poziomy ochrony",
     "lead": "Architekturę bezpieczeństwa dobierasz do wrażliwości dokumentów i wymogów prawnych, a nie rynkowej mody. Każdy poziom wyznacza inne zasady przepływu danych oraz inny koszt wdrożenia i miesięcznego utrzymania.",
     "diagramTitle": "Droga danych w prywatnym wdrożeniu AI",
     "diagramDescription": "Dokumenty, treści strony WWW i dane z systemów przechodzą najpierw przez weryfikację uprawnień oraz opcjonalną anonimizację, potem trafiają do wybranego modelu, a odpowiedź wraca z cytatem źródła i wpisem w dzienniku audytowym.",
@@ -92,10 +92,10 @@
         "subtitle": "Standard dla większości wdrożeń",
         "description": "Zapytania oraz fragmenty plików są przetwarzane szyfrowanym kanałem w chmurze na terenie Unii Europejskiej na podstawie umowy powierzenia przetwarzania danych (DPA). Eliminujesz ryzyko wycieku poufnych informacji, które towarzyszy wklejaniu firmowych dokumentów do publicznych czatów.",
         "guarantee": "DPA i brak trenowania na danych firmy",
-        "bestFor": "Firmy i właściciele stron, którzy chcą sprawnie wdrożyć automatyzację, asystenta AI dla klientów na stronę WWW lub bazę wiedzy bez własnych serwerów GPU.",
+        "bestFor": "Firmy i zespoły, które chcą sprawnie wdrożyć automatyzację, asystenta AI w wybranych kanałach, bazę wiedzy lub agenta bez utrzymywania własnych serwerów GPU.",
         "cost": "W cenie wdrożenia",
         "features": [
-          "Konfiguracja komercyjnego modelu z przetwarzaniem wyłącznie w regionie UE (AWS Bedrock Frankfurt, Azure EU lub GCP Europe West).",
+          "Konfiguracja komercyjnego modelu z przetwarzaniem wyłącznie w regionie UE (np. AWS Bedrock Frankfurt, Azure EU lub GCP Europe West).",
           "Zapisy umowne DPA wykluczające trenowanie modeli na Twoich danych oraz ograniczenie czasu przechowywania dzienników.",
           "Odpowiedzi z dokładnym cytatem pliku i numerem strony powiązane z uprawnieniami użytkowników."
         ]
@@ -133,7 +133,7 @@
     "footnote": "Kwoty dla poziomów 2 i 3 stanowią orientacyjny dodatek netto (+23% VAT) do ceny wdrożenia, a nie pełny koszt usługi – ostateczna wycena zależy od liczby dokumentów, zapytań oraz wybranego modelu."
   },
   "economics": {
-    "eyebrow": "03 // KOSZTY I RODO",
+    "eyebrow": "03 // KOSZTY I KONTROLA",
     "title": "Koszty wdrożenia AI, miesięcznych tokenów i opieki",
     "lead": "Zamiast stałego abonamentu za każde stanowisko płacisz za rzeczywiste użycie modelu przez API. Bez limitów i monitoringu koszt zapytań potrafi jednak rosnąć szybciej niż oszczędności.",
     "comparisonTitle": "Co porównujesz",
@@ -143,11 +143,11 @@
         "value": "wdrożenie 8 000–9 500 zł netto · tokeny ok. 100–250 zł/mies."
       },
       {
-        "label": "Asystent AI na stronę WWW lub firmowa baza RAG",
-        "value": "wdrożenie od 9 000 zł (WWW) / 18 000 zł (RAG) · tokeny ok. 150–450 zł/mies."
+        "label": "Asystent AI (np. WWW, e-mail, komunikatory) lub baza wiedzy",
+        "value": "wdrożenie od 9 000 zł (asystent) / 18 000 zł (baza wiedzy) · tokeny ok. 150–450 zł/mies."
       },
       {
-        "label": "Rozbudowany agent wieloetapowy",
+        "label": "Wieloetapowa automatyzacja lub agent AI z narzędziami",
         "value": "wdrożenie 28 000–35 000 zł netto · tokeny ok. 350–850 zł/mies."
       },
       {
@@ -178,7 +178,7 @@
       },
       {
         "title": "Retrivis",
-        "category": "SaaS AI / chatbot wiedzy",
+        "category": "SaaS AI / asystent wiedzy",
         "problem": "Projekt wymagał platformy SaaS z asystentem AI, która automatycznie pobiera i indeksuje aktualne treści stron internetowych z pełną izolacją danych każdego klienta. Równolegle potrzebna była obsługa kont użytkowników, ról dostępu oraz rozliczeń subskrypcyjnych.",
         "solution": "Zbudowałem w chmurze AWS platformę SaaS z asystentem AI, ścisłą izolacją danych każdego klienta, kontami użytkowników, subskrypcjami Stripe oraz automatycznym indeksowaniem dynamicznych stron internetowych. Równolegle stworzyłem niezależny silnik wyszukiwania semantycznego i RAG (Python, LangChain, Qdrant, Temporal), który służy zarówno do rozbudowy Retrivis, jak i jako gotowy fundament pod dedykowane bazy wiedzy dla firm.",
         "effect": "Działająca platforma zebrała ponad 50 zapisów na listę oczekujących i potwierdziła gotowość architektury do bezpiecznej obsługi wielu klientów w jednym środowisku."
@@ -189,7 +189,7 @@
     "solutionLabel": "Rozwiązanie",
     "effectLabel": "Efekt",
     "trackRecord": {
-      "title": "Doświadczenie korporacyjne w systemach RAG i dokumentach",
+      "title": "Doświadczenie korporacyjne w systemach AI, agentach i analizie dokumentów",
       "description": "W ramach bieżącej pracy w około 25-osobowym zespole inżynierskim globalnej organizacji doradczo-technologicznej projektuję i wdrażam systemy AI klasy enterprise dla wielu organizacji, przetwarzanie dokumentów oraz bazy wiedzy RAG z orkiestracją agentów w LangGraph i protokołem MCP (AWS, Azure, Azure OpenAI) dla regulowanego sektora farmaceutycznego w USA. Szczegóły architektoniczne, nazwy projektów i dane biznesowe tych realizacji pozostają objęte umowami o poufności (NDA).",
       "linkLabel": "Zobacz pełne doświadczenie branżowe"
     }
@@ -204,7 +204,7 @@
       },
       {
         "question": "Jak zabezpieczasz system przed wymyślaniem kwot lub faktów przez AI?",
-        "answer": "Asystent w architekturze RAG odpowiada wyłącznie na podstawie wskazanych dokumentów lub oferty ze strony WWW i podaje cytat z nazwą pliku oraz numerem strony. Krytyczne operacje przechodzą przez reguły kontroli i wymagają akceptacji człowieka przed wysłaniem. Jakość odpowiedzi testuję na rzeczywistych materiałach przed uruchomieniem produkcyjnym."
+        "answer": "W wyszukiwaniu dokumentów (m.in. wyszukiwanie hybrydowe i RAG) asystent odpowiada wyłącznie na podstawie wskazanych źródeł i podaje cytat z nazwą pliku oraz numerem strony. Przy ekstrakcji danych i działaniach agentów stosuję sztywne schematy odpowiedzi (structured outputs), reguły walidacji oraz akceptację człowieka (human-in-the-loop), a jakość sprawdzam automatycznymi testami (evals) na realnych przypadkach przed startem."
       },
       {
         "question": "Czy różni pracownicy mogą mieć dostęp tylko do wybranych dokumentów?",
@@ -212,7 +212,7 @@
       },
       {
         "question": "Chmura z umową DPA czy lokalny serwer GPU – co wybrać?",
-        "answer": "Dla większości firm chmura UE z umową DPA jest szybsza we wdrożeniu i tańsza w utrzymaniu. Przy bardziej wrażliwych plikach można dodać automatyczną anonimizację danych osobowych i kwot przed zapytaniem (od 4 000 zł netto). Lokalny serwer GPU (dodatek od 10 000 zł netto) wybierają firmy, które nie mogą wysyłać dokumentów poza własną infrastrukturę."
+        "answer": "Dla większości firm chmura UE z umową DPA jest szybsza we wdrożeniu i tańsza w utrzymaniu. Przy bardziej wrażliwych plikach można dodać automatyczną anonimizację danych osobowych i kwot przed zapytaniem, a lokalny serwer GPU wybierają firmy, które ze względów regulacyjnych nie mogą wysyłać dokumentów poza własną infrastrukturę."
       },
       {
         "question": "Czy wdrożenie jest zgodne z RODO i AI Act?",
@@ -220,26 +220,26 @@
       },
       {
         "question": "Czy muszę zaczynać od pełnego wdrożenia i jak wygląda opieka po starcie?",
-        "answer": "Nie – najprostszy start to automatyzacja 1 procesu za 8 000–9 500 zł netto w 1–1,5 tygodnia albo asystent AI na stronę WWW od 9 000 zł netto w 1,5–2 tygodnie. Na podstawie realnych wyników i zużycia tokenów (zwykle 100–450 zł/mies.) decydujesz o rozbudowie do firmowej bazy wiedzy RAG (od 18 000 zł netto). Po starcie zapewniam 30 dni gwarancji na błędy, a później możesz wybrać opcjonalną opiekę AI za 1 500 zł/mies. netto (monitoring kosztów tokenów, aktualizacje modeli, do 4 h/mies.)."
+        "answer": "Nie – najprostszy start to pilotaż automatyzacji 1 procesu (1–1,5 tyg.) albo asystent AI dla klientów lub zespołu (1,5–2 tyg.). Dopiero na podstawie realnych wyników i zużycia zasobów decydujesz o rozbudowie do firmowej bazy wiedzy, agentów z narzędziami czy kolejnych integracji. Po starcie zapewniam 30 dni gwarancji na błędy, a później możesz dobrać opcjonalną opiekę miesięczną (do 4 h/mies.)."
       }
     ]
   },
   "closing": {
     "eyebrow": "NASTĘPNY KROK",
-    "title": "Wybierz proces i sprawdź budżet wdrożenia AI",
+    "title": "Wybierz proces i sprawdź budżet automatyzacji lub AI",
     "actions": [
       {
         "eyebrow": "01 // PILOTAŻ 1 PROCESU",
-        "title": "Zacznij od jednego procesu poniżej 10 tys. zł",
-        "description": "Wybierz automatyzację dokumentów, wycen lub powtarzalnego procesu w firmie (8 000–9 500 zł netto, 1–1,5 tyg.). Sprawdzisz orientacyjny budżet i koszty tokenów.",
+        "title": "Zacznij od jednego procesu",
+        "description": "Wybierz automatyzację dokumentów, integracji lub powtarzalnego zadania w firmie (1–1,5 tyg.). Od razu sprawdzisz orientacyjny budżet i koszty utrzymania.",
         "ctaLabel": "Wybierz pilotaż 1 procesu",
         "target": "pilot"
       },
       {
-        "eyebrow": "02 // BAZA WIEDZY RAG",
-        "title": "Zbuduj prywatną bazę wiedzy RAG",
-        "description": "Wskaż dokumenty, potrzebne integracje (API, ERP, KSeF) oraz poziom poufności. Zobaczysz orientacyjne widełki dla firmowego asystenta z cytatami źródeł (od 18 000 zł netto).",
-        "ctaLabel": "Skonfiguruj bazę wiedzy",
+        "eyebrow": "02 // BAZA WIEDZY I AGENCI AI",
+        "title": "Zbuduj bazę wiedzy lub agenta AI",
+        "description": "Wskaż źródła danych, integracje (np. API, ERP, KSeF, MCP) oraz poziom poufności. W konfiguratorze zobaczysz orientacyjne widełki dla firmowej bazy wiedzy lub systemu agentowego.",
+        "ctaLabel": "Skonfiguruj bazę lub agenta",
         "target": "rag"
       },
       {

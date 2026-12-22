@@ -47,9 +47,10 @@ import {
 } from "../../../features/configurator/components";
 import { TRACK_COOPERATION } from "../../../features/configurator/cooperation";
 import {
-  getFieldValue,
+  getOptionQuantity,
   removeLineItem,
   selectOption,
+  setOptionQuantity,
 } from "../../../features/configurator/state";
 import { trackEvent } from "../../../utils/gtmUtils";
 
@@ -275,6 +276,19 @@ const Page = (): JSX.Element => {
     ));
   };
 
+  const handleOptionQuantityChange = (
+    fieldId: string,
+    optionId: string,
+    quantity: number,
+  ) => {
+    updateState(current => setOptionQuantity(
+      current,
+      fieldId,
+      optionId,
+      quantity,
+    ));
+  };
+
   const handleRemoveLineItem = (optionId: string) => {
     updateState(current => removeLineItem(
       current,
@@ -339,10 +353,6 @@ const Page = (): JSX.Element => {
                     {
                       step.fields.map((fieldId) => {
                         const field = track.fields[fieldId];
-                        const selectedValue = getFieldValue(
-                          state,
-                          field.id,
-                        );
                         const options = (field.options ?? []).filter(
                           option => option.kind !== "baseline",
                         );
@@ -369,10 +379,14 @@ const Page = (): JSX.Element => {
                           >
                             {
                               options.map((option) => {
-                                const selected = inputType === "multi" ?
-                                  Array.isArray(selectedValue) &&
-                                  selectedValue.includes(option.id) :
-                                  selectedValue === option.id;
+                                const quantity = getOptionQuantity(
+                                  state,
+                                  field.id,
+                                  option.id,
+                                );
+                                const selected = quantity > 0;
+                                const isCountable =
+                                  (option.maxQuantity ?? 1) > 1;
                                 const metaLabel = !option.noteWhen ||
                                   isConditionMet(
                                     state,
@@ -385,8 +399,20 @@ const Page = (): JSX.Element => {
                                   <OptionTile
                                     inputType={inputType}
                                     key={option.id}
+                                    maxQuantity={option.maxQuantity}
                                     metaLabel={metaLabel}
                                     name={field.id}
+                                    onQuantityChange={
+                                      isCountable ?
+                                        (nextQuantity) => {
+                                          handleOptionQuantityChange(
+                                            field.id,
+                                            option.id,
+                                            nextQuantity,
+                                          );
+                                        } :
+                                        undefined
+                                    }
                                     onSelect={
                                       () => {
                                         handleSelectOption(
@@ -396,7 +422,15 @@ const Page = (): JSX.Element => {
                                       }
                                     }
                                     option={option}
-                                    priceLabel={formatOptionPriceLabel(option)}
+                                    priceLabel={
+                                      formatOptionPriceLabel(
+                                        option,
+                                        selected ? quantity : 1,
+                                        !selected,
+                                      )
+                                    }
+                                    quantity={selected ? quantity : 1}
+                                    quantityLabel={option.quantityLabel}
                                     selected={selected}
                                   />
                                 );

@@ -1,11 +1,11 @@
 {
-  "title": "Kalkulator wyceny aplikacji, wdrożeń AI i audytu IT | Amadeusz Mileszko",
-  "description": "Wyceń aplikację webową, wdrożenie AI z RODO, naprawę systemu lub audyt IT. Sprawdź widełki cenowe, czas realizacji i koszt utrzymania od razu online.",
+  "title": "Wycena aplikacji, automatyzacji, AI i audytu IT | Amadeusz Mileszko",
+  "description": "Wyceń aplikację webową, automatyzację, wdrożenie AI, naprawę systemu lub audyt IT. Sprawdź widełki cenowe, czas realizacji i koszt utrzymania online.",
   "hero": {
     "badge": "BEZ ZOBOWIĄZAŃ",
     "eyebrow": "SPECYFIKACJA ONLINE // KONFIGURATOR WYCENY",
-    "title": "Skonfiguruj zakres i sprawdź wycenę aplikacji webowej, wdrożeń AI i audytu IT",
-    "lead": "Wybierz obszar, określ zakres i od razu sprawdź wąskie widełki albo stałą cenę, czas realizacji oraz koszt utrzymania. Bez podawania adresu e-mail na początku – od konsultacji za 1 200 zł i wsparcia vibecodingu po pełne wdrożenia aplikacji i AI."
+    "title": "Skonfiguruj zakres i sprawdź wycenę aplikacji webowej, automatyzacji, AI i audytu IT",
+    "lead": "Wybierz obszar i określ zakres, żeby od razu zobaczyć wąskie widełki lub stałą cenę, czas realizacji oraz koszt utrzymania – bez rejestracji i zobowiązań. Od krótkich konsultacji i wsparcia vibecodingu po pełne wdrożenia aplikacji, automatyzacje i AI."
   },
   "trackSelector": {
     "label": "Wybierz rodzaj usługi"
@@ -14,11 +14,16 @@
     "kicker": "Krok {{number}}",
     "singleHint": "Wybierz jedną opcję.",
     "multiHint": "Możesz wybrać kilka opcji.",
-    "includedBadge": "W cenie"
+    "includedBadge": "Wliczone w cenę"
   },
   "option": {
+    "decreaseQuantity": "Zmniejsz liczbę: {{label}}",
     "explainer": "Wyjaśnienie",
-    "explainerLabel": "Wyjaśnienie opcji: {{label}}"
+    "explainerLabel": "Wyjaśnienie opcji: {{label}}",
+    "increaseQuantity": "Zwiększ liczbę: {{label}}",
+    "quantityGroupLabel": "Liczba dla opcji: {{label}}",
+    "quantityLabel": "Liczba (1–{{max}})",
+    "quantityLabelNamed": "{{label}} (1–{{max}})"
   },
   "receipt": {
     "title": "Twoja konfiguracja",
@@ -37,7 +42,7 @@
     "emailPlaceholder": "Wpisz adres e-mail",
     "noteLabel": "Komentarz (opcjonalnie)",
     "notePlaceholder": "Dopisz szczegóły, link lub pytanie.",
-    "ndaLabel": "Chcę omówić NDA",
+    "ndaLabel": "Chcę podpisać NDA przed omówieniem szczegółów",
     "attachmentsToggle": "Dodaj pliki lub szkic (opcjonalnie)",
     "attachmentsDescription": "PDF, DOC, DOCX, TXT, MD lub obrazy. Do {{maxFiles}} plików, maksymalnie {{maxSizeMb}} MB każdy.",
     "attachmentsPlaceholder": "Przeciągnij tutaj pliki lub wybierz je z dysku.",
@@ -89,7 +94,7 @@
     "items": [
       {
         "question": "Na jakiej podstawie liczona jest wycena?",
-        "answer": "Widełki wynikają z zakresu, liczby modułów, integracji, wymagań RODO i planowanego terminu. Każdą pozycję widzisz w podsumowaniu."
+        "answer": "Widełki wynikają z zakresu, liczby modułów, integracji, wymogów bezpieczeństwa i planowanego terminu. Każdą pozycję widzisz w podsumowaniu."
       },
       {
         "question": "Dlaczego podajesz widełki, a nie jedną cenę?",
@@ -100,12 +105,12 @@
         "answer": "Nie. Wysłanie konfiguracji służy do rozmowy i do niczego Cię nie zobowiązuje."
       },
       {
-        "question": "Jak wyceniane jest wdrożenie AI z RODO?",
-        "answer": "Na wycenę wpływają źródła danych, poziom poufności, sposób anonimizacji i skala zapytań. Osobno pokazuję koszt wdrożenia i utrzymania."
+        "question": "Czy wycena uwzględnia koszty utrzymania i opcjonalnej opieki po starcie?",
+        "answer": "Tak – w podsumowaniu zawsze rozdzielam jednorazowy koszt realizacji od szacowanych miesięcznych kosztów infrastruktury lub API oraz opcjonalnej opieki po zakończeniu gwarancji."
       },
       {
-        "question": "Dlaczego warto zapłacić architektowi, skoro AI potrafi wygenerować aplikację – i jak mogę skorzystać z Twojego wsparcia bez dużego budżetu?",
-        "answer": "Sam na co dzień pracuję z narzędziami AI, dzięki czemu dostarczam aplikacje szybciej i bez narzutu agencji – ale biorę odpowiedzialność za kluczowe 20%, na których samo AI najczęściej się wykłada: bezpieczeństwo bazy i uprawnień, płatności i powiadomienia z bramek (Stripe, BLIK, Przelewy24), integracje ERP/KSeF, zgodność z RODO/DPA i niskie rachunki chmurowe. Nie musisz też zaczynać od dużego budżetu: możesz wybrać konsultację za 1 200 zł, stałą opiekę architekta nad vibecodingiem za 1 800 zł/mies. (5 h), diagnozę kodu w 48 h za 2 500 zł, odblokowanie 1 problemu za 3 500 zł albo fundament pod vibecoding (7 500–9 000 zł)."
+        "question": "Dlaczego warto pracować z architektem, skoro aplikację może wygenerować AI?",
+        "answer": "Sam korzystam z narzędzi AI, by budować szybciej i bez narzutu agencji, ale biorę odpowiedzialność za kluczowe 20%: bezpieczeństwo (m.in. OWASP, RODO/DPA), bazę i uprawnienia, płatności, integracje oraz kontrolę kosztów. Możesz też zacząć od małego kroku – konsultacji, diagnozy kodu, fundamentu albo opieki nad własnym vibecodingiem."
       },
       {
         "question": "Co się dzieje po wysłaniu konfiguracji?",
@@ -116,6 +121,6 @@
   "submitStep": {
     "eyebrow": "WYŚLIJ I ODBIERZ SPECYFIKACJĘ",
     "title": "Podaj e-mail – otrzymasz kopię specyfikacji i osobistą weryfikację zakresu",
-    "lead": "Wystarczy Twój adres e-mail. Opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć NDA – przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
+    "lead": "Wystarczy Twój adres e-mail. Opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć potrzebę podpisania NDA – przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
   }
 }

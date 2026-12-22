@@ -1,12 +1,12 @@
 {
   "title": "Przewodniki kosztowe i decyzyjne: IT, AI i chmura | Amadeusz Mileszko",
-  "description": "7 przewodników IT: fundament pod vibecoding od 7 500 zł, MVP od 29 000 zł, AI od 8 000 zł, audyt 4 500 zł i wdrożenie aplikacji z Lovable/Cursor.",
+  "description": "7 praktycznych przewodników IT: realne widełki budowy aplikacji, fundament pod vibecoding, bezpieczne AI, audyt kosztów oraz wybór wykonawcy.",
   "sections": {
     "hero": {
       "eyebrow": "PRZEWODNIKI // KOSZTY I DECYZJE",
       "title": "Przewodniki kosztowe i decyzyjne – konkretne wyliczenia, zanim zlecisz projekt IT",
       "lead": "Zebrałem tu 7 przewodników z wyliczeniami kosztów, listami kontrolnymi i kryteriami decyzyjnymi – przydatnych przed startem projektu IT, ale też przy modernizacji systemu, optymalizacji chmury czy ocenie wykonawcy. Każdy materiał oparłem na własnych wdrożeniach produkcyjnych i audytach, pokazując, jak decyzje techniczne przekładają się na budżet, harmonogram i bezpieczeństwo firmy.",
-      "meta": "Zestawienia budżetów, wymogów RODO, kryteriów wyboru architektury i zasad rozliczania wykonawców – do wykorzystania przed podpisaniem umowy lub przy porządkowaniu istniejącego systemu."
+      "meta": "Zestawienia budżetów, zasad bezpieczeństwa danych, kryteriów wyboru architektury i rozliczania wykonawców – do wykorzystania przed podpisaniem umowy lub przy porządkowaniu istniejącego systemu."
     },
     "filters": {
       "allLabel": "Wszystkie",
@@ -45,7 +45,7 @@
       "linksLabel": "Profile techniczne i weryfikacja",
       "githubLabel": "GitHub",
       "linkedinLabel": "LinkedIn",
-      "bio": "Od ponad 9 lat projektuję aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) oraz bezpieczne wdrożenia i automatyzacje AI (RAG) – zgodnie z RODO i umowami DPA.",
+      "bio": "Od ponad 9 lat projektuję aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) oraz automatyzacje procesów i bezpieczne wdrożenia AI (m.in. agenci, MCP, wyszukiwanie hybrydowe i RAG).",
       "aboutLabel": "O mnie i moim doświadczeniu"
     },
     "faq": {

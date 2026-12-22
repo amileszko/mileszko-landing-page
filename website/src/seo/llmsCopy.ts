@@ -1,5 +1,5 @@
 const LLMS_ENTITY_SUMMARY =
-  "Nazywam się Amadeusz Mileszko i jestem niezależnym architektem oprogramowania z Poznania. Mam ponad 9 lat doświadczenia (od 2017 roku) w budowie aplikacji webowych i SaaS, wsparciu vibecodingu, architekturze chmurowej (AWS, Azure, GCP), wdrożeniach AI/RAG oraz audytach technicznych. Współpracuję bezpośrednio (1:1) z firmami i twórcami z Polski i UE, przekazując pełną własność kodu od pierwszego dnia.";
+  "Nazywam się Amadeusz Mileszko – jestem niezależnym architektem oprogramowania z Poznania. Mam ponad 9 lat doświadczenia (od 2017 roku) w budowie aplikacji webowych i SaaS, wsparciu vibecodingu, chmurze (AWS, Azure, GCP), automatyzacjach i AI (m.in. asystenci, agenci, MCP, RAG) oraz audytach IT. Współpracuję bezpośrednio (1:1) z firmami z Polski i UE, przekazując pełną własność kodu od 1. dnia.";
 
 const LLMS_GUARANTEES = [
   "Podpisuję umowę o poufności (NDA) przed dostępem do kodu.",

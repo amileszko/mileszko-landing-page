@@ -12,6 +12,7 @@ import {
 } from "./catalog";
 import { copy } from "./copy";
 import { type ConfiguratorState } from "./schema";
+import { parseSelectionToken } from "./selectionToken";
 import { buildConfiguratorResumePath } from "./urlCodec";
 
 interface ConfiguratorLineItem {
@@ -34,6 +35,11 @@ interface ConfiguratorSummary {
   totalMax?: number
   totalMin?: number
   track: TrackId
+}
+
+interface SelectedOptionEntry {
+  option: OptionDefinition
+  quantity: number
 }
 
 const NON_BREAKING_SPACE = "\u{00A0}";
@@ -94,7 +100,9 @@ const isConditionMet = (
 
   return Array.isArray(value) ?
     value.some(
-      item => typeof item === "string" && rule.in.includes(item),
+      item =>
+        typeof item === "string" &&
+        rule.in.includes(parseSelectionToken(item).id),
     ) :
     typeof value === "string" && rule.in.includes(value);
 };
@@ -109,23 +117,34 @@ const getVisibleSteps = (
 const selectedOptions = (
   track: TrackDefinition,
   state: ConfiguratorState,
-): OptionDefinition[] => {
-  const options: OptionDefinition[] = [];
+): SelectedOptionEntry[] => {
+  const options: SelectedOptionEntry[] = [];
 
   for (const step of getVisibleSteps(track, state)) {
     for (const fieldId of step.fields) {
       const field = track.fields[fieldId];
       const value = getStateValue(state, fieldId);
-      const selectedIds = field.type === "multi" ?
-        (Array.isArray(value) ? value : []) :
-        [value];
+      const selectedTokens = field.type === "multi" ?
+        (Array.isArray(value) ? value as string[] : []) :
+        (typeof value === "string" ? [value] : []);
 
-      for (const selectedId of selectedIds) {
+      for (const token of selectedTokens) {
+        const { id, quantity } = field.type === "multi" ?
+          parseSelectionToken(token) :
+          {
+            id: token,
+            quantity: 1,
+          };
         const option = (field.options ?? []).find(candidate =>
-          candidate.id === selectedId);
+          candidate.id === id);
 
         if (option) {
-          options.push(option);
+          const maxQuantity = option.maxQuantity ?? 1;
+
+          options.push({
+            option,
+            quantity: Math.min(Math.max(quantity, 1), maxQuantity),
+          });
         }
       }
     }
@@ -134,7 +153,19 @@ const selectedOptions = (
   return options;
 };
 
-const formatOptionPriceLabel = (option: OptionDefinition): string => {
+const scaleRange = (
+  range: Range,
+  quantity: number,
+): Range => ({
+  max: range.max * quantity,
+  min: range.min * quantity,
+});
+
+const formatOptionPriceLabel = (
+  option: OptionDefinition,
+  quantity = 1,
+  showUnitSuffix = false,
+): string => {
   if (option.priceLabel !== undefined) {
     return option.priceLabel;
   }
@@ -151,9 +182,15 @@ const formatOptionPriceLabel = (option: OptionDefinition): string => {
     return copy.format.customQuote;
   }
 
+  const unitSuffix = showUnitSuffix &&
+    quantity === 1 &&
+    (option.maxQuantity ?? 1) > 1 ?
+    copy.format.perUnit :
+    "";
+
   if (option.kind === "base") {
     return option.price ?
-      formatPriceRange(option.price) :
+      `${formatPriceRange(scaleRange(option.price, quantity))}${unitSuffix}` :
       copy.format.customQuote;
   }
 
@@ -161,11 +198,23 @@ const formatOptionPriceLabel = (option: OptionDefinition): string => {
     return copy.format.included;
   }
 
-  return `+${formatPriceRange(option.price)}`;
+  return `+${formatPriceRange(scaleRange(option.price, quantity))}${unitSuffix}`;
 };
 
-const getLineItemPriceLabel = (option: OptionDefinition): string =>
-  formatOptionPriceLabel(option);
+const formatLineItemLabel = (
+  option: OptionDefinition,
+  quantity: number,
+): string => (
+  quantity > 1 ?
+    `${option.label}${NON_BREAKING_SPACE}×${NON_BREAKING_SPACE}${quantity}` :
+    option.label
+);
+
+const getLineItemPriceLabel = (
+  option: OptionDefinition,
+  quantity: number,
+): string =>
+  formatOptionPriceLabel(option, quantity);
 
 const shouldIncludeOptionNote = (
   option: OptionDefinition,
@@ -263,7 +312,7 @@ const buildTrackSummary = (
   let optionBilling: OptionBilling | undefined;
   let timelineUnitOverride: "days" | "weeks" | undefined;
 
-  for (const option of options) {
+  for (const { option, quantity } of options) {
     if (option.kind === "baseline") {
       continue;
     }
@@ -287,24 +336,24 @@ const buildTrackSummary = (
     if (option.kind !== "included") {
       lineItems.push({
         id: option.id,
-        label: option.label,
-        priceDeltaLabel: getLineItemPriceLabel(option),
+        label: formatLineItemLabel(option, quantity),
+        priceDeltaLabel: getLineItemPriceLabel(option, quantity),
       });
     }
 
     if (option.price) {
-      price.min += option.price.min;
-      price.max += option.price.max;
+      price.min += option.price.min * quantity;
+      price.max += option.price.max * quantity;
     }
 
     if (option.timeline) {
-      timeline.min += option.timeline.min;
-      timeline.max += option.timeline.max;
+      timeline.min += option.timeline.min * quantity;
+      timeline.max += option.timeline.max * quantity;
     }
 
     if (option.opex) {
-      opex.min += option.opex.min;
-      opex.max += option.opex.max;
+      opex.min += option.opex.min * quantity;
+      opex.max += option.opex.max * quantity;
     }
 
     if (option.billing) {

@@ -1,16 +1,16 @@
 {
   "title": "Oferta i cennik IT: aplikacje webowe, AI i audyt | Amadeusz Mileszko",
-  "description": "Sprawdź 5 modeli usług IT dla firm i startupów od 1 200 zł netto: aplikacje webowe, AI i audyt kodu. Jawne widełki, bezpieczny start i 30 dni gwarancji.",
+  "description": "Sprawdź 5 modeli usług IT dla firm i startupów: aplikacje webowe, wsparcie vibecodingu, automatyzacje i AI oraz audyt kodu. Jawne widełki i 30 dni gwarancji.",
   "sections": {
     "hero": {
       "eyebrow": "OFERTA I ZASADY WSPÓŁPRACY // POLSKA I UE",
       "badge": "ODPOWIEDŹ W 24 H",
       "title": "Oferta i cennik usług IT: aplikacje webowe, wdrożenia AI i audyt kodu",
-      "lead": "Projektuję i wdrażam oprogramowanie dla firm (MŚP) oraz startupów: aplikacje SaaS, produkty dla użytkowników końcowych, portale klienta i systemy wewnętrzne. Pracujesz bezpośrednio ze mną, bez pośredników – w krótkich etapach z ustaloną ceną i cotygodniowym demo. Współpracę zabezpieczają umowa o poufności (NDA), zgodność z RODO, umowa powierzenia przetwarzania danych (DPA) i 30 dni gwarancji.",
+      "lead": "Projektuję i wdrażam oprogramowanie dla firm (MŚP) oraz startupów: aplikacje SaaS, produkty dla użytkowników końcowych, portale klienta i systemy wewnętrzne. Pracujesz bezpośrednio ze mną, bez pośredników – w krótkich etapach z ustaloną ceną i cotygodniowym demo. Współpracę zabezpieczają umowa o poufności (NDA), standardy bezpieczeństwa (m.in. OWASP, RODO, DPA) i 30 dni gwarancji.",
       "trustBadges": [
         "Zamknięty budżet etapu",
         "Kod i infrastruktura Twoje od 1. dnia",
-        "NDA, RODO/DPA i 30 dni gwarancji"
+        "NDA, standardy OWASP / RODO / DPA i 30 dni gwarancji"
       ],
       "primaryCta": {
         "label": "Skonfiguruj zakres i sprawdź wycenę",
@@ -24,7 +24,7 @@
     "packages": {
       "eyebrow": "01 // MODELE WSPÓŁPRACY",
       "title": "Modele współpracy i cennik usług IT: aplikacje webowe, wdrożenia AI i audyt",
-      "lead": "Wybór spośród pięciu modułów (MOD. 01–05) zależy od etapu Twojego projektu – możesz zacząć bez dużego budżetu od konsultacji 90 min (1 200 zł), stałej opieki nad vibecodingiem (1 800 zł/mies.), diagnozy kodu w 48 h (2 500 zł), odblokowania 1 problemu po AI (3 500 zł) albo Blueprintu (4 500 zł). W większych wdrożeniach – takich jak aplikacja MVP, asystent AI na stronę WWW czy firmowa baza wiedzy (RAG) – na końcową kwotę wpływają termin, integracje i wymagania RODO/DPA.",
+      "lead": "Wybór spośród pięciu modułów (MOD. 01–05) zależy od etapu Twojego projektu – możesz zacząć bez dużego budżetu od konsultacji decyzyjnej, stałej opieki nad vibecodingiem, diagnozy kodu w 48 h, rozwiązania 1 problemu po AI albo etapu Blueprint. W większych wdrożeniach – takich jak aplikacja MVP, automatyzacja procesów, asystent AI, firmowa baza wiedzy czy agent zintegrowany z systemami – na końcową kwotę wpływają termin, integracje i wymogi bezpieczeństwa.",
       "catalogName": "Usługi IT",
       "entryLabel": "Bezpieczny start",
       "creditedBadge": "100% odliczane przy starcie wdrożenia w 30 dni",
@@ -67,7 +67,7 @@
           "criterion": "Przewidywalność budżetu",
           "softwareHouse": "Stawki obejmują narzut na zarządzanie i biuro, a przy rozliczeniu godzinowym budżet łatwo rośnie.",
           "freelancer": "Niski koszt startu, ale poprawki po AI lub przepisanie wadliwego kodu często podnoszą wydatki końcowe.",
-          "senior": "Nie płacisz narzutu agencyjnego, zamykam etapy w wąskich widełkach lub stałych cenach – możesz też połączyć własny vibecoding z moją opieką (1 800 zł/mies.) lub fundamentem (7 500–9 000 zł)."
+          "senior": "Nie płacisz narzutu agencyjnego, zamykam etapy w wąskich widełkach lub stałych cenach – możesz też połączyć własny vibecoding z moją stałą opieką architekta albo bezpiecznym fundamentem na start."
         },
         {
           "criterion": "Własność repozytorium i infrastruktury",
@@ -190,7 +190,7 @@
         },
         {
           "question": "Jak wygląda wsparcie i SLA po upływie 30 dni gwarancji?",
-          "answer": "Po upływie 30 dni gwarancji możesz samodzielnie przejąć utrzymanie systemu albo wybrać opcjonalną opiekę: utrzymaniową za 1 500 zł/mies. netto (do 4 h/mies.), opiekę architekta nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.) albo opiekę SLA z rozwojem za 3 500 zł/mies. netto (do 10 h/mies.). Zakres dopasowuję do roli systemu w Twojej firmie, bez narzucania zbędnych pakietów."
+          "answer": "Po upływie 30 dni gwarancji możesz samodzielnie przejąć utrzymanie systemu albo wybrać opcjonalny pakiet opieki: utrzymaniowy (do 4 h/mies.), opiekę architekta nad vibecodingiem (5 h/mies.) albo opiekę SLA z rozwojem (do 10 h/mies.). Aktualne stawki sprawdzisz bezpośrednio w konfiguratorze – zakres dopasowuję do roli systemu w Twojej firmie, bez narzucania zbędnych pakietów."
         },
         {
           "question": "Czy mogę zmienić priorytety w trakcie realizacji etapu?",

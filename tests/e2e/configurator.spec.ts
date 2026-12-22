@@ -71,7 +71,7 @@ test(
     await page.goto(configuratorUrl);
     await acceptCookies(page);
 
-    await expect(page.getByRole("button", { name: /Automatyzacja AI/ }))
+    await expect(page.getByRole("button", { name: /Automatyzacje i AI/ }))
       .toHaveAttribute("aria-pressed", "true");
     await expectVisibleText(
       page,
@@ -136,7 +136,9 @@ test(
       .fill("klient@example.com");
     await form.getByLabel("Komentarz (opcjonalnie)")
       .fill("Proszę o kontakt w sprawie wdrożenia.");
-    await clickLocator(form.getByLabel("Chcę omówić NDA"));
+    await clickLocator(
+      form.getByLabel("Chcę podpisać NDA przed omówieniem szczegółów"),
+    );
     await form.getByRole("button", { name: "Wyślij konfigurację" })
       .click();
     await expect(form.getByText("Konfiguracja została wysłana"))
@@ -196,7 +198,10 @@ test(
     const tracks = [
       { field: "Płatności, moduł AI i integracje", name: /Budowa aplikacji/ },
       { field: "Co wymaga naprawy lub wdrożenia?", name: /Vibecoding i naprawa/ },
-      { field: "Źródła danych i interfejs", name: /Automatyzacja AI/ },
+      {
+        field: "Źródła danych, integracje i interfejs",
+        name: /Automatyzacje i AI/,
+      },
       { field: "Główny cel audytu", name: /Audyt i koszty/ },
       { field: "Główne wyzwania", name: /Doradztwo i opieka/ },
     ];
@@ -221,13 +226,13 @@ test(
     await page.goto(configuratorUrl);
     await acceptCookies(page);
 
-    const aiButton = page.getByRole("button", { name: /Automatyzacja AI/ });
+    const aiButton = page.getByRole("button", { name: /Automatyzacje i AI/ });
 
     await expect(aiButton)
       .toHaveAttribute("aria-pressed", "true");
     await expectVisibleText(
       page,
-      "Źródła danych i interfejs",
+      "Źródła danych, integracje i interfejs",
     );
 
     await page.reload({ waitUntil: "load" });
@@ -236,7 +241,7 @@ test(
       .toHaveAttribute("aria-pressed", "true");
     await expectVisibleText(
       page,
-      "Źródła danych i interfejs",
+      "Źródła danych, integracje i interfejs",
     );
   },
 );
@@ -249,7 +254,7 @@ test(
 
     const addon = page.getByRole(
       "checkbox",
-      { name: /Połączenie z 1\s+systemem/ },
+      { name: /Połączenie z systemem przez API/ },
     );
 
     await clickLocator(addon);
@@ -258,7 +263,7 @@ test(
 
     const receipt = openReceipt(page);
 
-    await expect(receipt.getByText(/Połączenie z 1\s+systemem/)
+    await expect(receipt.getByText(/Połączenie z systemem przez API/)
       .first())
       .toBeVisible();
     await expect(receipt.getByText(/Bezpieczny start – Blueprint i makiety/))
@@ -376,7 +381,12 @@ test(
     );
     await expectVisibleText(
       page,
-      "W cenie: przegląd kodu, zabezpieczenie bazy i uprawnień, kluczy API oraz podstawy RODO",
+      "Wliczone w cenę",
+    );
+    await expectVisibleText(
+      page,
+      "Przegląd kodu, zabezpieczenie bazy, uprawnień, " +
+      "kluczy API i ochrony danych (m.in. OWASP, RODO)",
     );
     await expect(page.getByRole("checkbox", { name: /Naprawa logowania, sesji i ról/ }))
       .toBeVisible();
@@ -405,12 +415,17 @@ test(
     );
     await expectVisibleText(
       page,
-      "W cenie: pobieranie plików PDF, Word, Excel, e-maili lub treści strony WWW",
+      "Wliczone w cenę",
+    );
+    await expectVisibleText(
+      page,
+      "Obsługa plików (np. PDF, Word, Excel), " +
+      "poczty e-mail lub treści strony WWW",
     );
 
     await clickLocator(page.getByRole(
       "radio",
-      { name: /Asystent AI dla klientów na stronę WWW/ },
+      { name: /Asystent AI dla klientów lub zespołu/ },
     ));
     await expectVisibleText(
       page,
@@ -434,12 +449,14 @@ test(
 
     await clickLocator(page.getByRole(
       "radio",
-      { name: /Opieka nad systemem AI/ },
+      { name: /Opieka nad automatyzacją i AI/ },
     ));
     const receipt = openReceipt(page);
 
     await expect(
-      receipt.getByText(/Opcjonalna opieka AI: 1\s+500\s+zł\/mies\.\s+netto/),
+      receipt.getByText(
+        /Opcjonalna opieka nad automatyzacją i AI: 1\s+500\s+zł\/mies\./,
+      ),
     )
       .toBeVisible();
   },
@@ -622,7 +639,7 @@ test(
       { name: /Izolowany serwer/ },
     ));
     for (const name of [
-      /Połączenie z 1\s+systemem/,
+      /Połączenie z systemem przez API/,
       /Integracja z ERP/,
       /Wersja wielojęzyczna/,
       /Powiadomienia SMS/,
@@ -685,5 +702,76 @@ test(
       .toHaveCount(2);
     await expect(toggle)
       .toHaveAttribute("aria-expanded", "false");
+  },
+);
+
+test(
+  "adjusts integration quantities with the stepper and restores them on reload",
+  async ({ page }) => {
+    await page.goto("/wycena?t=mvp&s=mvp&r=ready_spec");
+    await acceptCookies(page);
+
+    const apiCheckbox = page.getByRole(
+      "checkbox",
+      { name: /Połączenie z systemem przez API/ },
+    );
+
+    await expect(page.getByText("+3 500–4 500 zł/szt."))
+      .toBeVisible();
+
+    await clickLocator(apiCheckbox);
+
+    const decreaseButton = page.getByRole(
+      "button",
+      { name: /Zmniejsz liczbę: Połączenie z systemem przez API/ },
+    );
+    const increaseButton = page.getByRole(
+      "button",
+      { name: /Zwiększ liczbę: Połączenie z systemem przez API/ },
+    );
+
+    await expect(decreaseButton)
+      .toBeDisabled();
+    await expect(increaseButton)
+      .toBeEnabled();
+
+    await increaseButton.click();
+
+    await expect(decreaseButton)
+      .toBeEnabled();
+    await expectVisibleText(
+      page,
+      "36 000–44 000 zł netto",
+    );
+    await expect(openReceipt(page)
+      .getByText(/Połączenie z systemem przez API.*×\s+2/))
+      .toBeVisible();
+    await expect.poll(() => new URL(page.url()).searchParams.get("a"))
+      .toBe("api_simple:2");
+
+    await page.reload();
+    await expect(apiCheckbox)
+      .toBeChecked();
+    await expectVisibleText(
+      page,
+      "36 000–44 000 zł netto",
+    );
+    await expect(openReceipt(page)
+      .getByText(/Połączenie z systemem przez API.*×\s+2/))
+      .toBeVisible();
+
+    await openReceipt(page)
+      .getByRole(
+        "button",
+        { name: /Usuń: Połączenie z systemem przez API/ },
+      )
+      .click();
+
+    await expect(apiCheckbox)
+      .not.toBeChecked();
+    await expectVisibleText(
+      page,
+      "29 000–35 000 zł netto",
+    );
   },
 );

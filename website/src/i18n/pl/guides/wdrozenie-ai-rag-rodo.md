@@ -6,7 +6,7 @@ Prywatny system RAG działa zupełnie inaczej. Zamiast uczyć model firmowych ta
 
 ## Co oznacza prywatne wdrożenie AI i RAG
 
-RAG (wyszukiwanie wspomagane generowaniem) rozwiązuje główny problem modeli językowych w firmie. Zamiast polegać na ogólnej pamięci modelu albo kosztownie go dotrenowywać, system wyszukuje trafne fragmenty w firmowym indeksie dokumentów i przekazuje je modelowi, który układa odpowiedź z odnośnikami do źródeł. Pracownik od razu widzi, z której procedury lub umowy pochodzi konkretna informacja.
+RAG (wyszukiwanie wspomagane generowaniem) to jedna z kluczowych technik wdrożeń AI w firmie, którą w nowoczesnych systemach łączę z wyszukiwaniem hybrydowym, ekstrakcją ustrukturyzowanych danych (structured outputs), wywoływaniem narzędzi (tool calling), protokołem MCP (Model Context Protocol) oraz automatyczną oceną jakości (evals). Zamiast polegać na ogólnej pamięci modelu albo kosztownie go dotrenowywać, system wyszukuje trafne fragmenty w firmowym indeksie dokumentów lub sięga po aktualne dane przez narzędzia i układa odpowiedź z odnośnikami do źródeł. Pracownik od razu widzi, z której procedury, systemu lub umowy pochodzi konkretna informacja.
 
 ### Dane w UE, izolacja i kontrola uprawnień
 
@@ -28,21 +28,21 @@ Firmowy system AI nie przejmuje odpowiedzialności za decyzje biznesowe ani praw
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
-| Konsultacja decyzyjna | Sesja robocza o architekturze, wyborze procesu, ryzykach danych i ocenie ofert z pisemną rekomendacją. | 1 200 zł netto | 90 min |
-| Pilotaż 1 procesu | Automatyzacja dokumentów, głosu lub e-maili do gotowego kosztorysu albo wpisu w systemie (OPEX ok. 100–250 zł/mies.). | 8 000–9 500 zł netto | 1–1,5 tyg. |
-| Asystent AI na stronę WWW | Asystent dla klientów (B2C/B2B 24/7) oparty na aktualnej ofercie, cenniku i FAQ, z limitami kosztów (OPEX ok. 150–400 zł/mies.). | 9 000–11 000 zł netto | 1,5–2 tyg. |
-| Prywatna baza wiedzy RAG | System dla zespołu: cytowanie źródeł, kontrola ról, synchronizacja plików, testy, CI/CD i IaC (OPEX ok. 150–450 zł/mies.). | 18 000–22 000 zł netto | 2,5–4 tyg. |
-| Wieloetapowy agent AI | Orkiestracja kroków między działami i systemami (API, ERP, magazyn, KSeF) z nadzorem człowieka (OPEX ok. 350–850 zł/mies.). | 28 000–35 000 zł netto | 4–5,5 tyg. |
+| Konsultacja decyzyjna | Konsultacja 1:1 o architekturze, wyborze procesu, ryzykach danych i ocenie ofert z pisemną rekomendacją. | 1 200 zł netto | 90 min |
+| Pilotaż 1 procesu | Automatyzacja dokumentów (OCR, structured outputs), głosu, e-maili lub integracji API do gotowego kosztorysu albo wpisu w systemie (OPEX ok. 100–250 zł/mies.). | 8 000–9 500 zł netto | 1–1,5 tyg. |
+| Asystent AI (WWW, e-mail, komunikatory) | Asystent dla klientów lub zespołu (24/7, np. strona WWW, e-mail, Messenger/WhatsApp, Slack/Teams) oparty na aktualnej ofercie, FAQ lub procedurach (OPEX ok. 150–400 zł/mies.). | 9 000–11 000 zł netto | 1,5–2 tyg. |
+| Firmowa baza wiedzy (wyszukiwanie hybrydowe / RAG) | System dla zespołu: cytowanie źródeł, kontrola ról, synchronizacja plików, testy jakości (evals), CI/CD i IaC (OPEX ok. 150–450 zł/mies.). | 18 000–22 000 zł netto | 2,5–4 tyg. |
+| Wieloetapowy agent AI | Orkiestracja kroków między działami i systemami (tool calling, MCP, API, ERP, magazyn, KSeF) z nadzorem człowieka (OPEX ok. 350–850 zł/mies.). | 28 000–35 000 zł netto | 4–5,5 tyg. |
 | Dodatek: anonimizacja danych | Automatyczne maskowanie danych osobowych, PESEL/NIP i kwot przed wysłaniem tekstu do modelu w UE (+50–150 zł/mies.). | +4 000–5 000 zł netto | +0,5 tyg. |
 | Dodatek: model lokalny GPU | Wdrożenie otwartego modelu (np. Bielik, Mistral) na prywatnym serwerze GPU (+600–1 800 zł/mies.). | +10 000–12 500 zł netto | +1,5 tyg. |
 | Opcjonalna opieka AI | Monitoring kosztów tokenów, aktualizacje modeli i promptów, drobne usprawnienia do 4 h/mies. | 1 500 zł/mies. netto | miesięcznie |
 | Audyt AI i kosztów | Niezależna weryfikacja architektury, bezpieczeństwa danych, uprawnień oraz rachunków za modele i chmurę. | od 4 500 zł netto | 2–3 dni |
 
-Właściwa kolejność działań chroni budżet przed nietrafioną inwestycją. Gdy zarząd wybiera pierwszy proces albo porównuje oferty, punktem wyjścia bywa konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją). Kolejnym krokiem jest pilotaż 1 procesu za 8 000–9 500 zł netto w 1–1,5 tygodnia albo asystent AI na stronę WWW za 9 000–11 000 zł netto w 1,5–2 tygodnie – sprawdzasz realną jakość odpowiedzi na własnych materiałach, zanim uruchomisz większy budżet. Szczegóły współpracy opisałem na stronie [wdrożenia AI dla firm](/uslugi/wdrozenia-ai-dla-firm).
+Właściwa kolejność działań chroni budżet przed nietrafioną inwestycją. Gdy zarząd wybiera pierwszy proces albo porównuje oferty, punktem wyjścia bywa konsultacja decyzyjna za 1 200 zł netto (90 min z pisemną rekomendacją). Kolejnym krokiem jest pilotaż 1 procesu za 8 000–9 500 zł netto w 1–1,5 tygodnia albo asystent AI dla klientów lub zespołu (np. strona WWW, e-mail, komunikatory, Slack/Teams) za 9 000–11 000 zł netto w 1,5–2 tygodnie – sprawdzasz realną jakość odpowiedzi na własnych materiałach, zanim uruchomisz większy budżet. Szczegóły współpracy opisałem na stronie [wdrożenia AI dla firm](/uslugi/wdrozenia-ai-dla-firm).
 
 Aby zestawić ten budżet z budową pełnego produktu od podstaw, zajrzyj do [przewodnika o kosztach aplikacji internetowej i MVP](/przewodniki/ile-kosztuje-aplikacja-webowa-i-mvp), gdzie rozpisuję typowe przedziały cenowe.
 
-Pełniejsze wdrożenie prywatnej bazy wiedzy RAG w firmie kosztuje zwykle 18 000–22 000 zł netto i zajmuje 2,5–4 tygodnie, a wieloetapowy agent łączący działy i systemy to 28 000–35 000 zł netto w 4–5,5 tygodnia (integracja z 1 systemem przez API to +3 500–4 500 zł, a z ERP/magazynem/KSeF +7 000–8 500 zł). Do budżetu dochodzi utrzymanie infrastruktury i tokenów: zwykle 150–450 zł netto/mies. dla bazy RAG w chmurze UE albo o 600–1 800 zł/mies. więcej przy modelu lokalnym na GPU. Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny AI](/wycena?t=ai), a istniejące rozwiązanie ocenisz przez [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–3 dni.
+Pełniejsze wdrożenie firmowej bazy wiedzy (wyszukiwanie hybrydowe i RAG) kosztuje zwykle 18 000–22 000 zł netto i zajmuje 2,5–4 tygodnie, a wieloetapowy agent z narzędziami (m.in. MCP) łączący działy i systemy to 28 000–35 000 zł netto w 4–5,5 tygodnia (integracja z 1 systemem przez API to +3 500–4 500 zł, a z ERP/magazynem/KSeF +7 000–8 500 zł). Do budżetu dochodzi utrzymanie infrastruktury i tokenów: zwykle 150–450 zł netto/mies. dla bazy wiedzy w chmurze UE albo o 600–1 800 zł/mies. więcej przy modelu lokalnym na GPU. Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny AI](/wycena?t=ai), a istniejące rozwiązanie ocenisz przez [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–3 dni.
 
 ### Przykład: koszt pilotażu i pełnego wdrożenia w 1. roku
 
@@ -55,7 +55,7 @@ Dopiero obok budżetu wdrożenia stawiam miesięczne utrzymanie oraz ewentualny 
 - **chmura w UE (DPA) z opłatą za tokeny:** 150–450 zł/mies., czyli 1 800–5 400 zł w skali roku,
 - **model lokalny na prywatnym serwerze GPU:** jednorazowy dodatek wdrożeniowy 10 000–12 500 zł oraz łączne utrzymanie zaplecza i karty GPU 750–2 250 zł/mies., czyli 9 000–27 000 zł w skali roku.
 
-Przy pełnym wdrożeniu firmowej bazy RAG koszt całego pierwszego roku zamyka się więc w przedziale **19 800–27 400 zł netto** w wariancie chmurowym UE oraz **37 000–61 500 zł netto** w wariancie lokalnym z GPU (wszystkie kwoty netto, +23% VAT). Od drugiego roku znika opłata wdrożeniowa i zostaje samo utrzymanie (oraz ewentualna opcjonalna opieka nad systemem AI za 1 500 zł/mies. netto, jeśli chcesz powierzyć mi monitoring tokenów i aktualizacje modeli). Właśnie dlatego w większości firm zaczynam od chmury w UE z umową DPA, a po własne karty GPU sięgam dopiero wtedy, gdy wymagają tego umowy z klientami lub rygorystyczne przepisy branżowe.
+Przy pełnym wdrożeniu firmowej bazy wiedzy koszt całego pierwszego roku zamyka się więc w przedziale **19 800–27 400 zł netto** w wariancie chmurowym UE oraz **37 000–61 500 zł netto** w wariancie lokalnym z GPU (wszystkie kwoty netto, +23% VAT). Od drugiego roku znika opłata wdrożeniowa i zostaje samo utrzymanie (oraz ewentualna opcjonalna opieka nad systemem AI za 1 500 zł/mies. netto, jeśli chcesz powierzyć mi monitoring tokenów i aktualizacje modeli). Właśnie dlatego w większości firm zaczynam od chmury w UE z umową DPA, a po własne karty GPU sięgam dopiero wtedy, gdy wymagają tego umowy z klientami lub rygorystyczne przepisy branżowe.
 
 <!-- configurator-cta -->
 
@@ -103,7 +103,7 @@ Trzecie źródło tej wiedzy to moje [doświadczenie branżowe](/projekty#doswia
 | --- | --- | --- |
 | Tokeny | Zmienny, zależny od liczby zapytań, długości kontekstu i klasy modelu. | Używaj pamięci podręcznej dla częstych pytań, wysyłaj tylko trafne fragmenty zamiast całych plików i kieruj proste pytania do mniejszych modeli. |
 | Wektory | Część utrzymania infrastruktury (150–450 zł netto/mies. w chmurze UE lub +600–1 800 zł netto/mies. na GPU) plus przeliczanie zmian. | Indeksuj przyrostowo wyłącznie zmienione dokumenty, usuwaj duplikaty i czyść indeks z archiwalnych plików. |
-| Infrastruktura | Zwykle 150–450 zł netto/mies. dla bazy RAG w chmurze UE z tokenami albo +600–1 800 zł netto/mies. przy modelu lokalnym na GPU. | Dobierz serwery do realnego ruchu zespołu, wyłączaj środowiska testowe po godzinach i unikaj zbyt dużych serwerów dobranych na zapas. |
+| Infrastruktura | Zwykle 150–450 zł netto/mies. dla bazy wiedzy w chmurze UE z tokenami albo +600–1 800 zł netto/mies. przy modelu lokalnym na GPU. | Dobierz serwery do realnego ruchu zespołu, wyłączaj środowiska testowe po godzinach i unikaj zbyt dużych serwerów dobranych na zapas. |
 | Monitoring | Niewielka część miesięcznego utrzymania infrastruktury (w ramach 150–450 zł netto/mies. lub +600–1 800 zł netto/mies. na GPU). | Ustaw limity i alerty zużycia tokenów na użytkownika i dział, loguj zwięzłe metryki zamiast całych plików i pilnuj retencji. |
 | Aktualizacje modeli | Koszt testów regresji i drobnych korekt przy zmianie wersji lub dostawcy (lub w ramach opcjonalnej opieki AI 1 500 zł/mies.). | Oddziel kod aplikacji od jednego dostawcy API, utrzymuj zestaw pytań testowych i przechodź na tańsze modele po sprawdzeniu jakości. |
 
@@ -111,7 +111,7 @@ Jeśli wydatki na tokeny zaczną rosnąć wraz z liczbą zapytań zespołu, w [p
 
 W audytach gotowych rozwiązań AI powtarzają się te same źródła zbędnych opłat: przesyłanie całych obszernych plików zamiast wybranych akapitów, kierowanie każdego prostego pytania do najdroższego modelu bez pamięci podręcznej oraz codzienne przebudowywanie całego indeksu mimo drobnych zmian w dokumentach.
 
-Dobrze zaprojektowana architektura rozdziela stałe utrzymanie infrastruktury (150–450 zł netto/mies. dla bazy RAG w chmurze UE lub +600–1 800 zł netto/mies. przy modelu lokalnym na GPU) od zmiennego kosztu tokenów, który rośnie adekwatnie do realnego użycia. Gdy obecne narzędzie AI generuje zbyt wysokie rachunki, [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni szybko wskazuje źródła przecieków i plan optymalizacji.
+Dobrze zaprojektowana architektura rozdziela stałe utrzymanie infrastruktury (150–450 zł netto/mies. dla bazy wiedzy w chmurze UE lub +600–1 800 zł netto/mies. przy modelu lokalnym na GPU) od zmiennego kosztu tokenów, który rośnie adekwatnie do realnego użycia. Gdy obecne narzędzie AI generuje zbyt wysokie rachunki, [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–4 dni szybko wskazuje źródła przecieków i plan optymalizacji.
 
 ## Podsumowanie
 

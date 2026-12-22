@@ -21,7 +21,7 @@ Zanim podejmiesz decyzję o zmianach w infrastrukturze, warto rozdzielić diagno
 | Audyt kosztów chmury i AI (mały system) | 1 główna aplikacja (rachunki poniżej 3 000 zł/mies.) – mapa faktur, baz, sieci, logów i LLM z planem zmian. | 4 500 zł netto | 2–3 dni |
 | Audyt kosztów (średni system / SaaS) | Kilka usług lub rachunki 3 000–15 000 zł/mies. (+1 500 zł, +1 dzień, typowy potencjał FinOps 15–70 tys. zł/rok). | 6 000 zł netto | 3–4 dni |
 | Audyt kosztów (rozbudowana platforma) | Wiele środowisk lub rachunki powyżej 15 000 zł/mies. (+3 500 zł, +2 dni, typowy potencjał FinOps 60–200+ tys. zł/rok). | 8 000 zł netto | 4–5 dni |
-| Konsultacja decyzyjna | Robocze spotkanie poświęcone konkretnemu problemowi kosztowemu, architekturze lub ofertom dostawców, zakończone pisemną rekomendacją. | 1 200 zł netto | 90 min + pisemna rekomendacja |
+| Konsultacja decyzyjna | Indywidualna konsultacja poświęcona konkretnemu problemowi kosztowemu, architekturze lub ofertom dostawców, zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min + pisemna rekomendacja |
 | Audyt 360° | Kod, architektura, bezpieczeństwo (OWASP, RODO), koszty chmury i AI w jednym raporcie (+1 500 / +3 500 zł dla większej skali). | 9 500 zł netto | 5–6 dni |
 | Stałe doradztwo technologiczne | Regularny nadzór architektoniczny i kosztowy nad pracą zespołu lub wykonawcy, przeglądy zmian i kontrola higieny chmury (10 h/mies.). | 3 500 zł/mies. netto | stała współpraca |
 | Wdrożenie rekomendacji | Realizacja zmian w infrastrukturze, zapytaniach bazodanowych, logach, sieci i wywołaniach AI zgodnie z planem po audycie. | wycena indywidualna | zależnie od zakresu po audycie |

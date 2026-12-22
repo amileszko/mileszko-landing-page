@@ -1,6 +1,8 @@
 import {
   type ConfiguratorState,
+  formatSelectionToken,
   getVisibleSteps,
+  parseSelectionToken,
   TRACK_CATALOG,
   type TrackDefinition,
 } from "./index";
@@ -28,6 +30,30 @@ const getVisibleFields = (
 )
   .flatMap(step => step.fields.map(fieldId => track.fields[fieldId]));
 
+const getOptionQuantity = (
+  state: ConfiguratorState,
+  fieldId: string,
+  optionId: string,
+  track: TrackDefinition = TRACK_CATALOG[state.t],
+): number => {
+  const field = track.fields[fieldId];
+  const current = getFieldValue(
+    state,
+    fieldId,
+  );
+
+  if (field.type === "multi") {
+    const selected = Array.isArray(current) ? current as string[] : [];
+    const match = selected.find(
+      token => parseSelectionToken(token).id === optionId,
+    );
+
+    return match ? parseSelectionToken(match).quantity : 0;
+  }
+
+  return current === optionId ? 1 : 0;
+};
+
 const selectOption = (
   state: ConfiguratorState,
   fieldId: string,
@@ -47,8 +73,11 @@ const selectOption = (
       fieldId,
     );
     const selected = Array.isArray(current) ? current as string[] : [];
-    const next = selected.includes(optionId) ?
-      selected.filter(id => id !== optionId) :
+    const isSelected = selected.some(
+      token => parseSelectionToken(token).id === optionId,
+    );
+    const next = isSelected ?
+      selected.filter(token => parseSelectionToken(token).id !== optionId) :
       [...selected, optionId];
 
     return setFieldValue(
@@ -62,6 +91,53 @@ const selectOption = (
     state,
     fieldId,
     optionId,
+  );
+};
+
+const setOptionQuantity = (
+  state: ConfiguratorState,
+  fieldId: string,
+  optionId: string,
+  quantity: number,
+  track: TrackDefinition = TRACK_CATALOG[state.t],
+): ConfiguratorState => {
+  const field = track.fields[fieldId];
+
+  if (field.type !== "multi") {
+    return state;
+  }
+
+  const option = field.options?.find(candidate => candidate.id === optionId);
+  const maxQuantity = option?.maxQuantity ?? 1;
+
+  if (!option || maxQuantity <= 1) {
+    return state;
+  }
+
+  const current = getFieldValue(
+    state,
+    fieldId,
+  );
+  const selected = Array.isArray(current) ? current as string[] : [];
+
+  if (selected.every(token => parseSelectionToken(token).id !== optionId)) {
+    return state;
+  }
+
+  const clampedQuantity = Math.min(
+    Math.max(Math.trunc(quantity), 1),
+    maxQuantity,
+  );
+  const next = selected.map(token => (
+    parseSelectionToken(token).id === optionId ?
+      formatSelectionToken(optionId, clampedQuantity) :
+      token
+  ));
+
+  return setFieldValue(
+    state,
+    fieldId,
+    next,
   );
 };
 
@@ -124,7 +200,7 @@ const removeLineItem = (
       return setFieldValue(
         state,
         field.id,
-        selected.filter(id => id !== optionId),
+        selected.filter(token => parseSelectionToken(token).id !== optionId),
       );
     }
 
@@ -147,6 +223,8 @@ const removeLineItem = (
 export {
   canRemoveLineItem,
   getFieldValue,
+  getOptionQuantity,
   removeLineItem,
   selectOption,
+  setOptionQuantity,
 };

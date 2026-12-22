@@ -9,7 +9,8 @@
             {
               "id": "api_simple",
               "kind": "addon",
-              "label": "Połączenie z 1 systemem (CRM, kurier InPost, kalendarz, fakturownia)",
+              "label": "Połączenie z systemem przez API (np. CRM, wysyłki kurierskie, kalendarz, fakturowanie)",
+              "maxQuantity": 5,
               "opex": {
                 "max": 50,
                 "min": 0
@@ -18,16 +19,18 @@
                 "max": 4500,
                 "min": 3500
               },
+              "quantityLabel": "Liczba integracji",
               "timeline": {
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Łączę aplikację z jednym zewnętrznym narzędziem przez jego oficjalne API, żeby dane nie wymagały ręcznego przepisywania. Sprawdza się przy CRM, nadawaniu przesyłek, kalendarzu rezerwacji lub fakturowaniu."
+              "explainer": "Łączę aplikację z zewnętrznymi narzędziami przez ich oficjalne API, żeby dane nie wymagały ręcznego przepisywania. Sprawdza się przy CRM, nadawaniu przesyłek, kalendarzu rezerwacji lub fakturowaniu."
             },
             {
               "id": "erp_ksef",
               "kind": "addon",
-              "label": "Integracja z ERP, magazynem lub KSeF (Subiekt, Comarch Optima, enova)",
+              "label": "Integracja z ERP, magazynem lub KSeF (np. Subiekt, Comarch Optima, enova)",
+              "maxQuantity": 3,
               "opex": {
                 "max": 100,
                 "min": 0
@@ -36,6 +39,7 @@
                 "max": 8500,
                 "min": 7000
               },
+              "quantityLabel": "Liczba integracji",
               "timeline": {
                 "max": 1,
                 "min": 1
@@ -114,7 +118,7 @@
             {
               "id": "ai_advanced",
               "kind": "addon",
-              "label": "Zaawansowany moduł AI (głos na kosztorys lub asystent RAG na plikach)",
+              "label": "Zaawansowany moduł AI (np. głos na kosztorys, baza wiedzy na plikach, agent z narzędziami)",
               "opex": {
                 "max": 400,
                 "min": 150
@@ -127,7 +131,7 @@
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Projektuję wieloetapowy proces AI, taki jak dyktowanie kosztorysu głosem albo prywatna baza wiedzy na dokumentach (RAG) z cytowaniem źródeł i izolacją danych między klientami."
+              "explainer": "Projektuję rozbudowany moduł AI – np. zamianę głosu lub dokumentów w ustrukturyzowane dane, wyszukiwanie w plikach (m.in. wyszukiwanie hybrydowe i RAG) albo agenta AI wywołującego narzędzia (tool calling, MCP) – z cytowaniem źródeł i izolacją danych między klientami."
             }
           ],
           "type": "single",
@@ -161,7 +165,7 @@
               "label": "Opieka architekta nad vibecodingiem (przegląd zmian AI, 5 h/mies.)",
               "note": "Opcjonalna opieka architekta nad vibecodingiem: 1 800 zł/mies. netto (5 h/mies.).",
               "priceLabel": "1 800 zł/mies.",
-              "explainer": "Dopinasz nowe ekrany samodzielnie w Cursorze, Lovable lub Claude Code, a ja co tydzień sprawdzam bezpieczeństwo, bazę i kluczowe zmiany, zanim trafią do użytkowników."
+              "explainer": "Dopinasz nowe ekrany samodzielnie (np. w Cursorze, Lovable lub Claude Code), a ja co tydzień sprawdzam bezpieczeństwo, bazę i kluczowe zmiany, zanim trafią do użytkowników."
             },
             {
               "id": "sla_growth",
@@ -177,22 +181,22 @@
         },
         "hosting": {
           "id": "hosting",
-          "label": "Dane, RODO i hosting",
+          "label": "Hosting i bezpieczeństwo danych",
           "options": [
             {
               "id": "cloud_eu",
               "kind": "included",
-              "label": "Chmura w UE – standard RODO",
+              "label": "Chmura w UE (szyfrowanie, kopie zapasowe, standard RODO)",
               "price": {
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Konfiguruję serwery i bazy danych w centrach danych w UE z szyfrowaniem, kopiami zapasowymi oraz infrastrukturą zapisaną jako kod (IaC) – niskie koszty utrzymania i zgodność z RODO."
+              "explainer": "Konfiguruję serwery i bazy danych w centrach danych w UE z szyfrowaniem, kopiami zapasowymi, kontrolą dostępu oraz infrastrukturą zapisaną jako kod (IaC) – niskie koszty utrzymania i zgodność z wymogami m.in. RODO."
             },
             {
               "id": "cloud_dpa",
               "kind": "addon",
-              "label": "Podwyższona poufność (umowa DPA, dziennik audytowy, bez trenowania AI)",
+              "label": "Podwyższona poufność (DPA, dziennik audytowy, wymogi branżowe)",
               "opex": {
                 "max": 150,
                 "min": 50
@@ -201,7 +205,7 @@
                 "max": 3500,
                 "min": 3500
               },
-              "explainer": "Przygotowuję umowę powierzenia przetwarzania danych (DPA), rejestr zdarzeń i pisemną gwarancję nietrenowania modeli AI. Standard wymagany przy wrażliwych danych i audytach klientów."
+              "explainer": "Przygotowuję umowę powierzenia danych (DPA), rejestr zdarzeń (audit log) i techniczne zabezpieczenia pod wymagania m.in. RODO, ISO 27001 czy audytów korporacyjnych – bez trenowania modeli AI na Twoich danych."
             },
             {
               "id": "private_vps",
@@ -243,7 +247,7 @@
             {
               "id": "one_time",
               "kind": "addon",
-              "label": "Płatności jednorazowe (BLIK, karty, Przelewy24 / Stripe)",
+              "label": "Płatności jednorazowe (np. BLIK, karty, Przelewy24, Stripe)",
               "opex": {
                 "max": 50,
                 "min": 0
@@ -256,12 +260,12 @@
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Podpinam koszyk lub opłatę za usługę przez Stripe albo Przelewy24 (BLIK, karty) z bezpiecznym potwierdzaniem wpłat po stronie serwera (webhooki) i obsługą zwrotów."
+              "explainer": "Podpinam koszyk lub opłatę za usługę przez wybraną bramkę płatniczą (np. Stripe, Przelewy24, PayU – BLIK i karty) z bezpiecznym potwierdzaniem wpłat po stronie serwera (webhooki) i obsługą zwrotów."
             },
             {
               "id": "subscriptions",
               "kind": "addon",
-              "label": "Subskrypcje i automatyczne faktury (Stripe + Fakturownia/iFirma)",
+              "label": "Subskrypcje i automatyczne faktury (np. Stripe, Fakturownia, iFirma)",
               "opex": {
                 "max": 80,
                 "min": 0
@@ -287,7 +291,7 @@
             {
               "id": "idea",
               "kind": "addon",
-              "label": "Start od pomysłu lub opisu procesu (Blueprint 4 500 zł wliczony w budżet)",
+              "label": "Start od pomysłu lub opisu procesu (etap Blueprint wliczony w budżet)",
               "price": {
                 "max": 0,
                 "min": 0
@@ -297,7 +301,7 @@
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Zaczynamy od etapu Blueprint (4 500 zł netto), w którym przygotowuję makiety, architekturę i dokładny plan wdrożenia. Pełną kwotę odliczam od ceny budowy, więc nie płacisz za niego podwójnie."
+              "explainer": "Zaczynamy od etapu Blueprint, w którym przygotowuję makiety, architekturę i dokładny plan wdrożenia. Pełną kwotę za ten etap odliczam od ceny budowy, więc nie płacisz za niego podwójnie."
             },
             {
               "id": "ready_spec",
@@ -307,7 +311,7 @@
                 "max": 0,
                 "min": 0
               },
-              "priceLabel": "Start bezpośredni",
+              "priceLabel": "Bez etapu Blueprint",
               "explainer": "Masz już gotowy projekt ekranów, działający prototyp lub szczegółową specyfikację – pomijam warsztat planistyczny i od razu przechodzę do architektury oraz kodowania."
             }
           ],
@@ -331,12 +335,12 @@
                 "min": 3
               },
               "timelineUnitOverride": "days",
-              "explainer": "W 3–5 dni przygotowuję mapę ekranów, architekturę danych, kosztorys utrzymania i plan wdrożenia. Możesz na nim budować dalej ze mną (100% odliczam od budowy), z innym zespołem albo z pomocą AI."
+              "explainer": "W 3–5 dni przygotowuję makiety kluczowych ekranów, architekturę danych, kosztorys utrzymania i plan wdrożenia. Możesz na nim budować dalej ze mną (100% odliczam od budowy), z innym zespołem albo z pomocą AI."
             },
             {
               "id": "vibe_starter",
               "kind": "base",
-              "label": "Fundament pod vibecoding (Cursor, Lovable, Claude Code)",
+              "label": "Fundament pod vibecoding (np. Cursor, Lovable, Claude Code)",
               "opex": {
                 "max": 180,
                 "min": 80
@@ -479,7 +483,7 @@
             "care"
           ],
           "id": "1.4",
-          "title": "Dane, RODO, hosting i opieka po starcie",
+          "title": "Hosting, bezpieczeństwo danych i opieka po starcie",
           "visibleWhen": {
             "field": "scale",
             "in": [
@@ -517,7 +521,7 @@
             {
               "id": "fix_payments",
               "kind": "addon",
-              "label": "Naprawa lub podpięcie płatności (Stripe, BLIK, Przelewy24)",
+              "label": "Naprawa lub podpięcie płatności (np. Stripe, BLIK, Przelewy24)",
               "price": {
                 "max": 3500,
                 "min": 2500
@@ -592,7 +596,7 @@
               "label": "Opieka architekta nad vibecodingiem (przegląd zmian AI, 5 h/mies.)",
               "note": "Opcjonalna opieka architekta nad vibecodingiem: 1 800 zł/mies. netto (5 h/mies.).",
               "priceLabel": "1 800 zł/mies.",
-              "explainer": "Dalej dokładasz funkcje w Cursorze, Lovable lub Claude Code, a ja co tydzień weryfikuję kod, bazę i bezpieczeństwo, zanim zmiany trafią na produkcję."
+              "explainer": "Dalej dokładasz funkcje w narzędziach AI (np. Cursor, Lovable, Claude Code), a ja co tydzień weryfikuję kod, bazę i bezpieczeństwo, zanim zmiany trafią na produkcję."
             },
             {
               "id": "sla_growth",
@@ -623,7 +627,7 @@
                 "min": 2
               },
               "timelineUnitOverride": "days",
-              "explainer": "W 2 dni robocze sprawdzam repozytorium, bezpieczeństwo bazy i uprawnień, klucze API, płatności i RODO. Dostajesz pisemny raport ryzyk i plan napraw – całą kwotę odliczam przy naprawie w 30 dni."
+              "explainer": "W 2 dni robocze sprawdzam repozytorium, bezpieczeństwo bazy i uprawnień, klucze API, płatności i ochronę danych (m.in. OWASP, RODO). Dostajesz pisemny raport ryzyk i plan napraw – całą kwotę odliczam przy naprawie w 30 dni."
             },
             {
               "id": "single_blocker",
@@ -638,12 +642,12 @@
                 "min": 2
               },
               "timelineUnitOverride": "days",
-              "explainer": "Kiedy aplikacja z Lovable, Cursora czy Bolta prawie działa, ale utknęła na jednym krytycznym temacie (bezpieczeństwo bazy i danych, płatności, logowanie albo wdrożenie), włączam się w ten konkretny obszar i rozwiązuję problem w 2–4 dni."
+              "explainer": "Kiedy aplikacja wygenerowana przez AI (np. Lovable, Cursor, Bolt) prawie działa, ale utknęła na jednym krytycznym temacie (bezpieczeństwo bazy i danych, płatności, logowanie albo wdrożenie), włączam się w ten konkretny obszar i rozwiązuję problem w 2–4 dni."
             },
             {
               "id": "vibe_harden",
               "kind": "base",
-              "label": "Dokończenie i zabezpieczenie aplikacji z vibecodingu na produkcję (Lovable, Bolt, Cursor, Replit, v0)",
+              "label": "Dokończenie i zabezpieczenie aplikacji z vibecodingu na produkcję (np. Lovable, Bolt, Cursor)",
               "price": {
                 "max": 9000,
                 "min": 7500
@@ -708,7 +712,7 @@
               "id": "focus_payments",
               "includeInContext": true,
               "kind": "context",
-              "label": "Naprawa lub podpięcie płatności i webhooków (Stripe, BLIK, Przelewy24)",
+              "label": "Naprawa lub podpięcie płatności i webhooków (np. Stripe, BLIK, Przelewy24)",
               "explainer": "Konfiguruję bramkę płatności, weryfikację podpisu webhooków po stronie serwera i poprawną aktualizację statusu zamówienia albo subskrypcji po wpłacie."
             },
             {
@@ -729,7 +733,7 @@
             {
               "id": "diag_first",
               "kind": "context",
-              "label": "Najpierw diagnoza kodu w 48 h (2 500 zł w 100% odliczane od naprawy)",
+              "label": "Najpierw diagnoza kodu w 48 h (100% odliczane od naprawy)",
               "priceLabel": "Etap startowy",
               "explainer": "Najpierw dostarczam pisemną diagnozę kodu w 2 dni robocze z listą ryzyk i stałą wyceną prac, a jej koszt w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni."
             },
@@ -737,7 +741,7 @@
               "id": "full_scope",
               "kind": "context",
               "label": "Od razu wycena pełnego zakresu naprawy",
-              "priceLabel": "Start bezpośredni",
+              "priceLabel": "Bez diagnozy wstępnej",
               "explainer": "Jeśli znasz już listę problemów i masz pełny dostęp do repozytorium, przechodzimy od razu do wyceny oraz realizacji całego zakresu naprawy."
             }
           ],
@@ -789,7 +793,7 @@
           }
         },
         {
-          "baselineLabel": "W cenie: przegląd kodu, zabezpieczenie bazy i uprawnień, kluczy API oraz podstawy RODO",
+          "baselineLabel": "Przegląd kodu, zabezpieczenie bazy, uprawnień, kluczy API i ochrony danych (m.in. OWASP, RODO)",
           "fields": [
             "blockers"
           ],
@@ -843,10 +847,10 @@
             {
               "id": "sla_ai",
               "kind": "care",
-              "label": "Opieka nad systemem AI (monitoring kosztów tokenów, aktualizacje modeli, do 4 h/mies.)",
-              "note": "Opcjonalna opieka AI: 1 500 zł/mies. netto (do 4 h/mies.).",
+              "label": "Opieka nad automatyzacją i AI (monitoring kosztów i integracji, aktualizacje, do 4 h/mies.)",
+              "note": "Opcjonalna opieka nad automatyzacją i AI: 1 500 zł/mies. netto (do 4 h/mies.).",
               "priceLabel": "1 500 zł/mies.",
-              "explainer": "Pilnuję miesięcznych limitów tokenów, aktualizuję modele i prompty po zmianach u dostawców oraz dopinam drobne usprawnienia do 4 godzin miesięcznie."
+              "explainer": "Pilnuję stabilności integracji i miesięcznych limitów tokenów, aktualizuję modele lub prompty po zmianach u dostawców oraz dopinam drobne usprawnienia do 4 godzin miesięcznie."
             }
           ],
           "type": "single",
@@ -859,7 +863,8 @@
             {
               "id": "api_simple",
               "kind": "addon",
-              "label": "Połączenie z 1 systemem przez API (CRM, sklep, kalendarz, obsługa zgłoszeń)",
+              "label": "Połączenie z systemem przez API (np. CRM, sklep, kalendarz, obsługa zgłoszeń)",
+              "maxQuantity": 5,
               "opex": {
                 "max": 50,
                 "min": 0
@@ -868,16 +873,18 @@
                 "max": 4500,
                 "min": 3500
               },
+              "quantityLabel": "Liczba integracji",
               "timeline": {
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Łączę asystenta lub automatyzację z jednym zewnętrznym narzędziem przez API (np. CRM, sklep, kalendarz czy helpdesk), żeby odpowiedzi i akcje korzystały z bieżących danych."
+              "explainer": "Łączę asystenta lub automatyzację z zewnętrznym narzędziem przez API (np. CRM, sklep, kalendarz czy helpdesk), żeby odpowiedzi i akcje korzystały z bieżących danych."
             },
             {
               "id": "erp_ksef",
               "kind": "addon",
-              "label": "Integracja z ERP, magazynem lub KSeF",
+              "label": "Integracja z ERP, magazynem lub KSeF (np. Subiekt, Comarch Optima, enova)",
+              "maxQuantity": 3,
               "opex": {
                 "max": 100,
                 "min": 0
@@ -886,11 +893,12 @@
                 "max": 8500,
                 "min": 7000
               },
+              "quantityLabel": "Liczba integracji",
               "timeline": {
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Spinam system AI z rozbudowanym systemem ERP, magazynem lub KSeF na podstawie dokumentacji i środowiska testowego, z pełną kontrolą uprawnień i logowaniem operacji."
+              "explainer": "Spinam automatyzację lub system AI z rozbudowanym systemem ERP, magazynem albo KSeF na podstawie dokumentacji i środowiska testowego, z pełną kontrolą uprawnień i logowaniem operacji."
             },
             {
               "id": "custom_portal",
@@ -916,12 +924,12 @@
         },
         "process": {
           "id": "process",
-          "label": "Zakres zastosowania AI",
+          "label": "Zakres automatyzacji lub wdrożenia AI",
           "options": [
             {
               "id": "voice_doc",
               "kind": "base",
-              "label": "Automatyzacja 1 procesu (głos, PDF lub e-mail → gotowy dokument / kosztorys)",
+              "label": "Automatyzacja 1 procesu lub integracji (np. dokumenty, e-mail, głos, API)",
               "opex": {
                 "max": 250,
                 "min": 100
@@ -934,12 +942,12 @@
                 "max": 1.5,
                 "min": 1
               },
-              "explainer": "Automatyzuję jeden powtarzalny proces – np. zamianę notatek głosowych, PDF-ów lub e-maili w gotowy kosztorys, podsumowanie albo wpis w systemie. Najszybszy pilotaż poniżej 10 tys. zł."
+              "explainer": "Automatyzuję jeden powtarzalny proces – czystym kodem tam, gdzie reguły są stałe, albo z pomocą AI (m.in. OCR, ekstrakcja ustrukturyzowanych danych, przetwarzanie głosu i e-maili) z kontrolą poprawności i opcjonalną akceptacją człowieka. Najszybszy pilotaż o mierzalnym zwrocie."
             },
             {
               "id": "b2c_assistant",
               "kind": "base",
-              "label": "Asystent AI dla klientów na stronę WWW (odpowiedzi z oferty 24/7)",
+              "label": "Asystent AI dla klientów lub zespołu (np. strona WWW, e-mail, komunikatory, Slack/Teams)",
               "opex": {
                 "max": 400,
                 "min": 150
@@ -952,12 +960,12 @@
                 "max": 2,
                 "min": 1.5
               },
-              "explainer": "Wdrażam na Twojej stronie asystenta AI opartego wyłącznie na aktualnej ofercie, cenniku i FAQ, który odpowiada klientom przez całą dobę, zbiera zapytania i trzyma twarde limity kosztów."
+              "explainer": "Wdrażam asystenta AI w wybranym kanale (np. strona WWW, e-mail, Messenger/WhatsApp, Slack lub Microsoft Teams), opartego wyłącznie na aktualnej ofercie, cenniku, FAQ lub procedurach. Odpowiada 24/7, zbiera zapytania i trzyma twarde limity kosztów."
             },
             {
               "id": "rag_kb",
               "kind": "base",
-              "label": "Prywatny asystent wiedzy firmowej na dokumentach (RAG ze wskazaniem źródeł)",
+              "label": "Firmowa baza wiedzy i wyszukiwanie w dokumentach (m.in. wyszukiwanie hybrydowe, RAG)",
               "opex": {
                 "max": 450,
                 "min": 150
@@ -970,12 +978,12 @@
                 "max": 4,
                 "min": 2.5
               },
-              "explainer": "Tworzę prywatną bazę wiedzy (RAG) cytującą konkretne akapity z Twoich umów, procedur i PDF-ów, z automatycznymi testami, wdrożeniami (CI/CD), infrastrukturą jako kod (IaC) i dokumentacją."
+              "explainer": "Tworzę prywatną bazę wiedzy łączącą wyszukiwanie hybrydowe i semantyczne (RAG), cytującą konkretne akapity z Twoich umów, procedur i plików. W cenie: kontrola ról, automatyczne testy jakości odpowiedzi (evals), wdrożenia (CI/CD), infrastruktura jako kod (IaC) i dokumentacja."
             },
             {
               "id": "multi_workflow",
               "kind": "base",
-              "label": "Wieloetapowy agent AI łączący działy i systemy firmy",
+              "label": "Wieloetapowa automatyzacja lub agent AI z narzędziami (np. MCP, integracje między działami)",
               "opex": {
                 "max": 850,
                 "min": 350
@@ -988,7 +996,7 @@
                 "max": 5.5,
                 "min": 4
               },
-              "explainer": "Gdy AI ma wykonywać sekwencję kroków w kilku systemach firmy, projektuję agenta z precyzyjnymi regułami uprawnień, akceptacją krytycznych akcji przez człowieka oraz testami bezpieczeństwa."
+              "explainer": "Projektuję wieloetapowy przepływ danych i zadań między systemami firmy – łącząc deterministyczny kod z agentami AI korzystającymi z narzędzi (tool calling, protokół MCP) oraz automatyczną oceną jakości (evals), pod pełną kontrolą uprawnień i akceptacją człowieka (human-in-the-loop)."
             }
           ],
           "type": "single",
@@ -996,17 +1004,17 @@
         },
         "privacy": {
           "id": "privacy",
-          "label": "Poziom poufności i RODO",
+          "label": "Poziom poufności danych",
           "options": [
             {
               "id": "eu_dpa",
               "kind": "included",
-              "label": "Chmura w UE z umową powierzenia DPA (bez trenowania modeli)",
+              "label": "Chmura w UE z umową powierzenia DPA (bez trenowania modeli AI)",
               "price": {
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Podłączam modele w regionie UE na bazie umowy powierzenia przetwarzania danych (DPA), bez zapisywania i uczenia na Twoich treściach. Wysoka trafność oraz zgodność z RODO bez własnych serwerów."
+              "explainer": "Uruchamiam automatyzacje i modele AI wyłącznie w regionie UE na bazie umowy powierzenia przetwarzania danych (DPA), bez zapisywania i uczenia na Twoich treściach – zgodność z wymogami m.in. RODO i AI Act bez własnych serwerów."
             },
             {
               "id": "pii_masking",
@@ -1029,7 +1037,7 @@
             {
               "id": "on_prem_llm",
               "kind": "addon",
-              "label": "Lokalny model na prywatnym serwerze GPU (np. Bielik, Mistral)",
+              "label": "Własny serwer firmy lub lokalny model GPU (np. Bielik, Mistral)",
               "opex": {
                 "max": 1800,
                 "min": 600
@@ -1060,7 +1068,7 @@
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Na start w jednym dziale, małym zespole lub na stronie o spokojnym ruchu projektuję lekką architekturę indeksowania nastawioną na możliwie niskie rachunki za API i chmurę."
+              "explainer": "Na start w jednym dziale, małym zespole lub w kanale o spokojnym ruchu projektuję lekką architekturę nastawioną na możliwie niskie rachunki za API i chmurę."
             },
             {
               "id": "scale_m",
@@ -1076,7 +1084,7 @@
                 "min": 0
               },
               "priceLabel": "+0 zł wdrożenie",
-              "explainer": "Konfiguruję pamięć podręczną, kolejkowanie indeksowania i kontrolę zużycia tokenów dla kilku działów albo większego ruchu na stronie. Bez dopłaty za samo wdrożenie – rośnie jedynie miesięczny koszt API."
+              "explainer": "Konfiguruję pamięć podręczną (caching), kolejkowanie zadań i kontrolę zużycia tokenów dla kilku działów albo większego ruchu od klientów. Bez dopłaty za samo wdrożenie – rośnie jedynie miesięczny koszt API."
             },
             {
               "id": "public_247",
@@ -1098,29 +1106,29 @@
         }
       },
       "moduleCode": "MOD. 03",
-      "moduleTitle": "Bezpieczne wdrożenia AI i automatyzacje (RODO)",
+      "moduleTitle": "Automatyzacja procesów, integracje i wdrożenia AI",
       "steps": [
         {
           "fields": [
             "process"
           ],
           "id": "3.1",
-          "title": "Zakres zastosowania AI"
+          "title": "Co chcesz zautomatyzować?"
         },
         {
-          "baselineLabel": "W cenie: pobieranie plików PDF, Word, Excel, e-maili lub treści strony WWW",
+          "baselineLabel": "Obsługa plików (np. PDF, Word, Excel), poczty e-mail lub treści strony WWW",
           "fields": [
             "dataSources"
           ],
           "id": "3.2",
-          "title": "Źródła danych i interfejs"
+          "title": "Źródła danych, integracje i interfejs"
         },
         {
           "fields": [
             "privacy"
           ],
           "id": "3.3",
-          "title": "Poziom poufności i RODO"
+          "title": "Poziom poufności danych"
         },
         {
           "fields": [
@@ -1132,7 +1140,7 @@
         }
       ],
       "timelineUnit": "weeks",
-      "shortTitle": "Automatyzacja AI"
+      "shortTitle": "Automatyzacje i AI"
     },
     "audit": {
       "fields": {
@@ -1171,7 +1179,7 @@
             {
               "id": "audit_360",
               "kind": "base",
-              "label": "Kompleksowy audyt 360° (kod, architektura, bezpieczeństwo RODO, koszty)",
+              "label": "Kompleksowy audyt 360° (kod, architektura, bezpieczeństwo, koszty)",
               "price": {
                 "max": 9500,
                 "min": 9500
@@ -1180,7 +1188,7 @@
                 "max": 6,
                 "min": 5
               },
-              "explainer": "Przed dużą inwestycją, przejęciem projektu lub rundą inwestorską sprawdzam całościowo kod, architekturę, luki bezpieczeństwa (OWASP/RODO) oraz koszty utrzymania w jednym raporcie z planem napraw."
+              "explainer": "Przed dużą inwestycją, przejęciem projektu lub rundą inwestorską sprawdzam całościowo kod, architekturę, luki bezpieczeństwa (m.in. OWASP, RODO, kontrola dostępu) oraz koszty utrzymania w jednym raporcie z planem napraw."
             }
           ],
           "type": "single",
@@ -1220,7 +1228,7 @@
                 "max": 1,
                 "min": 1
               },
-              "explainer": "Rozszerzam audyt o powiązane usługi, indeksy bazy, ruch sieciowy i kilka środowisk. Stała dopłata +1 500 zł i +1 dzień obejmuje większą złożoność repozytorium oraz infrastruktury."
+              "explainer": "Rozszerzam audyt o powiązane usługi, indeksy bazy, ruch sieciowy i kilka środowisk – większa złożoność repozytorium oraz infrastruktury wymaga dodatkowego czasu analizy."
             },
             {
               "id": "scale_l",
@@ -1242,7 +1250,7 @@
                 "max": 2,
                 "min": 2
               },
-              "explainer": "Wielowarstwowa analiza architektury rozproszonej, wielu środowisk, transferów danych i kosztów jednostkowych z planem zmian dla Twojego zespołu. Stała dopłata +3 500 zł i +2 dni."
+              "explainer": "Wielowarstwowa analiza architektury rozproszonej, wielu środowisk, transferów danych i kosztów jednostkowych z planem zmian dla Twojego zespołu."
             }
           ],
           "type": "single",
@@ -1280,7 +1288,7 @@
               "id": "vibecoding_support",
               "kind": "context",
               "label": "Wsparcie vibecodingu i bezpieczeństwa aplikacji z AI",
-              "explainer": "Przeglądam kod budowany w Cursorze, Lovable lub Claude Code, pilnuję bezpieczeństwa bazy danych, uprawnień, kluczy API i płatności oraz odblokowuję zadania, gdy asystent AI kręci się w kółko."
+              "explainer": "Przeglądam kod budowany z pomocą narzędzi AI (np. Cursor, Lovable, Claude Code), pilnuję bezpieczeństwa bazy danych, uprawnień, kluczy API i płatności oraz odblokowuję zadania, gdy asystent AI kręci się w kółko."
             },
             {
               "id": "supervision",
@@ -1297,8 +1305,8 @@
             {
               "id": "ai_rodo",
               "kind": "context",
-              "label": "Wdrożenie AI i zgodność z RODO",
-              "explainer": "Oceniam opłacalność scenariuszy AI, dobieram bezpieczne modele oraz region przetwarzania w UE (DPA) i określam wytyczne przeciw wyciekom danych. Niezbędne, gdy wdrażasz AI zgodnie z RODO."
+              "label": "Wdrożenie AI i bezpieczeństwo danych",
+              "explainer": "Oceniam opłacalność scenariuszy AI, dobieram bezpieczne modele oraz przetwarzanie w UE (DPA) i określam wytyczne przeciw wyciekom danych (m.in. pod wymogi RODO i AI Act)."
             },
             {
               "id": "tech_debt",
@@ -1329,7 +1337,7 @@
                 "max": 1200,
                 "min": 1200
               },
-              "explainer": "Przed jedną kluczową decyzją o ofercie, wykonawcy lub kierunku analizuję wcześniej Twoje materiały, omawiam scenariusze podczas spotkania roboczego i przesyłam pisemne wnioski z oceną ryzyk."
+              "explainer": "Przed jedną kluczową decyzją o ofercie, wykonawcy lub kierunku analizuję wcześniej Twoje materiały, omawiam scenariusze podczas konsultacji 1:1 i przesyłam pisemne wnioski z oceną ryzyk."
             },
             {
               "billing": "monthly",

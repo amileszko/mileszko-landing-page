@@ -4,6 +4,10 @@ import {
   TRACK_IDS,
   type TrackId,
 } from "./catalog";
+import {
+  getAllowedSelectionTokens,
+  parseSelectionToken,
+} from "./selectionToken";
 import { z } from "./zod";
 
 interface AdvisoryState {
@@ -62,11 +66,18 @@ interface RescueState {
   t: "rescue"
 }
 
-const uniqueArray = <T extends z.ZodType>(itemSchema: T) =>
+const uniqueArray = <T extends z.ZodType<string>>(itemSchema: T) =>
   z.array(itemSchema)
-    .refine(items => new Set(items).size === items.length, {
-      error: "Duplicate option id",
-    });
+    .refine(
+      (items) => {
+        const optionIds = items.map(item => parseSelectionToken(item).id);
+
+        return new Set(optionIds).size === optionIds.length;
+      },
+      {
+        error: "Duplicate option id",
+      },
+    );
 
 const optionIds = (ids: string[]): [string, ...string[]] =>
   ids as [string, ...string[]];
@@ -78,10 +89,14 @@ const buildTrackSchema = (trackId: TrackId) => {
 
   for (const field of Object.values(track.fields)) {
     const defaultValue = defaults[field.id];
-    const ids = optionIds((field.options ?? []).map(option => option.id));
+    const options = field.options ?? [];
+    const multiTokens = optionIds(
+      options.flatMap(option => getAllowedSelectionTokens(option)),
+    );
+    const singleIds = optionIds(options.map(option => option.id));
     const schema = field.type === "multi" ?
-      uniqueArray(z.enum(ids)) :
-      z.enum(ids);
+      uniqueArray(z.enum(multiTokens)) :
+      z.enum(singleIds);
 
     shape[field.id] = (schema as z.ZodType).default(defaultValue as never);
   }

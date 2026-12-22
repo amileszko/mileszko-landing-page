@@ -107,7 +107,7 @@ describe(
         expect(ledger.html)
           .toContain("Nadzór nad wykonawcą IT");
         expect(ledger.html)
-          .toContain("Wdrożenie AI i zgodność z RODO");
+          .toContain("Wdrożenie AI i bezpieczeństwo danych");
         expect(ledger.text)
           .toContain("Kontekst: Nadzór nad wykonawcą IT");
       },

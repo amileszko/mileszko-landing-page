@@ -468,7 +468,8 @@ describe(
           .toBe("2–4\u{00A0}dni");
         expect(singleSummary.contextItems)
           .toEqual([
-            "Naprawa lub podpięcie płatności i webhooków (Stripe, BLIK, Przelewy24)",
+            "Naprawa lub podpięcie płatności i webhooków " +
+            "(np. Stripe, BLIK, Przelewy24)",
           ]);
         expect(singleSummary.safeStartLabel)
           .toBeUndefined();
@@ -619,7 +620,7 @@ describe(
           .toEqual([
             "Wsparcie vibecodingu i bezpieczeństwa aplikacji z AI",
             "Nadzór nad wykonawcą IT",
-            "Wdrożenie AI i zgodność z RODO",
+            "Wdrożenie AI i bezpieczeństwo danych",
           ]);
       },
     );
@@ -1160,6 +1161,64 @@ describe(
           .toBeUndefined();
         expect(custom.totalMax)
           .toBeUndefined();
+      },
+    );
+
+    it(
+      "multiplies price, timeline, OPEX and labels for countable options",
+      () => {
+        const apiOption = getMvpOption("addons", "api_simple");
+
+        expect(formatOptionPriceLabel(apiOption, 1, true))
+          .toBe("+3\u{00A0}500–4\u{00A0}500\u{00A0}zł/szt.");
+        expect(formatOptionPriceLabel(apiOption, 1, false))
+          .toBe("+3\u{00A0}500–4\u{00A0}500\u{00A0}zł");
+        expect(formatOptionPriceLabel(apiOption, 3, false))
+          .toBe("+10\u{00A0}500–13\u{00A0}500\u{00A0}zł");
+
+        const summary = buildConfiguratorSummary({
+          ...DEFAULT_CONFIGURATOR_STATES.mvp,
+          addons: [
+            "api_simple:3",
+            "erp_ksef:2",
+          ],
+          readiness: "ready_spec",
+        });
+
+        expect(summary.totalLabel)
+          .toBe("53\u{00A0}500–65\u{00A0}500\u{00A0}zł\u{00A0}netto");
+        expect(summary.timelineLabel)
+          .toBe("7–8,5\u{00A0}tyg.");
+        expect(summary.opexLabel)
+          .toBe("150–700\u{00A0}zł/mies.");
+
+        const apiLine = summary.lineItems.find(
+          item => item.id === "api_simple",
+        );
+        const erpLine = summary.lineItems.find(
+          item => item.id === "erp_ksef",
+        );
+
+        expect(apiLine?.label)
+          .toContain("\u{00A0}×\u{00A0}3");
+        expect(apiLine?.priceDeltaLabel)
+          .toBe("+10\u{00A0}500–13\u{00A0}500\u{00A0}zł");
+        expect(erpLine?.label)
+          .toContain("\u{00A0}×\u{00A0}2");
+        expect(erpLine?.priceDeltaLabel)
+          .toBe("+14\u{00A0}000–17\u{00A0}000\u{00A0}zł");
+
+        expect(isConditionMet(
+          {
+            ...DEFAULT_CONFIGURATOR_STATES.mvp,
+            addons: ["api_simple:3"],
+          },
+          {
+            field: "addons",
+            in: ["api_simple"],
+          },
+        ))
+          .toBe(true);
       },
     );
   },

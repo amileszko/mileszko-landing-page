@@ -37,7 +37,8 @@ describe(
         const customStates: ConfiguratorState[] = [
           {
             addons: [
-              "api_simple",
+              "api_simple:3",
+              "erp_ksef:2",
               "i18n",
             ],
             aiModule: "ai_basic",
@@ -133,6 +134,16 @@ describe(
         expect(parseConfiguratorQuery("t=mvp&s=enterprise"))
           .toBeUndefined();
         expect(parseConfiguratorQuery("t=mvp&a=api_simple,api_simple"))
+          .toBeUndefined();
+        expect(parseConfiguratorQuery("t=mvp&a=api_simple,api_simple:2"))
+          .toBeUndefined();
+        expect(parseConfiguratorQuery("t=mvp&a=api_simple:0"))
+          .toBeUndefined();
+        expect(parseConfiguratorQuery("t=mvp&a=api_simple:1"))
+          .toBeUndefined();
+        expect(parseConfiguratorQuery("t=mvp&a=api_simple:6"))
+          .toBeUndefined();
+        expect(parseConfiguratorQuery("t=mvp&a=i18n:2"))
           .toBeUndefined();
         expect(parseConfiguratorQuery("t=advisory&e=unknown"))
           .toBeUndefined();

@@ -1,6 +1,6 @@
 {
   "title": "Architekt oprogramowania z Poznania: aplikacje i AI | Amadeusz Mileszko",
-  "description": "Aplikacje webowe, automatyzacje i asystenci AI (RODO) oraz niższe koszty infrastruktury bez pośredników. Współpraca 1:1 z architektem. Wycena w 60 s.",
+  "description": "Aplikacje webowe, automatyzacje i bezpieczne wdrożenia AI oraz niższe koszty infrastruktury bez pośredników. Współpraca 1:1 z architektem. Wycena w 60 s.",
   "sections": {
     "hero": {
       "kicker": "WOLNE TERMINY: WDROŻENIA, AUDYTY I DORADZTWO • POZNAŃ / CAŁA POLSKA",
@@ -39,7 +39,7 @@
         "trackLabels": {
           "mvp": "Budowa aplikacji",
           "rescue": "Vibecoding i naprawa",
-          "ai": "Automatyzacja AI",
+          "ai": "Automatyzacje i AI",
           "audit": "Audyt i koszty",
           "advisory": "Doradztwo i opieka"
         },
@@ -57,7 +57,7 @@
     "pillars": {
       "eyebrow": "01 // ZAKRES USŁUG",
       "title": "Usługi IT dla firm i startupów: aplikacje webowe, wdrożenia AI i audyt – wybierz scenariusz",
-      "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji i fundamentu pod vibecoding, przez wsparcie i zabezpieczenie projektów po AI, bezpieczne wdrożenia i automatyzacje AI (RAG), aż po niezależny audyt kosztów infrastruktury i stałą opiekę architekta. Pracuję zgodnie z RODO i podpisuję umowę powierzenia przetwarzania danych (DPA). Wybierz scenariusz najbliższy Twojej sytuacji.",
+      "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji i fundamentu pod vibecoding, przez wsparcie i zabezpieczenie projektów po AI, automatyzację procesów i bezpieczne wdrożenia AI, aż po niezależny audyt kosztów infrastruktury i stałą opiekę architekta. Wybierz scenariusz najbliższy Twojej sytuacji.",
       "tabs": [
         {
           "id": "all",
@@ -73,7 +73,7 @@
         },
         {
           "id": "ai",
-          "label": "Automatyzacja AI, asystent AI na stronę WWW lub baza wiedzy"
+          "label": "Automatyzacja procesów, integracje, asystenci AI, baza wiedzy lub agenci"
         },
         {
           "id": "cost",
@@ -179,7 +179,7 @@
     "guides": {
       "eyebrow": "04 // PRZEWODNIKI DECYZYJNE",
       "title": "Przewodniki decyzyjne i kosztowe dla zlecających projekty IT",
-      "lead": "Konkretne wyliczenia budżetów oraz omówienie ryzyk RODO i architektury – napisane językiem biznesu, by ułatwić decyzję, zanim wydasz złotówkę.",
+      "lead": "Konkretne wyliczenia budżetów oraz omówienie ryzyk bezpieczeństwa i architektury – napisane językiem biznesu, by ułatwić decyzję, zanim wydasz złotówkę.",
       "linkLabel": "Czytaj przewodnik",
       "allLabel": "Wszystkie przewodniki i kalkulacje"
     },
@@ -193,7 +193,7 @@
         },
         {
           "question": "Ile realnie kosztuje projekt i czy mogę zacząć od małego, bezpiecznego etapu próbnego?",
-          "answer": "Orientacyjny zakres i ceny sprawdzisz w konfiguratorze w 60 sekund. Możesz zacząć bez dużego budżetu: od konsultacji decyzyjnej za 1 200 zł, stałej opieki architekta nad vibecodingiem za 1 800 zł/mies. (5 h), diagnozy kodu w 48 h za 2 500 zł, odblokowania 1 problemu po AI za 3 500 zł, Blueprintu za 4 500 zł albo fundamentu pod vibecoding (7 500–9 000 zł, pełne MVP od 29 000 zł netto). Koszt diagnozy i Blueprintu w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni."
+          "answer": "Orientacyjny zakres i konkretne widełki sprawdzisz od razu w konfiguratorze lub cenniku na stronie oferty. Możesz zacząć bez dużego budżetu – od jednorazowej konsultacji decyzyjnej, stałej opieki nad vibecodingiem, diagnozy kodu w 48 h, rozwiązania 1 problemu po AI, Blueprintu albo fundamentu pod dalszy rozwój. Koszt diagnozy i Blueprintu w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni."
         },
         {
           "question": "Kto jest właścicielem kodu źródłowego, bazy danych i infrastruktury?",
@@ -201,7 +201,7 @@
         },
         {
           "question": "Czym różni się współpraca 1:1 z Tobą od zatrudnienia software house'u lub budowania wyłącznie przez AI?",
-          "answer": "Pracujesz bezpośrednio ze mną – łączę tempo pracy z narzędziami AI z ponad 9-letnim doświadczeniem architekta. W przeciwieństwie do software house'u nie płacisz narzutu na handlowców i juniorów, a w przeciwieństwie do samego AI masz gwarancję bezpiecznej bazy i uprawnień, poprawnych płatności, RODO/DPA i niskich rachunków chmurowych. Jeśli budujesz samodzielnie (vibecoding), mogę też postawić bezpieczny fundament albo sprawować stałą opiekę architekta za 1 800 zł/mies."
+          "answer": "Pracujesz bezpośrednio ze mną – łączę tempo pracy z narzędziami AI z ponad 9-letnim doświadczeniem architekta. W przeciwieństwie do software house'u nie płacisz narzutu na handlowców i juniorów, a w przeciwieństwie do samego AI masz gwarancję bezpiecznej bazy i uprawnień, poprawnych płatności, wysokich standardów bezpieczeństwa (m.in. OWASP, RODO/DPA) oraz niskich rachunków chmurowych. Jeśli budujesz samodzielnie (vibecoding), mogę też postawić bezpieczny fundament albo sprawować stałą miesięczną opiekę architekta."
         },
         {
           "question": "Czy podpisujesz umowę o poufności (NDA) przed analizą pomysłu lub kodu i wystawiasz fakturę VAT?",

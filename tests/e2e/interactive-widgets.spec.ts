@@ -27,7 +27,7 @@ test(
         price: "od 3 500 zł netto",
       },
       {
-        label: /Automatyzacja AI/,
+        label: /Automatyzacje i AI/,
         price: "od 8 000 zł netto",
       },
       {

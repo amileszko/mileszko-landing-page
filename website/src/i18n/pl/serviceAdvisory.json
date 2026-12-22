@@ -1,6 +1,6 @@
 {
   "title": "Doradztwo IT, opieka architekta i CTO | Amadeusz Mileszko",
-  "description": "Niezależne doradztwo technologiczne i stała opieka architekta: konsultacja 1 200 zł, opieka nad vibecodingiem 1 800 zł/mies., nadzór IT 3 500 zł/mies.",
+  "description": "Niezależne doradztwo technologiczne i stała opieka architekta: jednorazowe konsultacje 1:1, opieka nad vibecodingiem, nadzór nad wykonawcą IT i wsparcie zespołu.",
   "hero": {
     "kicker": "MOD. 05 // DORADZTWO I STAŁA OPIEKA ARCHITEKTA",
     "title": "Doradztwo technologiczne i stała opieka architekta – niezależny partner w elastycznym modelu miesięcznym",
@@ -52,22 +52,22 @@
       {
         "label": "Scenariusz 01",
         "title": "Stała opieka nad vibecodingiem i budową z AI",
-        "description": "Za 1 800 zł/mies. netto (5 h/mies.) dalej rozwijasz produkt samodzielnie w Cursorze, Lovable lub Claude Code, a ja co tydzień weryfikuję zmiany w kodzie, bazie danych, uprawnieniach, płatnościach i bezpieczeństwie. Pomagam od razu w kodzie, gdy narzędzie AI kręci się w kółko albo psuje działające ekrany."
+        "description": "W pakiecie 5 h/mies. dalej rozwijasz produkt samodzielnie w narzędziach AI (np. Cursor, Lovable, Claude Code), a ja co tydzień weryfikuję zmiany w kodzie, bazie danych, uprawnieniach, płatnościach i bezpieczeństwie. Pomagam od razu w kodzie, gdy narzędzie AI kręci się w kółko albo psuje działające ekrany."
       },
       {
         "label": "Scenariusz 02",
         "title": "Nadzór nad software house'em i wykonawcą IT",
-        "description": "W pakiecie 3 500 zł/mies. netto (10 h/mies.) oceniam oferty i wyceny przed podpisaniem umowy, a w trakcie prac prowadzę odbiory kamieni milowych oraz przeglądy kodu przed akceptacją faktury. Przekładam żargon IT na język biznesu i reprezentuję Twoje interesy na spotkaniach z dostawcą."
+        "description": "W pakiecie 10 h/mies. oceniam oferty i wyceny przed podpisaniem umowy, a w trakcie prac prowadzę odbiory kamieni milowych oraz przeglądy kodu przed akceptacją faktury. Przekładam żargon IT na język biznesu i reprezentuję Twoje interesy na spotkaniach z dostawcą."
       },
       {
         "label": "Scenariusz 03",
         "title": "Jednorazowa konsultacja decyzyjna 1:1",
-        "description": "Za 1 200 zł netto otrzymujesz 90 minut konkretnej rozmowy roboczej oraz pisemną notatkę z rekomendacją. W tym czasie pomagam wybrać technologię, ocenić ofertę wykonawcy, sprawdzić opłacalność AI lub rozstrzygnąć trudną decyzję techniczną – bez dalszych zobowiązań."
+        "description": "Otrzymujesz 90 minut konkretnej rozmowy 1:1 oraz pisemną notatkę z rekomendacją. W tym czasie pomagam wybrać technologię, ocenić ofertę wykonawcy, sprawdzić opłacalność AI lub rozstrzygnąć trudną decyzję techniczną – bez dalszych zobowiązań."
       },
       {
         "label": "Scenariusz 04",
         "title": "Wsparcie zespołu (25 h) lub główny architekt B2B",
-        "description": "W pakiecie 8 500 zł/mies. (25 h/mies.) albo na stałym kontrakcie B2B (80–160 h/mies.) projektuję złożone moduły webowe, chmurowe i AI dopasowane do Twojego stosu, podnoszę standardy CI/CD oraz pracuję bezpośrednio w kodzie razem z programistami – bez dokładania zbędnej warstwy zarządzania."
+        "description": "W pakiecie 25 h/mies. albo na stałym kontrakcie B2B (80–160 h/mies.) projektuję złożone moduły webowe, chmurowe i AI dopasowane do Twojego stosu, podnoszę standardy CI/CD oraz pracuję bezpośrednio w kodzie razem z programistami – bez dokładania zbędnej warstwy zarządzania."
       }
     ]
   },
@@ -104,7 +104,7 @@
         "eyebrow": "03 // MOD. 05",
         "title": "Stała opieka architekta",
         "price": "od 1 800 zł/mies.",
-        "priceNote": "lub 3 500 zł/mies. za 10 h nadzoru / 1 200 zł za konsultację 90 min",
+        "priceNote": "pakiety 5–25 h/mies. albo jednorazowa konsultacja 90 min",
         "featured": true,
         "points": [
           "Start w kilka dni, bez wielomiesięcznego procesu rekrutacji.",
@@ -153,7 +153,7 @@
       "Bazy SQL i NoSQL",
       "Bazy wektorowe, grafowe i time-series",
       "AWS / Azure / GCP",
-      "AI / RAG"
+      "AI, agenci, MCP i RAG"
     ],
     "casesTitle": "Wdrożenia komercyjne",
     "cases": [
@@ -168,12 +168,12 @@
     "title": "Najczęstsze pytania o doradztwo i opiekę",
     "items": [
       {
-        "question": "Co dokładnie otrzymuję za 1 200 zł?",
-        "answer": "W cenie 1 200 zł netto otrzymujesz 90 minut konsultacji 1:1 oraz pisemną notatkę z podsumowaniem decyzji i kolejnych kroków. Rozmowa służy rozwiązaniu konkretnego problemu, na przykład wyborowi stosu technologicznego, ocenie oferty software house'u albo opłacalności wdrożenia AI. Konsultacja jest jednorazowa i nie zobowiązuje do dalszej współpracy."
+        "question": "Co dokładnie obejmuje jednorazowa konsultacja decyzyjna 1:1?",
+        "answer": "Otrzymujesz 90 minut konkretnej konsultacji 1:1 oraz pisemną notatkę z podsumowaniem decyzji i kolejnych kroków. Rozmowa służy rozwiązaniu konkretnego problemu, na przykład wyborowi stosu technologicznego, ocenie oferty software house'u albo opłacalności wdrożenia AI. Konsultacja jest jednorazowa i nie zobowiązuje do dalszej współpracy."
       },
       {
         "question": "Czy stała współpraca wymaga długiego kontraktu?",
-        "answer": "Nie. Minimalny okres współpracy miesięcznej (1 800 / 3 500 / 8 500 zł/mies. netto) to 1 miesiąc, bez długoterminowego zobowiązania i bez kar za rezygnację. Wymiar godzin można zmienić z miesiąca na miesiąc, a dokładny zakres i moją dostępność potwierdzam przed startem."
+        "answer": "Nie. Minimalny okres każdego miesięcznego pakietu to 1 miesiąc, bez długoterminowego zobowiązania i bez kar za rezygnację. Wymiar godzin można zmienić z miesiąca na miesiąc, a dokładny zakres i moją dostępność potwierdzam przed startem."
       },
       {
         "question": "Czy możesz rozmawiać bezpośrednio z naszym software house'em?",
@@ -200,14 +200,14 @@
       {
         "eyebrow": "01 // KONSULTACJA 90 MIN",
         "title": "Rozwiąż jedną konkretną decyzję",
-        "description": "1 200 zł netto za 90 minut rozmowy 1:1 i pisemną notatkę z rekomendacją. Jednorazowo, bez zobowiązania do dalszej współpracy.",
+        "description": "90 minut rozmowy 1:1 i pisemna notatka z rekomendacją. Jednorazowo, w stałej cenie i bez zobowiązania do dalszej współpracy.",
         "ctaLabel": "Zarezerwuj konsultację",
         "target": "consult"
       },
       {
         "eyebrow": "02 // OPIEKA LUB PARTNER",
         "title": "Zapewnij sobie stałe wsparcie architekta",
-        "description": "3 500 zł/mies. za 10 h nadzoru i partnerstwa technologicznego (lub 1 800 zł/mies. za 5 h opieki nad vibecodingiem). Minimalny okres to 1 miesiąc.",
+        "description": "Stała opieka nad vibecodingiem (5 h/mies.) albo nadzór nad wykonawcą i doradztwo (10 h/mies.). Minimalny okres to 1 miesiąc.",
         "ctaLabel": "Wybierz wsparcie miesięczne",
         "target": "retainer"
       },

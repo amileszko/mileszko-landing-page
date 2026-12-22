@@ -1,10 +1,10 @@
 {
   "title": "Vibecoding, dokończenie po AI i naprawa | Amadeusz Mileszko",
-  "description": "Odblokuję i zabezpieczę na produkcję aplikację z Lovable, Bolt lub Cursor, przejmę projekt po wykonawcy albo zmodernizuję legacy. Diagnoza 48 h: 2 500 zł.",
+  "description": "Odblokuję i zabezpieczę na produkcję aplikację po narzędziach AI, przejmę projekt po wykonawcy albo zmodernizuję legacy. Pisemna diagnoza kodu w 48 h.",
   "hero": {
     "kicker": "MOD. 02 // VIBECODING, DOKOŃCZENIE PO AI I NAPRAWA",
     "title": "Wsparcie vibecodingu, dokończenie aplikacji po AI i naprawa systemów bez przestojów",
-    "lead": "Prototyp zbudowany w Lovable, Bolt, Cursor, Replit albo Claude Code pozwala szybko sprawdzić pomysł i oszczędza tygodnie pracy. Ostatnie 20% przed prawdziwymi klientami i płatnościami wymaga jednak solidnego zabezpieczenia danych, logowania i infrastruktury. Wchodzę w istniejący kod bez oceniania wcześniejszych decyzji – od szybkiego rozwiązania jednego problemu po pełne przygotowanie na produkcję albo modernizację legacy.",
+    "lead": "Prototyp zbudowany w narzędziach AI (np. Lovable, Bolt, Cursor, Replit, Claude Code) pozwala szybko sprawdzić pomysł i oszczędza tygodnie pracy. Ostatnie 20% przed prawdziwymi klientami i płatnościami wymaga jednak solidnego zabezpieczenia danych, logowania i infrastruktury. Wchodzę w istniejący kod bez oceniania wcześniejszych decyzji – od szybkiego rozwiązania jednego problemu po pełne przygotowanie na produkcję albo modernizację legacy.",
     "primaryCta": {
       "label": "Wyceń naprawę i dokończenie",
       "description": "Wskaż, czy potrzebujesz diagnozy 48 h, odblokowania 1 problemu czy zabezpieczenia aplikacji po AI na produkcję."
@@ -51,17 +51,17 @@
       {
         "label": "Scenariusz A",
         "title": "Vibecoding i aplikacja po AI",
-        "description": "Aplikacja z Lovable, Bolt, Cursor, Replit lub v0 działa w podglądzie, ale utknęła na logowaniu, uprawnieniach i bazie danych, płatnościach albo publikacji. Mogę szybko rozwiązać 1 konkretny problem za 3 500 zł netto (2–4 dni), dokończyć i zabezpieczyć cały system na produkcję od 7 500 zł netto albo przejąć stałą opiekę architekta nad vibecodingiem (1 800 zł/mies. netto, 5 h/mies.)."
+        "description": "Aplikacja z narzędzi AI (np. Lovable, Bolt, Cursor, Replit, v0) działa w podglądzie, ale utknęła na logowaniu, uprawnieniach i bazie danych, płatnościach albo publikacji. Mogę szybko rozwiązać 1 konkretny problem w 2–4 dni, dokończyć i zabezpieczyć cały system na produkcję albo przejąć stałą miesięczną opiekę architekta nad vibecodingiem."
       },
       {
         "label": "Scenariusz B",
         "title": "Niedokończony projekt po wykonawcy",
-        "description": "Projekt zatrzymał się bez dokumentacji, z niejasnym repozytorium i kontami założonymi na prywatny adres poprzedniej osoby. Przejmuję dostępy na Twoją firmę i porządkuję projekt spokojnie, bez oceniania wcześniejszych decyzji. Doprowadzam system do stabilnego wdrożenia od 12 000 zł netto i pełnej kontroli po Twojej stronie."
+        "description": "Projekt zatrzymał się bez dokumentacji, z niejasnym repozytorium i kontami założonymi na prywatny adres poprzedniej osoby. Przejmuję dostępy na Twoją firmę i porządkuję projekt spokojnie, bez oceniania wcześniejszych decyzji, doprowadzając system do stabilnego wdrożenia i pełnej kontroli po Twojej stronie."
       },
       {
         "label": "Scenariusz C",
         "title": "Działający system legacy",
-        "description": "Działający od lat system utrzymuje codzienną pracę firmy, ale zwalnia, zawodzi przy wdrożeniach i utrudnia dodawanie nowych funkcji. Modernizuję go etapami i bez przestojów (16 000–20 000 zł netto za pierwszy etap w 2,5–3,5 tyg.): porządkuję zależności, testy oraz sposób wprowadzania zmian w bazie danych (migracje), bez kosztownego przepisywania całości od zera."
+        "description": "Działający od lat system utrzymuje codzienną pracę firmy, ale zwalnia, zawodzi przy wdrożeniach i utrudnia dodawanie nowych funkcji. Modernizuję go etapami i bez przestojów: porządkuję zależności, testy oraz sposób wprowadzania zmian w bazie danych (migracje), bez kosztownego przepisywania całości od zera."
       }
     ]
   },
@@ -83,7 +83,7 @@
         "fix": "Wdrażam twardą kontrolę dostępu po stronie serwera i bazy (m.in. reguły izolacji wierszy RLS w Supabase), podział ról oraz zasady zgodne z RODO i umową powierzenia danych (DPA)."
       },
       {
-        "gap": "Klucze do Stripe, OpenAI lub poczty (SMTP) zapisane w kodzie przeglądarki",
+        "gap": "Klucze do bramki płatności, AI lub poczty (np. Stripe, OpenAI, SMTP) zapisane w kodzie przeglądarki",
         "risk": "Osoba z zewnątrz może przejąć klucze, środki lub wygenerować niekontrolowane koszty.",
         "fix": "Przenoszę klucze na stronę serwera do zmiennych środowiskowych, a stare klucze unieważniam."
       },
@@ -156,7 +156,7 @@
       },
       {
         "title": "Płatności i klucze API",
-        "description": "Sprawdź, czy konta Stripe, Przelewy24 lub BLIK oraz klucze API działają na firmowych danych i można je bezpiecznie wymienić."
+        "description": "Sprawdź, czy konta bramek płatniczych (np. Stripe, Przelewy24, BLIK) oraz klucze API działają na firmowych danych i można je bezpiecznie wymienić."
       }
     ],
     "note": "Jeśli któregoś dostępu brakuje, pomagam go odzyskać albo odtworzyć w bezpiecznej kolejności.",
@@ -180,8 +180,8 @@
         "answer": "Nie. Domyślnie naprawiam i zabezpieczam to, co już działa, zamiast przepisywać aplikację od zera. Przepisanie rekomenduję tylko wtedy, gdy koszt i ryzyko naprawy są wyższe niż przebudowa. Taką decyzję zawsze opisuję z uzasadnieniem w raporcie z diagnozy."
       },
       {
-        "question": "Czy mogę nadal używać Cursor, Lovable albo Claude Code po naprawie?",
-        "answer": "Tak. Po uszczelnieniu aplikacji i wdrożeniu CI/CD możesz dalej dokładać ekrany w Cursorze, Lovable czy Claude Code na osobnych gałęziach w GitHubie. Jeśli chcesz mieć stałego architekta pilnującego bezpieczeństwa zmian AI w bazie, logowaniu i płatnościach, dostępna jest opcjonalna opieka nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.)."
+        "question": "Czy mogę nadal używać narzędzi AI (np. Cursor, Lovable, Claude Code) po naprawie?",
+        "answer": "Tak. Po uszczelnieniu aplikacji i wdrożeniu CI/CD możesz dalej dokładać ekrany w wybranym narzędziu AI na osobnych gałęziach w GitHubie. Jeśli chcesz mieć stałego architekta pilnującego bezpieczeństwa zmian AI w bazie, logowaniu i płatnościach, dostępna jest opcjonalna miesięczna opieka nad vibecodingiem (5 h/mies.)."
       },
       {
         "question": "Co jeśli poprzedni wykonawca nie chce współpracować?",
@@ -189,7 +189,7 @@
       },
       {
         "question": "Jak szybko możesz zacząć pilny ratunek albo odblokować 1 problem?",
-        "answer": "Diagnozę rozpoczynam od razu po podpisaniu NDA i przekazaniu dostępów, a gotowy raport dostarczam w 48 h. Pojedyncze blokady (bezpieczeństwo bazy i danych, płatności, logowanie lub wdrożenie) zamykam w stałej cenie 3 500 zł netto w 2–4 dni."
+        "answer": "Diagnozę rozpoczynam od razu po podpisaniu NDA i przekazaniu dostępów, a gotowy raport dostarczam w 48 h. Pojedyncze blokady (bezpieczeństwo bazy i danych, płatności, logowanie lub wdrożenie) zamykam w stałej cenie w 2–4 dni."
       },
       {
         "question": "Czy mogę pokazać kod dopiero po podpisaniu NDA?",
@@ -197,7 +197,7 @@
       },
       {
         "question": "Co obejmuje 30 dni gwarancji po naprawie?",
-        "answer": "Przez 30 dni od wdrożenia usuwam błędy wykryte w dostarczonym i naprawionym zakresie. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu – po starcie możesz dobrać opcjonalną opiekę utrzymaniową (1 500 zł/mies.), opiekę nad vibecodingiem (1 800 zł/mies.) lub opiekę SLA z rozwojem (3 500 zł/mies.)."
+        "answer": "Przez 30 dni od wdrożenia usuwam błędy wykryte w dostarczonym i naprawionym zakresie. Gwarancja nie obejmuje nowych funkcji ani zmian zakresu – po starcie możesz dobrać opcjonalną opiekę utrzymaniową (do 4 h/mies.), opiekę nad vibecodingiem (5 h/mies.) lub opiekę SLA z rozwojem (do 10 h/mies.)."
       }
     ]
   },
@@ -208,14 +208,14 @@
       {
         "eyebrow": "01 // DIAGNOZA 48 H",
         "title": "Zacznij od diagnozy repozytorium",
-        "description": "2 500 zł netto za pisemny raport w 48 h. Koszt odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
+        "description": "Pisemny raport z listą ryzyk i stałą wyceną napraw w 48 h. Koszt diagnozy odliczam w 100% od naprawy zleconej w ciągu 30 dni.",
         "ctaLabel": "Zamów diagnozę 48 h",
         "target": "diag"
       },
       {
         "eyebrow": "02 // ODBLOKOWANIE 1 PROBLEMU",
         "title": "Usuń 1 krytyczną blokadę po AI",
-        "description": "3 500 zł netto (stała cena, 2–4 dni) za zabezpieczenie bazy i uprawnień, naprawę logowania, płatności lub publikację w chmurze UE.",
+        "description": "Stała cena i szybka realizacja (2–4 dni) za zabezpieczenie bazy i uprawnień, naprawę logowania, płatności lub publikację w chmurze UE.",
         "ctaLabel": "Odblokuj 1 problem",
         "target": "single"
       },

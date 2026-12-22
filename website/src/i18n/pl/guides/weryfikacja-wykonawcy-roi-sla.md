@@ -34,7 +34,7 @@ W systemie fintech z gwarancją 99,95% SLA cały miesięczny budżet na przestoj
 | Weryfikacja wykonawcy (rozbudowana platforma) | Wiele środowisk i architektura rozproszona (+3 500 zł, +2 dni). | 10 000 zł netto | 5–6 dni |
 | Audyt 360° | Kod, architektura, bezpieczeństwo (OWASP, RODO), chmura i koszty w jednym raporcie (+1 500 / +3 500 zł dla większej skali). | 9 500 zł netto | 5–6 dni |
 | Audyt kosztów chmury i AI (FinOps) | Analiza samych rachunków i wykorzystania infrastruktury (+1 500 / +3 500 zł dla większej skali). | 4 500 zł netto | 2–3 dni |
-| Konsultacja decyzyjna | Robocza analiza umowy SLA, raportów wykonawcy, ryzyk technicznych albo planu przejęcia projektu zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min |
+| Konsultacja decyzyjna | Konkretna analiza umowy SLA, raportów wykonawcy, ryzyk technicznych albo planu przejęcia projektu zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min |
 | Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, weryfikacja postępów software house'u, ocena wycen i kontrola odbiorów (10 h/mies.). | 3 500 zł/mies. netto | Współpraca ciągła |
 | Wdrożenie poprawek po audycie | Usunięcie luk bezpieczeństwa, uporządkowanie krytycznych modułów, naprawa procesu wdrożeń albo stabilizacja produkcji. | Wycena indywidualna | Zależnie od zakresu |
 

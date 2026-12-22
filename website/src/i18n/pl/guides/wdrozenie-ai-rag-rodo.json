@@ -1,22 +1,22 @@
 {
   "title": "Wdrożenie AI i RAG w firmie: koszty, czas i RODO | Amadeusz Mileszko",
-  "description": "Bezpieczne wdrożenia AI i bazy wiedzy RAG (RODO): pilotaż 1 procesu od 8 000 zł, asystent AI na stronę WWW od 9 000 zł, baza RAG od 18 000 zł.",
+  "description": "Bezpieczne wdrożenia AI, agenci i bazy wiedzy RAG (m.in. RODO, DPA, AI Act): pilotaż od 8 000 zł, asystent AI od 9 000 zł, baza wiedzy od 18 000 zł.",
   "article": {
     "category": "Wdrożenia AI i RODO",
     "date": "2026-12-07",
-    "description": "Bezpieczne wdrożenia AI i bazy wiedzy RAG (RODO): pilotaż 1 procesu od 8 000 zł, asystent AI na stronę WWW od 9 000 zł, baza RAG od 18 000 zł.",
+    "description": "Bezpieczne wdrożenia AI, agenci i bazy wiedzy RAG (m.in. RODO, DPA, AI Act): pilotaż od 8 000 zł, asystent AI od 9 000 zł, baza wiedzy od 18 000 zł.",
     "readingTime": "11 min czytania",
     "title": "Bezpieczne wdrożenia AI i baza wiedzy RAG w firmie: koszty, czas i RODO",
-    "lead": "Skuteczność systemów AI opartych na własnych źródłach – od automatyzacji dokumentów, przez asystenta AI dla klientów na stronę WWW, po bazę wiedzy (RAG) – zależy przede wszystkim od jakości danych, izolacji w UE, umów powierzenia (DPA) oraz kontroli uprawnień, a nie od ceny samego modelu. Rozpisuję realne widełki wdrożenia, miesięcznych kosztów tokenów i opcjonalnej opieki AI, co ułatwi Ci ocenę wymogów RODO i AI Act bez własnego zespołu ML.",
+    "lead": "Skuteczność systemów AI opartych na własnych źródłach – od automatyzacji dokumentów i głosu (OCR, structured outputs), przez asystenta AI dla klientów lub zespołu (np. strona WWW, e-mail, komunikatory, Slack/Teams), po bazy wiedzy (wyszukiwanie hybrydowe i RAG) oraz agentów z protokołem MCP – zależy przede wszystkim od jakości danych, izolacji w UE, umów powierzenia (DPA) oraz kontroli uprawnień, a nie od ceny samego modelu. Rozpisuję realne widełki wdrożenia, miesięcznych kosztów tokenów i opcjonalnej opieki AI, co ułatwi Ci ocenę wymogów RODO i AI Act bez własnego zespołu ML.",
     "tldr": {
       "items": [
         {
           "label": "Budżet",
-          "value": "Pilotaż 1 procesu kosztuje 8 000–9 500 zł, asystent AI na stronę WWW 9 000–11 000 zł, a pełne wdrożenie RAG 18 000–22 000 zł netto. Tokeny i chmura UE to zwykle 100–450 zł/mies. (model lokalny GPU: +600–1 800 zł/mies.)."
+          "value": "Pilotaż 1 procesu kosztuje 8 000–9 500 zł, asystent AI dla klientów lub zespołu 9 000–11 000 zł, a firmowa baza wiedzy (wyszukiwanie hybrydowe / RAG) 18 000–22 000 zł netto. Tokeny i chmura UE to zwykle 100–450 zł/mies. (model lokalny GPU: +600–1 800 zł/mies.)."
         },
         {
           "label": "Czas",
-          "value": "Audyt wstępny zajmuje 2–3 dni, pilotaż 1 procesu 1–1,5 tygodnia, asystent AI na stronę WWW 1,5–2 tygodnie, a pełna firmowa baza wiedzy RAG 2,5–4 tygodnie."
+          "value": "Audyt wstępny zajmuje 2–3 dni, pilotaż 1 procesu 1–1,5 tygodnia, asystent AI dla klientów lub zespołu 1,5–2 tygodnie, a pełna firmowa baza wiedzy 2,5–4 tygodnie."
         },
         {
           "label": "Największe ryzyko",
@@ -29,7 +29,7 @@
       ],
       "takeaways": [
         "Prywatna baza wiedzy RAG przetwarza dokumenty w izolowanym środowisku w UE, respektuje uprawnienia pracowników i opiera odpowiedzi na cytowanych źródłach bez trenowania publicznych modeli.",
-        "Zamiast dużego wdrożenia dla całej firmy bezpieczniej zacząć od pilotażu 1 procesu (8 000–9 500 zł netto, 1–1,5 tyg.) albo asystenta AI na stronę WWW (9 000–11 000 zł netto) i dopiero po sprawdzeniu wyników przejść do bazy RAG (18 000–22 000 zł netto).",
+        "Zamiast dużego wdrożenia dla całej firmy bezpieczniej zacząć od pilotażu 1 procesu (8 000–9 500 zł netto, 1–1,5 tyg.) albo asystenta AI dla klientów lub zespołu (9 000–11 000 zł netto) i dopiero po sprawdzeniu wyników przejść do bazy wiedzy (18 000–22 000 zł netto) albo agenta z narzędziami (MCP).",
         "Architektura techniczna ułatwia spełnienie wymogów RODO i AI Act, ale przed startem podstawy przetwarzania, umowy powierzenia i ocenę ryzyka powinien zawsze zweryfikować prawnik lub inspektor ochrony danych."
       ]
     },
@@ -48,11 +48,11 @@
       },
       {
         "question": "Ile wynosi miesięczny koszt utrzymania firmowego AI i bazy wiedzy RAG po starcie?",
-        "answer": "W chmurze w UE z umową DPA łączny koszt infrastruktury i zużycia tokenów to zwykle 100–250 zł/mies. dla pilotażu 1 procesu, 150–450 zł/mies. dla asystenta AI na stronę WWW lub firmowej bazy RAG oraz 350–850 zł/mies. dla wieloetapowego agenta. Przy modelu lokalnym na serwerze GPU utrzymanie rośnie o ok. 600–1 800 zł/mies. Właściwy wariant dobieram na etapie analizy do skali zapytań oraz wymogów bezpieczeństwa."
+        "answer": "W chmurze w UE z umową DPA łączny koszt infrastruktury i zużycia tokenów to zwykle 100–250 zł/mies. dla pilotażu 1 procesu, 150–450 zł/mies. dla asystenta AI (np. WWW, e-mail, komunikatory, Slack/Teams) lub firmowej bazy wiedzy oraz 350–850 zł/mies. dla wieloetapowego agenta. Przy modelu lokalnym na serwerze GPU utrzymanie rośnie o ok. 600–1 800 zł/mies. Właściwy wariant dobieram na etapie analizy do skali zapytań oraz wymogów bezpieczeństwa."
       },
       {
         "question": "Kiedy lepiej zacząć od konsultacji lub pilotażu, a kiedy od razu od pełnego wdrożenia?",
-        "answer": "Wybierz 90-minutową konsultację decyzyjną za 1 200 zł netto, gdy chcesz wytypować właściwy proces, ocenić ryzyko RODO albo porównać oferty. Po pilotaż 1 procesu (8 000–9 500 zł netto, 1–1,5 tyg.) lub asystenta AI na stronę WWW (9 000–11 000 zł netto, 1,5–2 tyg.) sięgnij wtedy, gdy chcesz szybko potwierdzić jakość odpowiedzi i zwrot (ROI) poniżej kilkunastu tysięcy złotych. Do pełnej bazy RAG (18 000–22 000 zł netto, 2,5–4 tyg.) warto przejść od razu, gdy dokumenty są uporządkowane i potrzebujesz wielu ról oraz integracji firmowych."
+        "answer": "Wybierz 90-minutową konsultację decyzyjną za 1 200 zł netto, gdy chcesz wytypować właściwy proces, ocenić ryzyko RODO albo porównać oferty. Po pilotaż 1 procesu (8 000–9 500 zł netto, 1–1,5 tyg.) lub asystenta AI dla klientów lub zespołu (9 000–11 000 zł netto, 1,5–2 tyg.) sięgnij wtedy, gdy chcesz szybko potwierdzić jakość odpowiedzi i zwrot (ROI) poniżej kilkunastu tysięcy złotych. Do pełnej bazy wiedzy (18 000–22 000 zł netto, 2,5–4 tyg.) warto przejść od razu, gdy dokumenty są uporządkowane i potrzebujesz wielu ról oraz integracji firmowych."
       },
       {
         "question": "Czy do prowadzenia i rozwijania firmowej bazy wiedzy RAG potrzebuję własnego zespołu ML?",

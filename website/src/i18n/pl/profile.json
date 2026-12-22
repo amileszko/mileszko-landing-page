@@ -1,6 +1,6 @@
 {
   "title": "Amadeusz Mileszko – Profil techniczny (Principal / Staff / B2B)",
-  "description": "Amadeusz Mileszko – profil techniczny. Ponad 9 lat (od 2017 roku): architektura full-stack, Cloud & AI (AWS, Azure, GCP) i systemy RAG. Role Principal/Staff i B2B.",
+  "description": "Amadeusz Mileszko – profil techniczny. Ponad 9 lat (od 2017 roku): full-stack, Cloud & AI (AWS, Azure, GCP), agenci MCP i RAG. Role Principal/Staff i B2B.",
   "sections": {
     "hero": {
       "eyebrow": "PROFIL TECHNICZNY // WSPÓŁPRACA B2B",
@@ -68,7 +68,7 @@
           "tech": [
             "Python",
             "LangGraph",
-            "RAG",
+            "RAG / MCP",
             "React",
             "AWS / Azure / GCP",
             "Azure OpenAI"

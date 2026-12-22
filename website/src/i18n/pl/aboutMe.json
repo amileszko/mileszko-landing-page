@@ -1,6 +1,6 @@
 {
   "title": "O mnie – architekt oprogramowania z Poznania | Amadeusz Mileszko",
-  "description": "Od ponad 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i systemy AI zgodne z RODO. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
+  "description": "Od ponad 9 lat tworzę aplikacje webowe i SaaS, architekturę chmurową (AWS, Azure, GCP) i bezpieczne systemy AI. Pracuję bezpośrednio 1:1 w Poznaniu i zdalnie.",
   "sections": {
     "hero": {
       "eyebrow": "O MNIE // ARCHITEKT OPROGRAMOWANIA",
@@ -52,8 +52,8 @@
           "description": "Od pierwszego dnia pracuję w Twoim repozytorium kodu i na Twoim koncie chmurowym, zapewniając pełną własność wytworzonego oprogramowania. Stosuję standardowe technologie oraz czytelną dokumentację, aby system mógł w przyszłości przejąć dowolny doświadczony zespół."
         },
         {
-          "title": "4. Bezpieczeństwo danych i RODO od pierwszego dnia",
-          "description": "Każdą współpracę opieram na umowie o poufności (NDA) oraz zgodności z RODO i umowie powierzenia przetwarzania danych (DPA). W projektach AI i integracjach dbam o kontrolę dostępu, izolację środowisk oraz przetwarzanie danych w kontrolowanych środowiskach chmurowych lub lokalnych."
+          "title": "4. Bezpieczeństwo i ochrona danych od pierwszego dnia",
+          "description": "Każdą współpracę opieram na umowie o poufności (NDA) oraz wysokich standardach bezpieczeństwa (m.in. OWASP, RODO, umowy DPA, szyfrowanie i kontrola dostępu). W projektach AI i integracjach dbam o izolację środowisk, dzienniki audytowe oraz przetwarzanie danych w kontrolowanej infrastrukturze chmurowej lub lokalnej."
         },
         {
           "title": "5. Uczciwe „nie”, jeśli czegoś nie warto budować",
@@ -94,7 +94,7 @@
           "items": [
             "Bazy SQL i NoSQL (m.in. PostgreSQL, DynamoDB, MongoDB, Redis)",
             "Bazy wektorowe, grafowe i szeregów czasowych (time-series)",
-            "Wyszukiwanie semantyczne i RAG",
+            "Wyszukiwanie hybrydowe i RAG, agenci AI (LangGraph, MCP), structured outputs i evals",
             "AWS Bedrock UE / Azure OpenAI / modele lokalne"
           ]
         },
@@ -157,7 +157,7 @@
           "period": "2025–obecnie",
           "title": "Niezależny architekt oprogramowania",
           "organization": "mileszko.pl",
-          "description": "Niezależna praktyka architektoniczna dla firm i startupów. Projektuję i wdrażam aplikacje webowe, produkty SaaS, architekturę chmurową (AWS, Azure, GCP, VPS) oraz bezpieczne systemy AI zgodne z RODO – od analizy technicznej i audytu po uruchomienie produkcyjne."
+          "description": "Niezależna praktyka architektoniczna dla firm i startupów. Projektuję i wdrażam aplikacje webowe, produkty SaaS, architekturę chmurową (AWS, Azure, GCP, VPS) oraz bezpieczne systemy AI – od analizy technicznej i audytu po uruchomienie produkcyjne."
         },
         {
           "period": "10.2025–obecnie",
@@ -196,8 +196,8 @@
       "fitTitle": "Dobrze pasuje, gdy:",
       "fitItems": [
         "Potrzebujesz bezpośredniej współpracy z jednym doświadczonym architektem, który odpowiada zarówno za projekt systemu, jak i za kod produkcyjny.",
-        "Zależy Ci na pełnej własności kodu i konta chmurowego od pierwszego dnia, zgodności z RODO oraz przewidywalnych kosztach utrzymania.",
-        "Planujesz aplikację webową, produkt SaaS, fundament lub wsparcie dla vibecodingu, integrację systemową albo bezpieczne wdrożenie AI/RAG i oczekujesz rzeczowej weryfikacji zakresu przed startem."
+        "Zależy Ci na pełnej własności kodu i konta chmurowego od pierwszego dnia, bezpieczeństwie danych oraz przewidywalnych kosztach utrzymania.",
+        "Planujesz aplikację webową, produkt SaaS, fundament lub wsparcie dla vibecodingu, integrację systemową albo bezpieczne wdrożenie automatyzacji i AI i oczekujesz rzeczowej weryfikacji zakresu przed startem."
       ],
       "declineTitle": "Nie pasuje, gdy:",
       "declineItems": [
