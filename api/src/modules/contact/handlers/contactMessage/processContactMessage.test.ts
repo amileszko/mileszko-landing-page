@@ -1,3 +1,4 @@
+import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { type S3Client } from "@aws-sdk/client-s3";
 import { type SNSClient } from "@aws-sdk/client-sns";
 import { type DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
@@ -14,12 +15,14 @@ import {
   MAX_ATTACHMENTS,
   MAX_TOTAL_ATTACHMENT_SIZE_MB,
 } from "@mileszko-landing-page/contact";
+import { Readable } from "node:stream";
 import { describe, expect, it, vi } from "vitest";
 
 import {
   createTestAwsEnvironment,
   type DynamoDbItem,
 } from "../../../../../../tests/helpers/awsFakes";
+import { createDynamoDbDocument } from "../../../../shared/dynamoDb";
 import {
   CONTACT_RETENTION_SECONDS,
   type ContactMessageHandlerDeps,
@@ -694,9 +697,76 @@ describe(
           .rejects
           .toThrow("Internal error");
         expect(consoleError)
-          .toHaveBeenCalled();
+          .toHaveBeenCalledWith(
+            "Contact message processing failed:",
+            "Error: dynamo-table-secret is down",
+          );
 
         consoleError.mockRestore();
+      },
+    );
+
+    it(
+      "marshals configurator submissions with optional undefined fields via real DynamoDBDocument",
+      async () => {
+        const putTables: string[] = [];
+        const ddb = createDynamoDbDocument(new DynamoDBClient({
+          credentials: {
+            accessKeyId: "test",
+            secretAccessKey: "test",
+          },
+          region: "eu-central-1",
+          requestHandler: {
+            handle: (request: { body?: unknown }) => {
+              const serialized = typeof request.body === "string" ?
+                request.body :
+                (request.body instanceof Uint8Array ?
+                  new TextDecoder()
+                    .decode(request.body) :
+                  "");
+
+              if (serialized) {
+                const parsed = JSON.parse(serialized) as {
+                  TableName: string
+                };
+
+                putTables.push(parsed.TableName);
+              }
+
+              return Promise.resolve({
+                response: {
+                  body: Readable.from(["{}"]),
+                  headers: {},
+                  statusCode: 200,
+                },
+              });
+            },
+          } as never,
+        }));
+        const environment = createEnvironment();
+        const handler = createContactMessageHandler(createDeps(
+          environment,
+          {
+            overrides: { ddb },
+            uuidValues: ["message-1"],
+          },
+        ));
+        const event = await buildEvent({
+          configuration: JSON.stringify(DEFAULT_CONFIGURATOR_STATES.audit),
+          cooperation: "APP_COST_AUDIT",
+          email: validFields.email,
+        });
+
+        await expect(handler(event))
+          .resolves
+          .toEqual({ messageDelivered: true });
+        expect(putTables)
+          .toEqual([
+            CONTACT_TABLE,
+            INBOUND_TABLE,
+          ]);
+        expect(environment.sns.published)
+          .toHaveLength(1);
       },
     );
 
@@ -733,7 +803,10 @@ describe(
           .rejects
           .toThrow("Internal error");
         expect(consoleError)
-          .toHaveBeenCalled();
+          .toHaveBeenCalledWith(
+            "Contact message processing failed:",
+            "Error: bucket-secret is unavailable",
+          );
 
         consoleError.mockRestore();
       },
@@ -764,7 +837,10 @@ describe(
           .rejects
           .toThrow("Internal error");
         expect(consoleError)
-          .toHaveBeenCalled();
+          .toHaveBeenCalledWith(
+            "Contact message processing failed:",
+            "Error: topic-secret is unavailable",
+          );
 
         consoleError.mockRestore();
       },

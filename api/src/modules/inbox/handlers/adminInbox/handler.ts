@@ -1,9 +1,9 @@
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { S3Client } from "@aws-sdk/client-s3";
 import { SESv2Client } from "@aws-sdk/client-sesv2";
-import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
+import { createDynamoDbDocument } from "../../../../shared/dynamoDb";
 import { createLazyHandler, requireEnv } from "../../../../shared/lambda";
 import { createAdminInboxHandler } from "./processAdminInboxRequest";
 
@@ -27,7 +27,7 @@ const handler = createLazyHandler(() => {
       sesConfigurationSetName: requireEnv("SES_CONFIGURATION_SET_NAME"),
       tableName: requireEnv("INBOUND_EMAIL_TABLE_NAME"),
     },
-    ddb: DynamoDBDocument.from(new DynamoDBClient({ region })),
+    ddb: createDynamoDbDocument(new DynamoDBClient({ region })),
     presign: command => getSignedUrl(
       s3,
       command,

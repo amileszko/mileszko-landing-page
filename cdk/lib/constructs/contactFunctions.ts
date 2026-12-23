@@ -15,7 +15,11 @@ import { type Topic } from "aws-cdk-lib/aws-sns";
 import { LambdaSubscription } from "aws-cdk-lib/aws-sns-subscriptions";
 import { type Construct } from "constructs";
 
-import { CONTACT_HANDLER_TIMEOUT_SECONDS } from "../constants/lambda";
+import {
+  CONTACT_EMAIL_HANDLER_MEMORY_MB,
+  CONTACT_HANDLER_MEMORY_MB,
+  CONTACT_HANDLER_TIMEOUT_SECONDS,
+} from "../constants/lambda";
 import { CONTACT_API_RESERVED_CONCURRENCY } from "../constants/security";
 
 const createContactFunctions = (
@@ -73,6 +77,7 @@ const createContactFunctions = (
       },
       handler: "index.handler",
       logGroup: contactMessageLogGroup,
+      memorySize: CONTACT_HANDLER_MEMORY_MB,
       reservedConcurrentExecutions: CONTACT_API_RESERVED_CONCURRENCY,
       runtime: Runtime.NODEJS_26_X,
       timeout: Duration.seconds(CONTACT_HANDLER_TIMEOUT_SECONDS),
@@ -93,6 +98,7 @@ const createContactFunctions = (
       },
       handler: "index.handler",
       logGroup: contactMessageDeliveredEmailLogGroup,
+      memorySize: CONTACT_EMAIL_HANDLER_MEMORY_MB,
       runtime: Runtime.NODEJS_26_X,
       timeout: Duration.seconds(CONTACT_HANDLER_TIMEOUT_SECONDS),
     },
@@ -113,6 +119,7 @@ const createContactFunctions = (
       },
       handler: "index.handler",
       logGroup: contactMessageNotificationEmailLogGroup,
+      memorySize: CONTACT_EMAIL_HANDLER_MEMORY_MB,
       runtime: Runtime.NODEJS_26_X,
       timeout: Duration.seconds(CONTACT_HANDLER_TIMEOUT_SECONDS),
     },

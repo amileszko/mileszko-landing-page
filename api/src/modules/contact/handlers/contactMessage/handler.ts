@@ -1,8 +1,8 @@
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { S3Client } from "@aws-sdk/client-s3";
 import { SNSClient } from "@aws-sdk/client-sns";
-import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 
+import { createDynamoDbDocument } from "../../../../shared/dynamoDb";
 import { createLazyHandler, requireEnv } from "../../../../shared/lambda";
 import { createContactMessageHandler } from "./processContactMessage";
 
@@ -18,7 +18,7 @@ const handler = createLazyHandler(() => {
       snsTopicArn: requireEnv("SNS_TOPIC_ARN"),
       websiteUrl: requireEnv("WEBSITE_URL"),
     },
-    ddb: DynamoDBDocument.from(new DynamoDBClient({ region })),
+    ddb: createDynamoDbDocument(new DynamoDBClient({ region })),
     s3: new S3Client({ region }),
     sns: new SNSClient({ region }),
   });

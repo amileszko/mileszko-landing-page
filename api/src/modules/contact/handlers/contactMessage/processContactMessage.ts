@@ -318,7 +318,9 @@ const createContactMessageHandler = (deps: ContactMessageHandlerDeps) => {
 
       console.error(
         "Contact message processing failed:",
-        error instanceof Error ? error.name : "Unknown error",
+        error instanceof Error ?
+          `${error.name}: ${error.message}` :
+          "Unknown error",
       );
 
       throw new InternalError();

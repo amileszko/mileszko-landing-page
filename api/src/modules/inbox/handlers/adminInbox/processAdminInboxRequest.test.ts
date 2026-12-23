@@ -687,7 +687,10 @@ describe(
           expect(asJson(response).headers.Vary)
             .toBe("Origin");
           expect(consoleError)
-            .toHaveBeenCalled();
+            .toHaveBeenCalledWith(
+              "Admin inbox request failed:",
+              "Error: table-secret is down",
+            );
         }
         finally {
           consoleError.mockRestore();

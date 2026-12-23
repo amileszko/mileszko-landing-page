@@ -113,13 +113,15 @@ describe(
     );
 
     it(
-      "wires the contact handler environment and timeout",
+      "wires the contact handler environment, memory and timeout",
       () => {
         const handler = functionWithEnvironment(
           template,
           "CONTACT_EMAIL",
         );
 
+        expect(handler?.MemorySize)
+          .toBe(512);
         expect(handler?.Timeout)
           .toBe(30);
 
@@ -136,6 +138,20 @@ describe(
 
         expect(variables?.WEBSITE_URL)
           .toBe("https://mileszko.pl");
+
+        const deliveredHandler = functionWithEnvironment(
+          template,
+          "SES_SENDER_EMAIL",
+        );
+        const notificationHandler = functionWithEnvironment(
+          template,
+          "SES_RECIPIENT_EMAIL",
+        );
+
+        expect(deliveredHandler?.MemorySize)
+          .toBe(256);
+        expect(notificationHandler?.MemorySize)
+          .toBe(256);
       },
     );
 

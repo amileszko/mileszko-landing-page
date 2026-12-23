@@ -799,7 +799,9 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
     catch (error) {
       console.error(
         "Admin inbox request failed:",
-        error instanceof Error ? error.name : "Unknown error",
+        error instanceof Error ?
+          `${error.name}: ${error.message}` :
+          "Unknown error",
       );
 
       return jsonResponse(
