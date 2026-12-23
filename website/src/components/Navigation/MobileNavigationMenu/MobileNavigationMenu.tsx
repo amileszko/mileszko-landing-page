@@ -98,6 +98,16 @@ const MobileNavigationMenu = ({
               >
                 {t("navigation:logo.title")}
               </span>
+              <span
+                className="
+                  hidden font-heading text-sm font-semibold tracking-[-0.02em]
+                  whitespace-nowrap transition-colors
+                  group-hover:text-brand
+                  sm:inline
+                "
+              >
+                {t("common:structuredData.owner.name")}
+              </span>
             </Link>
           </NavigationMenuLink>
         </NavigationMenuItem>
@@ -111,6 +121,7 @@ const MobileNavigationMenu = ({
             >
               <Link
                 href={t("paths:pricingConfigurator")}
+                onClick={onCloseHandler}
                 size="sm"
                 variant="cta-primary"
               >
@@ -241,7 +252,13 @@ const MobileNavigationMenu = ({
                       );
 
                     return (
-                      <li className="border-b border-border" key={link.name}>
+                      <li
+                        className="
+                          border-b border-border
+                          last:border-b-0
+                        "
+                        key={link.name}
+                      >
                         <Link
                           aria-current={isActive ? "page" : undefined}
                           className={

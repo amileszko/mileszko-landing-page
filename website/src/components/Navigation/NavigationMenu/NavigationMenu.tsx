@@ -16,7 +16,7 @@ const NavigationMenu = ({
     className={
       cn(
         `
-          fixed inset-x-0 top-0 z-30 border-b
+          fixed inset-x-0 top-0 z-40 border-b
           border-border bg-canvas/90 backdrop-blur-md
         `,
         className,

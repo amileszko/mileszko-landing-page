@@ -88,6 +88,7 @@ describe(
           .toEqual([
             "configurator",
             "contact",
+            "guideArticles",
           ]);
       },
     );

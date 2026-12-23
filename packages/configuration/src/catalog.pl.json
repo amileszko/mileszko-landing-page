@@ -358,7 +358,7 @@
             {
               "id": "simple_app",
               "kind": "base",
-              "label": "Prosta aplikacja na start (1 proces, 1–2 role, web + telefon PWA)",
+              "label": "Prosta aplikacja lub moduł operacyjny (1 proces, np. do ERP/CRM, web + PWA)",
               "opex": {
                 "max": 220,
                 "min": 100
@@ -371,12 +371,12 @@
                 "max": 3,
                 "min": 2
               },
-              "explainer": "Produkcyjna aplikacja skupiona na jednym głównym procesie biznesowym – działa w przeglądarce i na telefonie (PWA), ma bazę danych, logowanie, testy i gotowe wdrożenie bez zbędnych modułów."
+              "explainer": "Produkcyjna aplikacja lub wewnętrzny moduł skupiony na jednym głównym procesie (np. planowanie, raportowanie, obieg zleceń), który może łączyć się z istniejącym ERP/CRM bez wymiany całego systemu – działa w przeglądarce i na telefonie (PWA)."
             },
             {
               "id": "mvp",
               "kind": "base",
-              "label": "Pierwsza pełna wersja aplikacji (MVP) lub portal klienta (3–5 modułów)",
+              "label": "Pierwsza pełna wersja aplikacji (MVP), portal klienta lub system B2B (3–5 modułów)",
               "opex": {
                 "max": 350,
                 "min": 150
@@ -389,7 +389,7 @@
                 "max": 5,
                 "min": 3.5
               },
-              "explainer": "Kompletny system ze strefą klienta, panelem administratora, dokumentacją, automatycznymi testami i wdrożeniami (CI/CD) oraz infrastrukturą jako kod (IaC). Gotowy na pierwszych płacących użytkowników."
+              "explainer": "Kompletny system ze strefą klienta lub panelem operacyjnym (również jako rozbudowa obok istniejącego ERP/CRM), panelem administratora, dokumentacją, automatycznymi testami, CI/CD oraz infrastrukturą jako kod (IaC)."
             },
             {
               "id": "platform",
@@ -1165,7 +1165,7 @@
             {
               "id": "vendor_verify",
               "kind": "base",
-              "label": "Niezależna weryfikacja jakości kodu i pracy obecnego wykonawcy IT",
+              "label": "Niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy IT",
               "price": {
                 "max": 6500,
                 "min": 6500
@@ -1174,12 +1174,12 @@
                 "max": 4,
                 "min": 3
               },
-              "explainer": "Oceniam jakość kodu, testy, dokumentację i tempo pracy obecnego wykonawcy bez konfliktu interesów. Otrzymujesz pisemny rejestr ryzyk i konkretne rekomendacje przed odbiorem lub kolejną fakturą."
+              "explainer": "Oceniam jakość kodu, testy, dokumentację i wyceny obecnego wykonawcy albo weryfikuję architekturę, bezpieczeństwo i ciągłość działania oferty nowego dostawcy przed podpisaniem umowy – bez konfliktu interesów."
             },
             {
               "id": "audit_360",
               "kind": "base",
-              "label": "Kompleksowy audyt 360° (kod, architektura, bezpieczeństwo, koszty)",
+              "label": "Kompleksowy audyt 360° (kod, architektura, bezpieczeństwo, koszty, due diligence)",
               "price": {
                 "max": 9500,
                 "min": 9500
@@ -1188,7 +1188,7 @@
                 "max": 6,
                 "min": 5
               },
-              "explainer": "Przed dużą inwestycją, przejęciem projektu lub rundą inwestorską sprawdzam całościowo kod, architekturę, luki bezpieczeństwa (m.in. OWASP, RODO, kontrola dostępu) oraz koszty utrzymania w jednym raporcie z planem napraw."
+              "explainer": "Przed dużą inwestycją, przejęciem projektu, konsolidacją systemów po połączeniu firm lub audytem klienta korporacyjnego sprawdzam kod, architekturę, bezpieczeństwo (m.in. OWASP Top 10 / ASVS, RODO, kontrola dostępu) oraz koszty utrzymania w jednym raporcie. Przy większych środowiskach wielosystemowych zakres wyceniam indywidualnie."
             }
           ],
           "type": "single",
@@ -1389,6 +1389,19 @@
       },
       "moduleCode": "MOD. 05",
       "moduleTitle": "Doradztwo technologiczne i stała opieka architekta",
+      "safeStartRules": [
+        {
+          "label": "Minimalny okres pakietu to 1 miesiąc – bez długiej umowy i bez kar za rezygnację. Wymiar godzin możesz zmienić z miesiąca na miesiąc.",
+          "when": {
+            "field": "engagement",
+            "in": [
+              "vibe_guard",
+              "advisor_10h",
+              "architect_25h"
+            ]
+          }
+        }
+      ],
       "steps": [
         {
           "fields": [

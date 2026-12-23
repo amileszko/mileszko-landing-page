@@ -255,6 +255,8 @@ const Page = (): JSX.Element => {
                       privacyPolicyLink: (
                         <TextLink
                           href={t("paths:privacyPolicy")}
+                          rel="noopener noreferrer"
+                          target="_blank"
                           tone="cockpit"
                         />
                       ),

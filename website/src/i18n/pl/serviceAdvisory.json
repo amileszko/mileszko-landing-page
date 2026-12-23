@@ -236,5 +236,24 @@
         "articleId": "modernizacja-legacy-dlug"
       }
     ]
+  },
+  "relatedServices": {
+    "eyebrow": "POWIĄZANE USŁUGI",
+    "items": [
+      {
+        "eyebrow": "MOD. 04 // AUDYT I KOSZTY",
+        "title": "Zacznij od jednorazowego audytu kodu, wykonawcy lub kosztów",
+        "description": "Jeśli przed stałą współpracą chcesz otrzymać konkretny raport o stanie obecnego systemu, ofercie dostawcy albo kosztach chmury i API, dobrym pierwszym krokiem jest niezależny audyt.",
+        "linkLabel": "Zobacz audyt aplikacji i kosztów",
+        "target": "serviceAudit"
+      },
+      {
+        "eyebrow": "MOD. 02 // VIBECODING I NAPRAWA",
+        "title": "Potrzebujesz bezpośredniej naprawy projektu zamiast samego doradztwa?",
+        "description": "Gdy aplikacja utknęła przed startem albo wymaga poprawek w kodzie, mogę zacząć od diagnozy w 48 h, a następnie usunąć najważniejsze problemy i przygotować system do wdrożenia.",
+        "linkLabel": "Zobacz vibecoding i naprawę",
+        "target": "serviceRescue"
+      }
+    ]
   }
 }

@@ -60,6 +60,7 @@ const pageRoutes: RouteDefinition[] = [
     namespaces: [
       "configurator",
       "contact",
+      "guideArticles",
     ],
     paths: { pl: plPaths.pricingConfigurator },
   },

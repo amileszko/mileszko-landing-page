@@ -15,6 +15,7 @@ import {
   CONFIGURATOR_INBOX_FALLBACK,
   formatOptionPriceLabel,
   formatProjectTotalLabel,
+  getTrackEntryPriceLabel,
   getVisibleSteps,
   isConditionMet,
 } from "./engine";
@@ -653,18 +654,28 @@ describe(
           .toBe("1\u{00A0}200\u{00A0}zł\u{00A0}netto (jednorazowo)");
         expect(consult.timelineLabel)
           .toBe("termin w 2\u{00A0}dni robocze");
+        expect(consult.safeStartLabel)
+          .toBeUndefined();
         expect(vibeGuard.totalLabel)
           .toBe("1\u{00A0}800\u{00A0}zł/mies.\u{00A0}netto");
         expect(vibeGuard.timelineLabel)
-          .toBe("stała współpraca miesięczna");
+          .toBe("współpraca miesięczna (min. 1\u{00A0}mies.)");
+        expect(vibeGuard.safeStartLabel)
+          .toContain("1\u{00A0}miesiąc");
         expect(advisor.totalLabel)
           .toBe("3\u{00A0}500\u{00A0}zł/mies.\u{00A0}netto");
+        expect(advisor.safeStartLabel)
+          .toContain("1\u{00A0}miesiąc");
         expect(architect.totalLabel)
           .toBe("8\u{00A0}500\u{00A0}zł/mies.\u{00A0}netto");
         expect(architect.timelineLabel)
-          .toBe("stała współpraca miesięczna");
+          .toBe("współpraca miesięczna (min. 1\u{00A0}mies.)");
+        expect(architect.safeStartLabel)
+          .toContain("1\u{00A0}miesiąc");
         expect(custom.totalLabel)
           .toBe("Wycena indywidualna w 1\u{00A0}dzień roboczy");
+        expect(custom.safeStartLabel)
+          .toBeUndefined();
         expect(custom.totalMin)
           .toBeUndefined();
         expect(custom.totalMax)
@@ -1219,6 +1230,22 @@ describe(
           },
         ))
           .toBe(true);
+      },
+    );
+
+    it(
+      "derives lowest base entry price label for every configurator track",
+      () => {
+        expect(getTrackEntryPriceLabel("mvp"))
+          .toBe("od\u{00A0}4\u{00A0}500\u{00A0}zł");
+        expect(getTrackEntryPriceLabel("rescue"))
+          .toBe("od\u{00A0}2\u{00A0}500\u{00A0}zł");
+        expect(getTrackEntryPriceLabel("ai"))
+          .toBe("od\u{00A0}8\u{00A0}000\u{00A0}zł");
+        expect(getTrackEntryPriceLabel("audit"))
+          .toBe("od\u{00A0}4\u{00A0}500\u{00A0}zł");
+        expect(getTrackEntryPriceLabel("advisory"))
+          .toBe("od\u{00A0}1\u{00A0}200\u{00A0}zł");
       },
     );
   },

@@ -324,3 +324,164 @@ test(
       .toBeVisible();
   },
 );
+
+test(
+  "focuses, scrolls to, and summarizes missing required field on submit",
+  async ({ page }) => {
+    await page.goto(
+      "/kontakt",
+      { waitUntil: "load" },
+    );
+    await dismissConsent(page);
+
+    await page.getByLabel("Twój adres e-mail")
+      .fill(BUYER_EMAIL);
+    await page.getByLabel("Temat zgłoszenia")
+      .fill(SUBJECT);
+
+    const submit = page.getByRole(
+      "button",
+      { name: /Wyślij zgłoszenie/ },
+    );
+
+    await submit.scrollIntoViewIfNeeded();
+    await page.evaluate(() => {
+      globalThis.scrollBy(0, 320);
+    });
+    await submit.click();
+
+    const description = page.getByLabel("Opis problemu lub celu");
+    const summaryAlert = page.getByRole("alert")
+      .filter({ hasText: /Uzupełnij wymagane pola przed wysłaniem/ });
+
+    await expect(description)
+      .toBeFocused();
+    await expect(description)
+      .toBeInViewport();
+    await expect(summaryAlert)
+      .toBeVisible();
+
+    await description.fill(DESCRIPTION);
+    await expect(summaryAlert)
+      .toBeHidden();
+  },
+);
+
+test(
+  "submits contact form without selecting optional cooperation model",
+  async ({ adminInbox, apiRequest, page }) => {
+    await page.goto(
+      "/kontakt",
+      { waitUntil: "load" },
+    );
+    await dismissConsent(page);
+
+    await page.getByLabel("Twój adres e-mail")
+      .fill(BUYER_EMAIL);
+    await page.getByLabel("Temat zgłoszenia")
+      .fill("Szybkie pytanie bez modelu współpracy");
+    await page.getByLabel("Opis problemu lub celu")
+      .fill(DESCRIPTION);
+
+    await page.getByRole(
+      "button",
+      { name: /Wyślij zgłoszenie/ },
+    )
+      .click();
+
+    await expect(page.getByText(/Dziękuję za zgłoszenie/))
+      .toBeVisible();
+    await expect.poll(
+      async () => (await readOutbox(apiRequest)).length,
+    )
+      .toBe(2);
+
+    await adminInbox.goto();
+
+    const inboxMessage = adminInbox.messageButton(
+      /Szybkie pytanie bez modelu współpracy/,
+    );
+
+    await expect(inboxMessage)
+      .toBeVisible();
+    await inboxMessage.click();
+    await expect(adminInbox.metadata)
+      .toContainText("Inny / jeszcze nie wiem");
+  },
+);
+
+test(
+  "preserves contact draft across privacy-policy navigation and clears on submit",
+  async ({ page }) => {
+    await page.goto(
+      "/kontakt",
+      { waitUntil: "load" },
+    );
+    await dismissConsent(page);
+
+    const privacyLinks = page.locator(
+      "p a[href='/polityki/polityka-prywatnosci']",
+    );
+
+    await expect(privacyLinks)
+      .toHaveCount(2);
+    await expect(privacyLinks.nth(0))
+      .toHaveAttribute("target", "_blank");
+    await expect(privacyLinks.nth(1))
+      .toHaveAttribute("target", "_blank");
+
+    await page.getByLabel("Twój adres e-mail")
+      .fill(BUYER_EMAIL);
+    await page.getByLabel("Temat zgłoszenia")
+      .fill(SUBJECT);
+    await page.getByLabel("Opis problemu lub celu")
+      .fill(DESCRIPTION);
+    await page.getByLabel("Dane do NDA (opcjonalnie)")
+      .fill("Acme sp. z o.o., NIP 1234567890");
+
+    const cooperation = page.getByRole(
+      "combobox",
+      { name: "Wybierz model współpracy" },
+    );
+
+    await cooperation.click();
+    await page.getByRole(
+      "option",
+      { name: "Automatyzacja procesów, integracje lub bezpieczne wdrożenie AI" },
+    )
+      .click();
+
+    await page.goto(
+      "/polityki/polityka-prywatnosci",
+      { waitUntil: "load" },
+    );
+    await page.goBack({ waitUntil: "load" });
+
+    await expect(page.getByLabel("Twój adres e-mail"))
+      .toHaveValue(BUYER_EMAIL);
+    await expect(page.getByLabel("Temat zgłoszenia"))
+      .toHaveValue(SUBJECT);
+    await expect(page.getByLabel("Opis problemu lub celu"))
+      .toHaveValue(DESCRIPTION);
+    await expect(page.getByLabel("Dane do NDA (opcjonalnie)"))
+      .toHaveValue("Acme sp. z o.o., NIP 1234567890");
+    await expect(cooperation)
+      .toContainText("Automatyzacja procesów");
+
+    await page.getByRole(
+      "button",
+      { name: /Wyślij zgłoszenie/ },
+    )
+      .click();
+    await expect(page.getByText(/Dziękuję za zgłoszenie/))
+      .toBeVisible();
+
+    await page.reload({ waitUntil: "load" });
+    await expect(page.getByLabel("Twój adres e-mail"))
+      .toHaveValue("");
+    await expect(page.getByLabel("Temat zgłoszenia"))
+      .toHaveValue("");
+    await expect(cooperation)
+      .toContainText("Wybierz model współpracy");
+  },
+);

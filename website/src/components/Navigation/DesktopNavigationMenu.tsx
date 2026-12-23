@@ -135,7 +135,7 @@ const ServicesDropdown = ({
             `
               relative flex cursor-pointer items-center gap-1
               rounded-sm border px-2.5 py-1.5 text-sm
-              transition-colors outline-none
+              whitespace-nowrap transition-colors outline-none
               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             `,
             isServicesActive ?
@@ -303,11 +303,11 @@ const DesktopNavigationMenu = ({
   return (
     <NavigationMenu {...props}>
       <NavigationMenuList>
-        <NavigationMenuItem value="home">
+        <NavigationMenuItem className="shrink-0" value="home">
           <NavigationMenuLink asChild href={t("paths:home")}>
             <Link
               aria-label={`${t("navigation:logo.title")} ${t("common:structuredData.owner.name")} – ${t("navigation:logo.label")}`}
-              className="group gap-2 py-1"
+              className="group gap-2 py-1 whitespace-nowrap"
               href={t("paths:home")}
               variant="brand-link"
             >
@@ -322,7 +322,8 @@ const DesktopNavigationMenu = ({
                 {t("navigation:logo.title")}
               </span>
               <span className="
-                font-heading text-sm font-semibold tracking-[-0.02em] transition-colors
+                font-heading text-sm font-semibold tracking-[-0.02em] whitespace-nowrap
+                transition-colors
                 group-hover:text-brand
               "
               >
@@ -332,8 +333,13 @@ const DesktopNavigationMenu = ({
           </NavigationMenuLink>
         </NavigationMenuItem>
 
-        <li className="flex items-center gap-6">
-          <ul className="flex items-center gap-6">
+        <li className="flex items-center">
+          <ul
+            className="
+              flex items-center gap-3
+              xl:gap-6
+            "
+          >
             <ServicesDropdown key={currentPath} services={services} />
 
             {
@@ -358,7 +364,7 @@ const DesktopNavigationMenu = ({
                           cn(
                             `
                               inline-flex items-center rounded-sm border px-2.5
-                              py-1.5 text-sm transition-colors
+                              py-1.5 text-sm whitespace-nowrap transition-colors
                             `,
                             isActive ?
                               `
@@ -384,8 +390,9 @@ const DesktopNavigationMenu = ({
           </ul>
         </li>
 
-        <li>
+        <li className="shrink-0">
           <Link
+            className="whitespace-nowrap"
             href={t("paths:pricingConfigurator")}
             size="sm"
             variant="cta-primary"

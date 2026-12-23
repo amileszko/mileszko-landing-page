@@ -135,7 +135,50 @@
     "price": "2 500 zł netto",
     "priceBadge": "100% odliczane przy naprawie w 30 dni",
     "ctaLabel": "Zamów diagnozę 48 h",
-    "ctaNote": "Diagnoza nie zobowiązuje Cię do zlecenia naprawy, a gotowy raport pozostaje Twoją własnością."
+    "ctaNote": "Diagnoza nie zobowiązuje Cię do zlecenia naprawy, a gotowy raport pozostaje Twoją własnością.",
+    "sample": {
+      "tab": "FRAGMENT DIAGNOZY 48 H // PRZYKŁAD",
+      "title": "Jak wygląda fragment raportu z diagnozy w 48 h",
+      "lead": "Każdy problem opisuję konkretnie: gdzie występuje, jakie niesie ryzyko i jak go naprawić wraz z szacowanym czasem prac. Dzięki temu wiesz, co blokuje start i ile potrwa usunięcie usterki.",
+      "labels": {
+        "where": "Miejsce w systemie",
+        "risk": "Ryzyko",
+        "fix": "Zalecana naprawa"
+      },
+      "items": [
+        {
+          "code": "F-01",
+          "priority": "Krytyczne",
+          "tone": "signal",
+          "meta": "Czas naprawy: 4–6 h",
+          "title": "Dostęp do danych innych firm przez bezpośrednie zapytanie do API",
+          "where": "Endpointy API i zasady dostępu w bazie danych (np. dokumenty, faktury)",
+          "risk": "Uprawnienia sprawdzane są tylko po stronie widoku. Zalogowany użytkownik może podmienić identyfikator w żądaniu i pobrać dane innego konta – narzędzia AI rzadko wykrywają ten błąd, bo sprawdzają pojedyncze pliki osobno.",
+          "fix": "Przeniesienie weryfikacji właściciela zasobu na serwer, włączenie reguł izolacji danych w bazie (np. RLS) i dodanie testów dostępu między kontami."
+        },
+        {
+          "code": "F-02",
+          "priority": "Krytyczne",
+          "tone": "signal",
+          "meta": "Czas naprawy: 4–6 h",
+          "title": "Brak weryfikacji podpisu i zabezpieczenia przed podwójnym przetworzeniem płatności",
+          "where": "Obsługa powiadomień z bramki płatności (np. Stripe, Przelewy24, BLIK)",
+          "risk": "Podwójne wysłanie powiadomienia przez bramkę albo przerwane połączenie potrafi zdublować zamówienie lub nie nadać klientowi dostępu po opłaceniu faktury.",
+          "fix": "Sprawdzanie podpisu żądania, zapisywanie przetworzonych zdarzeń w bazie (żeby powtórne powiadomienie nie dublowało zamówienia) oraz aktualizacja statusu płatności w jednej transakcji."
+        },
+        {
+          "code": "F-03",
+          "priority": "Ważne",
+          "tone": "neutral",
+          "meta": "Czas naprawy: 2–3 h",
+          "title": "Brak limitów zapytań i kontroli budżetu po stronie serwera dla wywołań AI",
+          "where": "Endpointy wywołujące zewnętrzne API modeli AI i zmienne środowiskowe",
+          "risk": "Pętla w przeglądarce lub automatyczne odpytywanie endpointu może w kilka godzin wygenerować wysoki rachunek za tokeny, zanim pojawi się alert.",
+          "fix": "Dodanie limitu zapytań per użytkownik po stronie serwera, górnego limitu tokenów na odpowiedź oraz alertów budżetowych u dostawcy API."
+        }
+      ],
+      "footnote": "Zanonimizowany przykład wpisów z diagnozy. Właściwy raport przygotowuję wyłącznie na podstawie Twojego kodu, bazy danych i konfiguracji."
+    }
   },
   "readiness": {
     "eyebrow": "04 // GOTOWOŚĆ PRODUKCYJNA",
@@ -242,6 +285,25 @@
       },
       {
         "articleId": "koszt-aplikacji-mvp"
+      }
+    ]
+  },
+  "relatedServices": {
+    "eyebrow": "POWIĄZANE USŁUGI",
+    "items": [
+      {
+        "eyebrow": "MOD. 04 // AUDYT I KOSZTY",
+        "title": "Potrzebujesz audytu kosztów, wykonawcy albo due diligence?",
+        "description": "Gdy oprócz naprawy kodu potrzebujesz niezależnego raportu dla zarządu, weryfikacji oferty dostawcy lub sprawdzenia rosnących rachunków za infrastrukturę i API, wybierz usługę audytu.",
+        "linkLabel": "Zobacz audyt aplikacji i kosztów",
+        "target": "serviceAudit"
+      },
+      {
+        "eyebrow": "MOD. 05 // DORADZTWO I OPIEKA",
+        "title": "Chcesz dalej rozwijać aplikację z AI pod okiem architekta?",
+        "description": "Po uporządkowaniu aplikacji możesz samodzielnie rozwijać kolejne funkcje z zespołem lub narzędziami AI, a ja mogę na bieżąco pilnować architektury i bezpieczeństwa w ramach miesięcznej opieki.",
+        "linkLabel": "Zobacz doradztwo technologiczne",
+        "target": "serviceAdvisory"
       }
     ]
   }

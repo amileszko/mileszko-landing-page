@@ -18,6 +18,8 @@ interface ServiceGuideLink {
 }
 
 interface ServiceRelatedGuidesStripProps {
+  allHref?: string
+  allLabel?: string
   className?: string
   eyebrow?: string
   items: ServiceGuideLink[]
@@ -27,6 +29,8 @@ interface ServiceRelatedGuidesStripProps {
 }
 
 const ServiceRelatedGuidesStrip = ({
+  allHref,
+  allLabel,
   className,
   eyebrow,
   items,
@@ -73,6 +77,17 @@ const ServiceRelatedGuidesStrip = ({
           ))
         }
       </div>
+      {
+        allHref && allLabel && (
+          <Link
+            className="w-fit"
+            href={allHref}
+            variant="cta-link"
+          >
+            <ActionLabel>{allLabel}</ActionLabel>
+          </Link>
+        )
+      }
     </div>
   </Section>
 );

@@ -6,6 +6,7 @@ import {
   IndexedCardHeader,
   LedgerCard,
   Link,
+  type SampleReportExcerptContent,
   SecondaryParagraph,
   Section,
   SectionIntro,
@@ -15,6 +16,9 @@ import {
   type ServiceHeroCockpitCopy,
   ServiceRelatedGuides,
   type ServiceRelatedGuidesContent,
+  ServiceRelatedServices,
+  type ServiceRelatedServicesContent,
+  ServiceSampleReportExcerpt,
 } from "@components";
 import { Database, GitBranch, Globe, KeyRound } from "lucide-react";
 import { type JSX } from "react";
@@ -55,6 +59,7 @@ interface DiagnosisContent {
   lead: string
   price: string
   priceBadge: string
+  sample: SampleReportExcerptContent
   steps: {
     description: string
     title: string
@@ -112,6 +117,7 @@ const Page = (): JSX.Element => {
   const readiness = t("readiness", { returnObjects: true }) as ReadinessContent;
   const faq = t("faq", { returnObjects: true }) as FaqContent;
   const relatedGuides = t("relatedGuides", { returnObjects: true }) as ServiceRelatedGuidesContent;
+  const relatedServices = t("relatedServices", { returnObjects: true }) as ServiceRelatedServicesContent;
   const closing = t("closing", { returnObjects: true }) as ClosingContent;
 
   const closingHrefs: Record<
@@ -256,6 +262,8 @@ const Page = (): JSX.Element => {
               </div>
             </LedgerCard>
           </div>
+
+          <ServiceSampleReportExcerpt content={diagnosis.sample} />
         </div>
       </Section>
 
@@ -322,6 +330,7 @@ const Page = (): JSX.Element => {
           <p className="max-w-3xl text-xs leading-5 text-ink-muted">
             {readiness.note}
           </p>
+          <ServiceRelatedServices content={relatedServices} />
         </div>
       </Section>
 

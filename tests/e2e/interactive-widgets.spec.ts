@@ -98,35 +98,52 @@ test(
 );
 
 test(
-  "configurator explainer popover opens, closes on Escape and restores focus",
+  "configurator inline option explainer opens without blocking neighbors, closes on Escape and restores focus",
   async ({ page }) => {
-    await page.goto("/wycena");
+    await page.setViewportSize({
+      height: 844,
+      width: 390,
+    });
+    await page.goto("/wycena?t=advisory&e=vibe_guard");
     await dismissConsent(page);
 
-    const trigger = page.getByRole(
+    const triggers = page.getByRole(
       "button",
       { name: /^Wyjaśnienie opcji:/ },
-    )
-      .first();
-    const panel = page.getByRole("note")
+    );
+    const firstTrigger = triggers.nth(1);
+    const secondTrigger = triggers.nth(2);
+
+    await firstTrigger.click();
+    await expect(firstTrigger)
+      .toHaveAttribute("aria-expanded", "true");
+    const firstPanel = page.getByRole("note")
       .filter({ visible: true })
       .first();
 
-    await trigger.click();
-    await expect(trigger)
-      .toHaveAttribute("aria-expanded", "true");
-    await expect(panel)
+    await expect(firstPanel)
       .toBeVisible();
-    await expect(panel)
+    await expect(firstPanel)
       .not.toBeEmpty();
-    await expectNoA11yViolations(page, "explainer popover");
+    await expectNoA11yViolations(page, "explainer disclosure");
+
+    // Opening the adjacent option explainer must not be blocked by the first one.
+    await secondTrigger.click();
+    await expect(secondTrigger)
+      .toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("note")
+      .filter({ visible: true }))
+      .toHaveCount(2);
 
     await page.keyboard.press("Escape");
-    await expect(trigger)
+    await expect(firstTrigger)
       .toHaveAttribute("aria-expanded", "false");
-    await expect(panel)
-      .toBeHidden();
-    await expect(trigger)
+    await expect(secondTrigger)
+      .toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByRole("note")
+      .filter({ visible: true }))
+      .toHaveCount(0);
+    await expect(secondTrigger)
       .toBeFocused();
   },
 );

@@ -267,5 +267,24 @@
         "articleId": "optymalizacja-kosztow-chmury"
       }
     ]
+  },
+  "relatedServices": {
+    "eyebrow": "POWIĄZANE USŁUGI",
+    "items": [
+      {
+        "eyebrow": "MOD. 01 // BUDOWA APLIKACJI I MVP",
+        "title": "Automatyzacja lub AI ma działać wewnątrz nowej aplikacji?",
+        "description": "Jeśli potrzebujesz nie tylko samej automatyzacji, lecz także dedykowanej aplikacji webowej z kontami użytkowników, panelem i płatnościami, zaprojektuję i zbuduję cały system od planu po wdrożenie.",
+        "linkLabel": "Zobacz budowę aplikacji i MVP",
+        "target": "serviceMvp"
+      },
+      {
+        "eyebrow": "MOD. 04 // AUDYT I KOSZTY",
+        "title": "Masz już wdrożone AI, ale rosną rachunki za API lub pojawiają się ryzyka?",
+        "description": "W ramach niezależnego audytu sprawdzę, jak działają zapytania do modeli AI, skąd biorą się wysokie koszty tokenów i infrastruktury oraz czy dane są dobrze chronione przed dalszym rozwojem.",
+        "linkLabel": "Zobacz audyt aplikacji i kosztów",
+        "target": "serviceAudit"
+      }
+    ]
   }
 }

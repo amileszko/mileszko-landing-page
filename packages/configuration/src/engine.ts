@@ -201,6 +201,36 @@ const formatOptionPriceLabel = (
   return `+${formatPriceRange(scaleRange(option.price, quantity))}${unitSuffix}`;
 };
 
+const getTrackEntryPriceLabel = (trackId: TrackId): string | undefined => {
+  const track = TRACK_CATALOG[trackId];
+  let lowestOption: OptionDefinition | undefined;
+
+  for (const field of Object.values(track.fields)) {
+    for (const option of field.options ?? []) {
+      if (option.kind !== "base" || !option.price || option.price.min <= 0) {
+        continue;
+      }
+
+      if (
+        !lowestOption?.price ||
+        option.price.min < lowestOption.price.min
+      ) {
+        lowestOption = option;
+      }
+    }
+  }
+
+  if (!lowestOption?.price) {
+    return undefined;
+  }
+
+  const suffix = lowestOption.billing === "monthly" ?
+    `${copy.format.currency}${copy.format.perMonth}` :
+    copy.format.currency;
+
+  return `${copy.format.from}${NON_BREAKING_SPACE}${formatNumber(lowestOption.price.min)}${NON_BREAKING_SPACE}${suffix}`;
+};
+
 const formatLineItemLabel = (
   option: OptionDefinition,
   quantity: number,
@@ -471,6 +501,7 @@ export {
   type ConfiguratorSummary,
   formatOptionPriceLabel,
   formatProjectTotalLabel,
+  getTrackEntryPriceLabel,
   getVisibleSteps,
   isConditionMet,
 };

@@ -37,7 +37,8 @@
     "close": "Zamknij",
     "remove": "Usuń",
     "context": "Kontekst",
-    "mobileSummary": "Podsumowanie",
+    "mobileSummary": "Sprawdź i wyślij",
+    "requiredLegend": "Pole oznaczone * jest wymagane.",
     "emailLabel": "Twój e-mail",
     "emailPlaceholder": "Wpisz adres e-mail",
     "noteLabel": "Komentarz (opcjonalnie)",
@@ -57,6 +58,8 @@
     "collapseItems": "Zwiń listę pozycji"
   },
   "form": {
+    "validationSummaryRequired": "Uzupełnij wymagane pole przed wysłaniem.",
+    "validationSummaryInvalid": "Popraw adres e-mail przed wysłaniem.",
     "emailRequired": "Podaj adres e-mail.",
     "emailInvalid": "Podaj poprawny adres e-mail.",
     "emailTooLong": "Adres e-mail jest zbyt długi.",
@@ -89,7 +92,7 @@
     ]
   },
   "faq": {
-    "eyebrow": "02 // PYTANIA O WYCENĘ",
+    "eyebrow": "03 // PYTANIA O WYCENĘ",
     "title": "Najczęstsze pytania o wycenę",
     "items": [
       {
@@ -109,6 +112,10 @@
         "answer": "Tak – w podsumowaniu zawsze rozdzielam jednorazowy koszt realizacji od szacowanych miesięcznych kosztów infrastruktury lub API oraz opcjonalnej opieki po zakończeniu gwarancji."
       },
       {
+        "question": "Czy miesięczna opieka lub doradztwo wymaga długiej umowy?",
+        "answer": "Nie. Minimalny okres każdego pakietu miesięcznego to 1 miesiąc, bez długoterminowego zobowiązania i bez kar za rezygnację. Wymiar godzin można zmienić z miesiąca na miesiąc lub zakończyć współpracę po bieżącym okresie rozliczeniowym."
+      },
+      {
         "question": "Dlaczego warto pracować z architektem, skoro aplikację może wygenerować AI?",
         "answer": "Sam korzystam z narzędzi AI, by budować szybciej i bez narzutu agencji, ale biorę odpowiedzialność za kluczowe 20%: bezpieczeństwo (m.in. OWASP, RODO/DPA), bazę i uprawnienia, płatności, integracje oraz kontrolę kosztów. Możesz też zacząć od małego kroku – konsultacji, diagnozy kodu, fundamentu albo opieki nad własnym vibecodingiem."
       },
@@ -122,5 +129,22 @@
     "eyebrow": "WYŚLIJ I ODBIERZ SPECYFIKACJĘ",
     "title": "Podaj e-mail – otrzymasz kopię specyfikacji i osobistą weryfikację zakresu",
     "lead": "Wystarczy Twój adres e-mail. Opcjonalnie możesz dopisać komentarz, załączyć pliki lub zaznaczyć potrzebę podpisania NDA – przejrzę wybraną konfigurację i wrócę bezpośrednio z oceną oraz propozycją kolejnego kroku."
+  },
+  "relatedGuides": {
+    "eyebrow": "02 // PRZEWODNIKI DECYZYJNE",
+    "title": "Przewodniki kosztowe i decyzyjne",
+    "lead": "Konkretne kalkulacje budżetów, kosztów utrzymania i ryzyk – pomogą porównać warianty przed wysłaniem konfiguracji.",
+    "linkLabel": "Czytaj przewodnik",
+    "items": [
+      {
+        "articleId": "koszt-aplikacji-mvp"
+      },
+      {
+        "articleId": "wdrozenie-ai-rag-rodo"
+      },
+      {
+        "articleId": "optymalizacja-kosztow-chmury"
+      }
+    ]
   }
 }

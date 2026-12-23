@@ -4,6 +4,7 @@
     "customQuote": "Wycena indywidualna",
     "day": "dzień",
     "days": "dni",
+    "from": "od",
     "included": "W cenie",
     "netto": "netto",
     "oneTime": "(jednorazowo)",
@@ -16,7 +17,7 @@
     "consultTimeline": "termin w 2 dni robocze",
     "customQuote": "Wycena indywidualna w 1 dzień roboczy",
     "customTimeline": "wycena w 1 dzień roboczy",
-    "retainerTimeline": "stała współpraca miesięczna"
+    "retainerTimeline": "współpraca miesięczna (min. 1 mies.)"
   },
   "configurator": {
     "subjectPrefix": "[Wycena z konfiguratora]",

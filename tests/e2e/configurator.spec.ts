@@ -163,7 +163,7 @@ test(
         .getByRole("button", { name: "Wyślij konfigurację" }),
     )
       .toBeVisible();
-    await expect(page.getByRole("button", { name: /Podsumowanie/ }))
+    await expect(page.getByRole("button", { name: /Sprawdź i wyślij/ }))
       .toBeHidden();
   },
 );
@@ -773,5 +773,172 @@ test(
       page,
       "29 000–35 000 zł netto",
     );
+  },
+);
+
+test(
+  "opens privacy link in a new tab and preserves configurator submit draft on back",
+  async ({ page }) => {
+    await page.goto(configuratorUrl);
+    await acceptCookies(page);
+
+    const receipt = openReceipt(page);
+    const form = await openSubmitForm(page, receipt);
+    const privacyLink = form.locator(
+      "a[href='/polityki/polityka-prywatnosci']",
+    );
+
+    await expect(privacyLink)
+      .toHaveAttribute("target", "_blank");
+    await expect(privacyLink)
+      .toHaveAttribute("rel", /noopener/);
+
+    await form.getByLabel("Twój e-mail")
+      .fill("klient@example.com");
+    await form.getByLabel("Komentarz (opcjonalnie)")
+      .fill("Integracja z istniejącym ERP i KSeF.");
+    await clickLocator(
+      form.getByLabel("Chcę podpisać NDA przed omówieniem szczegółów"),
+    );
+
+    await page.goto("/polityki/polityka-prywatnosci");
+    await page.goBack();
+
+    const restoredForm = page.getByRole("region", { name: /Podaj e-mail/ });
+
+    await expect(restoredForm.getByLabel("Twój e-mail"))
+      .toHaveValue("klient@example.com");
+    await expect(restoredForm.getByLabel("Komentarz (opcjonalnie)"))
+      .toHaveValue("Integracja z istniejącym ERP i KSeF.");
+    await expect(restoredForm.getByLabel(
+      "Chcę podpisać NDA przed omówieniem szczegółów",
+    ))
+      .toBeChecked();
+
+    await restoredForm.getByRole("button", { name: "Wyślij konfigurację" })
+      .click();
+    await expect(restoredForm.getByText("Konfiguracja została wysłana"))
+      .toBeVisible();
+
+    await page.reload();
+
+    const reloadedForm = page.getByRole("region", { name: /Podaj e-mail/ });
+
+    await expect(reloadedForm.getByLabel("Twój e-mail"))
+      .toHaveValue("");
+    await expect(reloadedForm.getByLabel("Komentarz (opcjonalnie)"))
+      .toHaveValue("");
+    await expect(reloadedForm.getByLabel(
+      "Chcę podpisać NDA przed omówieniem szczegółów",
+    ))
+      .not.toBeChecked();
+  },
+);
+
+test(
+  "preserves selected configurator options when navigating away and returning via navbar",
+  async ({ page }) => {
+    await page.goto("/wycena");
+    await acceptCookies(page);
+
+    await page.getByRole("button", { name: /Automatyzacje i AI/ })
+      .click();
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Asystent AI dla klientów lub zespołu/ },
+    ));
+    await clickLocator(page.getByRole(
+      "checkbox",
+      { name: /Połączenie z systemem przez API/ },
+    ));
+    await page.getByRole(
+      "button",
+      { name: /Zwiększ liczbę: Połączenie z systemem przez API/ },
+    )
+      .click();
+
+    await page.getByRole("link", { name: "Kontakt" })
+      .first()
+      .click();
+    await expect(page)
+      .toHaveURL(/\/kontakt$/);
+
+    await page.getByRole("link", { name: /Wycena online/ })
+      .first()
+      .click();
+    await expect(page)
+      .toHaveURL(/\/wycena\?t=ai/);
+
+    await expect(page.getByRole("button", { name: /Automatyzacje i AI/ }))
+      .toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole(
+      "radio",
+      { name: /Asystent AI dla klientów lub zespołu/ },
+    ))
+      .toBeChecked();
+    await expect(page.getByRole(
+      "checkbox",
+      { name: /Połączenie z systemem przez API/ },
+    ))
+      .toBeChecked();
+    await expect(openReceipt(page)
+      .getByText(/Połączenie z systemem przez API.*×\s+2/))
+      .toBeVisible();
+  },
+);
+
+test(
+  "marks required email, shows summary alert, and focuses email on invalid submit",
+  async ({ page }) => {
+    await page.setViewportSize({
+      height: 560,
+      width: 1280,
+    });
+    await page.goto(configuratorUrl);
+    await acceptCookies(page);
+
+    const form = page.getByRole("region", { name: /Podaj e-mail/ });
+
+    await expect(form.getByText("Pole oznaczone * jest wymagane."))
+      .toBeVisible();
+
+    await form.getByRole("button", { name: /Dodaj pliki lub szkic/ })
+      .click();
+
+    const submitButton = form.getByRole(
+      "button",
+      { name: "Wyślij konfigurację" },
+    );
+
+    await submitButton.scrollIntoViewIfNeeded();
+    await submitButton.click();
+
+    const emailInput = form.getByLabel("Twój e-mail");
+
+    await expect(emailInput)
+      .toBeInViewport();
+    await expect(emailInput)
+      .toBeFocused();
+    await expect(emailInput)
+      .toHaveAttribute("aria-required", "true");
+    await expect(emailInput)
+      .toHaveAttribute("aria-invalid", "true");
+    await expect(form.getByText("Podaj adres e-mail."))
+      .toBeVisible();
+    await expect(form.getByRole("alert"))
+      .toContainText("Uzupełnij wymagane pole przed wysłaniem.");
+
+    await emailInput.fill("niepoprawny");
+    await expect(form.getByRole("alert"))
+      .toBeHidden();
+
+    await submitButton.click();
+
+    await expect(emailInput)
+      .toBeFocused();
+    await expect(form.getByText("Podaj poprawny adres e-mail."))
+      .toBeVisible();
+    await expect(form.getByRole("alert"))
+      .toContainText("Popraw adres e-mail przed wysłaniem.");
   },
 );

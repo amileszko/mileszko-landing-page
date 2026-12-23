@@ -5,6 +5,7 @@ import {
   buildConfiguratorResumePath,
   encodeConfiguratorQuery,
   parseConfiguratorQuery,
+  parseExplicitConfiguratorQuery,
 } from "./urlCodec";
 
 const roundTrip = (state: ConfiguratorState): ConfiguratorState | undefined =>
@@ -177,6 +178,32 @@ describe(
             purpose: "audit_360",
             scale: "scale_m",
             t: "audit",
+          });
+      },
+    );
+
+    it(
+      "distinguishes explicit configurator queries from empty or unrelated params",
+      () => {
+        expect(parseExplicitConfiguratorQuery(""))
+          .toBeUndefined();
+        expect(parseExplicitConfiguratorQuery("?utm_source=linkedin&gclid=123"))
+          .toBeUndefined();
+        expect(parseExplicitConfiguratorQuery("?o=diag_only"))
+          .toBeUndefined();
+        expect(parseExplicitConfiguratorQuery("?t=unknown"))
+          .toBeUndefined();
+
+        expect(parseExplicitConfiguratorQuery("?t=ai&p=rag_kb"))
+          .toMatchObject({
+            process: "rag_kb",
+            t: "ai",
+          });
+        expect(parseExplicitConfiguratorQuery("?s=platform&p=subscriptions"))
+          .toMatchObject({
+            payments: "subscriptions",
+            scale: "platform",
+            t: "mvp",
           });
       },
     );

@@ -27,6 +27,9 @@
       "type": "Nieobsługiwany typ pliku."
     }
   },
+  "guides": {
+    "allLabel": "Wszystkie przewodniki i kalkulacje"
+  },
   "markdown": {
     "table": "Przewijana tabela",
     "tableHint": "Przesuń tabelę w poziomie, aby zobaczyć wszystkie kolumny."

@@ -6,6 +6,7 @@ import {
 } from "./ServiceRelatedGuidesStrip";
 
 interface ServiceRelatedGuidesContent {
+  allLabel?: string
   eyebrow?: string
   items: {
     articleId: string
@@ -44,6 +45,8 @@ const ServiceRelatedGuides = ({
 
   return (
     <ServiceRelatedGuidesStrip
+      allHref={t("paths:guides")}
+      allLabel={content.allLabel ?? t("common:guides.allLabel")}
       eyebrow={content.eyebrow}
       items={items}
       lead={content.lead}

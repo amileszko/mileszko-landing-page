@@ -21,18 +21,31 @@ const ArticleHeader = ({
   const { locale } = usePageContext();
 
   return (
-    <SmallBlock className="flex-row items-center font-mono text-xs text-ink-muted">
-      <Badge className="font-body text-xs">{category}</Badge>
-      <span>{readingTime}</span>
-      <span className="text-border-strong">•</span>
-      <span>
-        {
-          format(
-            date,
-            "d MMMM yyyy",
-            { locale: locales[locale] ?? enUS },
-          )
-        }
+    <SmallBlock className="
+      flex-row flex-wrap items-center gap-x-2.5 gap-y-1.5
+      font-mono text-xs text-ink-muted
+    "
+    >
+      <Badge className="shrink-0 font-body text-xs whitespace-nowrap">
+        {category}
+      </Badge>
+      <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5">
+        <span className="whitespace-nowrap">{readingTime}</span>
+        <span
+          aria-hidden="true"
+          className="text-border-strong"
+        >
+          •
+        </span>
+        <span className="whitespace-nowrap">
+          {
+            format(
+              date,
+              "d MMMM yyyy",
+              { locale: locales[locale] ?? enUS },
+            )
+          }
+        </span>
       </span>
     </SmallBlock>
   );

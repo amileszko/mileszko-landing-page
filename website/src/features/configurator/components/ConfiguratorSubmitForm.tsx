@@ -15,8 +15,8 @@ import {
   MAX_EMAIL_LENGTH,
 } from "@mileszko-landing-page/contact";
 import { cn } from "@mileszko-landing-page/ui/classNames";
-import { Paperclip } from "lucide-react";
-import { useId, useState } from "react";
+import { CircleAlert, Paperclip } from "lucide-react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
 import { z } from "zod";
@@ -31,12 +31,29 @@ import {
   useSendContactMessageMutation,
 } from "../../contact";
 import { TRACK_COOPERATION } from "../cooperation";
+import {
+  configuratorStateDraftStore,
+  configuratorSubmitDraftStore,
+} from "../draft";
 import { type ConfiguratorState } from "../index";
 
 interface ConfiguratorSubmitFormProps {
   className?: string
   state: ConfiguratorState
 }
+
+const focusInvalidEmail = (emailInput: HTMLInputElement) => {
+  const prefersReducedMotion = globalThis.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const scrollTarget = emailInput.closest("[data-field]") ?? emailInput;
+
+  scrollTarget.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+    block: "center",
+  });
+  emailInput.focus({ preventScroll: true });
+};
 
 const ConfiguratorSubmitForm = ({
   className,
@@ -53,15 +70,18 @@ const ConfiguratorSubmitForm = ({
     isPending,
     mutateAsync: sendContactMessage,
   } = useSendContactMessageMutation();
-  const [email, setEmail] = useState("");
+  const draft = useSyncExternalStore(
+    configuratorSubmitDraftStore.subscribe,
+    configuratorSubmitDraftStore.getSnapshot,
+    configuratorSubmitDraftStore.getServerSnapshot,
+  );
   const [emailError, setEmailError] = useState<EmailError>();
-  const [note, setNote] = useState("");
-  const [nda, setNda] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [showAttachments, setShowAttachments] = useState(false);
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const [submitErrorKey, setSubmitErrorKey] = useState<string>();
   const attachmentsId = useId();
+  const emailInputId = useId();
   const emailErrorId = useId();
   const cooperation = TRACK_COOPERATION[state.t];
 
@@ -81,24 +101,24 @@ const ConfiguratorSubmitForm = ({
       return;
     }
 
-    const trimmedEmail = email.trim();
+    const trimmedEmail = draft.email.trim();
 
     if (trimmedEmail === "") {
       setEmailError("emailRequired");
-      emailInput.focus();
+      focusInvalidEmail(emailInput);
       return;
     }
 
     if (trimmedEmail.length > MAX_EMAIL_LENGTH) {
       setEmailError("emailTooLong");
-      emailInput.focus();
+      focusInvalidEmail(emailInput);
       return;
     }
 
     if (!z.email()
       .safeParse(trimmedEmail).success) {
       setEmailError("emailInvalid");
-      emailInput.focus();
+      focusInvalidEmail(emailInput);
       return;
     }
 
@@ -110,19 +130,19 @@ const ConfiguratorSubmitForm = ({
           attachments: files,
           configuration: JSON.stringify(state),
           cooperation,
-          description: note.trim() || undefined,
+          description: draft.note.trim() || undefined,
           email: trimmedEmail,
-          nda: nda ? "Tak" : undefined,
+          nda: draft.nda ? "Tak" : undefined,
         },
         bodySerializer: serializeContactMessageFormData,
       });
 
       if (result.messageDelivered) {
+        configuratorSubmitDraftStore.clearDraft();
+        configuratorStateDraftStore.clearDraft();
         setFormStatus("success");
         setSubmitErrorKey(undefined);
-        setNote("");
         setFiles([]);
-        setNda(false);
         setShowAttachments(false);
         trackEvent(
           "generate_lead",
@@ -142,52 +162,82 @@ const ConfiguratorSubmitForm = ({
     }
   };
 
+  const validationSummaryKey = emailError === "emailRequired" ?
+    "validationSummaryRequired" :
+    "validationSummaryInvalid";
+
   return (
     <form
       className={cn("flex flex-col gap-3", className)}
       noValidate
       onSubmit={handleSubmit}
     >
-      <label className="
-        flex flex-col gap-1.5 text-xs font-medium
-        text-cockpit-muted
-      "
+      <p className="text-xs text-cockpit-muted">
+        {t("configurator:receipt.requiredLegend")}
+      </p>
+
+      <div
+        className="flex scroll-mt-28 flex-col gap-1.5"
+        data-field="email"
       >
-        {t("configurator:receipt.emailLabel")}
+        <label
+          className="text-xs font-medium text-cockpit-muted"
+          htmlFor={emailInputId}
+        >
+          {t("configurator:receipt.emailLabel")}
+          <span aria-hidden="true" className="ml-0.5 text-brand-bright">
+            *
+          </span>
+        </label>
         <Input
           aria-describedby={emailError ? emailErrorId : undefined}
           aria-invalid={emailError ? true : undefined}
+          aria-required="true"
           autoComplete="email"
           className="
             border-cockpit-border bg-cockpit-card text-cockpit-ink
             placeholder:text-cockpit-muted
             hover:border-brand-bright
             focus-visible:border-brand-bright
+            aria-[invalid=true]:border-error-400
           "
+          disabled={isPending}
+          id={emailInputId}
           name="email"
           onChange={
             (event) => {
-              setEmail(event.target.value);
+              const nextEmail = event.target.value;
+
+              configuratorSubmitDraftStore.setDraft(current => ({
+                ...current,
+                email: nextEmail,
+              }));
               setEmailError(undefined);
             }
           }
           placeholder={t("configurator:receipt.emailPlaceholder")}
           required
           type="email"
-          value={email}
+          value={draft.email}
         />
         {
           emailError && (
-            <p
-              className="text-xs text-error-200"
-              id={emailErrorId}
-              role="alert"
-            >
-              {t(`configurator:form.${emailError}`)}
-            </p>
+            <div className="flex items-center gap-1.5">
+              <CircleAlert
+                aria-hidden="true"
+                className="size-3.5 shrink-0 text-error-400"
+                strokeWidth={2}
+              />
+              <p
+                className="text-xs text-error-200"
+                id={emailErrorId}
+              >
+                {t(`configurator:form.${emailError}`)}
+              </p>
+            </div>
           )
         }
-      </label>
+      </div>
 
       <label className="
         flex flex-col gap-1.5 text-xs font-medium
@@ -202,16 +252,22 @@ const ConfiguratorSubmitForm = ({
             hover:border-brand-bright
             focus-visible:border-brand-bright
           "
+          disabled={isPending}
           maxLength={MAX_DESCRIPTION_LENGTH}
           name="description"
           onChange={
             (event) => {
-              setNote(event.target.value);
+              const nextNote = event.target.value;
+
+              configuratorSubmitDraftStore.setDraft(current => ({
+                ...current,
+                note: nextNote,
+              }));
             }
           }
           placeholder={t("configurator:receipt.notePlaceholder")}
           rows={2}
-          value={note}
+          value={draft.note}
         />
       </label>
 
@@ -223,7 +279,9 @@ const ConfiguratorSubmitForm = ({
           text-xs font-semibold text-cockpit-ink underline underline-offset-4
           hover:text-brand-bright
           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-bright
+          disabled:cursor-not-allowed disabled:opacity-60
         "
+        disabled={isPending}
         onClick={
           () => {
             setShowAttachments(current => !current);
@@ -267,17 +325,43 @@ const ConfiguratorSubmitForm = ({
       "
       >
         <input
-          checked={nda}
+          checked={draft.nda}
           className="size-4 accent-brand-bright"
+          disabled={isPending}
           onChange={
             (event) => {
-              setNda(event.target.checked);
+              const nextNda = event.target.checked;
+
+              configuratorSubmitDraftStore.setDraft(current => ({
+                ...current,
+                nda: nextNda,
+              }));
             }
           }
           type="checkbox"
         />
         {t("configurator:receipt.ndaLabel")}
       </label>
+
+      {
+        emailError && (
+          <div
+            className="
+              flex items-start gap-2 rounded-sm border
+              border-error-400/50 bg-error-900/40 px-3 py-2 text-xs
+              text-error-200
+            "
+            role="alert"
+          >
+            <CircleAlert
+              aria-hidden="true"
+              className="mt-0.5 size-3.5 shrink-0 text-error-400"
+              strokeWidth={2}
+            />
+            <p>{t(`configurator:form.${validationSummaryKey}`)}</p>
+          </div>
+        )
+      }
 
       <Button
         isLoading={isPending}
@@ -343,6 +427,8 @@ const ConfiguratorSubmitForm = ({
               privacyPolicyLink: (
                 <TextLink
                   href={t("paths:privacyPolicy")}
+                  rel="noopener noreferrer"
+                  target="_blank"
                   tone="cockpit"
                 />
               ),

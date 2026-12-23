@@ -3,7 +3,7 @@
     {
       "id": "mvp",
       "name": "Budowa aplikacji webowych, MVP i fundamentów pod vibecoding",
-      "description": "Aplikacje webowe, portale klienta, produkty SaaS (B2B i B2C) oraz bezpieczne fundamenty pod vibecoding – od architektury po wdrożenie produkcyjne.",
+      "description": "Aplikacje webowe, portale klienta, wewnętrzne moduły spięte z istniejącym ERP/CRM, produkty SaaS (B2B i B2C) oraz bezpieczne fundamenty pod vibecoding – od architektury po produkcję.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -136,7 +136,7 @@
     {
       "id": "ai",
       "name": "Automatyzacja procesów, integracje i wdrożenia AI",
-      "description": "Automatyzacja procesów (kodem lub z AI), integracje systemów, asystenci AI dla klientów i zespołu, firmowe bazy wiedzy oraz agenci z narzędziami (m.in. wyszukiwanie hybrydowe, RAG, MCP).",
+      "description": "Automatyzacja procesów (kodem lub z AI), integracje z istniejącymi systemami (np. ERP, CRM, KSeF, fakturowanie, magazyn), asystenci AI, firmowe bazy wiedzy oraz agenci z narzędziami (m.in. wyszukiwanie hybrydowe, RAG, MCP).",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
@@ -193,13 +193,13 @@
     {
       "id": "audit",
       "name": "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury",
-      "description": "Niezależna ocena kodu, architektury, bezpieczeństwa (m.in. OWASP, RODO, kontrola dostępu) i kosztów infrastruktury, chmury oraz API/AI – plus weryfikacja wykonawcy w stałej cenie.",
+      "description": "Niezależny audyt kodu, architektury, bezpieczeństwa (m.in. OWASP, RODO, kontrola dostępu), kosztów infrastruktury i API oraz weryfikacja wykonawcy lub oferty dostawcy przed umową.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
         "value": 4500
       },
-      "primaryTimeline": "2–3 dni",
+      "primaryTimeline": "2–6 dni",
       "path": "/uslugi/audyt-aplikacji-i-kosztow",
       "deliverables": [
         "Przegląd kodu, architektury i bezpieczeństwa (m.in. OWASP, RODO, szyfrowanie i uprawnienia)",
@@ -220,7 +220,7 @@
       "tiers": [
         {
           "id": "vendor-verify",
-          "name": "Niezależna weryfikacja wykonawcy / kodu",
+          "name": "Niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy",
           "priceFrom": {
             "currency": "PLN",
             "value": 6500
@@ -230,7 +230,7 @@
         },
         {
           "id": "audit-360",
-          "name": "Kompleksowy audyt 360°",
+          "name": "Kompleksowy audyt 360° / due diligence i konsolidacja",
           "priceFrom": {
             "currency": "PLN",
             "value": 9500

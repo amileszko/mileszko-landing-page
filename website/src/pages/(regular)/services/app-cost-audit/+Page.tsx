@@ -3,10 +3,9 @@ import {
   Badge,
   Content,
   H3,
-  Kicker,
   LedgerCard,
   Link,
-  PrimaryParagraph,
+  type SampleReportExcerptContent,
   SecondaryParagraph,
   Section,
   SectionIntro,
@@ -16,6 +15,9 @@ import {
   type ServiceHeroCockpitCopy,
   ServiceRelatedGuides,
   type ServiceRelatedGuidesContent,
+  ServiceRelatedServices,
+  type ServiceRelatedServicesContent,
+  ServiceSampleReportExcerpt,
 } from "@components";
 import { Check } from "lucide-react";
 import { type JSX } from "react";
@@ -40,20 +42,12 @@ interface ClosingContent {
   title: string
 }
 
-interface CrossLinkContent {
-  advisoryLabel: string
-  contactLabel: string
-  description: string
-  eyebrow: string
-  title: string
-}
-
 interface DossierContent {
-  badge: string
   eyebrow: string
   footnote: string
   items: DossierItem[]
   lead: string
+  sample: SampleReportExcerptContent
   title: string
 }
 
@@ -108,7 +102,7 @@ const Page = (): JSX.Element => {
   const independence = t("independence", { returnObjects: true }) as IndependenceContent;
   const faq = t("faq", { returnObjects: true }) as FaqContent;
   const relatedGuides = t("relatedGuides", { returnObjects: true }) as ServiceRelatedGuidesContent;
-  const crossLink = t("crossLink", { returnObjects: true }) as CrossLinkContent;
+  const relatedServices = t("relatedServices", { returnObjects: true }) as ServiceRelatedServicesContent;
   const closing = t("closing", { returnObjects: true }) as ClosingContent;
 
   const closingHrefs: Record<
@@ -172,10 +166,10 @@ const Page = (): JSX.Element => {
             title={dossier.title}
           />
           <AuditReportSampleDossier
-            badge={dossier.badge}
             footnote={dossier.footnote}
             items={dossier.items}
           />
+          <ServiceSampleReportExcerpt content={dossier.sample} />
         </div>
       </Section>
 
@@ -298,39 +292,7 @@ const Page = (): JSX.Element => {
             }
           </ul>
 
-          <div className="
-            flex w-full flex-col gap-5 rounded-sm
-            border border-brand bg-brand-soft p-6
-            md:flex-row md:items-center md:justify-between
-          "
-          >
-            <div className="flex max-w-3xl flex-col gap-2">
-              <Kicker>{crossLink.eyebrow}</Kicker>
-              <H3 className="text-h3">{crossLink.title}</H3>
-              <PrimaryParagraph className="text-ink-secondary">
-                {crossLink.description}
-              </PrimaryParagraph>
-            </div>
-            <div className="
-              flex flex-col gap-3
-              sm:flex-row
-              md:shrink-0
-            "
-            >
-              <Link
-                href={t("paths:serviceAdvisory")}
-                variant="cta-primary"
-              >
-                <ActionLabel>{crossLink.advisoryLabel}</ActionLabel>
-              </Link>
-              <Link
-                href={t("paths:contact")}
-                variant="cta-secondary"
-              >
-                <ActionLabel addArrow>{crossLink.contactLabel}</ActionLabel>
-              </Link>
-            </div>
-          </div>
+          <ServiceRelatedServices content={relatedServices} />
         </div>
       </Section>
 

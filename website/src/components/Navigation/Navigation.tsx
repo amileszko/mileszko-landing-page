@@ -52,7 +52,7 @@ const Navigation = (): JSX.Element => {
         className={
           `
             block
-            md:hidden
+            lg:hidden
           `
         }
         links={navigationMenuLinks}
@@ -62,7 +62,7 @@ const Navigation = (): JSX.Element => {
         className={
           `
             hidden
-            md:block
+            lg:block
           `
         }
         links={navigationMenuLinks}

@@ -41,7 +41,7 @@ const MobileReceiptBar = ({
         className={
           cn(
             `
-              fixed inset-x-0 bottom-0 z-40 border-t
+              fixed inset-x-0 bottom-0 z-30 border-t
               border-cockpit-border bg-cockpit px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
               text-cockpit-ink
               lg:hidden
@@ -52,7 +52,8 @@ const MobileReceiptBar = ({
       >
         <div className="
           mx-auto flex max-w-6xl items-center justify-between
-          gap-3
+          gap-2
+          sm:gap-3
         "
         >
           <div className="min-w-0">
@@ -72,6 +73,7 @@ const MobileReceiptBar = ({
             </p>
           </div>
           <Button
+            className="shrink-0 whitespace-nowrap"
             onClick={
               () => {
                 setOpen(true);

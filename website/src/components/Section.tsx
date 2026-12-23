@@ -64,6 +64,7 @@ interface SectionProps
   VariantProps<typeof sectionWidthVariants> {
   asChild?: boolean
   divider?: boolean
+  wrapperClassName?: string
 }
 
 const Section = ({
@@ -74,6 +75,7 @@ const Section = ({
   divider = false,
   size,
   surface,
+  wrapperClassName,
   ...props
 }: SectionProps) => {
   const Component = asChild ? Slot : "section";
@@ -87,6 +89,7 @@ const Section = ({
         `,
         sectionSurfaceVariants({ surface }),
         sectionDensityVariants({ density }),
+        wrapperClassName,
       )
     }
     >

@@ -14,6 +14,8 @@ import {
   type ServiceHeroCockpitCopy,
   ServiceRelatedGuides,
   type ServiceRelatedGuidesContent,
+  ServiceRelatedServices,
+  type ServiceRelatedServicesContent,
 } from "@components";
 import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
@@ -92,6 +94,7 @@ const Page = (): JSX.Element => {
   const trackRecord = t("trackRecord", { returnObjects: true }) as TrackRecordContent;
   const faq = t("faq", { returnObjects: true }) as FaqContent;
   const relatedGuides = t("relatedGuides", { returnObjects: true }) as ServiceRelatedGuidesContent;
+  const relatedServices = t("relatedServices", { returnObjects: true }) as ServiceRelatedServicesContent;
   const closing = t("closing", { returnObjects: true }) as ClosingContent;
 
   const closingHrefs: Record<
@@ -266,6 +269,7 @@ const Page = (): JSX.Element => {
               </p>
             </div>
           </LedgerCard>
+          <ServiceRelatedServices content={relatedServices} />
         </div>
       </Section>
 

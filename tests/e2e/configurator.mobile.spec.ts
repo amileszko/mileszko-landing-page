@@ -15,7 +15,7 @@ const configuratorUrl =
   "/wycena?t=ai&p=rag_kb&s=eu_dpa&z=scale_s";
 
 const openReceiptDrawer = async (page: Page) => {
-  await page.getByRole("button", { name: /Podsumowanie/ })
+  await page.getByRole("button", { name: /Sprawdź i wyślij/ })
     .click();
 
   return page.getByRole("dialog");
@@ -27,7 +27,7 @@ test(
     await page.goto(configuratorUrl);
     await dismissConsent(page);
 
-    await expect(page.getByRole("button", { name: /Podsumowanie/ }))
+    await expect(page.getByRole("button", { name: /Sprawdź i wyślij/ }))
       .toBeVisible();
 
     const drawer = await openReceiptDrawer(page);
@@ -63,7 +63,7 @@ test(
       { name: "Ustawienia plików cookies" },
     );
 
-    await expect(page.getByRole("button", { name: /Podsumowanie/ }))
+    await expect(page.getByRole("button", { name: /Sprawdź i wyślij/ }))
       .toBeHidden();
     await expect(cookieSettings)
       .toBeVisible();

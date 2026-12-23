@@ -16,11 +16,13 @@ interface ConfiguratorCopy {
     customQuote: string
     day: string
     days: string
+    from: string
     included: string
     netto: string
     oneTime: string
     perMonth: string
     perMonthNetto: string
+    perUnit: string
     weeks: string
   }
 }

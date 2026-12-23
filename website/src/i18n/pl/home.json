@@ -57,7 +57,7 @@
     "pillars": {
       "eyebrow": "01 // ZAKRES USŁUG",
       "title": "Usługi IT dla firm i startupów: aplikacje webowe, wdrożenia AI i audyt – wybierz scenariusz",
-      "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji i fundamentu pod vibecoding, przez wsparcie i zabezpieczenie projektów po AI, automatyzację procesów i bezpieczne wdrożenia AI, aż po niezależny audyt kosztów infrastruktury i stałą opiekę architekta. Wybierz scenariusz najbliższy Twojej sytuacji.",
+      "lead": "Poniżej znajdziesz pięć modeli współpracy: od budowy aplikacji, modułów do istniejącego ERP/CRM i fundamentu pod vibecoding, przez wsparcie projektów po AI, automatyzację procesów i integracje (np. ERP, KSeF, fakturowanie, API) oraz bezpieczne wdrożenia AI, aż po niezależny audyt kodu, bezpieczeństwa, dostawcy i kosztów oraz stałą opiekę architekta. Wybierz scenariusz najbliższy Twojej sytuacji.",
       "tabs": [
         {
           "id": "all",
@@ -73,11 +73,11 @@
         },
         {
           "id": "ai",
-          "label": "Automatyzacja procesów, integracje, asystenci AI, baza wiedzy lub agenci"
+          "label": "Automatyzacja procesów, integracje (np. ERP, KSeF, API) i AI"
         },
         {
           "id": "cost",
-          "label": "Wysokie koszty infrastruktury i API lub weryfikacja wykonawcy"
+          "label": "Audyt kodu, bezpieczeństwa, dostawcy lub kosztów infrastruktury"
         }
       ],
       "detailsLabel": "Szczegóły usługi",

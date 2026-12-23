@@ -21,12 +21,12 @@
         "badge": "2–3 dni"
       },
       {
-        "label": "Niezależna weryfikacja wykonawcy / kodu",
+        "label": "Niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy",
         "value": "6 500 zł netto",
         "badge": "3–4 dni"
       },
       {
-        "label": "Kompleksowy audyt 360° / due diligence",
+        "label": "Kompleksowy audyt 360° / due diligence i konsolidacja",
         "value": "9 500 zł netto",
         "badge": "5–6 dni"
       },
@@ -35,7 +35,7 @@
         "value": "1–3 miesiące"
       }
     ],
-    "ledgerFootnote": "Stałe ceny netto (+23% VAT) dla mniejszego systemu (1 główna aplikacja). Dla średniego systemu dopłata wynosi +1 500 zł (+1 dzień), a dla rozbudowanej platformy +3 500 zł (+2 dni).",
+    "ledgerFootnote": "Stałe ceny netto (+23% VAT) dla mniejszego systemu (1 główna aplikacja). Dla średniego systemu dopłata wynosi +1 500 zł (+1 dzień), a dla rozbudowanej platformy +3 500 zł (+2 dni). Większe środowiska wielosystemowe (np. konsolidacja kilku ERP/CRM po połączeniu firm lub rozszerzony audyt zgodności) wyceniam indywidualnie jako etap 2–4 tygodni.",
     "ledgerCtaLabel": "Skonfiguruj audyt"
   },
   "situations": {
@@ -50,13 +50,13 @@
       },
       {
         "label": "Sytuacja 02",
-        "title": "Weryfikacja pracy obecnego wykonawcy",
-        "description": "Przeprowadzam niezależną ocenę przed odbiorem końcowym lub zmianą dostawcy. Weryfikuję testy, dokumentację, uprawnienia, bezpieczeństwo oraz zasadność wycen kolejnych zmian. Nie oceniam ludzi – dostarczam wyłącznie mierzalne fakty o kodzie i procesie."
+        "title": "Weryfikacja wykonawcy lub ocena dostawcy przed umową",
+        "description": "Przeprowadzam niezależną ocenę pracy obecnego wykonawcy przed odbiorem lub zmianą dostawcy, a także weryfikuję architekturę, bezpieczeństwo, ciągłość działania i ofertę nowego dostawcy przed podpisaniem dużej umowy. Sprawdzam testy, dokumentację, uprawnienia, ryzyka RODO/DPA i zasadność wycen – dostarczam wyłącznie mierzalne fakty dla zarządu."
       },
       {
         "label": "Sytuacja 03",
-        "title": "Due diligence i bezpieczeństwo przed decyzją",
-        "description": "Przed rundą inwestycyjną, sprzedażą spółki lub kontraktem z dużym klientem korporacyjnym potrzebujesz rzetelnego sprawdzenia produktu. Przeprowadzam przegląd luk bezpieczeństwa aplikacji (m.in. OWASP Top 10), weryfikuję ochronę danych (m.in. RODO, umowy DPA, kontrolę dostępu, dzienniki audytowe) oraz ryzyka związane z licencjami bibliotek. Otrzymujesz dokument gotowy na techniczne due diligence oraz jasną listę poprawek do zamknięcia przed podpisaniem umowy."
+        "title": "Due diligence, bezpieczeństwo i konsolidacja systemów",
+        "description": "Przed rundą inwestycyjną, połączeniem firm i konsolidacją systemów (np. dwóch ERP/CRM) albo kontraktem z dużym klientem korporacyjnym potrzebujesz rzetelnego sprawdzenia architektury i ryzyk. Prowadzę przegląd kodu i architektury pod kątem bezpieczeństwa (m.in. OWASP Top 10 / ASVS, kontrola dostępu, izolacja danych, RODO, umowy DPA, dzienniki audytowe) oraz przygotowuję plan napraw lub bezpiecznej konsolidacji bez przestoju."
       }
     ]
   },
@@ -64,7 +64,6 @@
     "eyebrow": "02 // ZAKRES AUDYTU",
     "title": "Co dokładnie dostajesz po audycie",
     "lead": "Raport przygotowuję tak, aby był od razu użyteczny dla zarządu, obecnego zespołu oraz przyszłego wykonawcy. Łączy podsumowanie biznesowe z konkretnymi plikami, wyliczeniem oszczędności i realistycznym czasem napraw.",
-    "badge": "RAPORT AUDYTOWY // PRÓBKA",
     "items": [
       {
         "number": "01 / WNIOSKI DLA ZARZĄDU",
@@ -75,8 +74,8 @@
       {
         "number": "02 / REJESTR LUK",
         "meta": "KOD I KONFIGURACJA",
-        "title": "Bezpieczeństwo i jakość kodu",
-        "description": "Lista luk bezpieczeństwa i jakości kodu ułożona według priorytetu: logowanie i uprawnienia, standardy bezpieczeństwa (m.in. OWASP, RODO), ujawnione klucze API i hasła w kodzie oraz wąskie gardła bazy danych i API ze wskazaniem konkretnych miejsc w projekcie."
+        "title": "Metodologia bezpieczeństwa i jakości kodu",
+        "description": "Ustrukturyzowany przegląd kodu, architektury i konfiguracji pod kątem OWASP Top 10 / ASVS: logowanie, uprawnienia i izolacja danych, ujawnione klucze i podatne zależności, techniczna gotowość pod RODO/DPA/NIS2 oraz wąskie gardła bazy danych i API ze wskazaniem konkretnych miejsc i priorytetów."
       },
       {
         "number": "03 / OSZCZĘDNOŚCI",
@@ -91,7 +90,50 @@
         "description": "Niezależna wycena czasu usunięcia usterek w dniach roboczych oraz 60-minutowe spotkanie z omówieniem wniosków dla zarządu lub zespołu technicznego."
       }
     ],
-    "footnote": "Raport pozostaje Twoją własnością i możesz przekazać go obecnemu zespołowi, inwestorowi albo nowemu wykonawcy."
+    "footnote": "Raport pozostaje Twoją własnością i możesz przekazać go obecnemu zespołowi, inwestorowi albo nowemu wykonawcy.",
+    "sample": {
+      "tab": "FRAGMENT RAPORTU // PRZYKŁAD",
+      "title": "Przykładowe wpisy z raportu audytowego",
+      "lead": "W raporcie łączę wnioski dla zarządu z konkretami dla zespołu technicznego – od luk bezpieczeństwa po policzone oszczędności w infrastrukturze i szacowany nakład w dniach roboczych.",
+      "labels": {
+        "where": "Obszar",
+        "risk": "Stan i wpływ na biznes",
+        "fix": "Rekomendacja"
+      },
+      "items": [
+        {
+          "code": "A-01",
+          "priority": "Krytyczne",
+          "tone": "signal",
+          "meta": "Nakład: 1–2 dni",
+          "title": "Zbyt szerokie uprawnienia ról i brak zapisu kluczowych operacji",
+          "where": "Panel administracyjny, API i rejestr zdarzeń (OWASP / RODO)",
+          "risk": "Konta operacyjne mają dostęp do pełnego eksportu danych klientów bez śladu w logach, co utrudnia przejście weryfikacji bezpieczeństwa u dużego klienta B2B.",
+          "fix": "Rozdzielenie ról według zasady najmniejszych uprawnień, weryfikacja uprawnień po stronie serwera oraz włączenie dziennika audytowego dla pobrań i zmian danych."
+        },
+        {
+          "code": "A-02",
+          "priority": "FinOps",
+          "tone": "brand",
+          "meta": "Potencjał: ~28 000 zł/rok · 1 dzień",
+          "title": "Zbyt duże serwery testowe działające całą dobę i niebuforowane wywołania AI",
+          "where": "Środowiska chmurowe (staging/dev), baza danych i integracja z modelami AI",
+          "risk": "Środowiska testowe i baza generują ok. 2 300 zł/mies. zbędnych opłat, a powtarzalne pytania do modeli AI nie korzystają z pamięci podręcznej ani tańszego modelu do prostych zadań.",
+          "fix": "Automatyczne usypianie środowisk testowych po godzinach, dopasowanie rozmiaru bazy do realnego obciążenia oraz buforowanie powtarzalnych zapytań AI (szacunek dla rachunku ok. 6 500 zł/mies.)."
+        },
+        {
+          "code": "A-03",
+          "priority": "Ważne",
+          "tone": "neutral",
+          "meta": "Nakład: 2–3 dni",
+          "title": "Ręczne wdrożenia bez automatycznych testów i bezpiecznego wycofywania zmian w bazie danych",
+          "where": "Proces wdrożeń (CI/CD), migracje bazy danych i kopie zapasowe",
+          "risk": "Każda publikacja nowej wersji niesie ryzyko przestoju, a brak regularnie testowanych kopii zapasowych wydłuża czas przywrócenia systemu po awarii.",
+          "fix": "Wprowadzenie automatycznych testów głównych ścieżek przed wdrożeniem, wersjonowanych migracji bazy oraz cyklicznego testu odtwarzania kopii zapasowej."
+        }
+      ],
+      "footnote": "Zanonimizowany przykład wpisów z raportu. Liczby oszczędności w przykładzie FinOps mają charakter poglądowy – w audycie liczę je zawsze na Twoich rzeczywistych fakturach i metrykach."
+    }
   },
   "proof": {
     "eyebrow": "03 // PRZYKŁADY I EFEKTY",
@@ -129,7 +171,7 @@
       "Niepotrzebny, płatny transfer danych między usługami i serwerami.",
       "Powtarzalne, niebuforowane zapytania do modeli językowych (LLM)."
     ],
-    "commercialNote": "W komercyjnych modernizacjach systemów produkcyjnych uporządkowanie architektury oraz potoków CI/CD przyspieszyło budowanie aplikacji 3× i ograniczyło liczbę incydentów na produkcji o 50%."
+    "commercialNote": "Mam ponad 9 lat praktyki produkcyjnej – w tym przy systemach dla regulowanego sektora farmaceutycznego w USA (enterprise AI i analiza dokumentów), płatnościach masowych w FinTech (99,95% SLA) oraz integracjach ERP dla produkcji. W komercyjnych modernizacjach uporządkowanie architektury oraz potoków CI/CD przyspieszyło budowanie aplikacji 3× i ograniczyło liczbę incydentów na produkcji o 50%."
   },
   "independence": {
     "eyebrow": "04 // NIEZALEŻNOŚĆ AUDYTU",
@@ -156,7 +198,11 @@
       },
       {
         "question": "Jakie technologie, chmury i dostawców obejmuje audyt?",
-        "answer": "Audytuję aplikacje webowe i backendowe niezależnie od dostawcy – środowiska chmurowe (m.in. AWS, Azure, GCP, Vercel, Supabase) oraz własne serwery VPS czy infrastrukturę firmową (on-premise). Analizuję też rachunki i zużycie zewnętrznych API, baz danych oraz modeli AI (m.in. OpenAI, Anthropic, Google). Zakres dobieram do Twojej infrastruktury, a nie jednego narzędzia."
+        "answer": "Audytuję aplikacje webowe i backendowe niezależnie od dostawcy – środowiska chmurowe (m.in. AWS, Azure, GCP, Vercel, Supabase) oraz własne serwery VPS czy infrastrukturę firmową (on-premise). Analizuję też rachunki i zużycie zewnętrznych API, baz danych oraz modeli AI (m.in. OpenAI, Anthropic, Google). Jeśli system działa w starszej albo mniej typowej technologii lub wymaga większego audytu wielosystemowego (2–4 tygodnie), przed startem uczciwie oceniam, w jakim zakresie mogę pomóc."
+      },
+      {
+        "question": "Czym różni się audyt bezpieczeństwa kodu i architektury od formalnego pentestu?",
+        "answer": "Mój audyt to przegląd kodu, architektury, konfiguracji infrastruktury i uprawnień od środka (m.in. według list kontrolnych OWASP Top 10 / ASVS, analiza logowania, izolacji danych, zależności oraz technicznych wymogów RODO, DPA i NIS2) zakończony priorytetowym planem napraw. Nie wykonuję formalnych, akredytowanych testów penetracyjnych (pentestów black-box) ani prawnej certyfikacji – jeśli potrzebujesz oficjalnego raportu pentestowego dla klienta korporacyjnego, pomagam najpierw zamknąć luki w kodzie i współpracuję z wybraną firmą pentestową."
       },
       {
         "question": "Czy raport z audytu mogę przekazać obecnemu wykonawcy lub zespołowi?",
@@ -168,7 +214,7 @@
       },
       {
         "question": "Jak szybko otrzymam raport?",
-        "answer": "Dla mniejszego systemu audyt kosztów infrastruktury, chmury i AI (FinOps) trwa 2–3 dni, niezależna weryfikacja wykonawcy albo kodu 3–4 dni, a kompleksowy audyt 360° 5–6 dni. Przy średnich systemach dochodzi 1 dzień, a przy rozbudowanych platformach 2 dni robocze. Dokładny termin potwierdzam od razu po otrzymaniu dostępów."
+        "answer": "Dla mniejszego systemu audyt kosztów infrastruktury, chmury i AI (FinOps) trwa 2–3 dni, niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy 3–4 dni, a kompleksowy audyt 360° 5–6 dni. Przy średnich systemach dochodzi 1 dzień, przy rozbudowanych platformach 2 dni robocze, a większe audyty wielosystemowe (np. konsolidacja kilku systemów po połączeniu firm) realizuję jako etap 2–4 tygodni. Dokładny termin potwierdzam od razu po otrzymaniu dostępów."
       }
     ]
   },
@@ -185,15 +231,15 @@
       },
       {
         "eyebrow": "02 // WERYFIKACJA",
-        "title": "Zweryfikuj wykonawcę i kod",
-        "description": "Niezależna ocena jakości kodu, testów, dokumentacji, uprawnień oraz zasadności wycen przed odbiorem lub zmianą dostawcy.",
+        "title": "Zweryfikuj wykonawcę lub ofertę dostawcy",
+        "description": "Niezależna ocena jakości kodu, testów, dokumentacji, bezpieczeństwa i wycen obecnego wykonawcy albo oferty nowego dostawcy przed podpisaniem umowy.",
         "ctaLabel": "Wyceń weryfikację",
         "target": "vendor"
       },
       {
         "eyebrow": "03 // AUDYT 360°",
-        "title": "Zamów pełne due diligence",
-        "description": "Kod, architektura, bezpieczeństwo i koszty w jednym raporcie. Pełny zakres dla inwestora, zakupu spółki lub klienta korporacyjnego.",
+        "title": "Zamów pełne due diligence lub plan konsolidacji",
+        "description": "Kod, architektura, bezpieczeństwo i koszty w jednym raporcie – przed inwestycją, konsolidacją systemów (np. ERP/CRM) lub umową z dużym klientem.",
         "ctaLabel": "Wyceń audyt 360°",
         "target": "audit360"
       }
@@ -218,11 +264,23 @@
       }
     ]
   },
-  "crossLink": {
-    "eyebrow": "MOD. 05 // STAŁE WSPARCIE",
-    "title": "Stały nadzór architekta po zakończeniu audytu",
-    "description": "Audyt to jednorazowa diagnoza stanu kodu i kosztów na dziś. Jeśli potrzebujesz bieżącego nadzoru nad wykonawcą i wsparcia w kolejnych decyzjach technicznych, wybierz stałe doradztwo technologiczne.",
-    "advisoryLabel": "Zobacz doradztwo technologiczne",
-    "contactLabel": "Skontaktuj się w sprawie audytu"
+  "relatedServices": {
+    "eyebrow": "POWIĄZANE USŁUGI",
+    "items": [
+      {
+        "eyebrow": "MOD. 02 // VIBECODING I NAPRAWA",
+        "title": "Mniejszy projekt lub aplikacja zbudowana z AI?",
+        "description": "Gdy nie potrzebujesz pełnego audytu systemu, tylko szybkiej oceny kodu i konkretnego planu napraw przed startem, wybierz diagnozę kodu w 48 h. Jej koszt w całości odliczam przy naprawie.",
+        "linkLabel": "Zobacz vibecoding i naprawę",
+        "target": "serviceRescue"
+      },
+      {
+        "eyebrow": "MOD. 05 // DORADZTWO I OPIEKA",
+        "title": "Stały nadzór architekta po zakończeniu audytu",
+        "description": "Audyt to jednorazowa ocena stanu kodu i kosztów na dziś. Jeśli potrzebujesz bieżącego nadzoru nad wykonawcą i wsparcia w kolejnych decyzjach technicznych, wybierz stałe doradztwo technologiczne.",
+        "linkLabel": "Zobacz doradztwo technologiczne",
+        "target": "serviceAdvisory"
+      }
+    ]
   }
 }

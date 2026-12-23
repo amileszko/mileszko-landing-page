@@ -11,6 +11,8 @@ import {
   SecondaryParagraph,
   Section,
   SectionIntro,
+  ServiceRelatedGuides,
+  type ServiceRelatedGuidesContent,
 } from "@components";
 import { Clock, KeyRound, ShieldCheck } from "lucide-react";
 import {
@@ -32,7 +34,7 @@ import {
   formatOptionPriceLabel,
   getVisibleSteps,
   isConditionMet,
-  parseConfiguratorQuery,
+  parseExplicitConfiguratorQuery,
   TRACK_CATALOG,
   type TrackId,
 } from "../../../features/configurator";
@@ -46,6 +48,9 @@ import {
   TrackSelectorStrip,
 } from "../../../features/configurator/components";
 import { TRACK_COOPERATION } from "../../../features/configurator/cooperation";
+import {
+  configuratorStateDraftStore,
+} from "../../../features/configurator/draft";
 import {
   getOptionQuantity,
   removeLineItem,
@@ -103,7 +108,15 @@ const Page = (): JSX.Element => {
     getLocationSearch,
     getServerLocationSearch,
   );
-  const parsedState = parseConfiguratorQuery(query.slice(1)) ??
+  const savedDraftState = useSyncExternalStore(
+    configuratorStateDraftStore.subscribe,
+    configuratorStateDraftStore.getSnapshot,
+    configuratorStateDraftStore.getServerSnapshot,
+  );
+  const urlState = parseExplicitConfiguratorQuery(query);
+  const hasUrlState = Boolean(urlState);
+  const parsedState = urlState ??
+    savedDraftState ??
     DEFAULT_CONFIGURATOR_STATES.mvp;
   const [stateOverride, setStateOverride] = useState<{
     query: string
@@ -127,6 +140,10 @@ const Page = (): JSX.Element => {
     "configurator:faq.items",
     { returnObjects: true },
   ) as FaqItem[];
+  const relatedGuidesContent = t(
+    "configurator:relatedGuides",
+    { returnObjects: true },
+  ) as ServiceRelatedGuidesContent;
   const inlineReceiptRef = useRef<HTMLElement>(null);
   const submitCardRef = useRef<HTMLDivElement>(null);
   const [isBarHidden, setIsBarHidden] = useState(false);
@@ -194,11 +211,43 @@ const Page = (): JSX.Element => {
   const updateState = (
     update: (current: ConfiguratorState) => ConfiguratorState,
   ) => {
-    setStateOverride(current => ({
+    const currentState = stateOverride?.query === query ?
+      stateOverride.state :
+      parsedState;
+    const nextState = update(currentState);
+
+    configuratorStateDraftStore.setDraft(() => nextState);
+    setStateOverride({
       query,
-      state: update(current?.query === query ? current.state : parsedState),
-    }));
+      state: nextState,
+    });
   };
+
+  useEffect(
+    () => {
+      if (hasUrlState || !savedDraftState || stateOverride) {
+        return;
+      }
+
+      const resumePath = buildConfiguratorResumePath(savedDraftState);
+      const currentPath =
+        `${globalThis.location.pathname}${globalThis.location.search}`;
+
+      if (currentPath !== resumePath) {
+        globalThis.history.replaceState(
+          globalThis.history.state,
+          "",
+          resumePath,
+        );
+        globalThis.dispatchEvent(new Event("configurator:urlchange"));
+      }
+    },
+    [
+      hasUrlState,
+      savedDraftState,
+      stateOverride,
+    ],
+  );
 
   useEffect(
     () => {
@@ -299,8 +348,19 @@ const Page = (): JSX.Element => {
   return (
     <>
       <Content>
-        <Section density="hero">
-          <div className="flex max-w-4xl flex-col gap-4">
+        <Section
+          density="hero"
+          wrapperClassName="
+            pt-5 pb-5
+            md:pt-10 md:pb-12
+          "
+        >
+          <div
+            className="
+              flex max-w-4xl flex-col gap-2.5
+              md:gap-4
+            "
+          >
             <div className="
               inline-flex w-fit max-w-full flex-wrap items-center
               gap-2 rounded-sm border border-border bg-surface
@@ -322,21 +382,46 @@ const Page = (): JSX.Element => {
               </span>
               <Badge tone="signal">{t("configurator:hero.badge")}</Badge>
             </div>
-            <H1>{t("configurator:hero.title")}</H1>
-            <PrimaryParagraph className="max-w-3xl text-ink-secondary">
+            <H1
+              className="
+                text-h3
+                sm:text-h2
+                md:text-h1
+              "
+            >
+              {t("configurator:hero.title")}
+            </H1>
+            <PrimaryParagraph
+              className="
+                max-w-3xl text-sm leading-6 text-ink-secondary
+                md:text-base md:leading-7
+              "
+            >
               {t("configurator:hero.lead")}
             </PrimaryParagraph>
           </div>
         </Section>
 
-        <Section density="compact" surface="alt">
+        <Section
+          density="compact"
+          surface="alt"
+          wrapperClassName="
+            pt-5 pb-8
+            md:py-10
+          "
+        >
           <div className="
             grid w-full min-w-0 gap-8
             lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start
             xl:grid-cols-[minmax(0,1fr)_26rem]
           "
           >
-            <div className="flex min-w-0 flex-col gap-4">
+            <div
+              className="
+                flex min-w-0 flex-col gap-3
+                md:gap-4
+              "
+            >
               <TrackSelectorStrip
                 activeTrack={state.t}
                 onTrackChange={handleTrackChange}
@@ -538,10 +623,15 @@ const Page = (): JSX.Element => {
           </div>
         </Section>
 
+        <ServiceRelatedGuides
+          content={relatedGuidesContent}
+          surface="alt"
+        />
+
         <Section
           density="compact"
           id="faq"
-          surface="alt"
+          surface="default"
         >
           <div className="flex w-full flex-col gap-6">
             <SectionIntro

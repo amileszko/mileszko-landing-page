@@ -15,6 +15,8 @@ import {
   type ServiceHeroCockpitCopy,
   ServiceRelatedGuides,
   type ServiceRelatedGuidesContent,
+  ServiceRelatedServices,
+  type ServiceRelatedServicesContent,
 } from "@components";
 import { BookOpenCheck, FileSpreadsheet, MessageSquare } from "lucide-react";
 import { type JSX } from "react";
@@ -121,6 +123,7 @@ const Page = (): JSX.Element => {
   const cases = t("cases", { returnObjects: true }) as CasesContent;
   const faq = t("faq", { returnObjects: true }) as FaqContent;
   const relatedGuides = t("relatedGuides", { returnObjects: true }) as ServiceRelatedGuidesContent;
+  const relatedServices = t("relatedServices", { returnObjects: true }) as ServiceRelatedServicesContent;
   const closing = t("closing", { returnObjects: true }) as ClosingContent;
 
   const caseLinks: Record<string, string> = {
@@ -316,6 +319,7 @@ const Page = (): JSX.Element => {
               </Link>
             </div>
           </LedgerCard>
+          <ServiceRelatedServices content={relatedServices} />
         </div>
       </Section>
 

@@ -146,3 +146,67 @@ test(
       .toBeVisible();
   },
 );
+
+test(
+  "omits trailing border after Kontakt, closes on header quote click, and layers over the configurator receipt bar",
+  async ({ page }) => {
+    await acceptCookies(page);
+
+    const open = page.getByRole("button", { name: "Otwórz menu nawigacji" });
+    const close = page.getByRole("button", { name: "Zamknij menu nawigacji" });
+
+    await open.click();
+    await expect(close)
+      .toBeVisible();
+
+    const contactRow = page.locator("header")
+      .getByRole("listitem")
+      .filter({
+        has: page.getByRole("link", { exact: true, name: "Kontakt" }),
+      });
+    const contactBorderBottom = await contactRow.evaluate(
+      element => globalThis.getComputedStyle(element).borderBottomWidth,
+    );
+
+    expect(contactBorderBottom)
+      .toBe("0px");
+
+    await page.locator("header")
+      .getByRole("link", { exact: true, name: "Wycena" })
+      .click();
+    await expect(page)
+      .toHaveURL(/\/wycena/);
+    await expect(open)
+      .toBeVisible();
+    await expect(open)
+      .toHaveAttribute("aria-expanded", "false");
+
+    const receiptButton = page.getByRole("button", { name: /Sprawdź i wyślij/ });
+
+    await expect(receiptButton)
+      .toBeVisible();
+
+    await open.click();
+    await expect(close)
+      .toBeVisible();
+
+    const drawerCta = page.locator("header")
+      .getByRole("link", { name: /Umów rozmowę/ });
+
+    await expect(drawerCta)
+      .toBeVisible();
+
+    await expect.poll(
+      async () => drawerCta.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const topElement = document.elementFromPoint(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+        );
+
+        return element.contains(topElement);
+      }),
+    )
+      .toBe(true);
+  },
+);

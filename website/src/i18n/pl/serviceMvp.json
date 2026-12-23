@@ -46,8 +46,8 @@
     "lead": "Dobieram zakres do etapu Twojego biznesu – od bezpiecznego szkieletu pod samodzielny rozwój z AI po kompletną platformę produkcyjną. Poniżej cztery najczęstsze scenariusze dla firm i startupów.",
     "items": [
       {
-        "title": "Portale klienta i systemy B2B",
-        "description": "Zamówienia, cenniki, obieg dokumentów i praca zespołu w jednym miejscu zamiast rozproszonych arkuszy Excela – z osobnymi rolami dla klientów i pracowników."
+        "title": "Portale klienta, systemy B2B i moduły do ERP",
+        "description": "Zamówienia, planowanie, raportowanie, cenniki i obieg dokumentów w jednym miejscu zamiast rozproszonych arkuszy Excela – jako samodzielny portal lub dedykowany moduł spięty z obecnym ERP, CRM czy KSeF bez wymiany dotychczasowego systemu."
       },
       {
         "title": "Produkty B2C / SaaS i aplikacje na telefon (PWA)",
@@ -222,6 +222,25 @@
       },
       {
         "articleId": "aplikacja-po-ai-produkcja"
+      }
+    ]
+  },
+  "relatedServices": {
+    "eyebrow": "POWIĄZANE USŁUGI",
+    "items": [
+      {
+        "eyebrow": "MOD. 02 // VIBECODING I NAPRAWA",
+        "title": "Masz już prototyp z AI albo projekt po wykonawcy?",
+        "description": "Zamiast zaczynać od zera, mogę przejrzeć obecny kod w 48 h, zabezpieczyć bazę danych, uprawnienia i płatności oraz przygotować aplikację do bezpiecznego uruchomienia.",
+        "linkLabel": "Zobacz vibecoding i naprawę",
+        "target": "serviceRescue"
+      },
+      {
+        "eyebrow": "MOD. 03 // AUTOMATYZACJE I AI",
+        "title": "Zamiast całej aplikacji potrzebujesz automatyzacji lub AI?",
+        "description": "Gdy największy problem to ręczne przepisywanie dokumentów, obsługa powtarzalnych zapytań lub szukanie informacji w plikach, często wystarczy wdrożenie automatyzacji albo asystenta AI podłączonego do obecnych narzędzi.",
+        "linkLabel": "Zobacz wdrożenia AI dla firm",
+        "target": "serviceAi"
       }
     ]
   }

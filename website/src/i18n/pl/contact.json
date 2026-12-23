@@ -16,6 +16,7 @@
       "eyebrow": "01 // FORMULARZ KONTAKTOWY",
       "title": "Opisz projekt, problem lub cel",
       "description": "Jedno zgłoszenie wystarczy, żebym ocenił temat. Im konkretniej opiszesz cel, ograniczenia i obecny stan systemu, tym dokładniej odpowiem już w pierwszej wiadomości.",
+      "requiredLegend": "Pola oznaczone * są wymagane.",
       "fields": {
         "email": {
           "label": "Twój adres e-mail",
@@ -43,7 +44,7 @@
           }
         },
         "cooperation": {
-          "label": "Preferowany model współpracy",
+          "label": "Preferowany model współpracy (opcjonalnie)",
           "placeholder": "Wybierz model współpracy",
           "options": [
             "Budowa aplikacji webowej, MVP lub fundamentu pod vibecoding",
@@ -52,10 +53,7 @@
             "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury",
             "Doradztwo technologiczne i stała opieka architekta",
             "Inny temat – chcę najpierw ustalić zakres"
-          ],
-          "validation": {
-            "required": "Wybierz jeden z modeli współpracy."
-          }
+          ]
         },
         "attachments": {
           "label": "Załączniki (opcjonalnie)",
@@ -71,6 +69,7 @@
         }
       },
       "status": {
+        "validationSummary": "Uzupełnij wymagane pola przed wysłaniem.",
         "success": "Dziękuję za zgłoszenie. Odpowiem osobiście w 1 dzień roboczy z konkretną oceną i propozycją dalszych kroków.",
         "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz bezpośrednio na mój adres e-mail.",
         "errorBadRequest": "Sprawdź poprawność pól formularza i spróbuj ponownie.",

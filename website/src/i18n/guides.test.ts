@@ -131,6 +131,34 @@ describe(
         }
       },
     );
+    it(
+      "links every configurator related guide to an existing guide path",
+      () => {
+        const paths = JSON.parse(fs.readFileSync(
+          new URL("pl/paths.json", import.meta.url),
+          "utf8",
+        )) as { guideArticles: Record<string, string> };
+        const configurator = JSON.parse(fs.readFileSync(
+          new URL("pl/configurator.json", import.meta.url),
+          "utf8",
+        )) as {
+          relatedGuides: {
+            items: { articleId: string }[]
+          }
+        };
+
+        expect(configurator.relatedGuides.items.length)
+          .toBeGreaterThan(0);
+
+        for (const item of configurator.relatedGuides.items) {
+          expect(
+            paths.guideArticles[item.articleId],
+            `configurator:${item.articleId}`,
+          )
+            .toBeTruthy();
+        }
+      },
+    );
     it.each(guideIds)(
       "%s ships a valid updatedAt date",
       (guideId) => {
