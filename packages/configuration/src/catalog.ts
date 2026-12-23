@@ -43,6 +43,7 @@ interface OptionDefinition {
   priceLabel?: string
   quantityLabel?: string
   timeline?: Range
+  timelineOverrideLabel?: string
   timelineUnitOverride?: "days" | "weeks"
 }
 
@@ -63,6 +64,7 @@ interface SafeStartRule {
 
 interface StepDefinition {
   baselineLabel?: string
+  baselineWhen?: ConditionRule
   fields: string[]
   id: string
   title: string
@@ -83,7 +85,7 @@ interface TrackDefinition {
 
 type TrackId = "advisory" | "ai" | "audit" | "mvp" | "rescue";
 
-const DEFAULT_ENTERPRISE_GUARDRAIL_MIN = 75_000;
+const DEFAULT_ENTERPRISE_GUARDRAIL_MIN = 80_000;
 
 const catalog = catalogSource as ConfiguratorCatalog;
 

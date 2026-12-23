@@ -29,16 +29,16 @@ W systemie fintech z gwarancją 99,95% SLA cały miesięczny budżet na przestoj
 
 | Etap | Zakres | Stała cena netto | Czas |
 | --- | --- | --- | --- |
-| Weryfikacja wykonawcy i kodu (mały system) | 1 główna aplikacja – przegląd repozytorium, architektury, testów, bezpieczeństwa i zapisów SLA z raportem. | 6 500 zł netto | 3–4 dni |
-| Weryfikacja wykonawcy (średni system / SaaS) | Kilka usług lub średni system firmowy (+1 500 zł, +1 dzień). | 8 000 zł netto | 4–5 dni |
-| Weryfikacja wykonawcy (rozbudowana platforma) | Wiele środowisk i architektura rozproszona (+3 500 zł, +2 dni). | 10 000 zł netto | 5–6 dni |
-| Audyt 360° | Kod, architektura, bezpieczeństwo (OWASP, RODO), chmura i koszty w jednym raporcie (+1 500 / +3 500 zł dla większej skali). | 9 500 zł netto | 5–6 dni |
-| Audyt kosztów chmury i AI (FinOps) | Analiza samych rachunków i wykorzystania infrastruktury (+1 500 / +3 500 zł dla większej skali). | 4 500 zł netto | 2–3 dni |
+| Weryfikacja wykonawcy i kodu (mały system) | 1 główna aplikacja – przegląd repozytorium, architektury, testów, bezpieczeństwa i zapisów SLA z raportem. | 7 000 zł netto | 3–4 dni |
+| Weryfikacja wykonawcy (średni system / SaaS) | Kilka usług lub średni system firmowy (+2 000 zł, +1 dzień). | 9 000 zł netto | 4–5 dni |
+| Weryfikacja wykonawcy (rozbudowana platforma) | Wiele środowisk i architektura rozproszona (+4 500 zł, +2 dni). | 11 500 zł netto | 5–6 dni |
+| Audyt 360° | Kod, architektura, bezpieczeństwo (OWASP, RODO), chmura i koszty w jednym raporcie (+2 000 / +4 500 zł dla większej skali). | 11 000 zł netto | 5–6 dni |
+| Audyt kosztów chmury i AI (FinOps) | Analiza samych rachunków i wykorzystania infrastruktury (+2 000 / +4 500 zł dla większej skali). | 5 000 zł netto | 2–3 dni |
 | Konsultacja decyzyjna | Konkretna analiza umowy SLA, raportów wykonawcy, ryzyk technicznych albo planu przejęcia projektu zakończona pisemną rekomendacją. | 1 200 zł netto | 90 min |
 | Stałe doradztwo technologiczne | Ciągły nadzór architektoniczny po stronie firmy, weryfikacja postępów software house'u, ocena wycen i kontrola odbiorów (10 h/mies.). | 3 500 zł/mies. netto | Współpraca ciągła |
 | Wdrożenie poprawek po audycie | Usunięcie luk bezpieczeństwa, uporządkowanie krytycznych modułów, naprawa procesu wdrożeń albo stabilizacja produkcji. | Wycena indywidualna | Zależnie od zakresu |
 
-Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [weryfikacji wykonawcy i kodu](/uslugi/audyt-aplikacji-i-kosztow) w stałej cenie 6 500 zł netto w 3–4 dni (8 000 zł dla średniego systemu, 10 000 zł dla dużej platformy), ponieważ szybko daje ona zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
+Koszt niezależnej weryfikacji warto odnieść do skali budżetu, jaki firma wydaje co miesiąc bez obiektywnej kontroli jakości. Najczęściej zaczynam od [weryfikacji wykonawcy i kodu](/uslugi/audyt-aplikacji-i-kosztow) w stałej cenie 7 000 zł netto w 3–4 dni (9 000 zł dla średniego systemu, 11 500 zł dla dużej platformy), ponieważ szybko daje ona zarządowi pełny obraz kodu, chmury i zapisów SLA bez zakłócania pracy zespołu wykonawcy. Gdy trzeba najpierw przygotować się do rozmowy z dostawcą albo przeanalizować projekt umowy utrzymaniowej, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją.
 
 Jeżeli przegląd wykaże potrzebę stałego pilnowania kolejnych etapów bez własnego działu technicznego, sprawdza się [doradztwo technologiczne](/uslugi/doradztwo-technologiczne) za 3 500 zł/mies. netto (10 h/mies.). Samo wdrożenie poprawek po audycie zawsze wyceniam indywidualnie po poznaniu stanu kodu, skali długu technicznego i priorytetów biznesowych – rzetelna cena bez wglądu w repozytorium byłaby zgadywaniem. Aby wstępnie dobrać zakres niezależnego przeglądu, możesz skorzystać z [konfiguratora wyceny audytu wykonawcy](/wycena?t=audit&p=vendor_verify).
 

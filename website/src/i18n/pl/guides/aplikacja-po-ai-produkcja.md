@@ -40,17 +40,17 @@ Biznesowo najdotkliwsze są błędy dotyczące płatności, kluczy API i zgodno�
 
 | Etap | Zakres | Widełki netto | Czas |
 | --- | --- | --- | --- |
-| Diagnoza repozytorium 48 h | Przegląd kodu, bazy, uprawnień, kluczy, płatności i infrastruktury z pisemnym raportem priorytetów oraz planem naprawy. | 2 500 zł netto (100% odliczam przy naprawie w 30 dni) | 2 dni robocze (48 h) |
-| Odblokowanie 1 problemu po AI | Szybkie usunięcie jednej krytycznej blokady: zabezpieczenie bazy i kluczy API, logowania, płatności (Stripe/BLIK) albo publikacji w chmurze UE. | 3 500 zł netto (stała cena) | 2–4 dni |
-| Dokończenie i zabezpieczenie aplikacji po AI | Zabezpieczenie bazy i uprawnień, kluczy API, RODO, uporządkowanie krytycznych ścieżek i przygotowanie bezpiecznej publikacji. | 7 500–9 000 zł netto | 1–1,5 tygodnia |
-| Fundament pod vibecoding (od zera) | Bezpieczny szkielet (logowanie, bezpieczna baza i uprawnienia, płatności, CI/CD i reguły dla narzędzi AI), na którym dokładasz ekrany bez psucia produkcji. | 7 500–9 000 zł netto | 1–1,5 tygodnia |
-| Przejęcie projektu po wykonawcy | Dokończenie niedokończonej aplikacji po freelancerze lub agencji, uporządkowanie repozytorium i doprowadzenie do stabilnego wdrożenia. | 12 000–15 000 zł netto | 2–3 tygodnie |
-| Przebudowa na MVP | Odtworzenie rdzenia aplikacji na czystej architekturze, jeśli naprawa modelu danych jest droższa niż budowa fundamentu. | od 29 000 zł netto | 3,5–5 tygodni |
-| Audyt bezpieczeństwa, kodu lub kosztów | Niezależna ocena repozytorium, konfiguracji chmury, ochrony danych lub źródeł zawyżonych rachunków za infrastrukturę. | od 4 500 zł netto | 2–3 dni |
+| Diagnoza repozytorium 48 h | Przegląd kodu, bazy, uprawnień, kluczy, płatności i infrastruktury z pisemnym raportem priorytetów oraz planem naprawy. | 2 900 zł netto (100% odliczam przy naprawie w 30 dni) | 2 dni robocze (48 h) |
+| Odblokowanie 1 problemu po AI | Szybkie usunięcie jednej krytycznej blokady: zabezpieczenie bazy i kluczy API, logowania, płatności (Stripe/BLIK), integracji albo publikacji w chmurze UE. | 3 900 zł netto (stała cena) | 2–3 dni |
+| Dokończenie i zabezpieczenie aplikacji po AI | Zabezpieczenie bazy i uprawnień, kluczy API, RODO, uporządkowanie krytycznych ścieżek i przygotowanie bezpiecznej publikacji. | 9 000–11 500 zł netto | 1–1,5 tygodnia |
+| Fundament pod vibecoding (od zera) | Bezpieczny szkielet (logowanie, bezpieczna baza i uprawnienia, CI/CD, testy E2E i reguły dla narzędzi AI), na którym dokładasz ekrany bez psucia produkcji. | 8 000–9 500 zł netto | 1–1,5 tygodnia |
+| Przejęcie projektu po wykonawcy | Dokończenie niedokończonej aplikacji po freelancerze lub agencji, uporządkowanie repozytorium i doprowadzenie do stabilnego wdrożenia. | 15 000–19 000 zł netto | 2–3 tygodnie |
+| Przebudowa na MVP | Odtworzenie rdzenia aplikacji na czystej architekturze, jeśli naprawa modelu danych jest droższa niż budowa fundamentu. | od 29 000 zł netto | 3–4,5 tyg. |
+| Audyt bezpieczeństwa, kodu lub kosztów | Niezależna ocena repozytorium, konfiguracji chmury, ochrony danych lub źródeł zawyżonych rachunków za infrastrukturę. | od 5 000 zł netto | 2–4 dni |
 | Chmura po naprawie | Serwery, baza danych, kopie zapasowe i monitoring małej aplikacji. | zwykle 80–350 zł netto/mies. | rozliczenie miesięczne |
 | Opcjonalna opieka po starcie | Opieka utrzymaniowa (1 500 zł, do 4 h), opieka architekta nad vibecodingiem (1 800 zł, 5 h) lub SLA + rozwój (3 500 zł, do 10 h). | 1 500 / 1 800 / 3 500 zł netto/mies. | rozliczenie miesięczne |
 
-Rzetelny kosztorys powstaje na podstawie kodu, bazy i infrastruktury, a nie zrzutów ekranu z demo. Dlatego pracę zaczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 500 zł netto w 2 dni robocze (48 h), która wskazuje dokładną listę blokad i kolejność działań. Jeśli aplikacja utknęła na jednym konkretnym elemencie, rozwiązuję ten problem za 3 500 zł netto w 2–4 dni. Dokończenie i zabezpieczenie aplikacji po AI to 7 500–9 000 zł netto (1–1,5 tyg.), przejęcie po wykonawcy 12 000–15 000 zł (2–3 tyg.), a przebudowa na MVP zaczyna się od 29 000 zł (3,5–5 tyg.). Gdy potrzebujesz samej niezależnej oceny kodu, bezpieczeństwa lub kosztów infrastruktury, właściwym krokiem jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 4 500 zł netto w 2–3 dni.
+Rzetelny kosztorys powstaje na podstawie kodu, bazy i infrastruktury, a nie zrzutów ekranu z demo. Dlatego pracę zaczynam zazwyczaj od diagnozy repozytorium i planu naprawy za 2 900 zł netto w 2 dni robocze (48 h), która wskazuje dokładną listę blokad i kolejność działań. Jeśli aplikacja utknęła na jednym konkretnym elemencie, rozwiązuję ten problem za 3 900 zł netto w 2–3 dni. Dokończenie i zabezpieczenie aplikacji po AI to 9 000–11 500 zł netto (1–1,5 tyg.), przejęcie po wykonawcy 15 000–19 000 zł (2–3 tyg.), a przebudowa na MVP zaczyna się od 29 000 zł (3–4,5 tyg.). Gdy potrzebujesz samej niezależnej oceny kodu, bezpieczeństwa lub kosztów infrastruktury, właściwym krokiem jest [audyt aplikacji i kosztów](/uslugi/audyt-aplikacji-i-kosztow) od 5 000 zł netto w 2–4 dni.
 
 Jeśli przed wejściem w kod chcesz rozstrzygnąć kierunek architektoniczny i budżetowy, sprawdza się konsultacja decyzyjna za 1 200 zł netto za 90 min z pisemną rekomendacją, a jeśli po premierze chcesz dalej rozwijać aplikację z AI pod okiem senior architekta – opieka nad vibecodingiem za 1 800 zł/mies. netto (5 h/mies.). W planie po premierze warto też ująć stałe utrzymanie małej aplikacji: zwykle 80–350 zł netto/mies. za samą chmurę oraz opcjonalną opiekę utrzymaniową (1 500 zł/mies.) lub SLA + rozwój (3 500 zł/mies.). Orientacyjne widełki sprawdzisz w [konfiguratorze wyceny naprawy](/wycena?t=rescue), a pełny zakres prac opisałem na stronie [vibecoding, dokończenie po AI i naprawa aplikacji](/uslugi/vibecoding-i-naprawa-aplikacji).
 
@@ -58,17 +58,17 @@ Jeśli przed wejściem w kod chcesz rozstrzygnąć kierunek architektoniczny i b
 
 Aby łatwiej zaplanować budżet, rozpisuję konkretny rachunek dla prototypu, który nadaje się do naprawy bez przepisywania od zera (kwoty netto). Zawsze oddzielam jednorazowe prace przed startem od stałych kosztów utrzymania przez pierwsze dwanaście miesięcy.
 
-**Jednorazową naprawę i przygotowanie na produkcję** zaczynam od diagnozy repozytorium za **2 500 zł** w 2 dni robocze (48 h). Dostajesz listę luk, ryzyk i kolejność działań, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od dalszego rozliczenia. Dokończenie i zabezpieczenie aplikacji po AI zaczyna się od **7 500 zł** i trwa **1–1,5 tygodnia**, więc po odliczeniu diagnozy jednorazowy wydatek zamyka się w **7 500 zł**, a nie 10 000 zł.
+**Jednorazową naprawę i przygotowanie na produkcję** zaczynam od diagnozy repozytorium za **2 900 zł** w 2 dni robocze (48 h). Dostajesz listę luk, ryzyk i kolejność działań, a przy przejściu do realizacji **100% kwoty za diagnozę odliczam** od dalszego rozliczenia. Dokończenie i zabezpieczenie aplikacji po AI zaczyna się od **9 000 zł** i trwa **1–1,5 tygodnia**, więc po odliczeniu diagnozy jednorazowy wydatek zamyka się w **9 000 zł**, a nie 11 900 zł.
 
 **Utrzymanie przez 12 miesięcy** zależy od poziomu opieki. Sama infrastruktura – serwer, baza danych i kopie zapasowe – to **80–350 zł/mies.** (**960–4 200 zł rocznie**). Opcjonalna opieka utrzymaniowa (do 4 h/mies.) kosztuje **1 500 zł/mies.** (**18 000 zł rocznie**), a opieka architekta nad vibecodingiem (5 h/mies.) **1 800 zł/mies.** (**21 600 zł rocznie**).
 
 Łączny koszt pierwszego roku wynosi:
 
-- **Bez opieki (zabezpieczenie na produkcję + infrastruktura):** 7 500 zł + 960–4 200 zł = **8 460–11 700 zł**.
-- **Z opieką utrzymaniową (zabezpieczenie + infrastruktura + 1 500 zł/mies.):** 7 500 zł + 960–4 200 zł + 18 000 zł = **26 460–29 700 zł**.
-- **Z opieką nad vibecodingiem (zabezpieczenie + infrastruktura + 1 800 zł/mies.):** 7 500 zł + 960–4 200 zł + 21 600 zł = **30 060–33 300 zł**.
+- **Bez opieki (zabezpieczenie na produkcję + infrastruktura):** 9 000 zł + 960–4 200 zł = **9 960–13 200 zł**.
+- **Z opieką utrzymaniową (zabezpieczenie + infrastruktura + 1 500 zł/mies.):** 9 000 zł + 960–4 200 zł + 18 000 zł = **27 960–31 200 zł**.
+- **Z opieką nad vibecodingiem (zabezpieczenie + infrastruktura + 1 800 zł/mies.):** 9 000 zł + 960–4 200 zł + 21 600 zł = **31 560–34 800 zł**.
 
-Dla porównania: szybkie odblokowanie 1 problemu po AI kosztuje **3 500 zł (2–4 dni)**, przejęcie kodu po poprzednim wykonawcy zaczyna się **od 12 000 zł (2–3 tygodnie)**, a pełna przebudowa MVP od podstaw to koszt **od 29 000 zł (3,5–5 tygodni)**.
+Dla porównania: szybkie odblokowanie 1 problemu po AI kosztuje **3 900 zł (2–3 dni)**, przejęcie kodu po poprzednim wykonawcy zaczyna się **od 15 000 zł (2–3 tygodnie)**, a pełna przebudowa MVP od podstaw to koszt **od 29 000 zł (3–4,5 tyg.)**.
 
 <!-- configurator-cta -->
 
@@ -101,7 +101,7 @@ Równie kosztowne bywa pochopne wyrzucenie całego projektu. Jeśli interfejs zo
 ## Plan bezpiecznego wdrożenia na produkcję
 
 1. **Zamrożenie demo i zatrzymanie nowych funkcji.** Przestajesz dopisywać kolejne ekrany przez AI, aby ustabilizować kod i uniknąć nowych usterek w trakcie naprawy.
-2. **Audyt repozytorium, bazy i dostępów.** Wykonuję diagnozę w 48 h (2 500 zł netto) albo audyt (od 4 500 zł netto w 2–3 dni), spisując luki, ujawnione klucze dostępowe, integracje oraz właścicieli kont i domen.
+2. **Audyt repozytorium, bazy i dostępów.** Wykonuję diagnozę w 48 h (2 900 zł netto) albo audyt (od 5 000 zł netto w 2–4 dni), spisując luki, ujawnione klucze dostępowe, integracje oraz właścicieli kont i domen.
 3. **Zamknięcie priorytetów bezpieczeństwa.** W pierwszej kolejności usuwam ryzyka wycieku danych i kosztów: unieważniam i wymieniam ujawnione klucze API, zabezpieczam bazę danych, porządkuję uwierzytelnianie, role i uprawnienia do zasobów.
 4. **Uszczelnienie płatności, logiki oraz wdrożenie podstaw RODO i umowy powierzenia danych (DPA).** Przenoszę wyliczenia na serwer, zabezpieczam webhooki płatnicze przed fałszywymi podpisami i powtórzeniami, weryfikuję umowy z dostawcami chmury i API oraz wdrażam mechanizmy retencji, usuwania konta i logowania zdarzeń.
 5. **Testy automatyczne krytycznych ścieżek.** Pokrywam testami logowanie, próby dostępu do cudzych danych, proces zakupu i zmiany planu, aby kolejne wdrożenia nie psuły kluczowych funkcji.

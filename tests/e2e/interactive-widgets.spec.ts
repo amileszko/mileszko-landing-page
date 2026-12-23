@@ -24,15 +24,15 @@ test(
     const transitions = [
       {
         label: /Vibecoding i naprawa/,
-        price: "od 3 500 zł netto",
+        price: "od 3 900 zł netto",
       },
       {
         label: /Automatyzacje i AI/,
-        price: "od 8 000 zł netto",
+        price: "od 9 000 zł netto",
       },
       {
         label: /Audyt i koszty/,
-        price: "od 4 500 zł netto",
+        price: "od 5 000 zł netto",
       },
       {
         label: /Doradztwo i opieka/,
@@ -40,7 +40,7 @@ test(
       },
       {
         label: /Budowa aplikacji/,
-        price: "od 7 500 zł netto",
+        price: "od 8 000 zł netto",
       },
     ];
 

@@ -17,26 +17,26 @@
     "ledgerRows": [
       {
         "label": "Diagnoza kodu w 48 h",
-        "value": "2 500 zł netto",
+        "value": "2 900 zł netto",
         "badge": "100% odliczane"
       },
       {
         "label": "Odblokowanie 1 problemu po AI",
-        "value": "3 500 zł netto",
-        "badge": "2–4 dni"
+        "value": "3 900 zł netto",
+        "badge": "2–3 dni"
       },
       {
         "label": "Zabezpieczenie aplikacji po AI na produkcję",
-        "value": "od 7 500 zł netto",
+        "value": "od 9 000 zł netto",
         "badge": "1–1,5 tyg."
       },
       {
         "label": "Przejęcie po wykonawcy / agencji",
-        "value": "od 12 000 zł netto"
+        "value": "od 15 000 zł netto"
       },
       {
         "label": "Modernizacja systemu legacy",
-        "value": "od 16 000 zł netto",
+        "value": "od 20 000 zł netto",
         "badge": "2,5–3,5 tyg."
       }
     ],
@@ -51,7 +51,7 @@
       {
         "label": "Scenariusz A",
         "title": "Vibecoding i aplikacja po AI",
-        "description": "Aplikacja z narzędzi AI (np. Lovable, Bolt, Cursor, Replit, v0) działa w podglądzie, ale utknęła na logowaniu, uprawnieniach i bazie danych, płatnościach albo publikacji. Mogę szybko rozwiązać 1 konkretny problem w 2–4 dni, dokończyć i zabezpieczyć cały system na produkcję albo przejąć stałą miesięczną opiekę architekta nad vibecodingiem."
+        "description": "Aplikacja z narzędzi AI (np. Lovable, Bolt, Cursor, Replit, v0) działa w podglądzie, ale utknęła na logowaniu, uprawnieniach i bazie danych, płatnościach albo publikacji. Mogę szybko rozwiązać 1 konkretny problem w 2–3 dni, dokończyć i zabezpieczyć cały system na produkcję albo przejąć stałą miesięczną opiekę architekta nad vibecodingiem."
       },
       {
         "label": "Scenariusz B",
@@ -132,7 +132,7 @@
         "description": "Podaję zakres, termin i stałą cenę kolejnego etapu. Koszt diagnozy odliczam w 100% od naprawy zleconej w ciągu 30 dni."
       }
     ],
-    "price": "2 500 zł netto",
+    "price": "2 900 zł netto",
     "priceBadge": "100% odliczane przy naprawie w 30 dni",
     "ctaLabel": "Zamów diagnozę 48 h",
     "ctaNote": "Diagnoza nie zobowiązuje Cię do zlecenia naprawy, a gotowy raport pozostaje Twoją własnością.",
@@ -232,7 +232,7 @@
       },
       {
         "question": "Jak szybko możesz zacząć pilny ratunek albo odblokować 1 problem?",
-        "answer": "Diagnozę rozpoczynam od razu po podpisaniu NDA i przekazaniu dostępów, a gotowy raport dostarczam w 48 h. Pojedyncze blokady (bezpieczeństwo bazy i danych, płatności, logowanie lub wdrożenie) zamykam w stałej cenie w 2–4 dni."
+        "answer": "Diagnozę rozpoczynam od razu po podpisaniu NDA i przekazaniu dostępów, a gotowy raport dostarczam w 48 h. Pojedyncze blokady (bezpieczeństwo bazy i danych, płatności, logowanie, integrację lub wdrożenie) zamykam w stałej cenie w 2–3 dni."
       },
       {
         "question": "Czy mogę pokazać kod dopiero po podpisaniu NDA?",
@@ -258,7 +258,7 @@
       {
         "eyebrow": "02 // ODBLOKOWANIE 1 PROBLEMU",
         "title": "Usuń 1 krytyczną blokadę po AI",
-        "description": "Stała cena i szybka realizacja (2–4 dni) za zabezpieczenie bazy i uprawnień, naprawę logowania, płatności lub publikację w chmurze UE.",
+        "description": "Stała cena i szybka realizacja (2–3 dni) za zabezpieczenie bazy i uprawnień, naprawę logowania, płatności, integracji lub publikację w chmurze UE.",
         "ctaLabel": "Odblokuj 1 problem",
         "target": "single"
       },
@@ -294,7 +294,7 @@
       {
         "eyebrow": "MOD. 04 // AUDYT I KOSZTY",
         "title": "Potrzebujesz audytu kosztów, wykonawcy albo due diligence?",
-        "description": "Gdy oprócz naprawy kodu potrzebujesz niezależnego raportu dla zarządu, weryfikacji oferty dostawcy lub sprawdzenia rosnących rachunków za infrastrukturę i API, wybierz usługę audytu.",
+        "description": "Gdy oprócz naprawy kodu potrzebujesz niezależnego raportu dla zarządu, weryfikacji wyceny od wykonawcy IT lub sprawdzenia rosnących rachunków za infrastrukturę i API, wybierz usługę audytu.",
         "linkLabel": "Zobacz audyt aplikacji i kosztów",
         "target": "serviceAudit"
       },

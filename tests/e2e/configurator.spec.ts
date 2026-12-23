@@ -75,7 +75,7 @@ test(
       .toHaveAttribute("aria-pressed", "true");
     await expectVisibleText(
       page,
-      "18 000–22 000 zł netto",
+      "21 000–26 000 zł netto",
     );
 
     await page.getByRole("button", { name: /Audyt i koszty/ })
@@ -83,7 +83,7 @@ test(
     await clickLocator(page.locator('input[value="scale_l"]'));
     await expectVisibleText(
       page,
-      "8 000 zł netto",
+      "9 500 zł netto",
     );
     await expectVisibleText(
       page,
@@ -98,7 +98,7 @@ test(
       .click();
     await expectVisibleText(
       page,
-      "4 500 zł netto",
+      "5 000 zł netto",
     );
     await expectVisibleText(
       page,
@@ -109,13 +109,21 @@ test(
       .click();
     await expectVisibleText(
       page,
-      "29 000–35 000 zł netto",
+      "29 000–36 000 zł netto",
+    );
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Start od pomysłu lub opisu procesu/ },
+    ));
+    await expectVisibleText(
+      page,
+      "33 500–40 500 zł netto",
     );
     await clickLocator(page.getByRole("radio", { name: /Opieka utrzymaniowa/ }));
     receipt = openReceipt(page);
     await expect(receipt.getByText("Opcjonalna opieka utrzymaniowa: 1 500 zł/mies. netto (do 4 h/mies.)."))
       .toBeVisible();
-    await expect(receipt.getByText(/Bezpieczny start – Blueprint i makiety/))
+    await expect(receipt.getByText(/Zaczynasz od samego Blueprintu/))
       .toBeVisible();
 
     await receipt.getByRole("button", { name: "Kopiuj link do wyceny" })
@@ -266,14 +274,21 @@ test(
     await expect(receipt.getByText(/Połączenie z systemem przez API/)
       .first())
       .toBeVisible();
-    await expect(receipt.getByText(/Bezpieczny start – Blueprint i makiety/))
+    await expect(receipt.getByText(/Zaczynasz od samego Blueprintu/))
+      .toBeHidden();
+
+    await clickLocator(page.getByRole(
+      "radio",
+      { name: /Start od pomysłu lub opisu procesu/ },
+    ));
+    await expect(receipt.getByText(/Zaczynasz od samego Blueprintu/))
       .toBeVisible();
 
     await clickLocator(page.getByRole(
       "radio",
       { name: /Mam gotowe makiety/ },
     ));
-    await expect(receipt.getByText(/Bezpieczny start – Blueprint i makiety/))
+    await expect(receipt.getByText(/Zaczynasz od samego Blueprintu/))
       .toBeHidden();
   },
 );
@@ -290,7 +305,7 @@ test(
     );
     await expectVisibleText(
       page,
-      "3–5 dni",
+      "3–4 dni",
     );
     await expect(page.getByRole("heading", { name: "Od czego zaczynamy?" }))
       .toBeHidden();
@@ -310,7 +325,7 @@ test(
       .toBeVisible();
     await expectVisibleText(
       page,
-      "7 500–9 000 zł netto",
+      "8 000–9 500 zł netto",
     );
 
     await clickLocator(page.getByRole(
@@ -319,7 +334,7 @@ test(
     ));
     await expectVisibleText(
       page,
-      "10 000–11 500 zł netto",
+      "11 000–12 500 zł netto",
     );
   },
 );
@@ -332,7 +347,7 @@ test(
 
     await expectVisibleText(
       page,
-      "2 500 zł netto",
+      "2 900 zł netto",
     );
     await expectVisibleText(
       page,
@@ -352,13 +367,15 @@ test(
     ));
     await expectVisibleText(
       page,
-      "3 500 zł netto",
+      "3 900 zł netto",
     );
     await expectVisibleText(
       page,
-      "2–4 dni",
+      "2–3 dni",
     );
     await expect(page.getByRole("heading", { name: "Jaki problem odblokowujemy?" }))
+      .toBeVisible();
+    await expect(page.getByRole("heading", { name: "Opieka po odblokowaniu" }))
       .toBeVisible();
     await expect(page.getByRole("heading", { name: "Co wymaga naprawy lub wdrożenia?" }))
       .toBeHidden();
@@ -377,7 +394,7 @@ test(
     ));
     await expectVisibleText(
       page,
-      "7 500–9 000 zł netto",
+      "9 000–11 500 zł netto",
     );
     await expectVisibleText(
       page,
@@ -386,7 +403,7 @@ test(
     await expectVisibleText(
       page,
       "Przegląd kodu, zabezpieczenie bazy, uprawnień, " +
-      "kluczy API i ochrony danych (m.in. OWASP, RODO)",
+      "kluczy API, ochrony danych (m.in. OWASP, RODO) i 30 dni gwarancji",
     );
     await expect(page.getByRole("checkbox", { name: /Naprawa logowania, sesji i ról/ }))
       .toBeVisible();
@@ -404,14 +421,14 @@ test(
 );
 
 test(
-  "handles MOD. 03 baseline, b2c_assistant, scale_m OPEX label, and sla_ai care",
+  "handles MOD. 03 baseline, b2c_assistant, scale_m pricing + OPEX, and sla_ai care",
   async ({ page }) => {
     await page.goto(configuratorUrl);
     await acceptCookies(page);
 
     await expectVisibleText(
       page,
-      "18 000–22 000 zł netto",
+      "21 000–26 000 zł netto",
     );
     await expectVisibleText(
       page,
@@ -420,7 +437,7 @@ test(
     await expectVisibleText(
       page,
       "Obsługa plików (np. PDF, Word, Excel), " +
-      "poczty e-mail lub treści strony WWW",
+      "poczty e-mail lub treści strony WWW oraz 30 dni gwarancji",
     );
 
     await clickLocator(page.getByRole(
@@ -429,7 +446,7 @@ test(
     ));
     await expectVisibleText(
       page,
-      "9 000–11 000 zł netto",
+      "10 500–13 000 zł netto",
     );
 
     const scaleMLabel = page.locator("label", {
@@ -437,11 +454,15 @@ test(
     });
 
     await expect(scaleMLabel)
-      .toContainText("+0 zł wdrożenie");
+      .toContainText("+2 000 zł");
     await clickLocator(page.getByRole(
       "radio",
       { name: /1\s+500–10\s+000 zapytań miesięcznie/ },
     ));
+    await expectVisibleText(
+      page,
+      "12 500–15 000 zł netto",
+    );
     await expectVisibleText(
       page,
       "300–750 zł/mies.",
@@ -470,7 +491,7 @@ test(
 
     await expectVisibleText(
       page,
-      "6 500 zł netto",
+      "7 000 zł netto",
     );
     await expectVisibleText(
       page,
@@ -480,7 +501,7 @@ test(
     await clickLocator(page.locator('input[value="scale_l"]'));
     await expectVisibleText(
       page,
-      "10 000 zł netto",
+      "11 500 zł netto",
     );
     await expectVisibleText(
       page,
@@ -489,10 +510,18 @@ test(
     await expect(page.getByText(/Typowy potencjał oszczędności FinOps/))
       .toBeHidden();
 
+    await clickLocator(page.locator('input[value="security_arch"]'));
+    await expectVisibleText(
+      page,
+      "11 500 zł netto",
+    );
+    await expect(page.getByText(/Typowy potencjał oszczędności FinOps/))
+      .toBeHidden();
+
     await clickLocator(page.locator('input[value="audit_360"]'));
     await expectVisibleText(
       page,
-      "13 000 zł netto",
+      "15 500 zł netto",
     );
     await expectVisibleText(
       page,
@@ -503,6 +532,12 @@ test(
         .getByText(/Typowy potencjał oszczędności FinOps/),
     )
       .toBeVisible();
+
+    await clickLocator(page.locator('input[value="scale_enterprise"]'));
+    await expectVisibleText(
+      page,
+      "2–4 tyg. (wycena etapowa)",
+    );
   },
 );
 
@@ -535,7 +570,7 @@ test(
     );
 
     await expect(challengesGroup.locator('input[type="checkbox"]'))
-      .toHaveCount(6);
+      .toHaveCount(7);
     await expect(challengesGroup.getByText("W cenie"))
       .toHaveCount(0);
   },
@@ -658,7 +693,7 @@ test(
     await expect(toggle)
       .toHaveAttribute("aria-expanded", "false");
     await expect(toggle)
-      .toContainText("Pokaż 7 pozostałych pozycji");
+      .toContainText("Pokaż 6 pozostałych pozycji");
     await expect(lineItems)
       .toHaveCount(2);
     await expect(aside.getByText(/Powiadomienia SMS/))
@@ -689,7 +724,7 @@ test(
     await expect(aside.getByRole("button", { name: "Zwiń listę pozycji" }))
       .toBeVisible();
     await expect(lineItems)
-      .toHaveCount(9);
+      .toHaveCount(8);
     await expect(lineItems.nth(0))
       .toContainText(previewLabels[0] ?? "");
     await expect(lineItems.nth(1))
@@ -741,7 +776,7 @@ test(
       .toBeEnabled();
     await expectVisibleText(
       page,
-      "36 000–44 000 zł netto",
+      "36 000–45 000 zł netto",
     );
     await expect(openReceipt(page)
       .getByText(/Połączenie z systemem przez API.*×\s+2/))
@@ -754,7 +789,7 @@ test(
       .toBeChecked();
     await expectVisibleText(
       page,
-      "36 000–44 000 zł netto",
+      "36 000–45 000 zł netto",
     );
     await expect(openReceipt(page)
       .getByText(/Połączenie z systemem przez API.*×\s+2/))
@@ -771,7 +806,7 @@ test(
       .not.toBeChecked();
     await expectVisibleText(
       page,
-      "29 000–35 000 zł netto",
+      "29 000–36 000 zł netto",
     );
   },
 );

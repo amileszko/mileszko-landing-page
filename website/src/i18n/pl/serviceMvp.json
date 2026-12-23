@@ -1,9 +1,9 @@
 {
   "title": "Budowa aplikacji webowych, MVP i PWA | Amadeusz Mileszko",
-  "description": "Buduję aplikacje webowe (PWA), MVP i fundamenty pod vibecoding w 1–5 tyg. Stały budżet etapu, a kod i infrastruktura od pierwszego dnia należą do Ciebie.",
+  "description": "Buduję aplikacje webowe (PWA), MVP i fundamenty pod vibecoding w 1–4,5 tyg. Stały budżet etapu, a kod i infrastruktura od pierwszego dnia należą do Ciebie.",
   "hero": {
     "kicker": "MOD. 01 // BUDOWA APLIKACJI",
-    "title": "Budowa aplikacji webowych, MVP i fundamentów pod vibecoding – od planu do produkcji w 1–5 tygodni",
+    "title": "Budowa aplikacji webowych, MVP i fundamentów pod vibecoding – od planu do produkcji w 1–4,5 tygodnia",
     "lead": "Pomagam właścicielom MŚP, założycielom startupów i zespołom produktowym uruchomić działającą aplikację webową lub na telefon (PWA) – od fundamentu pod dalszy vibecoding po gotowy portal klienta i komercyjny SaaS (B2B i B2C). Osobiście projektuję architekturę, piszę kluczowy kod i wdrażam system na Twoim koncie.",
     "primaryCta": {
       "label": "Skonfiguruj zakres swojej aplikacji",
@@ -22,11 +22,11 @@
       },
       {
         "label": "Fundament pod vibecoding (np. Cursor, Lovable)",
-        "value": "od 7 500 zł netto"
+        "value": "od 8 000 zł netto"
       },
       {
         "label": "Prosta aplikacja na start (web + PWA)",
-        "value": "od 15 000 zł netto"
+        "value": "od 16 000 zł netto"
       },
       {
         "label": "Pierwsza pełna wersja (MVP) / portal",
@@ -55,7 +55,7 @@
       },
       {
         "title": "Fundament pod vibecoding (np. Cursor, Lovable, Claude Code)",
-        "description": "Stawiam bezpieczny szkielet systemu – logowanie, bezpieczną bazę danych i uprawnienia, płatności, wdrożenia (CI/CD) i reguły dla narzędzi AI – żebyś mógł bezpiecznie dokładać kolejne ekrany."
+        "description": "Stawiam bezpieczny szkielet systemu – logowanie, bezpieczną bazę danych i uprawnienia, automatyczne wdrożenia (CI/CD), zestaw testów automatycznych i reguły dla narzędzi AI – z możliwością dopięcia płatności lub integracji, żebyś mógł bezpiecznie dokładać kolejne ekrany."
       },
       {
         "title": "Systemy z modułem AI",
@@ -65,13 +65,13 @@
   },
   "blueprint": {
     "eyebrow": "02 // ARCHITEKTURA WDROŻENIA",
-    "title": "Droga od pomysłu do produkcji w 3,5–5 tygodni",
-    "lead": "Pracę dzielę na cztery jasno opisane etapy, zaczynając od projektu architektury i makiet ekranów. Co tydzień pokazuję działającą wersję systemu, dzięki czemu widzisz postępy i na bieżąco potwierdzasz kierunek prac.",
+    "title": "Droga od planu do produkcji w 3–4,5 tygodnia",
+    "lead": "Pracę dzielę na cztery jasno opisane etapy – jeśli startujesz od pomysłu, zaczynamy od projektu architektury i makiet ekranów. Co tydzień pokazuję działającą wersję systemu, dzięki czemu widzisz postępy i na bieżąco potwierdzasz kierunek prac.",
     "stages": [
       {
         "shortTitle": "Blueprint",
         "title": "Blueprint i makiety",
-        "timeline": "3–5 dni",
+        "timeline": "3–4 dni",
         "description": "Wspólnie doprecyzowujemy cel biznesowy, architekturę systemu i zakres pierwszej wersji. Dostajesz makiety kluczowych ekranów, harmonogram prac oraz stałą wycenę wdrożenia."
       },
       {
@@ -157,7 +157,7 @@
     "items": [
       {
         "question": "Czy mogę zacząć bez gotowej specyfikacji lub projektu w Figmie?",
-        "answer": "Tak. Zaczynam od Blueprintu: warsztatu, projektu architektury i makiet kluczowych ekranów. Koszt tego etapu w całości wliczam w późniejszą budowę aplikacji rozpoczętą w ciągu 30 dni."
+        "answer": "Tak. Zaczynamy wtedy od Blueprintu: warsztatu, projektu architektury i makiet kluczowych ekranów w 3–4 dni. Jeśli ruszysz ze mną z budową w ciągu 30 dni, kwota Blueprintu jest już ujęta w budżecie etapu budowy od pomysłu i nie płacisz za nią podwójnie."
       },
       {
         "question": "Kto jest właścicielem kodu, repozytorium i konta chmurowego?",
@@ -195,7 +195,7 @@
       {
         "eyebrow": "02 // BEZPIECZNY START",
         "title": "Zacznij od samego Blueprintu",
-        "description": "Projekt architektury, makiety i plan wdrożenia w 3–5 dni – cały koszt etapu w 100% odliczam od budowy rozpoczętej w ciągu 30 dni.",
+        "description": "Projekt architektury, makiety i plan wdrożenia w 3–4 dni – cały koszt etapu w 100% odliczam od budowy rozpoczętej w ciągu 30 dni.",
         "ctaLabel": "Wybierz Blueprint",
         "target": "safeStart"
       },

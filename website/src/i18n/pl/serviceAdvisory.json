@@ -62,7 +62,7 @@
       {
         "label": "Scenariusz 03",
         "title": "Jednorazowa konsultacja decyzyjna 1:1",
-        "description": "Otrzymujesz 90 minut konkretnej rozmowy 1:1 oraz pisemną notatkę z rekomendacją. W tym czasie pomagam wybrać technologię, ocenić ofertę wykonawcy, sprawdzić opłacalność AI lub rozstrzygnąć trudną decyzję techniczną – bez dalszych zobowiązań."
+        "description": "Wcześniejsza analiza Twoich materiałów, 90 minut konkretnej rozmowy 1:1 oraz pisemna notatka z rekomendacją. W tym czasie pomagam wybrać technologię, ocenić ofertę wykonawcy, sprawdzić opłacalność AI lub rozstrzygnąć trudną decyzję techniczną – bez dalszych zobowiązań."
       },
       {
         "label": "Scenariusz 04",
@@ -169,7 +169,7 @@
     "items": [
       {
         "question": "Co dokładnie obejmuje jednorazowa konsultacja decyzyjna 1:1?",
-        "answer": "Otrzymujesz 90 minut konkretnej konsultacji 1:1 oraz pisemną notatkę z podsumowaniem decyzji i kolejnych kroków. Rozmowa służy rozwiązaniu konkretnego problemu, na przykład wyborowi stosu technologicznego, ocenie oferty software house'u albo opłacalności wdrożenia AI. Konsultacja jest jednorazowa i nie zobowiązuje do dalszej współpracy."
+        "answer": "Wcześniej analizuję Twoje materiały, potem odbywamy 90 minut konkretnej konsultacji 1:1, a po spotkaniu przesyłam pisemną notatkę z podsumowaniem decyzji i kolejnych kroków. Rozmowa służy rozwiązaniu konkretnego problemu, na przykład wyborowi stosu technologicznego, ocenie oferty software house'u albo opłacalności wdrożenia AI. Konsultacja jest jednorazowa i nie zobowiązuje do dalszej współpracy."
       },
       {
         "question": "Czy stała współpraca wymaga długiego kontraktu?",

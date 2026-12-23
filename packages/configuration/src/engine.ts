@@ -178,7 +178,7 @@ const formatOptionPriceLabel = (
     return "";
   }
 
-  if (option.kind === "care") {
+  if (option.kind === "care" || option.billing === "custom") {
     return copy.format.customQuote;
   }
 
@@ -340,6 +340,7 @@ const buildTrackSummary = (
     min: 0,
   };
   let optionBilling: OptionBilling | undefined;
+  let timelineOverrideLabel: string | undefined;
   let timelineUnitOverride: "days" | "weeks" | undefined;
 
   for (const { option, quantity } of options) {
@@ -394,6 +395,10 @@ const buildTrackSummary = (
       timelineUnitOverride = option.timelineUnitOverride;
     }
 
+    if (option.timelineOverrideLabel) {
+      timelineOverrideLabel = option.timelineOverrideLabel;
+    }
+
     if (shouldIncludeOptionNote(option, state) && option.note) {
       notes.push(option.note);
     }
@@ -405,12 +410,14 @@ const buildTrackSummary = (
     state,
     price,
   );
-  const timelineLabel = isAdvisory ?
-    getAdvisoryTimelineLabel(state) :
-    formatTimeline(
-      timeline,
-      timelineUnitOverride ?? (track.timelineUnit === "days" ? "days" : "weeks"),
-    );
+  const timelineLabel = timelineOverrideLabel ?? (
+    isAdvisory ?
+      getAdvisoryTimelineLabel(state) :
+      formatTimeline(
+        timeline,
+        timelineUnitOverride ?? (track.timelineUnit === "days" ? "days" : "weeks"),
+      )
+  );
   const safeStartLabel = resolveSafeStartLabel(track, state);
 
   return {

@@ -114,7 +114,10 @@ describe(
         ))
           .toMatchObject({ hosting: "cloud_eu" });
         expect(removeLineItem(
-          DEFAULT_CONFIGURATOR_STATES.mvp,
+          {
+            ...DEFAULT_CONFIGURATOR_STATES.mvp,
+            readiness: "idea",
+          },
           "idea",
         ))
           .toMatchObject({ readiness: "ready_spec" });

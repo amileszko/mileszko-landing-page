@@ -97,7 +97,7 @@ exports[`renderConfiguratorLedger > renders an empty ledger snapshot without opt
                   <td style="padding:16px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">Orientacyjna inwestycja</td>
                 </tr>
                 <tr>
-                  <td style="padding:4px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">29 000–35 000 zł netto</td>
+                  <td style="padding:4px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">29 000–36 000 zł netto</td>
                 </tr>
               </tbody>
             </table>
@@ -106,7 +106,7 @@ exports[`renderConfiguratorLedger > renders an empty ledger snapshot without opt
       <tbody>
     <tr>
       <td style="padding:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">Szacowany czas realizacji</td>
-      <td align="right" style="padding:12px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">4–5,5 tyg.</td>
+      <td align="right" style="padding:12px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">3–4,5 tyg.</td>
     </tr></tbody>
     </table>
             
@@ -121,8 +121,8 @@ exports[`renderConfiguratorLedger > renders an empty ledger snapshot without opt
   "text": "MOD. 01 – SPECYFIKACJA Z KONFIGURATORA
 Budowa aplikacji webowych, MVP i fundamentów pod vibecoding
 
-Orientacyjna inwestycja: 29 000–35 000 zł netto
-Szacowany czas realizacji: 4–5,5 tyg.
+Orientacyjna inwestycja: 29 000–36 000 zł netto
+Szacowany czas realizacji: 3–4,5 tyg.
 
 Podane kwoty są cenami netto (+23% VAT), mają charakter orientacyjny i nie stanowią oferty handlowej w rozumieniu Kodeksu cywilnego – ostateczny zakres oraz wycenę potwierdzam po weryfikacji.
 

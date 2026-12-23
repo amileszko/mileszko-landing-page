@@ -20,18 +20,18 @@ W modelu niezależnego senior architekta rozmawiasz bezpośrednio z osobą, któ
 
 | Zakres | Widełki netto | Co powinno zawierać |
 | --- | --- | --- |
-| Blueprint (architektura i makiety) | 4 500 zł netto (3–5 dni, 100% odliczane od wdrożenia w ciągu 30 dni) | Analiza procesu, makiety kluczowych ekranów, projekt architektury, rejestr ryzyk, podział etapów i wiążąca wycena pierwszej wersji. |
-| Fundament pod vibecoding | 7 500–9 000 zł netto (1–1,5 tyg.) | Bezpieczny szkielet pod Cursor, Lovable lub Claude Code: logowanie, bezpieczna baza i uprawnienia, CI/CD i reguły pod dalszy rozwój z AI. |
-| Budowa MVP | od 29 000 zł netto (3,5–5 tygodni) | Pierwsza wersja produkcyjna na jeden kluczowy proces: logowanie, role, niezbędne integracje, testy krytycznych ścieżek, chmura i dokumentacja. |
-| Rozbudowana platforma (6+ modułów) | 48 000–58 000 zł netto (6–8 tygodni) | Wiele ról i uprawnień, złożoną logikę biznesową, kilka integracji zewnętrznych, raportowanie, osobne środowiska oraz wymogi RODO i umowę powierzenia danych (DPA). |
-| Duży system wieloetapowy | 75 000+ zł netto (3–6 miesięcy) | Wielomodułową architekturę dla kilku działów lub organizacji, zaawansowane integracje z ERP i systemami firmy, migrację danych oraz wdrożenie podzielone na odbierane etapy. |
-| Audyt kodu, bezpieczeństwa lub kosztów | od 4 500 zł netto (2–3 dni) | Niezależna ocena architektury, jakości kodu, uprawnień, luk bezpieczeństwa lub rachunków za chmurę wraz z planem działań naprawczych. |
+| Blueprint (architektura i makiety) | 4 500 zł netto (3–4 dni, ujęte w budżecie budowy od pomysłu w ciągu 30 dni) | Analiza procesu, makiety kluczowych ekranów, projekt architektury, rejestr ryzyk, podział etapów i wiążąca wycena pierwszej wersji. |
+| Fundament pod vibecoding | 8 000–9 500 zł netto (1–1,5 tyg.) | Bezpieczny szkielet pod Cursor, Lovable lub Claude Code: logowanie, bezpieczna baza i uprawnienia, CI/CD, testy E2E i reguły pod dalszy rozwój z AI. |
+| Budowa MVP | od 29 000 zł netto (3–4,5 tyg.) | Pierwsza wersja produkcyjna na jeden kluczowy proces: logowanie, role, niezbędne integracje, testy krytycznych ścieżek, chmura i dokumentacja. |
+| Rozbudowana platforma (6+ modułów) | 48 000–58 000 zł netto (5–7 tygodni) | Wiele ról i uprawnień, złożoną logikę biznesową, kilka integracji zewnętrznych, raportowanie, osobne środowiska oraz wymogi RODO i umowę powierzenia danych (DPA). |
+| Duży system wieloetapowy | 80 000+ zł netto (3–6 miesięcy) | Wielomodułową architekturę dla kilku działów lub organizacji, zaawansowane integracje z ERP i systemami firmy, migrację danych oraz wdrożenie podzielone na odbierane etapy. |
+| Audyt kodu, bezpieczeństwa lub kosztów | od 5 000 zł netto (2–3 dni) | Niezależna ocena architektury, jakości kodu, uprawnień, luk bezpieczeństwa lub rachunków za chmurę wraz z planem działań naprawczych. |
 | Konsultacja decyzyjna | 1 200 zł netto za 90 min (opieka 1 800 zł/mies., nadzór 3 500 zł/mies.) | Konkretna analiza architektury, wycen wykonawców lub strategii rozwoju z pisemną rekomendacją, a w stałej współpracy regularny nadzór techniczny. |
 | Utrzymanie miesięczne MVP | chmura 80–350 zł netto/mies., opcjonalna opieka 1 500 / 3 500 zł/mies. netto | Chmura, monitoring dostępności i błędów, kopie zapasowe, domeny, poczta transakcyjna oraz bieżące aktualizacje bezpieczeństwa. |
 
-Na fakturze widać bezpośredni koszt budowy, ale całkowity budżet kształtują pozycje pomijane w pierwszych ofertach. W agencji zauważalną część wydatków pochłania narzut na zarządzanie projektem, koordynację między rolami i regularne spotkania synchronizujące. Z kolei oferta bez etapu Blueprint (4 500 zł netto w 3–5 dni) często wraca w formie kosztownych poprawek po starcie, bo błędy w modelu danych i uprawnieniach najtrudniej naprawiać na działającej bazie klientów.
+Na fakturze widać bezpośredni koszt budowy, ale całkowity budżet kształtują pozycje pomijane w pierwszych ofertach. W agencji zauważalną część wydatków pochłania narzut na zarządzanie projektem, koordynację między rolami i regularne spotkania synchronizujące. Z kolei oferta bez etapu Blueprint (4 500 zł netto w 3–4 dni) często wraca w formie kosztownych poprawek po starcie, bo błędy w modelu danych i uprawnieniach najtrudniej naprawiać na działającej bazie klientów.
 
-Drugim ukrytym kosztem jest brak dokumentacji, testów oraz ryzyko bus factor – sytuacja, w której wiedza o systemie istnieje tylko w głowie jednej osoby. Jeśli po budowie MVP od 29 000 zł netto, rozbudowanej platformy za 48 000–58 000 zł netto (6–8 tygodni) albo dużego systemu wieloetapowego za 75 000+ zł netto (3–6 miesięcy) nie da się uruchomić środowiska z instrukcji, zmiana wykonawcy zaczyna się od płatnego odtwarzania logiki. Jeśli planujesz pierwszą wersję produktu i chcesz przejść od pomysłu do działającego systemu bez zbędnych warstw pośrednich, sprawdź, jak realizuję [budowę aplikacji MVP](/uslugi/budowa-aplikacji-mvp).
+Drugim ukrytym kosztem jest brak dokumentacji, testów oraz ryzyko bus factor – sytuacja, w której wiedza o systemie istnieje tylko w głowie jednej osoby. Jeśli po budowie MVP od 29 000 zł netto, rozbudowanej platformy za 48 000–58 000 zł netto (5–7 tygodni) albo dużego systemu wieloetapowego za 80 000+ zł netto (3–6 miesięcy) nie da się uruchomić środowiska z instrukcji, zmiana wykonawcy zaczyna się od płatnego odtwarzania logiki. Jeśli planujesz pierwszą wersję produktu i chcesz przejść od pomysłu do działającego systemu bez zbędnych warstw pośrednich, sprawdź, jak realizuję [budowę aplikacji MVP](/uslugi/budowa-aplikacji-mvp).
 
 Przed porównaniem ofert warto zestawić pełny zakres prac w [konfiguratorze wyceny](/wycena), aby oceniać kompletny projekt zamiast samej kwoty na otwarcie.
 
@@ -43,7 +43,7 @@ Weźmy ten sam projekt: proste MVP aplikacji biznesowej z panelem użytkownika, 
 
 **Software house** za analogiczne MVP proponuje zwykle około 60 000 zł. W budżecie finansujesz nie tylko kod, ale też pracę PM-a, spotkania koordynacyjne i narzut organizacyjny firmy. Proces bywa przewidywalny, jednak przy mniejszym projekcie płacisz za rozbudowaną strukturę, a dalsze zmiany po wdrożeniu podnoszą roczny rachunek do 75 000–90 000 zł.
 
-**Niezależny architekt** to model, w którym sam pracuję. Zaczynam od etapu Blueprint za 4 500 zł, a tę kwotę w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Budowa MVP startuje od 29 000 zł (a prostsza aplikacja na start od 15 000 zł), a dobrze dobrana chmura zamyka się zwykle w 80–350 zł/mies. Opcjonalna opieka utrzymaniowa kosztuje 1 500 zł/mies. (lub 3 500 zł/mies. ze stałym rozwojem SLA), ale bierzesz ją tylko wtedy, gdy realnie potrzebujesz wsparcia. W pierwszym roku koszt pozostaje przewidywalny i bez niespodzianek w postaci przepisywania kodu.
+**Niezależny architekt** to model, w którym sam pracuję. Przy starcie od pomysłu zaczynam od etapu Blueprint za 4 500 zł (3–4 dni), a właściwa budowa MVP startuje od 29 000 zł (prostsza aplikacja na start od 16 000 zł) – kwota Blueprintu jest już ujęta w wycenie budowy od pomysłu w ciągu 30 dni, więc nie płacisz jej podwójnie. Dobrze dobrana chmura zamyka się zwykle w 80–350 zł/mies. Opcjonalna opieka utrzymaniowa kosztuje 1 500 zł/mies. (lub 3 500 zł/mies. ze stałym rozwojem SLA), ale bierzesz ją tylko wtedy, gdy realnie potrzebujesz wsparcia. W pierwszym roku koszt pozostaje przewidywalny i bez niespodzianek w postaci przepisywania kodu.
 
 Dlatego przy wyborze wykonawcy zawsze liczę pełne dwanaście miesięcy: najniższa stawka z pierwszej wyceny niemal nigdy nie jest najtańsza w skali roku.
 
@@ -77,7 +77,7 @@ Zanim podpiszesz umowę, sprawdź wykonawcę według konkretnych kryteriów zami
 2. **Zakres i lista wyłączeń.** Sprawdź, czy oferta opisuje procesy biznesowe, role, integracje, testy oraz pozycje wyłączone z wyceny. Ogólnikowy kosztorys prawie zawsze prowadzi do sporów w połowie wdrożenia.
 3. **Własność kodu i infrastruktury od startu.** Zapisz w umowie, że repozytorium, chmura i domeny należą od początku do Twojej firmy, a prawa majątkowe przechodzą po każdym opłaconym etapie.
 4. **Próbka myślenia technicznego.** Zamiast ogólnej prezentacji oferty poproś o krótkie omówienie głównych ryzyk Twojego projektu: bezpieczeństwa, integracji, RODO oraz utrzymania po premierze.
-5. **Płatny etap Blueprint.** Zamiast uruchamiać pełny budżet w ciemno, zacznij od etapu Blueprint za 4 500 zł netto w 3–5 dni (100% odliczane od wdrożenia w ciągu 30 dni) albo od konsultacji decyzyjnej za 1 200 zł netto.
+5. **Płatny etap Blueprint.** Zamiast uruchamiać pełny budżet w ciemno, zacznij od etapu Blueprint za 4 500 zł netto w 3–4 dni (ujęte w wycenie budowy od pomysłu w ciągu 30 dni) albo od konsultacji decyzyjnej za 1 200 zł netto.
 6. **Zasady utrzymania i SLA.** Ustal przed startem czas reakcji na awarię krytyczną, zakres opieki po wdrożeniu i przewidywany budżet utrzymania (dla MVP zwykle 80–350 zł netto/mies. za chmurę oraz opcjonalną opiekę 1 500 / 3 500 zł/mies. netto).
 7. **Rytm komunikacji i podgląd prac.** Upewnij się, że będziesz regularnie widzieć działającą wersję na środowisku testowym i rozmawiać z osobą podejmującą decyzje architektoniczne.
 8. **Plan wyjścia i przekazania.** Zapytaj wprost, jak wygląda zakończenie współpracy i przekazanie systemu innemu wykonawcy lub zespołowi wewnętrznemu.
@@ -86,10 +86,10 @@ Zanim podpiszesz umowę, sprawdź wykonawcę według konkretnych kryteriów zami
 
 | Sytuacja | Rekomendowany model | Dlaczego |
 | --- | --- | --- |
-| Potrzebny produkt od zera | Niezależny senior architekt | Szybkie przejście od Blueprintu (4 500 zł netto, 3–5 dni) do fundamentu pod vibecoding (7 500–9 000 zł) lub MVP od 29 000 zł netto w 3,5–5 tygodni bez narzutu pośredników. |
+| Potrzebny produkt od zera | Niezależny senior architekt | Szybkie przejście od Blueprintu (4 500 zł netto, 3–4 dni) do fundamentu pod vibecoding (8 000–9 500 zł) lub MVP od 29 000 zł netto w 3–4,5 tyg. bez narzutu pośredników. |
 | Brak lidera technicznego w firmie | Niezależny senior architekt | Łączy architekturę z wykonaniem albo wspiera zarząd konsultacją decyzyjną (1 200 zł netto) i stałym nadzorem za 3 500 zł/mies. netto (10 h/mies.). |
 | Istniejący zespół | Freelancer lub doradztwo architekta | Przy wewnętrznym liderze technicznym freelancer domyka wydzielone zadania, a senior architekt porządkuje architekturę i wdrożenia. |
-| Audyt lub ratunek projektu | Niezależny senior architekt | Audyt od 4 500 zł netto w 2–3 dni daje chłodny plan napraw bez interesu w sztucznym przepisywaniu całego systemu od zera. |
+| Audyt lub ratunek projektu | Niezależny senior architekt | Audyt od 5 000 zł netto w 2–3 dni daje chłodny plan napraw bez interesu w sztucznym przepisywaniu całego systemu od zera. |
 | Projekt regulowany | Software house albo architekt plus zespół | Przy wielu równoległych modułach i wymogach zgodności agencja daje skalę, a niezależny architekt zapewnia nadzór techniczny po stronie klienta. |
 | Ograniczony budżet | Niezależny senior architekt i zawężone MVP | Zamiast ciąć testy i bezpieczeństwo, lepiej zawęzić zakres na etapie Blueprint i uniknąć agencyjnego narzutu organizacyjnego. |
 

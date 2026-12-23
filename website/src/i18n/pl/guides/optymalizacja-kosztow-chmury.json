@@ -1,10 +1,10 @@
 {
   "title": "Optymalizacja kosztów chmury AWS, Azure, GCP i AI | Amadeusz Mileszko",
-  "description": "Pomagam obniżyć rachunki za chmurę AWS, Azure, GCP i AI typowo o 25–60%, a czasem nawet do 80%. Audyt kosztów w stałej cenie od 4 500 zł w 2–3 dni.",
+  "description": "Pomagam obniżyć rachunki za chmurę AWS, Azure, GCP i AI typowo o 25–60%, a czasem nawet do 80%. Audyt kosztów w stałej cenie od 5 000 zł w 2–3 dni.",
   "article": {
     "category": "Chmura i wykonawcy",
     "date": "2026-12-07",
-    "description": "Pomagam obniżyć rachunki za chmurę AWS, Azure, GCP i AI typowo o 25–60%, a czasem nawet do 80%. Audyt kosztów w stałej cenie od 4 500 zł w 2–3 dni.",
+    "description": "Pomagam obniżyć rachunki za chmurę AWS, Azure, GCP i AI typowo o 25–60%, a czasem nawet do 80%. Audyt kosztów w stałej cenie od 5 000 zł w 2–3 dni.",
     "readingTime": "10 min czytania",
     "title": "Jak obniżyć koszty chmury i tokenów AI bez utraty wydajności",
     "lead": "Rachunki za AWS, Azure, GCP i modele językowe często rosną szybciej niż ruch użytkowników, bo bez regularnej kontroli kosztów chmury (FinOps) odkładają się nieużywane zasoby, zbyt duże bazy danych i nieoptymalne wywołania AI. Pokazuję poniżej, skąd biorą się największe straty w miesięcznych kosztach utrzymania (OPEX) i jak ciąć wydatki bez spadku wydajności ani ryzyka dla produkcji.",
@@ -12,7 +12,7 @@
       "items": [
         {
           "label": "Budżet",
-          "value": "Audyt kosztów (FinOps) ma stałą cenę 4 500 / 6 000 / 8 000 zł netto (mały / średni / duży system, 2–5 dni), Audyt 360° od 9 500 zł netto (5–6 dni), a stałe doradztwo (10 h/mies.) to 3 500 zł/mies. netto."
+          "value": "Audyt kosztów (FinOps) ma stałą cenę 5 000 / 7 000 / 9 500 zł netto (mały / średni / duży system, 2–5 dni), Audyt 360° od 11 000 zł netto (5–6 dni), a stałe doradztwo (10 h/mies.) to 3 500 zł/mies. netto."
         },
         {
           "label": "Czas",
@@ -24,7 +24,7 @@
         },
         {
           "label": "Pierwszy krok",
-          "value": "Mapa kosztów z ostatnich 2–3 faktur i audyt w stałej cenie od 4 500 zł netto albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto"
+          "value": "Mapa kosztów z ostatnich 2–3 faktur i audyt w stałej cenie od 5 000 zł netto albo 90-minutowa konsultacja decyzyjna za 1 200 zł netto"
         }
       ],
       "takeaways": [
@@ -40,7 +40,7 @@
     "faq": [
       {
         "question": "Ile kosztuje audyt kosztów chmury i AI oraz co otrzymuję w ramach diagnozy?",
-        "answer": "Audyt kosztów chmury AWS, Azure, GCP lub Vercel/Supabase oraz zużycia tokenów AI ma stałą cenę zależną od skali: 4 500 zł netto (2–3 dni) dla mniejszego systemu, 6 000 zł netto (3–4 dni) dla średniego systemu SaaS oraz 8 000 zł netto (4–5 dni) dla rozbudowanej platformy. Dostajesz mapę kosztów, listę źródeł marnotrawstwa i priorytetowy plan zmian z wyliczeniem oszczędności. Jeśli chcesz ocenić jedną decyzję, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto."
+        "answer": "Audyt kosztów chmury AWS, Azure, GCP lub Vercel/Supabase oraz zużycia tokenów AI ma stałą cenę zależną od skali: 5 000 zł netto (2–3 dni) dla mniejszego systemu, 7 000 zł netto (3–4 dni) dla średniego systemu SaaS oraz 9 500 zł netto (4–5 dni) dla rozbudowanej platformy. Dostajesz mapę kosztów, listę źródeł marnotrawstwa i priorytetowy plan zmian z wyliczeniem oszczędności. Jeśli chcesz ocenić jedną decyzję, wystarcza 90-minutowa konsultacja decyzyjna za 1 200 zł netto."
       },
       {
         "question": "Jakie oszczędności można uzyskać po optymalizacji i czy dajesz gwarancję konkretnego procentu?",
@@ -48,7 +48,7 @@
       },
       {
         "question": "Jak wyceniane jest wdrożenie rekomendacji po audycie kosztów?",
-        "answer": "Wdrożenie rekomendacji po audycie wyceniam indywidualnie na podstawie priorytetów z raportu – innych nakładów wymagają szybkie poprawki konfiguracji i retencji logów, a innych przebudowa zapytań bazodanowych czy optymalizacja wywołań modeli językowych (LLM). Po audycie kosztów (od 4 500 zł netto) lub Audycie 360° (od 9 500 zł netto) zmiany może wdrożyć Twój własny zespół albo możemy zrealizować je razem jako osobny etap. Jeśli potrzebujesz stałej kontroli wydatków chmury (FinOps), prowadzę doradztwo i opiekę architekta za 3 500 zł/mies. netto (10 h/mies.)."
+        "answer": "Wdrożenie rekomendacji po audycie wyceniam indywidualnie na podstawie priorytetów z raportu – innych nakładów wymagają szybkie poprawki konfiguracji i retencji logów, a innych przebudowa zapytań bazodanowych czy optymalizacja wywołań modeli językowych (LLM). Po audycie kosztów (od 5 000 zł netto) lub Audycie 360° (od 11 000 zł netto) zmiany może wdrożyć Twój własny zespół albo możemy zrealizować je razem jako osobny etap. Jeśli potrzebujesz stałej kontroli wydatków chmury (FinOps), prowadzę doradztwo i opiekę architekta za 3 500 zł/mies. netto (10 h/mies.)."
       },
       {
         "question": "Czy obniżenie kosztów chmury i modeli AI nie pogorszy wydajności ani stabilności systemu?",
@@ -59,7 +59,7 @@
         "answer": "Długoterminowe rezerwacje i zmiana dostawcy chmury mają sens dopiero po uporządkowaniu architektury, bazy danych, logów i wielkości serwerów. Kupowanie zobowiązań na 1–3 lata dla źle dobranej, zawyżonej infrastruktury zamraża nieefektywny koszt, a pochopna migracja potrafi pochłonąć miesiące pracy zespołu bez oczekiwanego zwrotu. Zaczęcie od 2–5-dniowego audytu pozwala najpierw zebrać bezpieczne oszczędności u obecnego dostawcy i podjąć decyzje o rezerwacjach na podstawie twardych danych."
       }
     ],
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-23",
     "relatedGuides": [
       {
         "articleId": "wdrozenie-ai-rag-rodo"

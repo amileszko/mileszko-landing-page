@@ -17,18 +17,18 @@
     "ledgerRows": [
       {
         "label": "Automatyzacja 1 procesu / integracji",
-        "value": "od 8 000 zł netto",
+        "value": "od 9 000 zł netto",
         "badge": "1–1,5 tyg."
       },
       {
-        "label": "Asystent AI dla klientów lub zespołu (24/7)",
-        "value": "od 9 000 zł netto",
+        "label": "Asystent AI dla klientów lub zespołu (24/7, m.in. strona WWW, e-mail, komunikatory)",
+        "value": "od 10 500 zł netto",
         "badge": "1,5–2 tyg."
       },
       {
         "label": "Baza wiedzy lub wieloetapowy agent AI",
-        "value": "od 18 000 zł netto",
-        "badge": "2,5–4 tyg."
+        "value": "od 21 000 zł netto",
+        "badge": "2–3 tyg."
       },
       {
         "label": "Koszt tokenów API po starcie",
@@ -121,7 +121,7 @@
         "description": "Cały system wraz z modelem językowym działa we własnej infrastrukturze firmy (on-premise), więc dokumenty w ogóle nie opuszczają sieci wewnętrznej. Pełna izolacja spełnia najbardziej restrykcyjne wymogi regulacyjne, ale wiąże się z wyższym kosztem uruchomienia oraz utrzymania serwerów z kartami graficznymi.",
         "guarantee": "Dane nie opuszczają infrastruktury firmy",
         "bestFor": "Organizacje objęte restrykcyjnymi wymaganiami bezpieczeństwa lub regulacjami wykluczającymi wysyłanie dokumentów do chmury.",
-        "cost": "Dodatek od 10 000 zł netto + zwykle 600–1 800 zł/mies.",
+        "cost": "Dodatek od 11 500 zł netto + zwykle 1 500–4 000 zł/mies.",
         "features": [
           "Wdrożenie otwartego modelu językowego (np. Bielik, Mistral lub Llama) na dedykowanym serwerze GPU.",
           "Całkowity brak transmisji dokumentów i zapytań do zewnętrznych dostawców modeli.",
@@ -140,19 +140,19 @@
     "comparisonRows": [
       {
         "label": "Automatyzacja 1 procesu (głos, PDF, e-mail)",
-        "value": "wdrożenie 8 000–9 500 zł netto · tokeny ok. 100–250 zł/mies."
+        "value": "wdrożenie 9 000–11 500 zł netto · tokeny ok. 100–250 zł/mies."
       },
       {
-        "label": "Asystent AI (np. WWW, e-mail, komunikatory) lub baza wiedzy",
-        "value": "wdrożenie od 9 000 zł (asystent) / 18 000 zł (baza wiedzy) · tokeny ok. 150–450 zł/mies."
+        "label": "Asystent AI dla klientów lub firmowa baza wiedzy",
+        "value": "wdrożenie od 10 500 zł (asystent) / 21 000 zł (baza wiedzy) · tokeny ok. 150–450 zł/mies."
       },
       {
         "label": "Wieloetapowa automatyzacja lub agent AI z narzędziami",
-        "value": "wdrożenie 28 000–35 000 zł netto · tokeny ok. 350–850 zł/mies."
+        "value": "wdrożenie 32 000–40 000 zł netto · tokeny ok. 350–850 zł/mies."
       },
       {
         "label": "Opcjonalna opieka nad systemem AI po starcie",
-        "value": "1 500 zł/mies. netto (monitoring kosztów tokenów, aktualizacje modeli, do 4 h/mies.)"
+        "value": "1 500 zł/mies. netto (do 4 h) lub 3 500 zł/mies. netto (SLA + rozwój do 10 h)"
       }
     ],
     "guardrailsTitle": "Jak trzymam koszty pod kontrolą",
@@ -220,7 +220,7 @@
       },
       {
         "question": "Czy muszę zaczynać od pełnego wdrożenia i jak wygląda opieka po starcie?",
-        "answer": "Nie – najprostszy start to pilotaż automatyzacji 1 procesu (1–1,5 tyg.) albo asystent AI dla klientów lub zespołu (1,5–2 tyg.). Dopiero na podstawie realnych wyników i zużycia zasobów decydujesz o rozbudowie do firmowej bazy wiedzy, agentów z narzędziami czy kolejnych integracji. Po starcie zapewniam 30 dni gwarancji na błędy, a później możesz dobrać opcjonalną opiekę miesięczną (do 4 h/mies.)."
+        "answer": "Nie – najprostszy start to pilotaż automatyzacji 1 procesu (1–1,5 tyg.) albo asystent AI dla klientów lub zespołu (1,5–2 tyg.). Dopiero na podstawie realnych wyników i zużycia zasobów decydujesz o rozbudowie do firmowej bazy wiedzy, agentów z narzędziami czy kolejnych integracji. Po starcie zapewniam 30 dni gwarancji na błędy, a później możesz dobrać opcjonalną opiekę miesięczną (do 4 h lub do 10 h/mies.)."
       }
     ]
   },

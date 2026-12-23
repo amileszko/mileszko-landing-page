@@ -4,7 +4,7 @@ import { dismissConsent, expect, test } from "./fixtures";
 import { API_ORIGIN } from "./helpers/apiOrigin";
 
 const WEBSITE_ORIGIN = "http://127.0.0.1:4173";
-const TOTAL_LABEL = "52\u{00A0}500–62\u{00A0}500\u{00A0}zł\u{00A0}netto";
+const TOTAL_LABEL = "52\u{00A0}500–63\u{00A0}500\u{00A0}zł\u{00A0}netto";
 
 interface SubmissionFailure {
   alert: string

@@ -97,7 +97,7 @@
     "items": [
       {
         "question": "Na jakiej podstawie liczona jest wycena?",
-        "answer": "Widełki wynikają z zakresu, liczby modułów, integracji, wymogów bezpieczeństwa i planowanego terminu. Każdą pozycję widzisz w podsumowaniu."
+        "answer": "Widełki wynikają z zakresu, liczby modułów, integracji, wymogów bezpieczeństwa i planowanego terminu – każdą pozycję widzisz w podsumowaniu. W cenie bazowej wdrożeń ujęte są architektura, konfiguracja chmury, automatyczne testy, własność kodu i 30 dni gwarancji, a dzięki pracy 1:1 wspieranej narzędziami AI budżet pozostaje wyraźnie niższy niż w software house'ach."
       },
       {
         "question": "Dlaczego podajesz widełki, a nie jedną cenę?",

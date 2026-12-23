@@ -36,8 +36,8 @@
                 "min": 0
               },
               "price": {
-                "max": 8500,
-                "min": 7000
+                "max": 10000,
+                "min": 8000
               },
               "quantityLabel": "Liczba integracji",
               "timeline": {
@@ -47,6 +47,34 @@
               "explainer": "Buduję dwukierunkową wymianę danych z systemem magazynowo-księgowym lub KSeF, z obsługą błędów, kolejkowaniem i ponawianiem wysyłek. Rozwiązanie dla firm, gdzie stany i dokumenty muszą zgadzać się bez ręcznej korekty."
             },
             {
+              "id": "data_migration",
+              "kind": "addon",
+              "label": "Migracja danych z obecnego systemu lub arkuszy (czyszczenie, import, weryfikacja)",
+              "price": {
+                "max": 4500,
+                "min": 3500
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Przenoszę dane z dotychczasowego systemu, starej bazy lub arkuszy kalkulacyjnych: mapuję pola, oczyszczam duplikaty, uruchamiam próbny import i weryfikuję spójność przed startem na produkcji."
+            },
+            {
+              "id": "sso_enterprise",
+              "kind": "addon",
+              "label": "Logowanie firmowe SSO (np. Microsoft Entra ID, Google Workspace, SAML)",
+              "price": {
+                "max": 3500,
+                "min": 3000
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Konfiguruję centralne logowanie kontami firmowymi (OIDC / SAML) wraz z mapowaniem ról i natychmiastowym odbieraniem dostępu po dezaktywacji konta pracownika."
+            },
+            {
               "id": "i18n",
               "kind": "addon",
               "label": "Wersja wielojęzyczna (2 języki + gotowość na kolejne)",
@@ -54,11 +82,7 @@
                 "max": 2000,
                 "min": 2000
               },
-              "timeline": {
-                "max": 0.5,
-                "min": 0.5
-              },
-              "explainer": "Oddzielam teksty interfejsu, komunikaty oraz formaty dat i walut od kodu, przygotowując dwa języki na start i prostą ścieżkę dodania kolejnych bez przebudowy systemu."
+              "explainer": "Oddzielam teksty interfejsu, komunikaty oraz formaty dat i walut od kodu, przygotowując dwa języki na start i prostą ścieżkę dodania kolejnych – bez wydłużania harmonogramu."
             },
             {
               "id": "sms_push",
@@ -69,14 +93,10 @@
                 "min": 50
               },
               "price": {
-                "max": 2000,
-                "min": 2000
+                "max": 2500,
+                "min": 2500
               },
-              "timeline": {
-                "max": 0.5,
-                "min": 0.5
-              },
-              "explainer": "Gdy pilne statusy, kody logowania albo przypomnienia muszą dotrzeć od razu, sam e-mail nie wystarcza. Podpinam bramkę SMS lub powiadomienia push na telefon wraz z zarządzaniem zgodami."
+              "explainer": "Gdy pilne statusy, kody logowania albo przypomnienia muszą dotrzeć od razu, sam e-mail nie wystarcza. Podpinam bramkę SMS lub powiadomienia push na telefon wraz z zarządzaniem zgodami – bez wydłużania harmonogramu."
             }
           ],
           "type": "multi",
@@ -124,8 +144,8 @@
                 "min": 150
               },
               "price": {
-                "max": 10500,
-                "min": 8500
+                "max": 11500,
+                "min": 9000
               },
               "timeline": {
                 "max": 1,
@@ -171,9 +191,9 @@
               "id": "sla_growth",
               "kind": "care",
               "label": "Opieka SLA i stały rozwój funkcji (do 10 h/mies.)",
-              "note": "Opcjonalna opieka SLA + rozwój: 3 500 zł/mies. netto (do 10 h/mies.).",
+              "note": "Opcjonalna opieka SLA + rozwój: 3 500 zł/mies. netto (do 10 h/mies., wsparcie w dni robocze).",
               "priceLabel": "3 500 zł/mies.",
-              "explainer": "Gdy przestój zatrzymuje sprzedaż lub planujesz regularnie dodawać funkcje po premierze, zapewniam umowę SLA, monitoring i stały pakiet do 10 godzin prac miesięcznie."
+              "explainer": "Gdy system wspiera codzienną sprzedaż lub planujesz regularnie dodawać funkcje po premierze, zapewniam priorytetowe wsparcie w dni robocze (pn.–pt.), monitoring i stały pakiet do 10 godzin prac miesięcznie."
             }
           ],
           "type": "single",
@@ -205,6 +225,10 @@
                 "max": 3500,
                 "min": 3500
               },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
               "explainer": "Przygotowuję umowę powierzenia danych (DPA), rejestr zdarzeń (audit log) i techniczne zabezpieczenia pod wymagania m.in. RODO, ISO 27001 czy audytów korporacyjnych – bez trenowania modeli AI na Twoich danych."
             },
             {
@@ -216,8 +240,8 @@
                 "min": 200
               },
               "price": {
-                "max": 8000,
-                "min": 6500
+                "max": 9000,
+                "min": 7000
               },
               "timeline": {
                 "max": 1,
@@ -253,8 +277,8 @@
                 "min": 0
               },
               "price": {
-                "max": 2500,
-                "min": 2500
+                "max": 3000,
+                "min": 3000
               },
               "timeline": {
                 "max": 0.5,
@@ -271,7 +295,7 @@
                 "min": 0
               },
               "price": {
-                "max": 4500,
+                "max": 5500,
                 "min": 4500
               },
               "timeline": {
@@ -289,21 +313,6 @@
           "label": "Od czego zaczynamy?",
           "options": [
             {
-              "id": "idea",
-              "kind": "addon",
-              "label": "Start od pomysłu lub opisu procesu (etap Blueprint wliczony w budżet)",
-              "price": {
-                "max": 0,
-                "min": 0
-              },
-              "priceLabel": "W cenie budowy",
-              "timeline": {
-                "max": 0.5,
-                "min": 0.5
-              },
-              "explainer": "Zaczynamy od etapu Blueprint, w którym przygotowuję makiety, architekturę i dokładny plan wdrożenia. Pełną kwotę za ten etap odliczam od ceny budowy, więc nie płacisz za niego podwójnie."
-            },
-            {
               "id": "ready_spec",
               "kind": "included",
               "label": "Mam gotowe makiety (np. Figma), prototyp z AI lub specyfikację",
@@ -312,7 +321,21 @@
                 "min": 0
               },
               "priceLabel": "Bez etapu Blueprint",
-              "explainer": "Masz już gotowy projekt ekranów, działający prototyp lub szczegółową specyfikację – pomijam warsztat planistyczny i od razu przechodzę do architektury oraz kodowania."
+              "explainer": "Masz już gotowy projekt ekranów, działający prototyp lub szczegółową specyfikację – pomijam etap planowania makiet i od razu przechodzę do architektury oraz kodowania."
+            },
+            {
+              "id": "idea",
+              "kind": "addon",
+              "label": "Start od pomysłu lub opisu procesu (dodajemy etap Blueprint i makiety)",
+              "price": {
+                "max": 4500,
+                "min": 4500
+              },
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Zaczynamy od etapu Blueprint, w którym przygotowuję makiety kluczowych ekranów, architekturę danych, kosztorys utrzymania i dokładny plan wdrożenia. Opłacasz najpierw tylko ten etap (4 500 zł netto), a jego kwota jest już ujęta w powyższym budżecie – nie płacisz za niego podwójnie."
             }
           ],
           "type": "single",
@@ -331,11 +354,11 @@
                 "min": 4500
               },
               "timeline": {
-                "max": 5,
+                "max": 4,
                 "min": 3
               },
               "timelineUnitOverride": "days",
-              "explainer": "W 3–5 dni przygotowuję makiety kluczowych ekranów, architekturę danych, kosztorys utrzymania i plan wdrożenia. Możesz na nim budować dalej ze mną (100% odliczam od budowy), z innym zespołem albo z pomocą AI."
+              "explainer": "W 3–4 dni przygotowuję makiety kluczowych ekranów, architekturę danych, kosztorys utrzymania i plan wdrożenia. Możesz na nim budować dalej ze mną (100% odliczam przy przejściu do budowy w ciągu 30 dni), z innym zespołem albo z pomocą AI."
             },
             {
               "id": "vibe_starter",
@@ -346,14 +369,14 @@
                 "min": 80
               },
               "price": {
-                "max": 9000,
-                "min": 7500
+                "max": 9500,
+                "min": 8000
               },
               "timeline": {
                 "max": 1.5,
                 "min": 1
               },
-              "explainer": "Stawiam czysty, bezpieczny szkielet aplikacji: logowanie, bezpieczną bazę danych i uprawnienia, płatności, wdrożenia (CI/CD) i reguły dla narzędzi AI, żebyś mógł bezpiecznie dokładać kolejne ekrany."
+              "explainer": "Stawiam czysty, bezpieczny szkielet aplikacji: logowanie, bezpieczną bazę danych i uprawnienia, automatyczne wdrożenia (CI/CD), zestaw testów automatycznych i reguły dla narzędzi AI, żebyś mógł bezpiecznie dokładać kolejne ekrany. Płatności lub integracje dobierzesz w kolejnych krokach."
             },
             {
               "id": "simple_app",
@@ -364,12 +387,12 @@
                 "min": 100
               },
               "price": {
-                "max": 19000,
-                "min": 15000
+                "max": 20000,
+                "min": 16000
               },
               "timeline": {
-                "max": 3,
-                "min": 2
+                "max": 2.5,
+                "min": 1.5
               },
               "explainer": "Produkcyjna aplikacja lub wewnętrzny moduł skupiony na jednym głównym procesie (np. planowanie, raportowanie, obieg zleceń), który może łączyć się z istniejącym ERP/CRM bez wymiany całego systemu – działa w przeglądarce i na telefonie (PWA)."
             },
@@ -382,12 +405,12 @@
                 "min": 150
               },
               "price": {
-                "max": 35000,
+                "max": 36000,
                 "min": 29000
               },
               "timeline": {
-                "max": 5,
-                "min": 3.5
+                "max": 4.5,
+                "min": 3
               },
               "explainer": "Kompletny system ze strefą klienta lub panelem operacyjnym (również jako rozbudowa obok istniejącego ERP/CRM), panelem administratora, dokumentacją, automatycznymi testami, CI/CD oraz infrastrukturą jako kod (IaC)."
             },
@@ -404,8 +427,8 @@
                 "min": 48000
               },
               "timeline": {
-                "max": 8,
-                "min": 6
+                "max": 7,
+                "min": 5
               },
               "explainer": "Rozbudowany system lub produkt SaaS z podziałem uprawnień, izolacją danych klientów lub działów, raportowaniem, automatycznymi testami i architekturą przygotowaną pod kolejne integracje oraz większy ruch."
             }
@@ -427,7 +450,7 @@
           }
         },
         {
-          "label": "Bezpieczny start – Blueprint i makiety: 4 500 zł netto – 100% wliczone w powyższy budżet budowy w ciągu 30 dni.",
+          "label": "Zaczynasz od samego Blueprintu (4 500 zł netto) – ta kwota jest już wliczona w powyższą wycenę, więc nie płacisz za nią podwójnie, a po tym etapie decydujesz o starcie budowy.",
           "when": {
             "field": "readiness",
             "in": [
@@ -438,6 +461,16 @@
       ],
       "steps": [
         {
+          "baselineLabel": "Responsywny interfejs (web + telefon PWA) na sprawdzonym systemie komponentów, repozytorium na Twoim koncie, chmura w UE (IaC, CI/CD, kopie zapasowe), automatyczne testy i 30 dni gwarancji",
+          "baselineWhen": {
+            "field": "scale",
+            "in": [
+              "vibe_starter",
+              "simple_app",
+              "mvp",
+              "platform"
+            ]
+          },
           "fields": [
             "scale"
           ],
@@ -509,8 +542,8 @@
               "kind": "addon",
               "label": "Naprawa logowania, sesji i ról użytkowników",
               "price": {
-                "max": 2500,
-                "min": 2000
+                "max": 3000,
+                "min": 2500
               },
               "timeline": {
                 "max": 0.5,
@@ -523,8 +556,8 @@
               "kind": "addon",
               "label": "Naprawa lub podpięcie płatności (np. Stripe, BLIK, Przelewy24)",
               "price": {
-                "max": 3500,
-                "min": 2500
+                "max": 4000,
+                "min": 3000
               },
               "timeline": {
                 "max": 0.5,
@@ -537,8 +570,8 @@
               "kind": "addon",
               "label": "Usunięcie powtarzających się błędów i przyspieszenie bazy danych",
               "price": {
-                "max": 4500,
-                "min": 3500
+                "max": 5000,
+                "min": 4000
               },
               "timeline": {
                 "max": 0.5,
@@ -549,20 +582,36 @@
             {
               "id": "prod_deploy",
               "kind": "addon",
-              "label": "Publikacja w chmurze UE (IaC, CI/CD, kopie zapasowe, monitoring)",
+              "label": "Migracja na własną chmurę w UE (IaC, kopie zapasowe, monitoring)",
               "opex": {
                 "max": 300,
                 "min": 120
               },
               "price": {
-                "max": 3000,
-                "min": 2500
+                "max": 4000,
+                "min": 3000
               },
               "timeline": {
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Przenoszę aplikację na Twoje konto w chmurze w UE z infrastrukturą zapisaną jako kod (IaC), automatycznymi wdrożeniami (CI/CD), kopiami zapasowymi i alertami awarii."
+              "explainer": "Przenoszę aplikację z tymczasowego hostingu lub konta poprzedniego wykonawcy na Twoje konto w chmurze w UE z infrastrukturą zapisaną jako kod (IaC), kopiami zapasowymi, przełączeniem domeny i alertami awarii."
+            },
+            {
+              "id": "finish_integration",
+              "kind": "addon",
+              "label": "Dokończenie lub naprawa integracji zewnętrznej (np. API, ERP, KSeF, AI)",
+              "maxQuantity": 3,
+              "price": {
+                "max": 4500,
+                "min": 3500
+              },
+              "quantityLabel": "Liczba integracji",
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Domykam niedokończoną albo niestabilną integrację z zewnętrznym API, systemem ERP, KSeF lub modelem AI – dokładam obsługę błędów, ponawianie prób i testy kluczowych przepływów."
             }
           ],
           "type": "multi",
@@ -602,9 +651,9 @@
               "id": "sla_growth",
               "kind": "care",
               "label": "Opieka SLA i dalszy rozwój (do 10 h/mies.)",
-              "note": "Opcjonalna opieka SLA + rozwój: 3 500 zł/mies. netto (do 10 h/mies.).",
+              "note": "Opcjonalna opieka SLA + rozwój: 3 500 zł/mies. netto (do 10 h/mies., wsparcie w dni robocze).",
               "priceLabel": "3 500 zł/mies.",
-              "explainer": "Stała umowa SLA z gwarantowanym czasem reakcji, monitoringiem i pulą do 10 godzin prac rozwojowych miesięcznie."
+              "explainer": "Stała umowa SLA z priorytetowym wsparciem w dni robocze (pn.–pt.), monitoringiem i pulą do 10 godzin prac rozwojowych miesięcznie."
             }
           ],
           "type": "single",
@@ -619,8 +668,8 @@
               "kind": "base",
               "label": "Sprawdzenie aplikacji przed premierą / diagnoza kodu w 48 h",
               "price": {
-                "max": 2500,
-                "min": 2500
+                "max": 2900,
+                "min": 2900
               },
               "timeline": {
                 "max": 2,
@@ -634,37 +683,37 @@
               "kind": "base",
               "label": "Szybkie odblokowanie 1 konkretnego problemu po AI",
               "price": {
-                "max": 3500,
-                "min": 3500
+                "max": 3900,
+                "min": 3900
               },
               "timeline": {
-                "max": 4,
+                "max": 3,
                 "min": 2
               },
               "timelineUnitOverride": "days",
-              "explainer": "Kiedy aplikacja wygenerowana przez AI (np. Lovable, Cursor, Bolt) prawie działa, ale utknęła na jednym krytycznym temacie (bezpieczeństwo bazy i danych, płatności, logowanie albo wdrożenie), włączam się w ten konkretny obszar i rozwiązuję problem w 2–4 dni."
+              "explainer": "Kiedy aplikacja wygenerowana przez AI (np. Lovable, Cursor, Bolt) prawie działa, ale utknęła na jednym krytycznym temacie (bezpieczeństwo bazy i danych, płatności, logowanie, integracja albo wdrożenie), włączam się w ten konkretny obszar i rozwiązuję problem w 2–3 dni."
             },
             {
               "id": "vibe_harden",
               "kind": "base",
               "label": "Dokończenie i zabezpieczenie aplikacji z vibecodingu na produkcję (np. Lovable, Bolt, Cursor)",
               "price": {
-                "max": 9000,
-                "min": 7500
+                "max": 11500,
+                "min": 9000
               },
               "timeline": {
                 "max": 1.5,
                 "min": 1
               },
-              "explainer": "Przeglądam kod po narzędziach AI, zamykam luki w bazie danych, uprawnieniach i kluczach API, porządkuję strukturę projektu oraz przygotowuję bezpieczną publikację dla pierwszych płacących klientów."
+              "explainer": "Przeglądam kod po narzędziach AI, zamykam luki w bazie danych, uprawnieniach i kluczach API, porządkuję strukturę projektu, dodaję testy krytycznych ścieżek oraz przygotowuję bezpieczną publikację dla pierwszych płacących klientów."
             },
             {
               "id": "freelancer_sh",
               "kind": "base",
               "label": "Przejęcie i dokończenie projektu po wykonawcy lub agencji IT",
               "price": {
-                "max": 15000,
-                "min": 12000
+                "max": 19000,
+                "min": 15000
               },
               "timeline": {
                 "max": 3,
@@ -677,8 +726,8 @@
               "kind": "base",
               "label": "Stabilizacja i modernizacja działającego systemu (legacy, bez przestojów)",
               "price": {
-                "max": 20000,
-                "min": 16000
+                "max": 25000,
+                "min": 20000
               },
               "timeline": {
                 "max": 3.5,
@@ -721,6 +770,13 @@
               "kind": "context",
               "label": "Publikacja na własnej chmurze w UE z kopiami zapasowymi i CI/CD",
               "explainer": "Uruchamiam projekt pod Twoją domeną na infrastrukturze w UE, konfiguruję certyfikaty HTTPS, automatyczne wdrożenia (CI/CD) i regularne kopie zapasowe bazy."
+            },
+            {
+              "id": "focus_integration_bug",
+              "includeInContext": true,
+              "kind": "context",
+              "label": "Naprawa integracji API, modułu AI lub krytycznego błędu blokującego start",
+              "explainer": "Rozwiązuję konkretną blokadę w integracji zewnętrznej, wywołaniach API/AI albo krytycznym błędzie bazy, przez którą aplikacja nie może ruszyć z użytkownikami."
             }
           ],
           "type": "single",
@@ -735,7 +791,7 @@
               "kind": "context",
               "label": "Najpierw diagnoza kodu w 48 h (100% odliczane od naprawy)",
               "priceLabel": "Etap startowy",
-              "explainer": "Najpierw dostarczam pisemną diagnozę kodu w 2 dni robocze z listą ryzyk i stałą wyceną prac, a jej koszt w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni."
+              "explainer": "Najpierw dostarczam pisemną diagnozę kodu w 2 dni robocze z listą ryzyk i stałą wyceną prac, a jej koszt w 100% odliczam od naprawy rozpoczętej w ciągu 30 dni (czas diagnozy mieści się w szacowanym harmonogramie)."
             },
             {
               "id": "full_scope",
@@ -753,7 +809,7 @@
       "moduleTitle": "Wsparcie vibecodingu, dokończenie po AI i naprawa systemów",
       "safeStartRules": [
         {
-          "label": "Diagnoza kodu w 48 h: 2 500 zł netto – 100% tej kwoty odliczam przy naprawie rozpoczętej w ciągu 30 dni.",
+          "label": "Diagnoza kodu w 48 h: 2 900 zł netto – 100% tej kwoty odliczam przy naprawie rozpoczętej w ciągu 30 dni.",
           "when": {
             "field": "origin",
             "in": [
@@ -762,7 +818,7 @@
           }
         },
         {
-          "label": "Start od diagnozy w 48 h: 2 500 zł netto – 100% odliczane od powyższej kwoty w ciągu 30 dni.",
+          "label": "Start od diagnozy w 48 h: 2 900 zł netto – 100% odliczane od powyższej kwoty w ciągu 30 dni (czas diagnozy mieści się w harmonogramie).",
           "when": {
             "field": "startMode",
             "in": [
@@ -793,7 +849,7 @@
           }
         },
         {
-          "baselineLabel": "Przegląd kodu, zabezpieczenie bazy, uprawnień, kluczy API i ochrony danych (m.in. OWASP, RODO)",
+          "baselineLabel": "Przegląd kodu, zabezpieczenie bazy, uprawnień, kluczy API, ochrony danych (m.in. OWASP, RODO) i 30 dni gwarancji",
           "fields": [
             "blockers"
           ],
@@ -821,6 +877,19 @@
               "vibe_harden",
               "freelancer_sh",
               "legacy_app"
+            ]
+          }
+        },
+        {
+          "fields": [
+            "care"
+          ],
+          "id": "2.3b",
+          "title": "Opieka po odblokowaniu",
+          "visibleWhen": {
+            "field": "origin",
+            "in": [
+              "single_blocker"
             ]
           }
         }
@@ -851,6 +920,14 @@
               "note": "Opcjonalna opieka nad automatyzacją i AI: 1 500 zł/mies. netto (do 4 h/mies.).",
               "priceLabel": "1 500 zł/mies.",
               "explainer": "Pilnuję stabilności integracji i miesięcznych limitów tokenów, aktualizuję modele lub prompty po zmianach u dostawców oraz dopinam drobne usprawnienia do 4 godzin miesięcznie."
+            },
+            {
+              "id": "sla_ai_growth",
+              "kind": "care",
+              "label": "Opieka SLA i stały rozwój automatyzacji oraz AI (do 10 h/mies.)",
+              "note": "Opcjonalna opieka SLA + rozwój AI: 3 500 zł/mies. netto (do 10 h/mies., wsparcie w dni robocze).",
+              "priceLabel": "3 500 zł/mies.",
+              "explainer": "Gdy automatyzacje i baza wiedzy pracują codziennie na kluczowych procesach, zapewniam priorytetowe wsparcie w dni robocze (pn.–pt.), rozwój testów jakości (evals), podpinanie kolejnych źródeł danych i do 10 godzin prac miesięcznie."
             }
           ],
           "type": "single",
@@ -863,7 +940,7 @@
             {
               "id": "api_simple",
               "kind": "addon",
-              "label": "Połączenie z systemem przez API (np. CRM, sklep, kalendarz, obsługa zgłoszeń)",
+              "label": "Połączenie z systemem przez API (np. CRM, sklep, komunikator, Slack, kalendarz)",
               "maxQuantity": 5,
               "opex": {
                 "max": 50,
@@ -878,7 +955,7 @@
                 "max": 0.5,
                 "min": 0.5
               },
-              "explainer": "Łączę asystenta lub automatyzację z zewnętrznym narzędziem przez API (np. CRM, sklep, kalendarz czy helpdesk), żeby odpowiedzi i akcje korzystały z bieżących danych."
+              "explainer": "Łączę asystenta lub automatyzację z zewnętrznym narzędziem przez API (np. CRM, sklep, WhatsApp, Slack, kalendarz czy helpdesk), żeby odpowiedzi i akcje korzystały z bieżących danych."
             },
             {
               "id": "erp_ksef",
@@ -890,8 +967,8 @@
                 "min": 0
               },
               "price": {
-                "max": 8500,
-                "min": 7000
+                "max": 10000,
+                "min": 8000
               },
               "quantityLabel": "Liczba integracji",
               "timeline": {
@@ -909,12 +986,12 @@
                 "min": 50
               },
               "price": {
-                "max": 6500,
-                "min": 5500
+                "max": 7500,
+                "min": 6000
               },
               "timeline": {
                 "max": 1,
-                "min": 1
+                "min": 0.5
               },
               "explainer": "Buduję dedykowany panel w przeglądarce z logowaniem firmowym, historią rozmów i separacją dokumentów według działów – rozwiązanie dla wrażliwych zbiorów wymagających ścisłych ról."
             }
@@ -935,8 +1012,8 @@
                 "min": 100
               },
               "price": {
-                "max": 9500,
-                "min": 8000
+                "max": 11500,
+                "min": 9000
               },
               "timeline": {
                 "max": 1.5,
@@ -947,20 +1024,20 @@
             {
               "id": "b2c_assistant",
               "kind": "base",
-              "label": "Asystent AI dla klientów lub zespołu (np. strona WWW, e-mail, komunikatory, Slack/Teams)",
+              "label": "Asystent AI dla klientów lub zespołu (np. strona WWW, e-mail, komunikator, Slack/Teams)",
               "opex": {
                 "max": 400,
                 "min": 150
               },
               "price": {
-                "max": 11000,
-                "min": 9000
+                "max": 13000,
+                "min": 10500
               },
               "timeline": {
                 "max": 2,
                 "min": 1.5
               },
-              "explainer": "Wdrażam asystenta AI w wybranym kanale (np. strona WWW, e-mail, Messenger/WhatsApp, Slack lub Microsoft Teams), opartego wyłącznie na aktualnej ofercie, cenniku, FAQ lub procedurach. Odpowiada 24/7, zbiera zapytania i trzyma twarde limity kosztów."
+              "explainer": "Wdrażam asystenta AI dla jednego wybranego miejsca kontaktu (np. strona WWW, skrzynka e-mail, Messenger/WhatsApp, Slack lub Microsoft Teams), opartego wyłącznie na aktualnej ofercie, cenniku, FAQ lub procedurach. Kolejne integracje i punkty kontaktu możesz dodać jako osobne połączenia API w kolejnym kroku."
             },
             {
               "id": "rag_kb",
@@ -971,12 +1048,12 @@
                 "min": 150
               },
               "price": {
-                "max": 22000,
-                "min": 18000
+                "max": 26000,
+                "min": 21000
               },
               "timeline": {
-                "max": 4,
-                "min": 2.5
+                "max": 3,
+                "min": 2
               },
               "explainer": "Tworzę prywatną bazę wiedzy łączącą wyszukiwanie hybrydowe i semantyczne (RAG), cytującą konkretne akapity z Twoich umów, procedur i plików. W cenie: kontrola ról, automatyczne testy jakości odpowiedzi (evals), wdrożenia (CI/CD), infrastruktura jako kod (IaC) i dokumentacja."
             },
@@ -989,12 +1066,12 @@
                 "min": 350
               },
               "price": {
-                "max": 35000,
-                "min": 28000
+                "max": 40000,
+                "min": 32000
               },
               "timeline": {
-                "max": 5.5,
-                "min": 4
+                "max": 4.5,
+                "min": 3.5
               },
               "explainer": "Projektuję wieloetapowy przepływ danych i zadań między systemami firmy – łącząc deterministyczny kod z agentami AI korzystającymi z narzędzi (tool calling, protokół MCP) oraz automatyczną oceną jakości (evals), pod pełną kontrolą uprawnień i akceptacją człowieka (human-in-the-loop)."
             }
@@ -1039,18 +1116,18 @@
               "kind": "addon",
               "label": "Własny serwer firmy lub lokalny model GPU (np. Bielik, Mistral)",
               "opex": {
-                "max": 1800,
-                "min": 600
+                "max": 4000,
+                "min": 1500
               },
               "price": {
-                "max": 12500,
-                "min": 10000
+                "max": 14500,
+                "min": 11500
               },
               "timeline": {
                 "max": 1.5,
                 "min": 1.5
               },
-              "explainer": "Wdrażam model lokalnie na prywatnym serwerze GPU, więc żadne dane nie opuszczają Twojej infrastruktury. Wyższy koszt utrzymania, lecz wymagany przy bardzo restrykcyjnych politykach."
+              "explainer": "Wdrażam model lokalnie na prywatnym serwerze GPU, więc żadne dane nie opuszczają Twojej infrastruktury. Wynajem dedykowanego serwera GPU 24/7 w UE to zwykle 1 500–4 000 zł/mies. (jeśli firma ma własny serwer GPU, koszt wynajmu odpada)."
             }
           ],
           "type": "single",
@@ -1073,18 +1150,17 @@
             {
               "id": "scale_m",
               "kind": "addon",
-              "label": "1 500–10 000 zapytań miesięcznie (kilka działów / większy ruch)",
+              "label": "1 500–10 000 zapytań miesięcznie (buforowanie, kolejki i limity per dział)",
               "note": "Dodatkowy koszt API/chmury: ok. 150–350 zł/mies.",
               "opex": {
                 "max": 350,
                 "min": 150
               },
               "price": {
-                "max": 0,
-                "min": 0
+                "max": 2000,
+                "min": 2000
               },
-              "priceLabel": "+0 zł wdrożenie",
-              "explainer": "Konfiguruję pamięć podręczną (caching), kolejkowanie zadań i kontrolę zużycia tokenów dla kilku działów albo większego ruchu od klientów. Bez dopłaty za samo wdrożenie – rośnie jedynie miesięczny koszt API."
+              "explainer": "Konfiguruję pamięć podręczną (caching), kolejkowanie zadań w tle oraz limity zużycia tokenów dla kilku działów albo większego ruchu od klientów – bez wydłużania terminu wdrożenia."
             },
             {
               "id": "public_247",
@@ -1095,10 +1171,14 @@
                 "min": 400
               },
               "price": {
-                "max": 3000,
-                "min": 3000
+                "max": 3500,
+                "min": 3500
               },
-              "explainer": "Przy dużym ruchu publicznym 24/7 lub rozległej organizacji dokładam limity zapytań, ochronę przed nadużyciami i manipulacją (prompt injection) oraz całodobowy monitoring kosztów."
+              "timeline": {
+                "max": 0.5,
+                "min": 0.5
+              },
+              "explainer": "Przy dużym ruchu publicznym 24/7 lub rozległej organizacji dokładam limity zapytań, ochronę przed nadużyciami i manipulacją (prompt injection) oraz twarde limity wydatków i monitoring kosztów API."
             }
           ],
           "type": "single",
@@ -1116,7 +1196,7 @@
           "title": "Co chcesz zautomatyzować?"
         },
         {
-          "baselineLabel": "Obsługa plików (np. PDF, Word, Excel), poczty e-mail lub treści strony WWW",
+          "baselineLabel": "Obsługa plików (np. PDF, Word, Excel), poczty e-mail lub treści strony WWW oraz 30 dni gwarancji",
           "fields": [
             "dataSources"
           ],
@@ -1153,8 +1233,8 @@
               "kind": "base",
               "label": "Obniżenie kosztów infrastruktury, chmury, baz danych i modeli AI (FinOps)",
               "price": {
-                "max": 4500,
-                "min": 4500
+                "max": 5000,
+                "min": 5000
               },
               "timeline": {
                 "max": 3,
@@ -1163,32 +1243,46 @@
               "explainer": "Gdy rachunki za serwery, chmurę, bazę danych albo zewnętrzne API i modele AI rosną za szybko, wskazuję konkretne źródła zbędnych opłat i przygotowuję plan zmian w infrastrukturze (IaC) z wyliczeniem rocznych oszczędności."
             },
             {
-              "id": "vendor_verify",
+              "id": "security_arch",
               "kind": "base",
-              "label": "Niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy IT",
+              "label": "Audyt bezpieczeństwa kodu, architektury i AI (m.in. OWASP, RODO, kontrola dostępu)",
               "price": {
-                "max": 6500,
-                "min": 6500
+                "max": 7000,
+                "min": 7000
               },
               "timeline": {
                 "max": 4,
                 "min": 3
               },
-              "explainer": "Oceniam jakość kodu, testy, dokumentację i wyceny obecnego wykonawcy albo weryfikuję architekturę, bezpieczeństwo i ciągłość działania oferty nowego dostawcy przed podpisaniem umowy – bez konfliktu interesów."
+              "explainer": "Przed kontraktem z wymagającym klientem B2B, wdrożeniem AI w regulowanej branży lub zewnętrznym pentestem sprawdzam kod, uprawnienia, izolację danych, konfigurację chmury oraz spełnienie technicznych wymogów m.in. OWASP Top 10 / ASVS, RODO, DPA i AI Act."
+            },
+            {
+              "id": "vendor_verify",
+              "kind": "base",
+              "label": "Niezależna weryfikacja wykonawcy, kodu lub wyceny projektu IT",
+              "price": {
+                "max": 7000,
+                "min": 7000
+              },
+              "timeline": {
+                "max": 4,
+                "min": 3
+              },
+              "explainer": "Oceniam jakość kodu, testy, dokumentację i wyceny obecnego wykonawcy albo weryfikuję propozycję architektury, wycenę i warunki techniczne przedstawione przez nowego wykonawcę przed podpisaniem umowy – bez konfliktu interesów."
             },
             {
               "id": "audit_360",
               "kind": "base",
               "label": "Kompleksowy audyt 360° (kod, architektura, bezpieczeństwo, koszty, due diligence)",
               "price": {
-                "max": 9500,
-                "min": 9500
+                "max": 11000,
+                "min": 11000
               },
               "timeline": {
                 "max": 6,
                 "min": 5
               },
-              "explainer": "Przed dużą inwestycją, przejęciem projektu, konsolidacją systemów po połączeniu firm lub audytem klienta korporacyjnego sprawdzam kod, architekturę, bezpieczeństwo (m.in. OWASP Top 10 / ASVS, RODO, kontrola dostępu) oraz koszty utrzymania w jednym raporcie. Przy większych środowiskach wielosystemowych zakres wyceniam indywidualnie."
+              "explainer": "Przed dużą inwestycją, przejęciem projektu, konsolidacją systemów po połączeniu firm lub audytem klienta korporacyjnego sprawdzam kod, architekturę, bezpieczeństwo (m.in. OWASP Top 10 / ASVS, RODO, kontrola dostępu) oraz koszty utrzymania w jednym raporcie."
             }
           ],
           "type": "single",
@@ -1196,17 +1290,17 @@
         },
         "scale": {
           "id": "scale",
-          "label": "Skala systemu i miesięczne koszty",
+          "label": "Skala systemu, złożoność i miesięczne koszty",
           "options": [
             {
               "id": "scale_s",
               "kind": "included",
-              "label": "Mniejszy system / 1 główna aplikacja (rachunki poniżej 3 000 zł/mies.)",
+              "label": "Mniejszy system / 1 główna aplikacja lub wycena od wykonawcy IT (rachunki poniżej 3 000 zł/mies.)",
               "price": {
                 "max": 0,
                 "min": 0
               },
-              "explainer": "Standardowy zakres dla jednej głównej aplikacji lub małego systemu. Przeglądam repozytorium, bazę danych, konfigurację serwerów, kopie zapasowe oraz zużycie modeli AI bez dopłat za skalę."
+              "explainer": "Standardowy zakres dla jednej głównej aplikacji, weryfikacji wyceny projektu od wykonawcy IT albo małego systemu. Przeglądam repozytorium lub propozycję architektury, bazę danych, konfigurację serwerów, kopie zapasowe oraz zużycie modeli AI bez dopłat za skalę."
             },
             {
               "id": "scale_m",
@@ -1221,8 +1315,8 @@
                 ]
               },
               "price": {
-                "max": 1500,
-                "min": 1500
+                "max": 2000,
+                "min": 2000
               },
               "timeline": {
                 "max": 1,
@@ -1243,14 +1337,23 @@
                 ]
               },
               "price": {
-                "max": 3500,
-                "min": 3500
+                "max": 4500,
+                "min": 4500
               },
               "timeline": {
                 "max": 2,
                 "min": 2
               },
               "explainer": "Wielowarstwowa analiza architektury rozproszonej, wielu środowisk, transferów danych i kosztów jednostkowych z planem zmian dla Twojego zespołu."
+            },
+            {
+              "id": "scale_enterprise",
+              "billing": "custom",
+              "kind": "addon",
+              "label": "Wiele systemów lub konsolidacja po połączeniu firm (etap 2–4 tyg.)",
+              "priceLabel": "Wycena indywidualna",
+              "timelineOverrideLabel": "2–4 tyg. (wycena etapowa)",
+              "explainer": "Gdy audyt obejmuje kilka odrębnych systemów (np. konsolidację ERP i CRM po połączeniu firm, wiele zespołów lub rozszerzony przegląd zgodności), przygotowuję indywidualną wycenę etapową w 1 dzień roboczy."
             }
           ],
           "type": "single",
@@ -1272,7 +1375,7 @@
             "scale"
           ],
           "id": "4.2",
-          "title": "Skala systemu i miesięczne koszty"
+          "title": "Skala systemu, złożoność i miesięczne koszty"
         }
       ],
       "timelineUnit": "days",
@@ -1309,6 +1412,12 @@
               "explainer": "Oceniam opłacalność scenariuszy AI, dobieram bezpieczne modele oraz przetwarzanie w UE (DPA) i określam wytyczne przeciw wyciekom danych (m.in. pod wymogi RODO i AI Act)."
             },
             {
+              "id": "finops_costs",
+              "kind": "context",
+              "label": "Kontrola kosztów infrastruktury, chmury, baz i API (FinOps)",
+              "explainer": "Pomagam utrzymać rachunki za serwery, chmurę, bazy danych i modele AI w ryzach na etapie rozwoju produktu – od doboru architektury po bieżące przeglądanie kosztów."
+            },
+            {
               "id": "tech_debt",
               "kind": "context",
               "label": "Dług techniczny i awaryjność",
@@ -1332,12 +1441,12 @@
               "billing": "one_time",
               "id": "consult_90m",
               "kind": "base",
-              "label": "Jednorazowa konsultacja decyzyjna 1:1 (90 min + pisemna notatka)",
+              "label": "Jednorazowa konsultacja decyzyjna 1:1 (analiza materiałów + 90 min + pisemna notatka)",
               "price": {
                 "max": 1200,
                 "min": 1200
               },
-              "explainer": "Przed jedną kluczową decyzją o ofercie, wykonawcy lub kierunku analizuję wcześniej Twoje materiały, omawiam scenariusze podczas konsultacji 1:1 i przesyłam pisemne wnioski z oceną ryzyk."
+              "explainer": "Przed jedną kluczową decyzją o ofercie, wykonawcy lub kierunku analizuję wcześniej Twoje materiały, omawiam scenariusze podczas 90-minutowej konsultacji 1:1 i przesyłam pisemne wnioski z oceną ryzyk."
             },
             {
               "billing": "monthly",
@@ -1425,7 +1534,7 @@
   "defaults": {
     "mvp": {
       "scale": "mvp",
-      "readiness": "idea",
+      "readiness": "ready_spec",
       "payments": "none",
       "aiModule": "none",
       "addons": [],
@@ -1455,7 +1564,7 @@
       "challenges": []
     }
   },
-  "enterpriseGuardrailLabel": "od 75 000 zł netto (zakres złożony – dokładna wycena etapowa po weryfikacji)",
-  "enterpriseGuardrailMin": 75000,
+  "enterpriseGuardrailLabel": "od 80 000 zł netto (zakres złożony – dokładna wycena etapowa po weryfikacji)",
+  "enterpriseGuardrailMin": 80000,
   "trackUrlKey": "t"
 }

@@ -12,11 +12,11 @@
       "items": [
         {
           "label": "Budżet",
-          "value": "Blueprint wyceniam na 4 500 zł netto, fundament pod vibecoding na 7 500–9 000 zł, prostą aplikację na 15 000–19 000 zł, produkcyjne MVP od 29 000 zł (3,5–5 tyg.), platformę 6+ modułów na 48 000–58 000 zł (6–8 tyg.), a duże systemy wieloetapowe na 75 000+ zł. Czysta chmura to 80–350 zł/mies., a opcjonalna opieka od 1 500 zł/mies. netto."
+          "value": "Blueprint wyceniam na 4 500 zł netto, fundament pod vibecoding na 8 000–9 500 zł, prostą aplikację na 16 000–20 000 zł, produkcyjne MVP od 29 000 zł (3–4,5 tyg.), platformę 6+ modułów na 48 000–58 000 zł (5–7 tyg.), a duże systemy wieloetapowe na 80 000+ zł. Czysta chmura to 80–350 zł/mies., a opcjonalna opieka od 1 500 zł/mies. netto."
         },
         {
           "label": "Czas",
-          "value": "Blueprint 3–5 dni, fundament pod vibecoding 1–1,5 tyg., audyt 2–6 dni, produkcyjne MVP 3,5–5 tygodni, platforma 6+ modułów 6–8 tygodni, duże systemy wieloetapowe 3–6 miesięcy, konsultacja decyzyjna 90 min."
+          "value": "Blueprint 3–4 dni, fundament pod vibecoding 1–1,5 tyg., audyt 2–6 dni, produkcyjne MVP 3–4,5 tyg., platforma 6+ modułów 5–7 tygodni, duże systemy wieloetapowe 3–6 miesięcy, konsultacja decyzyjna 90 min."
         },
         {
           "label": "Największe ryzyko",
@@ -24,7 +24,7 @@
         },
         {
           "label": "Pierwszy krok",
-          "value": "Jeśli planujesz budowę od zera, zacznij od Blueprintu za 4 500 zł netto – całą tę kwotę w 100% odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Gdy porównujesz już gotowe oferty z rynku, umów 90-minutową konsultację decyzyjną za 1 200 zł netto z pisemną rekomendacją przed podpisaniem umowy."
+          "value": "Jeśli planujesz budowę od zera, zacznij od Blueprintu za 4 500 zł netto – przy starcie budowy w ciągu 30 dni kwota jest już ujęta w budżecie budowy od pomysłu (bez podwójnej opłaty). Gdy porównujesz już gotowe oferty z rynku, umów 90-minutową konsultację decyzyjną za 1 200 zł netto z pisemną rekomendacją przed podpisaniem umowy."
         }
       ],
       "takeaways": [
@@ -52,14 +52,14 @@
       },
       {
         "question": "Jak bezpiecznie sprawdzić wykonawcę przed zaangażowaniem pełnego budżetu?",
-        "answer": "Zamiast oceniać wykonawcę po obietnicach na spotkaniu albo płacić za wielotygodniową fazę analizy, zacznij od Blueprintu za 4 500 zł netto, który przygotowuję w 3–5 dni. W tym czasie dostajesz makiety kluczowych ekranów, architekturę systemu i konkretną wycenę wdrożenia, a jeśli zdecydujesz się na realizację w ciągu 30 dni, całą kwotę w 100% odliczam od ceny projektu. Jeśli porównujesz już gotowe oferty z rynku, 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją pozwala spokojnie zweryfikować założenia przed podpisaniem umowy."
+        "answer": "Zamiast oceniać wykonawcę po obietnicach na spotkaniu albo płacić za wielotygodniową fazę analizy, zacznij od Blueprintu za 4 500 zł netto, który przygotowuję w 3–4 dni. W tym czasie dostajesz makiety kluczowych ekranów, architekturę systemu i konkretną wycenę wdrożenia, a jeśli zdecydujesz się na realizację w ciągu 30 dni, kwota etapu jest ujęta w wycenie budowy od pomysłu (bez podwójnej opłaty). Jeśli porównujesz już gotowe oferty z rynku, 90-minutowa konsultacja decyzyjna za 1 200 zł netto z pisemną rekomendacją pozwala spokojnie zweryfikować założenia przed podpisaniem umowy."
       },
       {
         "question": "Kiedy lepiej wybrać niezależnego senior architekta, a kiedy software house?",
-        "answer": "Jako niezależny architekt sprawdzam się najlepiej przy budowie fundamentu pod vibecoding (7 500–9 000 zł), MVP od 29 000 zł netto w 3,5–5 tygodni, braku wewnętrznego lidera technicznego, audycie od 4 500 zł netto (2–3 dni) lub ratowaniu aplikacji po poprzednim wykonawcy. Software house daje przewagę dopiero przy dużej platformie albo projekcie regulowanym, który wymaga kilku równoległych zespołów i całodobowej pierwszej linii wsparcia. Oba podejścia możesz też połączyć, zlecając mi stałe doradztwo technologiczne za 3 500 zł/mies. netto (10 h/mies.) jako niezależny nadzór nad pracą zewnętrznej agencji."
+        "answer": "Jako niezależny architekt sprawdzam się najlepiej przy budowie fundamentu pod vibecoding (8 000–9 500 zł), MVP od 29 000 zł netto w 3–4,5 tyg., braku wewnętrznego lidera technicznego, audycie od 5 000 zł netto (2–3 dni) lub ratowaniu aplikacji po poprzednim wykonawcy. Software house daje przewagę dopiero przy dużej platformie albo projekcie regulowanym, który wymaga kilku równoległych zespołów i całodobowej pierwszej linii wsparcia. Oba podejścia możesz też połączyć, zlecając mi stałe doradztwo technologiczne za 3 500 zł/mies. netto (10 h/mies.) jako niezależny nadzór nad pracą zewnętrznej agencji."
       }
     ],
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-23",
     "relatedGuides": [
       {
         "articleId": "koszt-aplikacji-mvp"

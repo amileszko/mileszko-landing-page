@@ -17,17 +17,22 @@
     "ledgerRows": [
       {
         "label": "Audyt kosztów infrastruktury, chmury i AI (FinOps)",
-        "value": "4 500 zł netto",
+        "value": "5 000 zł netto",
         "badge": "2–3 dni"
       },
       {
-        "label": "Niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy",
-        "value": "6 500 zł netto",
+        "label": "Audyt bezpieczeństwa kodu, architektury i AI (OWASP / RODO)",
+        "value": "7 000 zł netto",
+        "badge": "3–4 dni"
+      },
+      {
+        "label": "Niezależna weryfikacja wykonawcy, kodu lub wyceny projektu IT",
+        "value": "7 000 zł netto",
         "badge": "3–4 dni"
       },
       {
         "label": "Kompleksowy audyt 360° / due diligence i konsolidacja",
-        "value": "9 500 zł netto",
+        "value": "11 000 zł netto",
         "badge": "5–6 dni"
       },
       {
@@ -35,7 +40,7 @@
         "value": "1–3 miesiące"
       }
     ],
-    "ledgerFootnote": "Stałe ceny netto (+23% VAT) dla mniejszego systemu (1 główna aplikacja). Dla średniego systemu dopłata wynosi +1 500 zł (+1 dzień), a dla rozbudowanej platformy +3 500 zł (+2 dni). Większe środowiska wielosystemowe (np. konsolidacja kilku ERP/CRM po połączeniu firm lub rozszerzony audyt zgodności) wyceniam indywidualnie jako etap 2–4 tygodni.",
+    "ledgerFootnote": "Stałe ceny netto (+23% VAT) dla mniejszego systemu (1 główna aplikacja lub weryfikacja wyceny projektu IT). Dla średniego systemu dopłata wynosi +2 000 zł (+1 dzień), a dla rozbudowanej platformy +4 500 zł (+2 dni). Większe środowiska wielosystemowe (np. konsolidacja kilku ERP/CRM po połączeniu firm) wyceniam indywidualnie jako etap 2–4 tygodni.",
     "ledgerCtaLabel": "Skonfiguruj audyt"
   },
   "situations": {
@@ -214,7 +219,7 @@
       },
       {
         "question": "Jak szybko otrzymam raport?",
-        "answer": "Dla mniejszego systemu audyt kosztów infrastruktury, chmury i AI (FinOps) trwa 2–3 dni, niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy 3–4 dni, a kompleksowy audyt 360° 5–6 dni. Przy średnich systemach dochodzi 1 dzień, przy rozbudowanych platformach 2 dni robocze, a większe audyty wielosystemowe (np. konsolidacja kilku systemów po połączeniu firm) realizuję jako etap 2–4 tygodni. Dokładny termin potwierdzam od razu po otrzymaniu dostępów."
+        "answer": "Dla mniejszego systemu audyt kosztów infrastruktury, chmury i AI (FinOps) trwa 2–3 dni, audyt bezpieczeństwa i architektury lub niezależna weryfikacja wykonawcy i wyceny projektu IT 3–4 dni, a kompleksowy audyt 360° 5–6 dni. Przy średnich systemach dochodzi 1 dzień, przy rozbudowanych platformach 2 dni robocze, a większe audyty wielosystemowe (np. konsolidacja kilku systemów po połączeniu firm) realizuję jako etap 2–4 tygodni. Dokładny termin potwierdzam od razu po otrzymaniu dostępów."
       }
     ]
   },
@@ -231,7 +236,7 @@
       },
       {
         "eyebrow": "02 // WERYFIKACJA",
-        "title": "Zweryfikuj wykonawcę lub ofertę dostawcy",
+        "title": "Zweryfikuj wykonawcę lub wycenę projektu IT",
         "description": "Niezależna ocena jakości kodu, testów, dokumentacji, bezpieczeństwa i wycen obecnego wykonawcy albo oferty nowego dostawcy przed podpisaniem umowy.",
         "ctaLabel": "Wyceń weryfikację",
         "target": "vendor"

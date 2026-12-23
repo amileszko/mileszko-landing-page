@@ -34,7 +34,7 @@ test(
 
     await expect(drawer)
       .toBeVisible();
-    await expect(drawer.getByText("18 000–22 000 zł netto"))
+    await expect(drawer.getByText("21 000–26 000 zł netto"))
       .toBeVisible();
 
     await drawer.getByRole(

@@ -138,7 +138,7 @@ describe(
               care: "warranty_30",
               hosting: "cloud_eu",
               payments: "none",
-              readiness: "idea",
+              readiness: "ready_spec",
               scale: "mvp",
               t: "mvp",
             });
@@ -173,31 +173,47 @@ describe(
   "configurator engine",
   () => {
     it(
-      "calculates the default MVP estimate, timeline and OPEX without Blueprint double-counting",
+      "calculates the default MVP estimate, timeline and OPEX and adds Blueprint transparently for idea start",
       () => {
         const summary = buildConfiguratorSummary(
           DEFAULT_CONFIGURATOR_STATES.mvp,
         );
 
         expect(summary.totalLabel)
-          .toBe("29\u{00A0}000–35\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("29\u{00A0}000–36\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("4–5,5\u{00A0}tyg.");
+          .toBe("3–4,5\u{00A0}tyg.");
         expect(summary.opexLabel)
           .toBe("150–350\u{00A0}zł/mies.");
         expect(summary.lineItems.map(item => item.id))
+          .toEqual(["mvp"]);
+        expect(summary.lineItems.map(item => item.priceDeltaLabel))
+          .toEqual(["29\u{00A0}000–36\u{00A0}000\u{00A0}zł"]);
+        expect(summary.safeStartLabel)
+          .toBeUndefined();
+
+        const fromIdea = buildConfiguratorSummary({
+          ...DEFAULT_CONFIGURATOR_STATES.mvp,
+          readiness: "idea",
+        });
+
+        expect(fromIdea.totalLabel)
+          .toBe("33\u{00A0}500–40\u{00A0}500\u{00A0}zł\u{00A0}netto");
+        expect(fromIdea.timelineLabel)
+          .toBe("3,5–5\u{00A0}tyg.");
+        expect(fromIdea.lineItems.map(item => item.id))
           .toEqual([
             "mvp",
             "idea",
           ]);
-        expect(summary.lineItems.map(item => item.priceDeltaLabel))
+        expect(fromIdea.lineItems.map(item => item.priceDeltaLabel))
           .toEqual([
-            "29\u{00A0}000–35\u{00A0}000\u{00A0}zł",
-            "W cenie budowy",
+            "29\u{00A0}000–36\u{00A0}000\u{00A0}zł",
+            "+4\u{00A0}500\u{00A0}zł",
           ]);
-        expect(summary.safeStartLabel)
+        expect(fromIdea.safeStartLabel)
           .toContain("Blueprint");
-        expect(summary.safeStartLabel)
+        expect(fromIdea.safeStartLabel)
           .toContain("4\u{00A0}500\u{00A0}zł");
       },
     );
@@ -228,7 +244,7 @@ describe(
         expect(summary.totalLabel)
           .toBe("4\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("3–5\u{00A0}dni");
+          .toBe("3–4\u{00A0}dni");
         expect(summary.opexLabel)
           .toBeUndefined();
         expect(summary.lineItems.map(item => item.id))
@@ -264,30 +280,32 @@ describe(
             "1.4",
           ]);
         expect(baseSummary.totalLabel)
-          .toBe("7\u{00A0}500–9\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("8\u{00A0}000–9\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(baseSummary.timelineLabel)
           .toBe("1–1,5\u{00A0}tyg.");
         expect(baseSummary.safeStartLabel)
           .toBeUndefined();
         expect(withPayments.totalLabel)
-          .toBe("10\u{00A0}000–11\u{00A0}500\u{00A0}zł\u{00A0}netto");
+          .toBe("11\u{00A0}000–12\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(withPayments.timelineLabel)
           .toBe("1,5–2\u{00A0}tyg.");
       },
     );
 
     it(
-      "triggers the 75 000 zł enterprise guardrail on platform with heavy add-ons",
+      "triggers the 80 000 zł enterprise guardrail on platform with heavy add-ons",
       () => {
         const summary = buildConfiguratorSummary({
           ...DEFAULT_CONFIGURATOR_STATES.mvp,
           addons: [
             "api_simple",
             "erp_ksef",
+            "data_migration",
           ],
           aiModule: "ai_advanced",
           hosting: "private_vps",
           payments: "subscriptions",
+          readiness: "idea",
           scale: "platform",
         });
 
@@ -299,16 +317,16 @@ describe(
     );
 
     it(
-      "uses the updated 18 000 zł AI RAG default and handles voice_doc, b2c_assistant, scale_m and sla_ai",
+      "uses the updated 21 000 zł AI RAG default and handles voice_doc, b2c_assistant, paid scale_m and sla_ai_growth",
       () => {
         const defaultSummary = buildConfiguratorSummary(
           DEFAULT_CONFIGURATOR_STATES.ai,
         );
 
         expect(defaultSummary.totalLabel)
-          .toBe("18\u{00A0}000–22\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("21\u{00A0}000–26\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(defaultSummary.timelineLabel)
-          .toBe("2,5–4\u{00A0}tyg.");
+          .toBe("2–3\u{00A0}tyg.");
         expect(defaultSummary.opexLabel)
           .toBe("150–450\u{00A0}zł/mies.");
 
@@ -318,7 +336,7 @@ describe(
         });
 
         expect(voiceSummary.totalLabel)
-          .toBe("8\u{00A0}000–9\u{00A0}500\u{00A0}zł\u{00A0}netto");
+          .toBe("9\u{00A0}000–11\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(voiceSummary.timelineLabel)
           .toBe("1–1,5\u{00A0}tyg.");
         expect(voiceSummary.opexLabel)
@@ -326,23 +344,23 @@ describe(
 
         const b2cSummary = buildConfiguratorSummary({
           ...DEFAULT_CONFIGURATOR_STATES.ai,
-          care: "sla_ai",
+          care: "sla_ai_growth",
           process: "b2c_assistant",
           teamScale: "scale_m",
         });
 
         expect(b2cSummary.totalLabel)
-          .toBe("9\u{00A0}000–11\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("12\u{00A0}500–15\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(b2cSummary.timelineLabel)
           .toBe("1,5–2\u{00A0}tyg.");
         expect(b2cSummary.opexLabel)
           .toBe("300–750\u{00A0}zł/mies.");
         expect(b2cSummary.lineItems.find(item => item.id === "scale_m")?.priceDeltaLabel)
-          .toBe("+0\u{00A0}zł wdrożenie");
+          .toBe("+2\u{00A0}000\u{00A0}zł");
         expect(b2cSummary.extraNoteLabel)
           .toContain("150–350\u{00A0}zł/mies.");
         expect(b2cSummary.extraNoteLabel)
-          .toContain("1\u{00A0}500\u{00A0}zł/mies.");
+          .toContain("3\u{00A0}500\u{00A0}zł/mies.");
 
         const scaleMOption = TRACK_CATALOG.ai.fields.teamScale.options?.find(
           option => option.id === "scale_m",
@@ -358,7 +376,7 @@ describe(
 
         if (scaleMOption && slaAiOption) {
           expect(formatOptionPriceLabel(scaleMOption))
-            .toBe("+0\u{00A0}zł wdrożenie");
+            .toBe("+2\u{00A0}000\u{00A0}zł");
           expect(formatOptionPriceLabel(slaAiOption))
             .toBe("1\u{00A0}500\u{00A0}zł/mies.");
         }
@@ -369,9 +387,11 @@ describe(
       "formats option tile prices consistently with the receipt",
       () => {
         expect(formatOptionPriceLabel(getMvpOption("readiness", "idea")))
-          .toBe("W cenie budowy");
+          .toBe("+4\u{00A0}500\u{00A0}zł");
+        expect(formatOptionPriceLabel(getMvpOption("readiness", "ready_spec")))
+          .toBe("Bez etapu Blueprint");
         expect(formatOptionPriceLabel(getMvpOption("scale", "mvp")))
-          .toBe("29\u{00A0}000–35\u{00A0}000\u{00A0}zł");
+          .toBe("29\u{00A0}000–36\u{00A0}000\u{00A0}zł");
         expect(formatOptionPriceLabel(getMvpOption("hosting", "cloud_eu")))
           .toBe("W cenie");
         expect(formatOptionPriceLabel(getMvpOption("care", "sla_light")))
@@ -380,7 +400,7 @@ describe(
     );
 
     it(
-      "removes the Blueprint timeline buffer and safe-start note when the client has a ready specification",
+      "keeps the Blueprint timeline buffer and safe-start note off when the client has a ready specification",
       () => {
         const summary = buildConfiguratorSummary({
           ...DEFAULT_CONFIGURATOR_STATES.mvp,
@@ -388,9 +408,9 @@ describe(
         });
 
         expect(summary.totalLabel)
-          .toBe("29\u{00A0}000–35\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("29\u{00A0}000–36\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("3,5–5\u{00A0}tyg.");
+          .toBe("3–4,5\u{00A0}tyg.");
         expect(summary.lineItems.map(item => item.id))
           .toEqual(["mvp"]);
         expect(summary.safeStartLabel)
@@ -399,9 +419,12 @@ describe(
     );
 
     it(
-      "exposes the safe-start credit without reducing the full project range",
+      "exposes safe-start notes accurately for idea-start MVP and diag_first rescue",
       () => {
-        const mvp = buildConfiguratorSummary(DEFAULT_CONFIGURATOR_STATES.mvp);
+        const mvp = buildConfiguratorSummary({
+          ...DEFAULT_CONFIGURATOR_STATES.mvp,
+          readiness: "idea",
+        });
         const rescue = buildConfiguratorSummary({
           ...DEFAULT_CONFIGURATOR_STATES.rescue,
           startMode: "diag_first",
@@ -412,16 +435,16 @@ describe(
         expect(mvp.safeStartLabel)
           .toContain("4\u{00A0}500\u{00A0}zł");
         expect(mvp.totalLabel)
-          .toBe("29\u{00A0}000–35\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("33\u{00A0}500–40\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(rescue.safeStartLabel)
-          .toContain("2\u{00A0}500\u{00A0}zł");
+          .toContain("2\u{00A0}900\u{00A0}zł");
         expect(rescue.totalLabel)
-          .toBe("7\u{00A0}500–9\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("9\u{00A0}000–11\u{00A0}500\u{00A0}zł\u{00A0}netto");
       },
     );
 
     it(
-      "handles rescue diag_only, single_blocker context, and vibe_harden baseline/startMode labels",
+      "handles rescue diag_only, single_blocker with care & integration focus, and vibe_harden labels",
       () => {
         const diagState = {
           ...DEFAULT_CONFIGURATOR_STATES.rescue,
@@ -438,7 +461,7 @@ describe(
         expect(diagSteps.map(step => step.id))
           .toEqual(["2.1"]);
         expect(diagSummary.totalLabel)
-          .toBe("2\u{00A0}500\u{00A0}zł\u{00A0}netto");
+          .toBe("2\u{00A0}900\u{00A0}zł\u{00A0}netto");
         expect(diagSummary.timelineLabel)
           .toBe("2\u{00A0}dni");
         expect(diagSummary.safeStartLabel)
@@ -449,8 +472,9 @@ describe(
         const singleState = {
           ...DEFAULT_CONFIGURATOR_STATES.rescue,
           blockers: ["fix_payments"],
+          care: "vibe_guard_care",
           origin: "single_blocker",
-          singleFocus: "focus_payments",
+          singleFocus: "focus_integration_bug",
         };
         const singleSteps = getVisibleSteps(
           TRACK_CATALOG.rescue,
@@ -462,16 +486,18 @@ describe(
           .toEqual([
             "2.1",
             "2.2a",
+            "2.3b",
           ]);
         expect(singleSummary.totalLabel)
-          .toBe("3\u{00A0}500\u{00A0}zł\u{00A0}netto");
+          .toBe("3\u{00A0}900\u{00A0}zł\u{00A0}netto");
         expect(singleSummary.timelineLabel)
-          .toBe("2–4\u{00A0}dni");
+          .toBe("2–3\u{00A0}dni");
         expect(singleSummary.contextItems)
           .toEqual([
-            "Naprawa lub podpięcie płatności i webhooków " +
-            "(np. Stripe, BLIK, Przelewy24)",
+            "Naprawa integracji API, modułu AI lub krytycznego błędu blokującego start",
           ]);
+        expect(singleSummary.extraNoteLabel)
+          .toContain("1\u{00A0}800\u{00A0}zł/mies.");
         expect(singleSummary.safeStartLabel)
           .toBeUndefined();
 
@@ -500,25 +526,25 @@ describe(
     );
 
     it(
-      "applies the 75 000 zł enterprise guardrail label",
+      "applies the 80 000 zł enterprise guardrail label",
       () => {
         expect(ENTERPRISE_GUARDRAIL_MIN)
-          .toBe(75_000);
+          .toBe(80_000);
         expect(formatProjectTotalLabel({
           max: 120_000,
-          min: 75_000,
+          min: 80_000,
         }))
           .toBe(ENTERPRISE_GUARDRAIL_LABEL);
         expect(formatProjectTotalLabel({
-          max: 74_999,
-          min: 74_999,
+          max: 79_999,
+          min: 79_999,
         }))
-          .toBe("74\u{00A0}999\u{00A0}zł\u{00A0}netto");
+          .toBe("79\u{00A0}999\u{00A0}zł\u{00A0}netto");
       },
     );
 
     it(
-      "calculates the AI privacy and scale add-ons",
+      "calculates the AI privacy and scale add-ons including updated GPU OPEX",
       () => {
         const summary = buildConfiguratorSummary({
           ...DEFAULT_CONFIGURATOR_STATES.ai,
@@ -531,27 +557,30 @@ describe(
         });
 
         expect(summary.totalLabel)
-          .toBe("48\u{00A0}000–59\u{00A0}000\u{00A0}zł\u{00A0}netto");
+          .toBe("55\u{00A0}000–68\u{00A0}000\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("6,5–8\u{00A0}tyg.");
+          .toBe("6,5–7,5\u{00A0}tyg.");
         expect(summary.opexLabel)
-          .toBe("1\u{00A0}350–3\u{00A0}750\u{00A0}zł/mies.");
+          .toBe("2\u{00A0}250–5\u{00A0}950\u{00A0}zł/mies.");
       },
     );
 
     it(
-      "calculates all 9 fixed audit combinations and gates FinOps savings notes by purpose",
+      "calculates all 12 fixed audit combinations plus custom enterprise scale and gates FinOps notes",
       () => {
         const expectedMatrix: [string, string, string, string, boolean][] = [
-          ["cost_opt", "scale_s", "4\u{00A0}500\u{00A0}zł\u{00A0}netto", "2–3\u{00A0}dni", false],
-          ["cost_opt", "scale_m", "6\u{00A0}000\u{00A0}zł\u{00A0}netto", "3–4\u{00A0}dni", true],
-          ["cost_opt", "scale_l", "8\u{00A0}000\u{00A0}zł\u{00A0}netto", "4–5\u{00A0}dni", true],
-          ["vendor_verify", "scale_s", "6\u{00A0}500\u{00A0}zł\u{00A0}netto", "3–4\u{00A0}dni", false],
-          ["vendor_verify", "scale_m", "8\u{00A0}000\u{00A0}zł\u{00A0}netto", "4–5\u{00A0}dni", false],
-          ["vendor_verify", "scale_l", "10\u{00A0}000\u{00A0}zł\u{00A0}netto", "5–6\u{00A0}dni", false],
-          ["audit_360", "scale_s", "9\u{00A0}500\u{00A0}zł\u{00A0}netto", "5–6\u{00A0}dni", false],
-          ["audit_360", "scale_m", "11\u{00A0}000\u{00A0}zł\u{00A0}netto", "6–7\u{00A0}dni", true],
-          ["audit_360", "scale_l", "13\u{00A0}000\u{00A0}zł\u{00A0}netto", "7–8\u{00A0}dni", true],
+          ["cost_opt", "scale_s", "5\u{00A0}000\u{00A0}zł\u{00A0}netto", "2–3\u{00A0}dni", false],
+          ["cost_opt", "scale_m", "7\u{00A0}000\u{00A0}zł\u{00A0}netto", "3–4\u{00A0}dni", true],
+          ["cost_opt", "scale_l", "9\u{00A0}500\u{00A0}zł\u{00A0}netto", "4–5\u{00A0}dni", true],
+          ["security_arch", "scale_s", "7\u{00A0}000\u{00A0}zł\u{00A0}netto", "3–4\u{00A0}dni", false],
+          ["security_arch", "scale_m", "9\u{00A0}000\u{00A0}zł\u{00A0}netto", "4–5\u{00A0}dni", false],
+          ["security_arch", "scale_l", "11\u{00A0}500\u{00A0}zł\u{00A0}netto", "5–6\u{00A0}dni", false],
+          ["vendor_verify", "scale_s", "7\u{00A0}000\u{00A0}zł\u{00A0}netto", "3–4\u{00A0}dni", false],
+          ["vendor_verify", "scale_m", "9\u{00A0}000\u{00A0}zł\u{00A0}netto", "4–5\u{00A0}dni", false],
+          ["vendor_verify", "scale_l", "11\u{00A0}500\u{00A0}zł\u{00A0}netto", "5–6\u{00A0}dni", false],
+          ["audit_360", "scale_s", "11\u{00A0}000\u{00A0}zł\u{00A0}netto", "5–6\u{00A0}dni", false],
+          ["audit_360", "scale_m", "13\u{00A0}000\u{00A0}zł\u{00A0}netto", "6–7\u{00A0}dni", true],
+          ["audit_360", "scale_l", "15\u{00A0}500\u{00A0}zł\u{00A0}netto", "7–8\u{00A0}dni", true],
         ];
 
         for (const [
@@ -582,6 +611,21 @@ describe(
           }
         }
 
+        const enterpriseAudit = buildConfiguratorSummary({
+          ...DEFAULT_CONFIGURATOR_STATES.audit,
+          purpose: "audit_360",
+          scale: "scale_enterprise",
+        });
+
+        expect(enterpriseAudit.totalLabel)
+          .toBe("Wycena indywidualna w 1\u{00A0}dzień roboczy");
+        expect(enterpriseAudit.timelineLabel)
+          .toBe("2–4\u{00A0}tyg. (wycena etapowa)");
+        expect(enterpriseAudit.totalMin)
+          .toBeUndefined();
+        expect(enterpriseAudit.totalMax)
+          .toBeUndefined();
+
         const advisory = buildConfiguratorSummary({
           ...DEFAULT_CONFIGURATOR_STATES.advisory,
           engagement: "consult_90m",
@@ -601,7 +645,7 @@ describe(
           TRACK_CATALOG.advisory.fields.challenges.options ?? [];
 
         expect(challengeOptions)
-          .toHaveLength(6);
+          .toHaveLength(7);
 
         for (const option of challengeOptions) {
           expect(formatOptionPriceLabel(option))
@@ -614,6 +658,7 @@ describe(
             "vibecoding_support",
             "supervision",
             "ai_rodo",
+            "finops_costs",
           ],
         });
 
@@ -622,6 +667,7 @@ describe(
             "Wsparcie vibecodingu i bezpieczeństwa aplikacji z AI",
             "Nadzór nad wykonawcą IT",
             "Wdrożenie AI i bezpieczeństwo danych",
+            "Kontrola kosztów infrastruktury, chmury, baz i API (FinOps)",
           ]);
       },
     );
@@ -699,7 +745,7 @@ describe(
           .toMatch(/^https:\/\/mileszko\.pl\/wycena\?t=mvp&/);
         expect(topic)
           .toBe(
-            "[Wycena z konfiguratora] Budowa aplikacji webowych, MVP i fundamentów pod vibecoding (29\u{00A0}000–35\u{00A0}000\u{00A0}zł\u{00A0}netto)",
+            "[Wycena z konfiguratora] Budowa aplikacji webowych, MVP i fundamentów pod vibecoding (29\u{00A0}000–36\u{00A0}000\u{00A0}zł\u{00A0}netto)",
           );
         expect(CONFIGURATOR_INBOX_FALLBACK)
           .toContain("konfiguratora");
@@ -1197,9 +1243,9 @@ describe(
         });
 
         expect(summary.totalLabel)
-          .toBe("53\u{00A0}500–65\u{00A0}500\u{00A0}zł\u{00A0}netto");
+          .toBe("55\u{00A0}500–69\u{00A0}500\u{00A0}zł\u{00A0}netto");
         expect(summary.timelineLabel)
-          .toBe("7–8,5\u{00A0}tyg.");
+          .toBe("6,5–8\u{00A0}tyg.");
         expect(summary.opexLabel)
           .toBe("150–700\u{00A0}zł/mies.");
 
@@ -1217,7 +1263,7 @@ describe(
         expect(erpLine?.label)
           .toContain("\u{00A0}×\u{00A0}2");
         expect(erpLine?.priceDeltaLabel)
-          .toBe("+14\u{00A0}000–17\u{00A0}000\u{00A0}zł");
+          .toBe("+16\u{00A0}000–20\u{00A0}000\u{00A0}zł");
 
         expect(isConditionMet(
           {
@@ -1239,11 +1285,11 @@ describe(
         expect(getTrackEntryPriceLabel("mvp"))
           .toBe("od\u{00A0}4\u{00A0}500\u{00A0}zł");
         expect(getTrackEntryPriceLabel("rescue"))
-          .toBe("od\u{00A0}2\u{00A0}500\u{00A0}zł");
+          .toBe("od\u{00A0}2\u{00A0}900\u{00A0}zł");
         expect(getTrackEntryPriceLabel("ai"))
-          .toBe("od\u{00A0}8\u{00A0}000\u{00A0}zł");
+          .toBe("od\u{00A0}9\u{00A0}000\u{00A0}zł");
         expect(getTrackEntryPriceLabel("audit"))
-          .toBe("od\u{00A0}4\u{00A0}500\u{00A0}zł");
+          .toBe("od\u{00A0}5\u{00A0}000\u{00A0}zł");
         expect(getTrackEntryPriceLabel("advisory"))
           .toBe("od\u{00A0}1\u{00A0}200\u{00A0}zł");
       },

@@ -7,9 +7,9 @@
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
-        "value": 7500
+        "value": 8000
       },
-      "primaryTimeline": "1–5 tyg.",
+      "primaryTimeline": "1–4,5 tyg.",
       "path": "/uslugi/budowa-aplikacji-mvp",
       "deliverables": [
         "Makiety ekranów, architektura i kosztorys utrzymania (Blueprint)",
@@ -24,7 +24,7 @@
           "value": 4500
         },
         "isFromPrice": false,
-        "timeline": "3–5 dni",
+        "timeline": "3–4 dni",
         "creditedOnProceed": true
       },
       "tiers": [
@@ -33,7 +33,7 @@
           "name": "Fundament pod vibecoding (np. Cursor, Lovable, Claude Code)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 7500
+            "value": 8000
           },
           "timeline": "1–1,5 tyg."
         },
@@ -42,9 +42,9 @@
           "name": "Prosta aplikacja na start – 1 proces, web + telefon (PWA)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 15000
+            "value": 16000
           },
-          "timeline": "2–3 tyg."
+          "timeline": "1,5–2,5 tyg."
         },
         {
           "id": "mvp",
@@ -53,7 +53,7 @@
             "currency": "PLN",
             "value": 29000
           },
-          "timeline": "3,5–5 tyg."
+          "timeline": "3–4,5 tyg."
         },
         {
           "id": "platform",
@@ -62,7 +62,7 @@
             "currency": "PLN",
             "value": 48000
           },
-          "timeline": "6–8 tyg."
+          "timeline": "5–7 tyg."
         }
       ]
     },
@@ -73,7 +73,7 @@
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
-        "value": 3500
+        "value": 3900
       },
       "primaryTimeline": "2 dni–1,5 tyg.",
       "path": "/uslugi/vibecoding-i-naprawa-aplikacji",
@@ -87,7 +87,7 @@
         "name": "Diagnoza kodu i plan naprawy w 48 h",
         "price": {
           "currency": "PLN",
-          "value": 2500
+          "value": 2900
         },
         "isFromPrice": false,
         "timeline": "48 h",
@@ -99,17 +99,17 @@
           "name": "Szybkie odblokowanie 1 konkretnego problemu po AI",
           "priceFrom": {
             "currency": "PLN",
-            "value": 3500
+            "value": 3900
           },
           "isFromPrice": false,
-          "timeline": "2–4 dni"
+          "timeline": "2–3 dni"
         },
         {
           "id": "vibe_harden",
           "name": "Dokończenie i zabezpieczenie aplikacji z vibecodingu na produkcję",
           "priceFrom": {
             "currency": "PLN",
-            "value": 7500
+            "value": 9000
           },
           "timeline": "1–1,5 tyg."
         },
@@ -118,7 +118,7 @@
           "name": "Przejęcie i dokończenie projektu po wykonawcy",
           "priceFrom": {
             "currency": "PLN",
-            "value": 12000
+            "value": 15000
           },
           "timeline": "2–3 tyg."
         },
@@ -127,7 +127,7 @@
           "name": "Stabilizacja i modernizacja działającego systemu (legacy)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 16000
+            "value": 20000
           },
           "timeline": "2,5–3,5 tyg."
         }
@@ -140,9 +140,9 @@
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
-        "value": 8000
+        "value": 9000
       },
-      "primaryTimeline": "1–4 tyg.",
+      "primaryTimeline": "1–3 tyg.",
       "path": "/uslugi/wdrozenia-ai-dla-firm",
       "deliverables": [
         "Dobór właściwego narzędzia – prosty kod zamiast przepalania tokenów albo bezpieczny model AI",
@@ -154,7 +154,7 @@
         "name": "Automatyzacja 1 procesu lub integracji",
         "price": {
           "currency": "PLN",
-          "value": 8000
+          "value": 9000
         },
         "isFromPrice": true,
         "timeline": "1–1,5 tyg.",
@@ -163,10 +163,10 @@
       "tiers": [
         {
           "id": "b2c_assistant",
-          "name": "Asystent AI dla klientów lub zespołu (np. WWW, e-mail, komunikatory, 24/7)",
+          "name": "Asystent AI dla klientów lub zespołu (np. strona WWW, e-mail, komunikatory, 24/7)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 9000
+            "value": 10500
           },
           "timeline": "1,5–2 tyg."
         },
@@ -175,29 +175,29 @@
           "name": "Firmowa baza wiedzy i wyszukiwanie w dokumentach (m.in. wyszukiwanie hybrydowe, RAG)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 18000
+            "value": 21000
           },
-          "timeline": "2,5–4 tyg."
+          "timeline": "2–3 tyg."
         },
         {
           "id": "agent",
           "name": "Wieloetapowa automatyzacja lub agent AI z narzędziami (m.in. MCP)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 28000
+            "value": 32000
           },
-          "timeline": "4–5,5 tyg."
+          "timeline": "3,5–4,5 tyg."
         }
       ]
     },
     {
       "id": "audit",
       "name": "Niezależny audyt kodu, bezpieczeństwa i kosztów infrastruktury",
-      "description": "Niezależny audyt kodu, architektury, bezpieczeństwa (m.in. OWASP, RODO, kontrola dostępu), kosztów infrastruktury i API oraz weryfikacja wykonawcy lub oferty dostawcy przed umową.",
+      "description": "Niezależny audyt kodu, architektury, bezpieczeństwa (m.in. OWASP, RODO, kontrola dostępu), kosztów infrastruktury i API oraz weryfikacja wykonawcy lub wyceny projektu IT przed umową.",
       "billing": "project",
       "priceFrom": {
         "currency": "PLN",
-        "value": 4500
+        "value": 5000
       },
       "primaryTimeline": "2–6 dni",
       "path": "/uslugi/audyt-aplikacji-i-kosztow",
@@ -211,7 +211,7 @@
         "name": "Audyt kosztów infrastruktury, chmury i AI (FinOps)",
         "price": {
           "currency": "PLN",
-          "value": 4500
+          "value": 5000
         },
         "isFromPrice": false,
         "timeline": "2–3 dni",
@@ -219,11 +219,21 @@
       },
       "tiers": [
         {
-          "id": "vendor-verify",
-          "name": "Niezależna weryfikacja wykonawcy, kodu lub oferty dostawcy",
+          "id": "security-arch",
+          "name": "Audyt bezpieczeństwa kodu, architektury i AI (OWASP / RODO)",
           "priceFrom": {
             "currency": "PLN",
-            "value": 6500
+            "value": 7000
+          },
+          "isFromPrice": false,
+          "timeline": "3–4 dni"
+        },
+        {
+          "id": "vendor-verify",
+          "name": "Niezależna weryfikacja wykonawcy, kodu lub wyceny projektu IT",
+          "priceFrom": {
+            "currency": "PLN",
+            "value": 7000
           },
           "isFromPrice": false,
           "timeline": "3–4 dni"
@@ -233,7 +243,7 @@
           "name": "Kompleksowy audyt 360° / due diligence i konsolidacja",
           "priceFrom": {
             "currency": "PLN",
-            "value": 9500
+            "value": 11000
           },
           "isFromPrice": false,
           "timeline": "5–6 dni"

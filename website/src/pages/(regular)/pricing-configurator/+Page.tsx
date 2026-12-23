@@ -430,7 +430,17 @@ const Page = (): JSX.Element => {
               {
                 visibleSteps.map((step, index) => (
                   <DossierStepCard
-                    baselineLabel={step.baselineLabel}
+                    baselineLabel={
+                      step.baselineLabel && (
+                        !step.baselineWhen ||
+                        isConditionMet(
+                          state,
+                          step.baselineWhen,
+                        )
+                      ) ?
+                        step.baselineLabel :
+                        undefined
+                    }
                     key={step.id}
                     number={index + 1}
                     title={step.title}

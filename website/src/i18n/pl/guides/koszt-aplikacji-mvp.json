@@ -1,10 +1,10 @@
 {
   "title": "Koszt aplikacji webowej i MVP: widełki i terminy | Amadeusz Mileszko",
-  "description": "Fundament pod vibecoding od 7 500 zł, prosta aplikacja od 15 000 zł, MVP od 29 000 zł. Sprawdź realne widełki, terminy i koszty chmury (80–350 zł/mies.).",
+  "description": "Fundament pod vibecoding od 8 000 zł, prosta aplikacja od 16 000 zł, MVP od 29 000 zł. Sprawdź realne widełki, terminy i koszty chmury (80–350 zł/mies.).",
   "article": {
     "category": "Koszty i wyceny",
     "date": "2026-12-07",
-    "description": "Fundament pod vibecoding od 7 500 zł, prosta aplikacja od 15 000 zł, MVP od 29 000 zł. Sprawdź realne widełki, terminy i koszty chmury (80–350 zł/mies.).",
+    "description": "Fundament pod vibecoding od 8 000 zł, prosta aplikacja od 16 000 zł, MVP od 29 000 zł. Sprawdź realne widełki, terminy i koszty chmury (80–350 zł/mies.).",
     "readingTime": "10 min czytania",
     "title": "Ile naprawdę kosztuje aplikacja webowa, SaaS i MVP dla firmy lub startupu?",
     "lead": "Przy wycenie portali klienta, systemów operacyjnych i produktów SaaS (B2B i B2C) budżet rozjeżdża się rzadko na samych ekranach – zwykle decydują integracje, role użytkowników, RODO i utrzymanie po premierze. Niżej zestawiam realne widełki od fundamentu pod vibecoding po rozbudowane platformy oraz ukryte koszty ofert, dzięki czemu zaplanujesz bezpieczny budżet przed podpisaniem umowy.",
@@ -12,11 +12,11 @@
       "items": [
         {
           "label": "Budżet",
-          "value": "Fundament pod vibecoding kosztuje 7 500–9 000 zł netto, prosta aplikacja na start 15 000–19 000 zł, produkcyjne MVP od 29 000 zł (29 000–35 000 zł), platforma 6+ modułów 48 000–58 000 zł (6–8 tyg.), duże systemy wieloetapowe 75 000+ zł (3–6 mies.), a sama chmura po starcie to zwykle 80–350 zł/mies."
+          "value": "Fundament pod vibecoding kosztuje 8 000–9 500 zł netto, prosta aplikacja na start 16 000–20 000 zł, produkcyjne MVP od 29 000 zł (29 000–36 000 zł z gotową specyfikacją lub +4 500 zł z etapem Blueprint), platforma 6+ modułów 48 000–58 000 zł (5–7 tyg.), duże systemy wieloetapowe 80 000+ zł (3–6 mies.), a sama chmura po starcie to zwykle 80–350 zł/mies."
         },
         {
           "label": "Czas",
-          "value": "Blueprint przygotowuję w 3–5 dni, fundament pod vibecoding w 1–1,5 tyg., prostą aplikację w 2–3 tygodnie, MVP w 3,5–5 tygodni, platformę 6+ modułów w 6–8 tygodni, a duże systemy wieloetapowe w 3–6 miesięcy."
+          "value": "Blueprint przygotowuję w 3–4 dni, fundament pod vibecoding w 1–1,5 tyg., prostą aplikację w 1,5–2,5 tyg., MVP w 3–4,5 tyg., platformę 6+ modułów w 5–7 tygodni, a duże systemy wieloetapowe w 3–6 miesięcy."
         },
         {
           "label": "Największe ryzyko",
@@ -24,7 +24,7 @@
         },
         {
           "label": "Pierwszy krok",
-          "value": "Jeśli zaczynasz od zera, wybierz Blueprint za 4 500 zł netto – całą kwotę odliczam od wdrożenia rozpoczętego w ciągu 30 dni. Jeśli masz już prototyp po AI, zamów diagnozę w 48 h za 2 500 zł netto – tę kwotę również w 100% odliczam przy naprawie rozpoczętej w ciągu 30 dni."
+          "value": "Jeśli zaczynasz od zera, wybierz Blueprint za 4 500 zł netto – przy starcie budowy w ciągu 30 dni kwota jest ujęta w wycenie wariantu od pomysłu (bez podwójnej opłaty). Jeśli masz już prototyp po AI, zamów diagnozę w 48 h za 2 900 zł netto – w 100% odliczam ją przy naprawie w 30 dni."
         }
       ],
       "takeaways": [
@@ -44,7 +44,7 @@
       },
       {
         "question": "Czy potrzebuję gotowej specyfikacji, czy możemy zacząć od Blueprintu?",
-        "answer": "Nie potrzebujesz gotowej specyfikacji – wystarczy cel biznesowy i krótki opis problemu do rozwiązania. W 3–5 dni przygotowuję Blueprint za 4 500 zł netto, który obejmuje makiety kluczowych ekranów, architekturę systemu oraz konkretną wycenę wdrożenia. Jeśli zdecydujesz się na realizację w ciągu 30 dni, całą kwotę w 100% odliczam od ceny projektu."
+        "answer": "Nie potrzebujesz gotowej specyfikacji – wystarczy cel biznesowy i krótki opis problemu do rozwiązania. W 3–4 dni przygotowuję Blueprint za 4 500 zł netto, który obejmuje makiety kluczowych ekranów, architekturę systemu oraz konkretną wycenę wdrożenia. Jeśli zdecydujesz się na realizację w ciągu 30 dni, kwota Blueprintu jest już ujęta w budżecie budowy od pomysłu i nie płacisz za nią podwójnie."
       },
       {
         "question": "Ile wynosi miesięczne utrzymanie MVP po wdrożeniu na produkcję?",
@@ -52,14 +52,14 @@
       },
       {
         "question": "Kiedy wystarczy prosta aplikacja lub MVP, a kiedy lepiej od razu planować pełną platformę?",
-        "answer": "Prosta aplikacja (15 000–19 000 zł netto, 2–3 tygodnie) albo MVP (od 29 000 zł netto, 3,5–5 tygodni) wystarczą, gdy chcesz szybko uruchomić jeden kluczowy proces sprzedażowy lub operacyjny i zweryfikować go z pierwszymi użytkownikami przed rozbudową. Pełną platformę planuję od razu wtedy, gdy zastępujesz krytyczny system wielomodułowy z wieloma rolami i integracjami – platformę 6+ modułów realizuję w 6–8 tygodni (48 000–58 000 zł netto), a duże systemy wieloetapowe w 3–6 miesięcy (75 000+ zł netto). Granicę między wariantami najlepiej rozstrzygnąć na etapie 3–5-dniowego Blueprintu za 4 500 zł netto."
+        "answer": "Prosta aplikacja (16 000–20 000 zł netto, 1,5–2,5 tyg.) albo MVP (29 000–36 000 zł netto, 3–4,5 tyg.) wystarczą, gdy chcesz szybko uruchomić jeden kluczowy proces sprzedażowy lub operacyjny i zweryfikować go z pierwszymi użytkownikami przed rozbudową. Pełną platformę planuję od razu wtedy, gdy zastępujesz krytyczny system wielomodułowy z wieloma rolami i integracjami – platformę 6+ modułów realizuję w 5–7 tygodni (48 000–58 000 zł netto), a duże systemy wieloetapowe w 3–6 miesięcy (80 000+ zł netto). Granicę między wariantami najlepiej rozstrzygnąć na etapie 3–4-dniowego Blueprintu za 4 500 zł netto."
       },
       {
         "question": "Mam prototyp wygenerowany narzędziami AI – czy obniży to koszt wdrożenia?",
-        "answer": "Tak, ale tylko wtedy, gdy prototyp ma już sprawdzone przepływy ekranów (UI/UX) i poprawny fundament danych – wtedy oszczędzasz sporą część prac frontendowych, a naprawę i zabezpieczenie aplikacji na produkcję realizuję w 1–2 tygodnie. Jeśli zaczynasz od zera i chcesz dalej rozwijać produkt z pomocą AI, możesz też zamówić bezpieczny fundament pod vibecoding za 7 500–9 000 zł netto (1–1,5 tyg.). Żeby nie zgadywać przy gotowym prototypie, zaczynam od diagnozy repozytorium za 2 500 zł netto dostarczanej w 2 dni robocze (48 h) – całą tę kwotę w 100% odliczam od naprawy lub przebudowy rozpoczętej w ciągu 30 dni."
+        "answer": "Tak, ale tylko wtedy, gdy prototyp ma już sprawdzone przepływy ekranów (UI/UX) i poprawny fundament danych – wtedy oszczędzasz sporą część prac frontendowych, a naprawę i zabezpieczenie aplikacji na produkcję realizuję w 1–1,5 tygodnia. Jeśli zaczynasz od zera i chcesz dalej rozwijać produkt z pomocą AI, możesz też zamówić bezpieczny fundament pod vibecoding za 8 000–9 500 zł netto (1–1,5 tyg.). Żeby nie zgadywać przy gotowym prototypie, zaczynam od diagnozy repozytorium za 2 900 zł netto dostarczanej w 2 dni robocze (48 h) – całą tę kwotę w 100% odliczam od naprawy lub przebudowy rozpoczętej w ciągu 30 dni."
       }
     ],
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-23",
     "relatedGuides": [
       {
         "articleId": "wybor-wykonawcy-it"
