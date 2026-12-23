@@ -9,6 +9,9 @@ allowBuilds:
   "@swc/core": true
   esbuild: true
 
+overrides:
+  domutils: ">=4.1.2"
+
 permissions:
   vike:
     skills: false
