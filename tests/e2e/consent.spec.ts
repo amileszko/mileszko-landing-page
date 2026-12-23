@@ -72,6 +72,14 @@ test(
       .toHaveCount(0);
     await expect(page.locator('a[href="https://uodo.gov.pl"]'))
       .toHaveCount(1);
+    await expect(page.locator('a[href="https://policies.google.com/technologies/partner-sites"]'))
+      .toHaveCount(1);
+
+    await page.goto("/polityki/polityka-cookies");
+    await expect(page.getByText("mileszko:contact-form-draft:v1"))
+      .toBeVisible();
+    await expect(page.locator('a[href="https://policies.google.com/technologies/partner-sites"]'))
+      .toHaveCount(1);
   },
 );
 

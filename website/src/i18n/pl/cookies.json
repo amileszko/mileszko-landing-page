@@ -20,12 +20,12 @@
   },
   "about": {
     "title": "O plikach cookies",
-    "description": "<strong>Jak działają pliki cookies na tej stronie?</strong><br/><br/>Pliki cookies to niewielkie informacje tekstowe zapisywane w Twojej przeglądarce. Niezbędne pliki cookies są stosowane na podstawie art. 399 ust. 3 Prawa komunikacji elektronicznej (PKE) – służą wyłącznie do zapamiętania Twojej decyzji w tym banerze.<br/><br/>Statystyczne pliki cookies (Google Analytics 4) są całkowicie opcjonalne i są uruchamiane dopiero po wyrażeniu zgody (art. 399 ust. 1–2 PKE oraz art. 6 ust. 1 lit. a RODO). Pełny wykaz plików i dostawców znajdziesz w zakładce „Szczegóły” oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
+    "description": "<strong>Jak działają pliki cookies i pamięć sesji na tej stronie?</strong><br/><br/>Pliki cookies to niewielkie informacje tekstowe zapisywane w Twojej przeglądarce. Niezbędne pliki cookies i lokalna pamięć sesji (sessionStorage) są stosowane na podstawie art. 399 ust. 3 Prawa komunikacji elektronicznej (PKE) – zapamiętują Twoją decyzję w tym banerze oraz chronią nieprzesłaną treść formularzy przed utratą podczas nawigacji.<br/><br/>Statystyczne pliki cookies (Google Analytics 4) są całkowicie opcjonalne i są uruchamiane dopiero po wyrażeniu zgody (art. 399 ust. 1–2 PKE oraz art. 6 ust. 1 lit. a RODO). Pełny wykaz plików i dostawców znajdziesz w zakładce „Szczegóły” oraz w <cookiesPolicyLink>Polityce cookies</cookiesPolicyLink>."
   },
   "categories": {
     "necessary": {
       "name": "Niezbędne",
-      "description": "Wymagane do prawidłowego działania serwisu – przechowują wyłącznie Twój wybór dotyczący zgody na pliki cookies, aby baner nie pojawiał się przy każdym przejściu między podstronami."
+      "description": "Wymagane do prawidłowego działania serwisu – przechowują Twój wybór dotyczący zgody na pliki cookies oraz tymczasowo zachowują nieprzesłaną treść formularza i opcje konfiguratora w pamięci sesji przeglądarki (sessionStorage)."
     },
     "statistics": {
       "name": "Statystyczne",
@@ -42,6 +42,12 @@
           "description": "Przechowuje wersję, datę oraz wybrany przez użytkownika zakres zgody na pliki cookies.",
           "duration": "1 rok (365 dni)",
           "type": "HTTP Cookie (własny)"
+        },
+        "formDrafts": {
+          "name": "mileszko:*-draft:v1 (sessionStorage)",
+          "description": "Tymczasowo przechowuje lokalnie nieprzesłaną treść formularza kontaktowego oraz konfiguracji wyceny (/wycena), aby nie utracić danych podczas nawigacji w karcie przeglądarki.",
+          "duration": "Do wysłania formularza albo zamknięcia karty",
+          "type": "sessionStorage (lokalny)"
         }
       }
     },

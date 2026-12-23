@@ -135,6 +135,12 @@ const CookiesPreferences = ({ children }: { children: React.ReactNode }) => {
                 name: t("cookies:providers.mileszko.cookies.cookieConsent.name"),
                 type: t("cookies:providers.mileszko.cookies.cookieConsent.type"),
               },
+              {
+                description: t("cookies:providers.mileszko.cookies.formDrafts.description"),
+                duration: t("cookies:providers.mileszko.cookies.formDrafts.duration"),
+                name: t("cookies:providers.mileszko.cookies.formDrafts.name"),
+                type: t("cookies:providers.mileszko.cookies.formDrafts.type"),
+              },
             ],
             provider: {
               name: t("cookies:providers.mileszko.name"),
