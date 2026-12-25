@@ -4,13 +4,13 @@
   "devDependencies": {
     "@mileszko-landing-page/inbox": "workspace:^",
     "@mileszko-landing-page/contact": "workspace:^",
-    "@types/node": "^26.6.10",
-    "aws-cdk": "^2.1149.0",
-    "aws-cdk-lib": "^2.278.0",
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1151.0",
+    "aws-cdk-lib": "^2.279.0",
     "cdk-nag": "^3.1.0",
     "constructs": "^10.8.1",
-    "openapi3-ts": "^4.6.2",
-    "tsx": "^4.23.15"
+    "openapi3-ts": "^4.6.3",
+    "tsx": "^4.23.16"
   },
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
