@@ -48,13 +48,13 @@ const readText = file => fs.readFileSync(
 const exists = file => fs.existsSync(file);
 
 const decodeHtml = value => value
-  .replaceAll("&amp;", "&")
   .replaceAll("&quot;", "\"")
-  .replaceAll("&#39;", "'");
+  .replaceAll("&#39;", "'")
+  .replaceAll("&amp;", "&");
 
 const stripScriptsAndStyles = html => html
-  .replaceAll(/<script\b[\s\S]*?<\/script>/giu, " ")
-  .replaceAll(/<style\b[\s\S]*?<\/style>/giu, " ");
+  .replaceAll(/<script\b[\s\S]*?<\/script\s*>/giu, " ")
+  .replaceAll(/<style\b[\s\S]*?<\/style\s*>/giu, " ");
 
 const getAttribute = (tag, name) => {
   const match = tag.match(new RegExp(
@@ -474,7 +474,7 @@ const validatePage = (
   }
 
   const jsonLdScripts = html.matchAll(
-    /<script\b([^>]*)>([\s\S]*?)<\/script>/giu,
+    /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/giu,
   )
     .filter(match => getAttribute(
       match[1],

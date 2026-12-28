@@ -659,7 +659,8 @@ describe(
 
             if (
               statement.Effect !== "Allow" ||
-              !services.includes("lambda.amazonaws.com")
+              !new Set(services)
+                .has("lambda.amazonaws.com")
             ) {
               continue;
             }

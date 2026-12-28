@@ -80,10 +80,11 @@ const FileUpload = ({
           return acceptedType.startsWith(".") ?
             fileExtension === acceptedType.toLowerCase() :
             mimeType === acceptedType ||
-            mimeType.startsWith(acceptedType.replace(
-              "*",
-              "",
-            ));
+            (acceptedType.endsWith("/*") &&
+              mimeType.startsWith(acceptedType.slice(
+                0,
+                -1,
+              )));
         });
 
         if (!isAccepted) {

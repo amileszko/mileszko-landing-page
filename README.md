@@ -1,17 +1,18 @@
-# Amadeusz Mileszko - Landing Page
+# Amadeusz Mileszko — Landing Page & Admin Inbox
 
-A modern, fully-featured personal landing page built as a monorepo showcasing professional services in MVP development, FinOps, and system architecture.
+Public monorepo powering [mileszko.pl](https://mileszko.pl) — a B2B engineering site, interactive `/wycena` pricing configurator, technical guides, Vike Admin Inbox SPA (`admin.mileszko.pl`), and serverless AWS CDK backend.
 
 ## 📋 Project Overview
 
-Professional landing page for Amadeusz Mileszko - Senior Full-Stack Architect specializing in:
+Independent Software & Cloud Architect (1:1 B2B collaboration from Poznań / EU) covering five core pillars:
 
-- 🚀 **MVP SaaS Development** - Build production-ready MVPs in 6 weeks
-- 💰 **FinOps Optimization** - Reduce cloud OPEX by up to 80%
-- 🔧 **Legacy Refactoring** - Modernize systems without downtime
-- 📈 **Scalable Architecture** - Design systems that grow with your business
+- **Web Apps, MVPs & Vibecoding Foundations** — B2B portals, SaaS products, and production-ready foundations from Blueprint to EU cloud deployment
+- **Vibecoding Rescue & Legacy Modernization** — hardening AI-generated prototypes (Cursor, Lovable, Bolt, Claude Code), project takeovers, and zero-downtime modernization
+- **Process Automation, Integrations & Private AI** — ERP/CRM/KSeF integrations, AI assistants, hybrid search / RAG knowledge bases, and MCP tool agents aligned with GDPR/DPA
+- **Independent Code, Security & FinOps Audits** — code/architecture/OWASP reviews, AWS/Azure/GCP/AI cost reduction, and vendor or quote verification
+- **Technology Advisory & Architecture Retainers** — 1:1 decision sessions, ongoing vibecoding oversight, and technical supervision
 
-**Live Site**: [mileszko.pl](https://mileszko.pl)
+**Live Site:** [mileszko.pl](https://mileszko.pl) · **Pricing Configurator:** [mileszko.pl/wycena](https://mileszko.pl/wycena)
 
 ## 🏗️ Monorepo Structure
 
