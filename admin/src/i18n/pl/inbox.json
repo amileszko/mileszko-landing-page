@@ -1,4 +1,6 @@
 {
+  "backToList": "Wróć do listy",
+  "contactFormBadge": "Formularz",
   "direction": {
     "all": "Wszystkie",
     "inbound": "Odebrane",
@@ -6,10 +8,16 @@
   },
   "directionFilterLabel": "Kierunek wiadomości",
   "loadMore": "Załaduj więcej",
+  "messageCount": "{{count}} wiad.",
   "messagesHeading": "Wiadomości",
   "noMessages": "Brak wiadomości.",
+  "noSearchResults": "Brak wątków pasujących do wyszukiwania.",
   "noSubject": "(bez tematu)",
   "quarantinedLabel": "Kwarantanna",
   "refresh": "Odśwież",
+  "repliedBadge": "Odpowiedziano",
+  "searchClear": "Wyczyść wyszukiwanie",
+  "searchLabel": "Szukaj wątków",
+  "searchPlaceholder": "Szukaj po nadawcy lub temacie…",
   "selectMessage": "Wybierz wiadomość z listy."
 }

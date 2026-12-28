@@ -37,6 +37,7 @@ interface InboundEmailRecord {
   Direction: "inbound" | "outbound"
   ExpiresAt: number
   From: string
+  InReplyTo?: string
   Mailbox: typeof INBOX_MAILBOX
   MessageId: string
   Metadata?: InboundEmailMetadata
@@ -49,6 +50,7 @@ interface InboundEmailRecord {
   Source?: typeof CONTACT_FORM_SOURCE
   Subject: string
   Text: string
+  ThreadId?: string
   To: string
 }
 

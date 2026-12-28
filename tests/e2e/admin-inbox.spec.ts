@@ -656,10 +656,14 @@ test(
     await adminInbox.sendReply("Reply for direction filter.");
     await expect(adminInbox.actionStatus)
       .toHaveText("Odpowiedź została wysłana.");
-    await expect(adminInbox.messageButton(/Re: Direction filter message/))
-      .toBeVisible();
     await expect(adminInbox.messageSubjects)
+      .toHaveText(["Direction filter message"]);
+    await expect(page.getByTestId("thread-count-badge"))
+      .toHaveText("2 wiad.");
+    await expect(page.getByTestId("thread-message"))
       .toHaveCount(2);
+    await expect(adminInbox.body.nth(1))
+      .toHaveText("Reply for direction filter.");
     await expect(adminInbox.directionOption("Wszystkie"))
       .toBeChecked();
 
@@ -683,9 +687,24 @@ test(
 
     await adminInbox.selectDirection("Wszystkie");
     await expect(adminInbox.messageSubjects)
-      .toHaveCount(2);
+      .toHaveText(["Direction filter message"]);
+    await expect(page.getByTestId("thread-count-badge"))
+      .toHaveText("2 wiad.");
     await expect(page)
       .not.toHaveURL(/[?&]direction=/u);
+
+    const searchInput = page.getByLabel("Szukaj wątków");
+
+    await searchInput.fill("direction");
+    await expect(adminInbox.messageSubjects)
+      .toHaveText(["Direction filter message"]);
+    await searchInput.fill("no-match-xyz");
+    await expect(adminInbox.listStatus)
+      .toHaveText("Brak wątków pasujących do wyszukiwania.");
+    await page.getByRole("button", { name: "Wyczyść wyszukiwanie" })
+      .click();
+    await expect(adminInbox.messageSubjects)
+      .toHaveText(["Direction filter message"]);
   },
 );
 

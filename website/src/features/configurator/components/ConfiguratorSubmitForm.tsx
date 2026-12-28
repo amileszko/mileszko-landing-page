@@ -168,7 +168,8 @@ const ConfiguratorSubmitForm = ({
 
   return (
     <form
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("flex flex-col gap-3 [color-scheme:dark]", className)}
+      data-surface="cockpit"
       noValidate
       onSubmit={handleSubmit}
     >

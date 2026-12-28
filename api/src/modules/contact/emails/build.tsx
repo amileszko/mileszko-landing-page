@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { type ReactElement } from "react";
 
+import { stripEmailGuards } from "./autoLinkGuard";
 import { emailI18n } from "./i18n/config";
 import {
   ContactMessageDeliveredConfiguratorEmail,
@@ -79,14 +80,16 @@ const buildEmail = async ({
     component,
     { pretty: true },
   );
-  const text = (await render(
-    component,
-    {
-      htmlToTextOptions: plainTextOptions,
-      plainText: true,
-    },
-  ))
-    .replaceAll(/\n{3,}/g, "\n\n");
+  const text = stripEmailGuards(
+    (await render(
+      component,
+      {
+        htmlToTextOptions: plainTextOptions,
+        plainText: true,
+      },
+    ))
+      .replaceAll(/\n{3,}/g, "\n\n"),
+  );
 
   if (
     requiredPlaceholder &&

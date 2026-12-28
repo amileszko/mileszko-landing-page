@@ -11,8 +11,9 @@ const TopBar = (): JSX.Element => {
   return (
     <header
       className="
-        flex items-center justify-between gap-4 bg-cockpit
-        px-4 py-3 text-cockpit-ink
+        sticky top-0 z-30 flex shrink-0
+        items-center justify-between gap-4 border-b border-cockpit-border
+        bg-cockpit px-4 py-3 text-cockpit-ink shadow-xs
         md:px-6
       "
       role="banner"
@@ -20,13 +21,14 @@ const TopBar = (): JSX.Element => {
       <div className="flex min-w-0 items-center gap-3">
         <span
           className="
-            border-l-[3px] border-brand bg-canvas px-2 py-1
-            font-mono text-xs font-semibold text-ink
+            rounded-sm border-l-[3px] border-brand-bright bg-cockpit-card px-2
+            py-1 font-mono text-xs font-semibold tracking-wider
+            text-cockpit-ink
           "
         >
           {brandMark}
         </span>
-        <p className="truncate text-sm font-semibold">
+        <p className="truncate font-heading text-sm font-semibold">
           {t("common:header")}
         </p>
       </div>

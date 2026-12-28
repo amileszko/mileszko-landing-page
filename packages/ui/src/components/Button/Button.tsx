@@ -113,7 +113,7 @@ const buttonVariants = cva(
           hover:text-cockpit-ink
         `,
         "navigation-link": `
-          py-2 text-sm font-medium transition-colors
+          py-2 text-sm font-medium text-ink transition-colors
           hover:text-brand
         `,
       },

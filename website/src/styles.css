@@ -5,11 +5,29 @@
 
 @layer base {
   html {
+    background-color: var(--color-canvas);
+    color-scheme: light;
     scroll-padding-top: 5rem;
   }
 
   body {
     @apply bg-canvas font-body text-ink antialiased;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
+    -webkit-text-fill-color: var(--color-ink);
+  }
+
+  [data-surface="cockpit"] input:-webkit-autofill,
+  [data-surface="cockpit"] input:-webkit-autofill:hover,
+  [data-surface="cockpit"] input:-webkit-autofill:focus,
+  [data-surface="cockpit"] textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-cockpit-card) inset;
+    -webkit-text-fill-color: var(--color-cockpit-ink);
   }
 
   .font-mono {

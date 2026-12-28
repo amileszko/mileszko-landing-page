@@ -3,6 +3,7 @@ import {
   type ComputedConfigurationSummary,
 } from "@mileszko-landing-page/configuration";
 
+import { guardEscapedEmailHtml } from "./autoLinkGuard";
 import emailCopy from "./i18n/pl.json";
 
 const CONFIGURATOR_LEDGER_PLACEHOLDER = "__CONFIGURATOR_LEDGER__";
@@ -20,6 +21,9 @@ const escapeHtml = (value: string): string =>
     .replaceAll("\"", "&quot;")
     .replaceAll("'", "&#39;");
 
+const escapeLedgerText = (value: string): string =>
+  guardEscapedEmailHtml(escapeHtml(value));
+
 const getLedgerKicker = (summary: ComputedConfigurationSummary): string =>
   emailCopy.ledger.kicker
     .split("{{moduleCode}}")
@@ -35,13 +39,13 @@ const renderLineItemsHtml = (
   const rows = summary.lineItems
     .map(item => `
       <tr>
-        <td style="padding:10px 0 0;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.5;color:#0A1314;">${escapeHtml(item.label)}</td>
-        <td align="right" style="padding:10px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;white-space:nowrap;">${escapeHtml(item.priceDeltaLabel)}</td>
+        <td class="email-text no-autolink" style="padding:10px 0 0;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.5;color:#0A1314;">${escapeLedgerText(item.label)}</td>
+        <td align="right" class="email-text no-autolink" style="padding:10px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;white-space:nowrap;">${escapeLedgerText(item.priceDeltaLabel)}</td>
       </tr>`)
     .join("");
 
   return `
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1px solid #E4E4DD;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="email-ledger-divider" style="margin-top:20px;border-top:1px solid #E4E4DD;">
       <tbody>${rows}</tbody>
     </table>`;
 };
@@ -54,8 +58,8 @@ const renderContextHtml = (
   }
 
   return `
-    <p style="margin:16px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#5F6B69;">${escapeHtml(emailCopy.ledger.context)}</p>
-    <p style="margin:4px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#0A1314;">${summary.contextItems.map(item => escapeHtml(item))
+    <p class="email-muted" style="margin:16px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#5F6B69;">${escapeHtml(emailCopy.ledger.context)}</p>
+    <p class="email-text no-autolink" style="margin:4px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#0A1314;">${summary.contextItems.map(item => escapeLedgerText(item))
       .join(" • ")}</p>`;
 };
 
@@ -64,14 +68,14 @@ const renderOptionalRowsHtml = (
 ): string => {
   const timelineRow = `
     <tr>
-      <td style="padding:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">${escapeHtml(emailCopy.ledger.timeline)}</td>
-      <td align="right" style="padding:12px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">${escapeHtml(summary.timelineLabel)}</td>
+      <td class="email-muted" style="padding:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">${escapeHtml(emailCopy.ledger.timeline)}</td>
+      <td align="right" class="email-text no-autolink" style="padding:12px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">${escapeLedgerText(summary.timelineLabel)}</td>
     </tr>`;
   const opexRow = summary.opexLabel ?
     `
     <tr>
-      <td style="padding:8px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">${escapeHtml(emailCopy.ledger.opex)}</td>
-      <td align="right" style="padding:8px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">${escapeHtml(summary.opexLabel)}</td>
+      <td class="email-muted" style="padding:8px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">${escapeHtml(emailCopy.ledger.opex)}</td>
+      <td align="right" class="email-text no-autolink" style="padding:8px 0 0 16px;font-family:'JetBrains Mono','Courier New',monospace;font-size:12px;line-height:1.5;color:#0A1314;">${escapeLedgerText(summary.opexLabel)}</td>
     </tr>` :
     "";
 
@@ -88,14 +92,14 @@ const renderNotesHtml = (
 
   if (summary.safeStartLabel) {
     parts.push(`
-      <p style="margin:16px 0 0;padding:12px;background-color:#FFFFFF;border:1px solid #E4E4DD;border-radius:4px;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#0A1314;">
-        <strong>${escapeHtml(emailCopy.ledger.safeStart)}:</strong> ${escapeHtml(summary.safeStartLabel)}
+      <p class="email-ledger-note no-autolink" style="margin:16px 0 0;padding:12px;background-color:#FFFFFF;border:1px solid #E4E4DD;border-radius:4px;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#0A1314;">
+        <strong>${escapeHtml(emailCopy.ledger.safeStart)}:</strong> ${escapeLedgerText(summary.safeStartLabel)}
       </p>`);
   }
 
   if (summary.extraNoteLabel) {
     parts.push(`
-      <p style="margin:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#5F6B69;">${escapeHtml(summary.extraNoteLabel)}</p>`);
+      <p class="email-muted no-autolink" style="margin:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#5F6B69;">${escapeLedgerText(summary.extraNoteLabel)}</p>`);
   }
 
   return parts.join("");
@@ -105,29 +109,29 @@ const renderConfiguratorLedgerHtml = (
   summary: ComputedConfigurationSummary,
 ): string => {
   return `
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F5F1;border:1px solid #D6D6CE;border-radius:4px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="email-ledger" style="background-color:#F5F5F1;border:1px solid #D6D6CE;border-radius:4px;">
       <tbody>
         <tr>
-          <td style="padding:24px;">
-            <p style="margin:0;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#0F766E;">${escapeHtml(getLedgerKicker(summary))}</p>
-            <p style="margin:8px 0 0;font-family:Inter,Arial,sans-serif;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">${escapeHtml(summary.moduleTitle)}</p>
+          <td class="email-ledger-cell" style="padding:24px;">
+            <p class="email-accent no-autolink" style="margin:0;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#0F766E;">${escapeLedgerText(getLedgerKicker(summary))}</p>
+            <p class="email-heading no-autolink" style="margin:8px 0 0;font-family:Inter,Arial,sans-serif;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">${escapeLedgerText(summary.moduleTitle)}</p>
             ${renderLineItemsHtml(summary)}
             ${renderContextHtml(summary)}
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1.5px dashed #D6D6CE;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="email-ledger-divider" style="margin-top:20px;border-top:1.5px dashed #D6D6CE;">
               <tbody>
                 <tr>
-                  <td style="padding:16px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">${escapeHtml(emailCopy.ledger.total)}</td>
+                  <td class="email-muted" style="padding:16px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5F6B69;">${escapeHtml(emailCopy.ledger.total)}</td>
                 </tr>
                 <tr>
-                  <td style="padding:4px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">${escapeHtml(summary.totalLabel)}</td>
+                  <td class="email-heading no-autolink" style="padding:4px 0 0;font-family:'JetBrains Mono','Courier New',monospace;font-size:20px;line-height:1.3;font-weight:600;color:#0A1314;">${escapeLedgerText(summary.totalLabel)}</td>
                 </tr>
               </tbody>
             </table>
             ${renderOptionalRowsHtml(summary)}
             ${renderNotesHtml(summary)}
-            <p style="margin:20px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.6;color:#5F6B69;">${escapeHtml(emailCopy.ledger.disclaimer)}</p>
+            <p class="email-muted no-autolink" style="margin:20px 0 0;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.6;color:#5F6B69;">${escapeLedgerText(emailCopy.ledger.disclaimer)}</p>
             <p style="margin:12px 0 0;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;">
-              <a href="${escapeHtml(summary.resumeUrl)}" style="color:#0F766E;text-decoration:underline;">${escapeHtml(emailCopy.ledger.openLink)} &rarr;</a>
+              <a class="email-link" href="${escapeHtml(summary.resumeUrl)}" style="color:#0F766E;text-decoration:underline;">${escapeHtml(emailCopy.ledger.openLink)} &rarr;</a>
             </p>
           </td>
         </tr>

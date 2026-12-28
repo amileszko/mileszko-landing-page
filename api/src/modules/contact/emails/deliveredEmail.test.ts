@@ -5,6 +5,7 @@ import {
 import { type ContactMessagePayload } from "@mileszko-landing-page/contact";
 import { describe, expect, it } from "vitest";
 
+import { stripEmailGuards } from "./autoLinkGuard";
 import {
   buildDeliveredEmailContent,
   type DeliveredEmailTemplates,
@@ -78,9 +79,9 @@ describe(
           .not.toContain(CONFIGURATOR_LEDGER_PLACEHOLDER);
         expect(content.text)
           .not.toContain(CONFIGURATOR_LEDGER_PLACEHOLDER);
-        expect(content.html)
+        expect(stripEmailGuards(content.html))
           .toContain(summary.moduleTitle);
-        expect(content.html)
+        expect(stripEmailGuards(content.html))
           .toContain(summary.totalLabel);
         expect(content.text)
           .toContain(summary.totalLabel);

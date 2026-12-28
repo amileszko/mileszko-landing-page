@@ -1,15 +1,19 @@
 import { Link, Text } from "@react-email/components";
 import { useTranslation } from "react-i18next";
 
+import { guardEmailText } from "../autoLinkGuard";
+
 const linkClassName =
-  "inline cursor-pointer text-brand-300 underline";
+  "email-link inline cursor-pointer text-brand-300 underline";
 
 const EmailLegalFooter = () => {
   const { t } = useTranslation();
 
   return (
-    <Text className="m-0 text-xs text-footer-text">
-      {t("legal.company")}
+    <Text className="email-footer-text m-0 text-xs text-footer-text">
+      <span className="no-autolink">
+        {guardEmailText(t("legal.company"))}
+      </span>
       {" "}
       {t("legal.privacyPolicyPrefix")}
       {" "}

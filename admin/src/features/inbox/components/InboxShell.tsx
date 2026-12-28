@@ -1,4 +1,4 @@
-import { type JSX, useRef, useState } from "react";
+import { type JSX, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { LoadingStatus } from "../../../components/LoadingStatus";
@@ -12,9 +12,40 @@ import {
   readDirectionFilter,
 } from "../directionFilter";
 import { buildMessagePath, readMessageId } from "../messageSelection";
+import {
+  filterThreads,
+  findThreadForMessage,
+  groupMessagesIntoThreads,
+} from "../messageThreads";
 import { MessageDetailPanel } from "./MessageDetailPanel";
 import { MessageListPanel } from "./MessageListPanel";
 import { TopBar } from "./TopBar";
+
+const scrollIntoViewIfCompact = (element: HTMLElement | null): void => {
+  if (!element || globalThis.innerWidth >= 768) {
+    return;
+  }
+
+  const prefersReducedMotion = globalThis.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  element.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+    block: "start",
+  });
+};
+
+const scrollToTop = (): void => {
+  const prefersReducedMotion = globalThis.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  globalThis.scrollTo({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+    top: 0,
+  });
+};
 
 const InboxShell = (): JSX.Element => {
   const { t } = useTranslation();
@@ -24,6 +55,7 @@ const InboxShell = (): JSX.Element => {
   ] = useState<string | undefined>(() =>
     readMessageId(location.href));
   const selectedMessageIdRef = useRef(selectedMessageId);
+  const detailPanelRef = useRef<HTMLElement | null>(null);
   const selectMessage = (messageId: string | undefined) => {
     selectedMessageIdRef.current = messageId;
     setSelectedMessageId(messageId);
@@ -33,11 +65,37 @@ const InboxShell = (): JSX.Element => {
     setShowDeletedNotice,
   ] = useState(false);
   const [
+    searchQuery,
+    setSearchQuery,
+  ] = useState("");
+  const [
     direction,
     setDirection,
   ] = useState<DirectionFilter>(() =>
     readDirectionFilter(location.href));
   const messagesQuery = useMessagesQuery(direction);
+  const messages = useMemo(
+    () => flattenUniqueMessages(messagesQuery.data?.pages ?? []),
+    [messagesQuery.data?.pages],
+  );
+  const allThreads = useMemo(
+    () => groupMessagesIntoThreads(messages),
+    [messages],
+  );
+  const visibleThreads = useMemo(
+    () => filterThreads(allThreads, searchQuery),
+    [
+      allThreads,
+      searchQuery,
+    ],
+  );
+  const selectedThread = useMemo(
+    () => findThreadForMessage(allThreads, selectedMessageId),
+    [
+      allThreads,
+      selectedMessageId,
+    ],
+  );
   const handleDirectionChange = (nextDirection: DirectionFilter) => {
     setDirection(nextDirection);
     history.replaceState(
@@ -54,6 +112,7 @@ const InboxShell = (): JSX.Element => {
       "",
       buildMessagePath(location.href, messageId),
     );
+    scrollIntoViewIfCompact(detailPanelRef.current);
   };
   const handleDeletedMessage = (deletedMessageId: string) => {
     if (selectedMessageIdRef.current !== deletedMessageId) {
@@ -76,15 +135,20 @@ const InboxShell = (): JSX.Element => {
   const errorMessage = messagesQuery.isError ?
     messagesQuery.error.message :
     undefined;
-  const messages = flattenUniqueMessages(messagesQuery.data?.pages ?? []);
 
   return (
-    <>
+    <div className="
+      flex min-h-dvh flex-col bg-canvas
+      md:h-dvh md:overflow-hidden
+    "
+    >
       <TopBar />
-      <main className="
-        grid gap-6 p-4
-        md:grid-cols-[minmax(280px,1fr)_minmax(0,2fr)] md:p-6
-      "
+      <main
+        className="
+          mx-auto grid w-full max-w-[1600px] flex-1
+          gap-4 p-3
+          md:min-h-0 md:grid-cols-[minmax(320px,390px)_minmax(0,1fr)] md:gap-5 md:overflow-hidden md:p-5
+        "
       >
         <MessageListPanel
           direction={direction}
@@ -93,7 +157,6 @@ const InboxShell = (): JSX.Element => {
           isFetching={messagesQuery.isFetching}
           isLoadingMore={messagesQuery.isFetchingNextPage}
           isPlaceholderData={messagesQuery.isPlaceholderData}
-          messages={messages}
           onDirectionChange={handleDirectionChange}
           onLoadMore={
             () => {
@@ -110,17 +173,24 @@ const InboxShell = (): JSX.Element => {
               void messagesQuery.refetch();
             }
           }
+          onSearchChange={setSearchQuery}
           onSelect={handleSelectMessage}
+          searchQuery={searchQuery}
           selectedMessageId={selectedMessageId}
+          threads={visibleThreads}
+          totalThreadCount={allThreads.length}
         />
         <MessageDetailPanel
-          key={selectedMessageId ?? "none"}
+          key={selectedThread?.id ?? selectedMessageId ?? "none"}
           messageId={selectedMessageId}
+          onBackToList={scrollToTop}
           onDeleted={handleDeletedMessage}
+          panelRef={detailPanelRef}
           showDeletedNotice={showDeletedNotice}
+          thread={selectedThread}
         />
       </main>
-    </>
+    </div>
   );
 };
 

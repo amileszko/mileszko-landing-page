@@ -76,8 +76,8 @@ const ReplyForm = ({
           isHidden ?
             "hidden" :
             `
-              mt-5 flex flex-col gap-2 border-t
-              border-border pt-5
+              mt-5 flex flex-col gap-3 rounded-sm
+              border border-border bg-surface-muted p-4
             `
         }
         data-testid="reply-form"
@@ -99,8 +99,9 @@ const ReplyForm = ({
                     aria-required="true"
                     disabled={replyMutation.isPending}
                     maxLength={maxReplyLength}
+                    placeholder={t("message:replyPlaceholder")}
                     required
-                    rows={6}
+                    rows={5}
                   />
                 </FormControl>
                 <FormMessage />
@@ -108,14 +109,16 @@ const ReplyForm = ({
             )
           }
         />
-        <Button
-          disabled={replyMutation.isPending}
-          isLoading={replyMutation.isPending}
-          type="submit"
-          variant="cta-primary"
-        >
-          {t("message:sendReply")}
-        </Button>
+        <div className="flex justify-end">
+          <Button
+            disabled={replyMutation.isPending}
+            isLoading={replyMutation.isPending}
+            type="submit"
+            variant="cta-primary"
+          >
+            {t("message:sendReply")}
+          </Button>
+        </div>
       </form>
     </FormProvider>
   );

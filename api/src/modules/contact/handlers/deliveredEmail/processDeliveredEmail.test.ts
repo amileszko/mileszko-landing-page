@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import {
   createTestAwsEnvironment,
 } from "../../../../../../tests/helpers/awsFakes";
+import { stripEmailGuards } from "../../emails/autoLinkGuard";
 import { type DeliveredEmailTemplates } from "../../emails/deliveredEmail";
 import {
   CONFIGURATOR_LEDGER_PLACEHOLDER,
@@ -128,7 +129,7 @@ describe(
           .not.toContain(CONFIGURATOR_LEDGER_PLACEHOLDER);
         expect(text)
           .not.toContain(CONFIGURATOR_LEDGER_PLACEHOLDER);
-        expect(html)
+        expect(stripEmailGuards(html))
           .toContain(summary.totalLabel);
         expect(text)
           .toContain(summary.totalLabel);

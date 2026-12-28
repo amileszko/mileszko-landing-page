@@ -11,8 +11,9 @@ const MessageBody = ({ text }: MessageBodyProps): JSX.Element => {
   return (
     <pre
       className="
-        max-h-[26rem] overflow-auto rounded-sm border border-border
-        bg-surface-muted p-4 font-body leading-relaxed whitespace-pre-wrap
+        overflow-x-auto rounded-sm border border-border bg-surface-muted
+        p-4 font-body text-sm leading-relaxed wrap-anywhere
+        whitespace-pre-wrap text-ink
       "
       data-testid="message-body"
     >

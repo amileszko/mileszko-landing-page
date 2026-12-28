@@ -67,7 +67,7 @@ const ConfirmDialog = ({
       aria-labelledby={titleId}
       className="
         m-auto w-[min(32rem,calc(100vw-2rem))] rounded-sm border border-border
-        bg-surface p-0 text-ink shadow-xl
+        bg-surface p-0 text-ink [color-scheme:light] shadow-xl
         backdrop:bg-ink/50
       "
       onCancel={handleCancel}

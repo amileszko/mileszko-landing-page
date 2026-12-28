@@ -5,6 +5,7 @@ import {
 } from "@mileszko-landing-page/configuration";
 import { describe, expect, it } from "vitest";
 
+import { HTML_ZWNJ, stripEmailGuards } from "./autoLinkGuard";
 import {
   escapeHtml,
   renderConfiguratorLedger,
@@ -63,13 +64,13 @@ describe(
         const summary = buildSummary();
         const ledger = renderConfiguratorLedger(summary);
 
-        expect(ledger.html)
+        expect(stripEmailGuards(ledger.html))
           .toContain(summary.moduleCode);
-        expect(ledger.html)
+        expect(stripEmailGuards(ledger.html))
           .toContain(summary.moduleTitle);
-        expect(ledger.html)
+        expect(stripEmailGuards(ledger.html))
           .toContain(summary.totalLabel);
-        expect(ledger.html)
+        expect(stripEmailGuards(ledger.html))
           .toContain(summary.timelineLabel);
         expect(ledger.html)
           .toContain(summary.resumeUrl.replaceAll("&", "&amp;"));
@@ -79,7 +80,7 @@ describe(
           .toContain(summary.resumeUrl);
 
         for (const item of summary.lineItems) {
-          expect(ledger.html)
+          expect(stripEmailGuards(ledger.html))
             .toContain(item.label);
           expect(ledger.text)
             .toContain(item.label);
@@ -224,10 +225,12 @@ describe(
         };
         const ledger = renderConfiguratorLedger(summary);
 
-        expect(ledger.html)
+        expect(stripEmailGuards(ledger.html))
           .toContain("Naprawa logowania i uprawnień (RLS)");
-        expect(ledger.html)
+        expect(stripEmailGuards(ledger.html))
           .toContain("1\u{00A0}800\u{00A0}zł\u{00A0}netto");
+        expect(ledger.html)
+          .toContain(`1\u{00A0}${HTML_ZWNJ}800\u{00A0}zł\u{00A0}netto`);
         expect(ledger.html)
           .toContain("Bezpieczny start");
         expect(ledger.html)
@@ -240,6 +243,30 @@ describe(
           .toContain("Bezpieczny start: Diagnoza odliczana od wdrożenia");
         expect(ledger.text)
           .toContain("+23% VAT");
+      },
+    );
+
+    it(
+      "guards m.in. abbreviations and numeric ranges in HTML while keeping plain text clean",
+      () => {
+        const summary = buildComputedConfigurationSummary(
+          {
+            ...DEFAULT_CONFIGURATOR_STATES.audit,
+            purpose: "security_arch",
+            scale: "scale_m",
+          },
+          "https://mileszko.pl",
+        );
+        const ledger = renderConfiguratorLedger(summary);
+
+        expect(ledger.html)
+          .toContain(`m${HTML_ZWNJ}.in.`);
+        expect(ledger.html)
+          .not.toContain("(m.in.");
+        expect(ledger.text)
+          .toContain("(m.in.");
+        expect(ledger.text)
+          .not.toContain(HTML_ZWNJ);
       },
     );
 

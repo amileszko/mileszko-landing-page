@@ -27,8 +27,9 @@ const TabsTrigger = ({
             "data-[state=active]:border-brand data-[state=active]:bg-brand-soft data-[state=active]:font-semibold data-[state=active]:text-brand",
           ) :
           `
-            -mb-px border-b-2 border-transparent py-2.5 text-sm
-            font-medium whitespace-nowrap text-ink-muted
+            -mb-px inline-flex items-center justify-center border-b-2
+            border-transparent py-2.5 text-center text-sm font-medium
+            text-ink-muted
             hover:text-ink
             data-[state=active]:border-brand data-[state=active]:font-semibold data-[state=active]:text-brand
           `,

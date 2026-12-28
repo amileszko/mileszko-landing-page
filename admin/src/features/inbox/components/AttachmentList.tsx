@@ -19,9 +19,18 @@ const AttachmentList = ({
   const { t } = useTranslation();
   const pageProtocol = globalThis.location.protocol;
 
+  if (attachments.length === 0) {
+    return (
+      <div
+        className="hidden"
+        data-testid="message-attachments"
+      />
+    );
+  }
+
   return (
     <div
-      className="my-3 flex flex-col gap-1"
+      className="mt-3 flex flex-wrap gap-2"
       data-testid="message-attachments"
     >
       {
@@ -34,7 +43,14 @@ const AttachmentList = ({
             )
           ) {
             return (
-              <span key={attachment.id}>
+              <span
+                className="
+                  inline-flex items-center rounded-sm border border-border
+                  bg-surface-muted px-2.5 py-1 font-mono text-xs
+                  text-ink-muted
+                "
+                key={attachment.id}
+              >
                 {attachment.filename}
               </span>
             );
@@ -43,7 +59,11 @@ const AttachmentList = ({
           return (
             <a
               className="
-                text-brand underline decoration-1 underline-offset-3
+                inline-flex items-center rounded-sm border border-brand-border
+                bg-brand-soft px-2.5 py-1 font-mono text-xs
+                font-medium text-brand underline decoration-1 underline-offset-3
+                transition-colors
+                hover:border-brand hover:text-brand-hover
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand focus-visible:outline-solid
               "
               href={attachment.url}
@@ -57,9 +77,9 @@ const AttachmentList = ({
         })
       }
       {
-        isQuarantined && attachments.length > 0 && (
+        isQuarantined && (
           <p
-            className="text-sm text-ink-muted"
+            className="w-full text-sm text-error-700"
             data-testid="attachments-blocked-notice"
           >
             {t("message:quarantinedAttachmentsBlocked")}

@@ -4,6 +4,9 @@
   "deleteConfirm": "Usunąć tę wiadomość i jej załączniki?",
   "deleteConfirmTitle": "Usunąć wiadomość?",
   "deleteMessage": "Usuń wiadomość",
+  "deleteReply": "Usuń odpowiedź",
+  "deleteReplyConfirm": "Usunąć tę wysłaną odpowiedź?",
+  "deleteReplyConfirmTitle": "Usunąć odpowiedź?",
   "deleted": "Wiadomość została usunięta.",
   "deleting": "Usuwanie…",
   "detailsHeading": "Szczegóły wiadomości",
@@ -25,7 +28,9 @@
   "quarantinedAttachmentsBlocked": "Pobieranie załączników zablokowane dla wiadomości w kwarantannie.",
   "replyEmpty": "Wpisz treść odpowiedzi.",
   "replyLabel": "Odpowiedź",
+  "replyPlaceholder": "Wpisz odpowiedź do klienta…",
   "replySending": "Wysyłanie…",
   "replySent": "Odpowiedź została wysłana.",
-  "sendReply": "Wyślij odpowiedź"
+  "sendReply": "Wyślij odpowiedź",
+  "threadCount": "Wiadomości w wątku: {{count}}"
 }

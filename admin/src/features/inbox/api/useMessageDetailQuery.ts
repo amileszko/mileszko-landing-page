@@ -1,5 +1,5 @@
 import { adminMessageDetailResponseSchema } from "@mileszko-landing-page/inbox";
-import { queryOptions, useQuery } from "@tanstack/react-query";
+import { queryOptions, useQueries, useQuery } from "@tanstack/react-query";
 
 import { type AdminApiClient } from "./adminApiClient";
 import { inboxQueryKeys } from "./queryKeys";
@@ -40,4 +40,17 @@ const useMessageDetailQuery = (messageId: string | undefined) => {
   ));
 };
 
-export { createMessageDetailQueryOptions, useMessageDetailQuery };
+const useThreadMessageDetails = (messageIds: string[]) => {
+  const client = useAdminApiClient();
+
+  return useQueries({
+    queries: messageIds.map(messageId =>
+      createMessageDetailQueryOptions(client, messageId)),
+  });
+};
+
+export {
+  createMessageDetailQueryOptions,
+  useMessageDetailQuery,
+  useThreadMessageDetails,
+};

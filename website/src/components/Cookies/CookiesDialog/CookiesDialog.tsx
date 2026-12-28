@@ -140,14 +140,37 @@ const CookiesDialog = ({
           value={tabValue}
         >
           <div className="flex shrink-0 flex-col gap-4">
-            <TabsList>
-              <TabsTrigger value="agreement">
+            <TabsList
+              className="
+                grid grid-cols-3 gap-0
+                sm:flex sm:gap-6
+              "
+            >
+              <TabsTrigger
+                className="
+                  px-1 text-xs leading-tight
+                  sm:px-0 sm:text-sm sm:whitespace-nowrap
+                "
+                value="agreement"
+              >
                 {t("cookies:agreement.title")}
               </TabsTrigger>
-              <TabsTrigger value="details">
+              <TabsTrigger
+                className="
+                  px-1 text-xs leading-tight
+                  sm:px-0 sm:text-sm sm:whitespace-nowrap
+                "
+                value="details"
+              >
                 {t("cookies:details.title")}
               </TabsTrigger>
-              <TabsTrigger value="about">
+              <TabsTrigger
+                className="
+                  px-1 text-xs leading-tight
+                  sm:px-0 sm:text-sm sm:whitespace-nowrap
+                "
+                value="about"
+              >
                 {t("cookies:about.title")}
               </TabsTrigger>
             </TabsList>

@@ -783,6 +783,63 @@ describe(
     );
 
     it(
+      "persists normalized In-Reply-To and References thread root identifiers",
+      async () => {
+        const environment = createEnvironment();
+        const handler = createInboundEmailProcessor(createDeps(environment));
+        const raw = Buffer.from([
+          "From: Client <client@example.com>",
+          "To: kontakt@b2b.mileszko.pl",
+          "Subject: Re: Wycena MVP",
+          "Message-ID: <reply-2@mail.example.com>",
+          "In-Reply-To: <reply-1@b2b.mileszko.pl>",
+          "References: <root-msg@mail.example.com> <reply-1@b2b.mileszko.pl>",
+          "Content-Type: text/plain; charset=utf-8",
+          "",
+          "Dziękuję za odpowiedź.",
+        ].join("\r\n"));
+
+        await seedRawEmail(environment, raw);
+        await handler(buildEvent(RAW_KEY));
+
+        const [item] = items(environment);
+
+        expect(item.InReplyTo)
+          .toBe("reply-1@b2b.mileszko.pl");
+        expect(item.ThreadId)
+          .toBe("root-msg@mail.example.com");
+      },
+    );
+
+    it(
+      "falls back to In-Reply-To as ThreadId when References is absent",
+      async () => {
+        const environment = createEnvironment();
+        const handler = createInboundEmailProcessor(createDeps(environment));
+        const raw = Buffer.from([
+          "From: Client <client@example.com>",
+          "To: kontakt@b2b.mileszko.pl",
+          "Subject: Re: Wycena MVP",
+          "Message-ID: <reply-only@mail.example.com>",
+          "In-Reply-To: <parent@b2b.mileszko.pl>",
+          "Content-Type: text/plain; charset=utf-8",
+          "",
+          "Kolejna wiadomość.",
+        ].join("\r\n"));
+
+        await seedRawEmail(environment, raw);
+        await handler(buildEvent(RAW_KEY));
+
+        const [item] = items(environment);
+
+        expect(item.InReplyTo)
+          .toBe("parent@b2b.mileszko.pl");
+        expect(item.ThreadId)
+          .toBe("parent@b2b.mileszko.pl");
+      },
+    );
+
+    it(
       "skips the SES setup notification and non-inbound objects",
       async () => {
         const environment = createEnvironment();

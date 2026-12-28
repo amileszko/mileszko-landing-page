@@ -107,6 +107,7 @@ const Head = () => {
         sizes="180x180"
       />
       <meta content="Mileszko" name="apple-mobile-web-app-title" />
+      <meta content="light" name="color-scheme" />
       <meta content="#F5F5F1" name="theme-color" />
       <link href="/site.webmanifest" rel="manifest" />
       <script type="application/ld+json">

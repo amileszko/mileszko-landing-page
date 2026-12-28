@@ -1430,6 +1430,31 @@ describe(
 
         expect(outbound?.Subject)
           .toBe("Re: Istniejący temat");
+        expect(outbound?.InReplyTo)
+          .toBe("reply-target");
+        expect(outbound?.ThreadId)
+          .toBe("reply-target");
+
+        const listed = await handler(buildEvent({
+          method: "GET",
+          path: "/admin/messages",
+        }));
+        const listedOutbound = bodyOf<{
+          messages: {
+            InReplyTo?: string
+            MessageId: string
+            ThreadId?: string
+            To?: string
+          }[]
+        }>(listed).messages
+          .find(item => item.MessageId === "outbound-1");
+
+        expect(listedOutbound)
+          .toMatchObject({
+            InReplyTo: "reply-target",
+            ThreadId: "reply-target",
+            To: "client@example.com",
+          });
       },
     );
 

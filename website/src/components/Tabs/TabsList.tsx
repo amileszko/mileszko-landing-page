@@ -21,8 +21,8 @@ const TabsList = ({
             overflow-visible
           ` :
           `
-            flex w-full items-center gap-6 overflow-x-auto
-            border-b border-border
+            flex w-full items-stretch gap-6 border-b
+            border-border
           `,
         className,
       )

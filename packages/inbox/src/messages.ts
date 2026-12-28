@@ -32,11 +32,19 @@ const adminMessageSummarySchema = z.object({
   AuthVerdict: adminAuthVerdictSchema.optional(),
   Direction: adminDirectionSchema,
   From: z.string(),
+  InReplyTo: z.string()
+    .optional(),
   MessageId: z.string(),
   Quarantined: z.boolean()
     .optional(),
   ReceivedAt: z.string(),
+  Source: z.string()
+    .optional(),
   Subject: z.string(),
+  ThreadId: z.string()
+    .optional(),
+  To: z.string()
+    .optional(),
 });
 
 const adminMessageListResponseSchema = z.object({
@@ -60,6 +68,8 @@ const adminMessageSchema = z.object({
     .optional(),
   Direction: adminDirectionSchema,
   From: z.string(),
+  InReplyTo: z.string()
+    .optional(),
   MessageId: z.string(),
   Metadata: adminMessageMetadataSchema.optional(),
   Nda: z.string()
@@ -69,6 +79,8 @@ const adminMessageSchema = z.object({
   ReceivedAt: z.string(),
   Subject: z.string(),
   Text: z.string(),
+  ThreadId: z.string()
+    .optional(),
   To: z.string(),
 });
 

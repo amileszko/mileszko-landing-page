@@ -5,9 +5,9 @@ import { EmailLayout, Spacer } from "../components/EmailLayout";
 import { EmailLegalFooter } from "../components/EmailLegalFooter";
 
 const bodyLinkClassName =
-  "inline cursor-pointer text-brand-500 underline";
+  "email-link inline cursor-pointer text-brand-500 underline";
 const footerLinkClassName =
-  "inline cursor-pointer text-brand-300 underline";
+  "email-link inline cursor-pointer text-brand-300 underline";
 
 const ContactMessageDeliveredEmail = () => {
   const { t } = useTranslation();
@@ -17,7 +17,7 @@ const ContactMessageDeliveredEmail = () => {
       footer={
         (
           <>
-            <Text className="m-0 text-sm text-footer-text">
+            <Text className="email-footer-text m-0 text-sm text-footer-text">
               {t("delivered.footerHelpPrefix")}
               {" "}
               <Link
@@ -31,14 +31,14 @@ const ContactMessageDeliveredEmail = () => {
               .
             </Text>
             <Spacer className="h-6" />
-            <Text className="m-0 text-footer-text">
+            <Text className="email-footer-text m-0 text-footer-text">
               {t("delivered.signOff")}
               <br />
               {t("delivered.signature")}
             </Text>
             <Spacer className="h-6" />
             <Hr
-              className="m-0 h-px border-0 bg-footer-line"
+              className="email-footer-hr m-0 h-px border-0 bg-footer-line"
               data-skip-in-text="true"
             />
             <Spacer className="h-6" />
@@ -51,18 +51,18 @@ const ContactMessageDeliveredEmail = () => {
     >
       <Heading
         as="h1"
-        className="m-0 font-heading text-h1 font-semibold text-ink"
+        className="email-heading m-0 font-heading text-h1 font-semibold text-ink"
       >
         {t("delivered.heading")}
       </Heading>
       <Spacer className="h-6" />
-      <Text className="m-0 text-base text-muted">
+      <Text className="email-muted m-0 text-base text-muted">
         {t("delivered.intro")}
       </Text>
       <Spacer className="h-8" />
       <Heading
         as="h2"
-        className="m-0 font-heading text-h3 font-semibold text-ink"
+        className="email-heading m-0 font-heading text-h3 font-semibold text-ink"
       >
         {t("delivered.nextStepsHeading")}
       </Heading>
@@ -70,27 +70,27 @@ const ContactMessageDeliveredEmail = () => {
       <table
         cellPadding="0"
         cellSpacing="0"
-        className="text-base text-ink"
+        className="email-text text-base text-ink"
         width="100%"
       >
         <tbody>
           <tr>
-            <td className="pl-0 pr-3 align-top text-brand-500">
+            <td className="email-accent pl-0 pr-3 align-top text-brand-500">
               →
             </td>
             <td className="align-top">
-              <Text className="m-0">
+              <Text className="email-text m-0">
                 {t("delivered.ndaText")}
               </Text>
               <Spacer className="h-3" />
             </td>
           </tr>
           <tr>
-            <td className="pl-0 pr-3 align-top text-brand-500">
+            <td className="email-accent pl-0 pr-3 align-top text-brand-500">
               →
             </td>
             <td className="align-top">
-              <Text className="m-0">
+              <Text className="email-text m-0">
                 {t("delivered.schedulePrefix")}
                 {" "}
                 <Link
@@ -108,11 +108,11 @@ const ContactMessageDeliveredEmail = () => {
             </td>
           </tr>
           <tr>
-            <td className="pl-0 pr-3 align-top text-brand-500">
+            <td className="email-accent pl-0 pr-3 align-top text-brand-500">
               →
             </td>
             <td className="align-top">
-              <Text className="m-0">
+              <Text className="email-text m-0">
                 {t("delivered.attachmentsText")}
               </Text>
             </td>

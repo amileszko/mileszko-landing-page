@@ -4,7 +4,20 @@
 @source "../../packages/ui/src";
 
 @layer base {
+  html {
+    background-color: var(--color-canvas);
+    color-scheme: light;
+  }
+
   body {
     @apply bg-canvas font-body text-ink antialiased;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
+    -webkit-text-fill-color: var(--color-ink);
   }
 }

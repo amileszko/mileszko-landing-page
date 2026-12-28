@@ -83,6 +83,13 @@ const PolicyPage = ({
                       target="_blank"
                     />
                   ),
+                  calPrivacyLink: (
+                    <TextLink
+                      href={t("paths:calPrivacy")}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    />
+                  ),
                   contactLink: <TextLink href={t("paths:contact")} />,
                   cookiesLink: <TextLink onClick={openCookiesDialog} />,
                   cookiesPolicyLink: (

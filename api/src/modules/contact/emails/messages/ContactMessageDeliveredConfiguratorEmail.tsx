@@ -9,9 +9,9 @@ interface ContactMessageDeliveredConfiguratorEmailProps {
 }
 
 const bodyLinkClassName =
-  "inline cursor-pointer text-brand-500 underline";
+  "email-link inline cursor-pointer text-brand-500 underline";
 const footerLinkClassName =
-  "inline cursor-pointer text-brand-300 underline";
+  "email-link inline cursor-pointer text-brand-300 underline";
 
 const ContactMessageDeliveredConfiguratorEmail = ({
   ledgerPlaceholder,
@@ -23,7 +23,7 @@ const ContactMessageDeliveredConfiguratorEmail = ({
       footer={
         (
           <>
-            <Text className="m-0 text-sm text-footer-text">
+            <Text className="email-footer-text m-0 text-sm text-footer-text">
               {t("deliveredConfigurator.footerHelpPrefix")}
               {" "}
               <Link
@@ -37,14 +37,14 @@ const ContactMessageDeliveredConfiguratorEmail = ({
               .
             </Text>
             <Spacer className="h-6" />
-            <Text className="m-0 text-footer-text">
+            <Text className="email-footer-text m-0 text-footer-text">
               {t("deliveredConfigurator.signOff")}
               <br />
               {t("deliveredConfigurator.signature")}
             </Text>
             <Spacer className="h-6" />
             <Hr
-              className="m-0 h-px border-0 bg-footer-line"
+              className="email-footer-hr m-0 h-px border-0 bg-footer-line"
               data-skip-in-text="true"
             />
             <Spacer className="h-6" />
@@ -57,26 +57,26 @@ const ContactMessageDeliveredConfiguratorEmail = ({
     >
       <Heading
         as="h1"
-        className="m-0 font-heading text-h1 font-semibold text-ink"
+        className="email-heading m-0 font-heading text-h1 font-semibold text-ink"
       >
         {t("deliveredConfigurator.heading")}
       </Heading>
       <Spacer className="h-6" />
-      <Text className="m-0 text-base text-muted">
+      <Text className="email-muted m-0 text-base text-muted">
         {t("deliveredConfigurator.intro")}
       </Text>
       <Spacer className="h-8" />
-      <div className="text-base text-ink">
+      <div className="email-text text-base text-ink">
         {ledgerPlaceholder}
       </div>
       <Spacer className="h-6" />
-      <Text className="m-0 text-sm text-muted">
+      <Text className="email-muted m-0 text-sm text-muted">
         {t("deliveredConfigurator.setupNote")}
       </Text>
       <Spacer className="h-8" />
       <Heading
         as="h2"
-        className="m-0 font-heading text-h3 font-semibold text-ink"
+        className="email-heading m-0 font-heading text-h3 font-semibold text-ink"
       >
         {t("deliveredConfigurator.nextStepsHeading")}
       </Heading>
@@ -84,27 +84,27 @@ const ContactMessageDeliveredConfiguratorEmail = ({
       <table
         cellPadding="0"
         cellSpacing="0"
-        className="text-base text-ink"
+        className="email-text text-base text-ink"
         width="100%"
       >
         <tbody>
           <tr>
-            <td className="pl-0 pr-3 align-top text-brand-500">
+            <td className="email-accent pl-0 pr-3 align-top text-brand-500">
               →
             </td>
             <td className="align-top">
-              <Text className="m-0">
+              <Text className="email-text m-0">
                 {t("deliveredConfigurator.ndaText")}
               </Text>
               <Spacer className="h-3" />
             </td>
           </tr>
           <tr>
-            <td className="pl-0 pr-3 align-top text-brand-500">
+            <td className="email-accent pl-0 pr-3 align-top text-brand-500">
               →
             </td>
             <td className="align-top">
-              <Text className="m-0">
+              <Text className="email-text m-0">
                 {t("deliveredConfigurator.schedulePrefix")}
                 {" "}
                 <Link

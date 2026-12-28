@@ -126,6 +126,25 @@ const normalizeRfcMessageId = (value: string | undefined): string =>
   )
     .trim() ?? "";
 
+const isValidRfcMessageId = (value: string): boolean =>
+  value.length > 0 && value.length <= MAX_MESSAGE_ID_LENGTH;
+
+const extractThreadReference = (
+  references: ParsedMail["references"],
+  inReplyTo: string,
+): string => {
+  const firstReference = Array.isArray(references) ?
+    references[0] :
+    references;
+  const normalizedReference = normalizeRfcMessageId(firstReference);
+
+  if (isValidRfcMessageId(normalizedReference)) {
+    return normalizedReference;
+  }
+
+  return isValidRfcMessageId(inReplyTo) ? inReplyTo : "";
+};
+
 const createInboundEmailProcessor = (deps: InboundEmailProcessorDeps) => {
   const { config } = deps;
   const now = deps.now ?? (() => new Date());
@@ -213,9 +232,13 @@ const createInboundEmailProcessor = (deps: InboundEmailProcessorDeps) => {
       undefined;
     const recipients = getRecipientAddresses(parsed);
     const rfcMessageId = normalizeRfcMessageId(parsed.messageId);
-    const hasValidRfcMessageId =
-      rfcMessageId.length > 0 &&
-      rfcMessageId.length <= MAX_MESSAGE_ID_LENGTH;
+    const hasValidRfcMessageId = isValidRfcMessageId(rfcMessageId);
+    const inReplyTo = normalizeRfcMessageId(parsed.inReplyTo);
+    const hasValidInReplyTo = isValidRfcMessageId(inReplyTo);
+    const threadId = extractThreadReference(
+      parsed.references,
+      inReplyTo,
+    );
     const storageId = uuid();
     const baseMessageId = hasValidRfcMessageId ?
       rfcMessageId :
@@ -273,6 +296,7 @@ const createInboundEmailProcessor = (deps: InboundEmailProcessorDeps) => {
       From: parsed.from?.text ?? "",
       [INBOUND_EMAILS_TTL_ATTRIBUTE]: Math.floor(processedAt.getTime() / 1000) +
         INBOUND_EMAIL_RETENTION_SECONDS,
+      ...(hasValidInReplyTo && { InReplyTo: inReplyTo }),
       Mailbox: INBOX_MAILBOX,
       MessageId: baseMessageId,
       ...(isQuarantined(authVerdict) && { Quarantined: true }),
@@ -283,6 +307,7 @@ const createInboundEmailProcessor = (deps: InboundEmailProcessorDeps) => {
       S3Key: key,
       Subject: parsed.subject ?? "",
       Text: text.slice(0, MAX_INBOUND_TEXT_LENGTH),
+      ...(threadId && { ThreadId: threadId }),
       To: recipients.join(", "),
     };
 

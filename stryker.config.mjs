@@ -35,6 +35,7 @@ export default {
     "admin/src/features/inbox/directionFilter.ts",
     "admin/src/features/inbox/messageMetadata.ts",
     "admin/src/features/inbox/messageSelection.ts",
+    "admin/src/features/inbox/messageThreads.ts",
     "admin/src/utils/localHostnames.ts",
     "packages/configuration/src/**/*.ts",
     "api/src/modules/**/*.ts",

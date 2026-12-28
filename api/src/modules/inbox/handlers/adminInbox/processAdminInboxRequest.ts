@@ -395,10 +395,14 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
           ...(item.AuthVerdict && { AuthVerdict: item.AuthVerdict }),
           Direction: item.Direction,
           From: item.From,
+          ...(item.InReplyTo && { InReplyTo: item.InReplyTo }),
           MessageId: item.MessageId,
           ...(item.Quarantined && { Quarantined: true }),
           ReceivedAt: item.ReceivedAt,
+          ...(item.Source && { Source: item.Source }),
           Subject: item.Subject,
+          ...(item.ThreadId && { ThreadId: item.ThreadId }),
+          ...(item.To && { To: item.To }),
         });
 
         if (messages.length === options.limit) {
@@ -581,10 +585,12 @@ const createAdminInboxHandler = (deps: AdminInboxHandlerDeps) => {
         [INBOUND_EMAILS_PARTITION_KEY]: outboundId,
         [INBOUND_EMAILS_TTL_ATTRIBUTE]: expiresAt,
         [INBOX_MAILBOX_ATTRIBUTE]: INBOX_MAILBOX,
+        InReplyTo: message.MessageId,
         [RECEIVED_AT_ATTRIBUTE]: sentAt.toISOString(),
         ReplyTo: recipient,
         Subject: subject,
         Text: replyText,
+        ThreadId: message.ThreadId ?? message.MessageId,
         To: recipient,
       },
       TableName: config.tableName,

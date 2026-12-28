@@ -35,7 +35,11 @@ const Cookies = ({ cookies }: CookiesProps) => {
               <H4>{cookie.name}</H4>
               <SecondaryParagraph>{cookie.description}</SecondaryParagraph>
             </SmallBlock>
-            <div className="grid grid-cols-2">
+            <div className="
+              grid grid-cols-1 gap-2
+              sm:grid-cols-2 sm:gap-4
+            "
+            >
               <SecondaryParagraph>
                 <span className="font-medium not-italic">
                   {t("cookies:duration")}
