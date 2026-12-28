@@ -2,7 +2,6 @@ import {
   type ConfiguratorState,
   ConfiguratorStateSchema,
 } from "@mileszko-landing-page/configuration";
-import { z } from "zod";
 
 import { CooperationType } from "./cooperation";
 import {
@@ -13,6 +12,7 @@ import {
   MAX_TOPIC_LENGTH,
 } from "./limits";
 import { MAX_ATTACHMENTS } from "./storage";
+import { z } from "./zod";
 
 const tryParseConfiguration = (
   value: string,

@@ -540,7 +540,7 @@ describe(
         expect(pool[1].Properties.AdminCreateUserConfig)
           .toMatchObject({ AllowAdminCreateUserOnly: true });
         expect(pool[1].Properties.MfaConfiguration)
-          .toBe("OPTIONAL");
+          .toBe("ON");
         expect(pool[1].Properties.UserPoolTier)
           .toBe("ESSENTIALS");
         expect(pool[1].Properties.UserPoolAddOns)

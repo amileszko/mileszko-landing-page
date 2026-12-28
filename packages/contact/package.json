@@ -2,9 +2,12 @@
   "name": "@mileszko-landing-page/contact",
   "private": true,
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./src/zod.ts"
+  ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./zod": "./src/zod.ts"
   },
   "dependencies": {
     "@mileszko-landing-page/configuration": "workspace:^",

@@ -17,6 +17,7 @@ import {
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
 } from "@mileszko-landing-page/contact";
+import { z } from "@mileszko-landing-page/contact/zod";
 import {
   Alert,
   AlertDescription,
@@ -45,7 +46,6 @@ import {
 } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
-import { z } from "zod";
 
 import {
   clearFormDraft,

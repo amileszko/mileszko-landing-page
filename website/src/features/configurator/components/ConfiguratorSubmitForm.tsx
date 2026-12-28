@@ -14,12 +14,12 @@ import {
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
 } from "@mileszko-landing-page/contact";
+import { z } from "@mileszko-landing-page/contact/zod";
 import { cn } from "@mileszko-landing-page/ui/classNames";
 import { CircleAlert, Paperclip } from "lucide-react";
 import { useId, useState, useSyncExternalStore } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { usePageContext } from "vike-react/usePageContext";
-import { z } from "zod";
 
 import { trackBookCallClick, trackEvent } from "../../../utils/gtmUtils";
 import {

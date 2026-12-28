@@ -1,6 +1,5 @@
-import { z } from "zod";
-
 import { PUBLIC_VALIDATION_ERROR_CODES } from "./validation";
+import { z } from "./zod";
 
 const InvalidInputErrorSchema = z.object({
   code: z.enum(PUBLIC_VALIDATION_ERROR_CODES),

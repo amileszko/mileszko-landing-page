@@ -142,15 +142,44 @@ test(
       await page.evaluate(() => {
         const dataLayer =
           (globalThis as { dataLayer?: unknown[] }).dataLayer ?? [];
+        const consentCommands = dataLayer
+          .filter(
+            entry =>
+              Object.prototype.toString.call(entry) === "[object Arguments]",
+          )
+          .map(entry => [...(entry as Iterable<unknown>)]);
+        const hasConsentCommand = (
+          expectedAction: string,
+          expectedAnalytics: string,
+          expectedAd?: string,
+        ) => consentCommands.some(
+          ([command, action, rawParams]) => {
+            const params = rawParams as Record<string, unknown> | undefined;
 
-        return dataLayer.some(
-          entry => Array.isArray(entry) &&
-            entry[0] === "consent" &&
-            entry[1] === "update",
+            return command === "consent" &&
+              action === expectedAction &&
+              params?.analytics_storage === expectedAnalytics &&
+              (expectedAd === undefined || params.ad_storage === expectedAd);
+          },
         );
+
+        return {
+          hasDefaultDenied: hasConsentCommand(
+            "default",
+            "denied",
+          ),
+          hasUpdateGranted: hasConsentCommand(
+            "update",
+            "granted",
+            "denied",
+          ),
+        };
       }),
     )
-      .toBe(true);
+      .toEqual({
+        hasDefaultDenied: true,
+        hasUpdateGranted: true,
+      });
   },
 );
 

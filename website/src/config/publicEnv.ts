@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@mileszko-landing-page/contact/zod";
 
 const publicEnvSchema = z.object({
   VITE_API_URL: z.url(),

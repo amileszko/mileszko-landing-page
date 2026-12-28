@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@mileszko-landing-page/contact/zod";
 
 const CONSENT_COOKIE_NAME = "cookieConsent";
 const CONSENT_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;

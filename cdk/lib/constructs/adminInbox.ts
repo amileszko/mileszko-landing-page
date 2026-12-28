@@ -87,7 +87,7 @@ const createAdminInbox = (
       autoVerify: { email: true },
       deletionProtection: true,
       featurePlan: FeaturePlan.ESSENTIALS,
-      mfa: Mfa.OPTIONAL,
+      mfa: Mfa.REQUIRED,
       mfaSecondFactor: {
         otp: true,
         sms: false,
@@ -305,12 +305,6 @@ const createAdminInbox = (
       id: "AwsSolutions-APIG4",
       reason:
         "Only /admin/config is intentionally public; every message route is protected by the Cognito JWT authorizer.",
-    });
-  Validations.of(userPool)
-    .acknowledge({
-      id: "AwsSolutions-COG2",
-      reason:
-        "TOTP MFA is optional during migration so the existing admin is not locked out; it can be enrolled on next login.",
     });
   Validations.of(userPool)
     .acknowledge({

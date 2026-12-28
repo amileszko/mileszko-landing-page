@@ -102,16 +102,31 @@ const loadGoogleTagManager = ({
   const dataLayer = browserWindow.dataLayer ?? [];
   browserWindow.dataLayer = dataLayer;
 
+  // GTM/gtag silently ignores consent commands pushed as plain arrays; it
+  // requires the native Arguments object (`dataLayer.push(arguments)`).
+  const pushArguments = function (this: unknown): void {
+    // eslint-disable-next-line prefer-rest-params
+    dataLayer.push(arguments);
+  };
   const gtag: NonNullable<Window["gtag"]> = (
     command,
     action,
     parameters,
   ) => {
-    dataLayer.push([
-      command,
-      action,
-      parameters,
-    ]);
+    Reflect.apply(
+      pushArguments,
+      undefined,
+      parameters === undefined ?
+        [
+          command,
+          action,
+        ] :
+        [
+          command,
+          action,
+          parameters,
+        ],
+    );
   };
 
   browserWindow.gtag = gtag;

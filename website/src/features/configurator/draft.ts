@@ -2,7 +2,7 @@ import {
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
 } from "@mileszko-landing-page/contact";
-import { z } from "zod";
+import { z } from "@mileszko-landing-page/contact/zod";
 
 import { createFormDraftStore } from "../../utils/formDraftStorage";
 import { type ConfiguratorState, ConfiguratorStateSchema } from "./index";
