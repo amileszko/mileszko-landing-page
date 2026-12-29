@@ -52,6 +52,7 @@ interface BusinessInput {
   baseUrl: string
   email: string
   ownerId: string
+  profiles?: string[]
 }
 
 interface FaqItem {
@@ -203,6 +204,9 @@ const buildBusinessSchema = (
   "logo": `${input.baseUrl}${businessProfile.logoPath}`,
   "name": BUSINESS_NAME,
   "priceRange": PRICE_RANGE,
+  ...(input.profiles && input.profiles.length > 0 && {
+    sameAs: input.profiles,
+  }),
   "taxID": TAX_ID,
   "url": input.baseUrl,
   "vatID": businessProfile.vatId,

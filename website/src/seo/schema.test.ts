@@ -32,6 +32,11 @@ const business = buildBusinessSchema({
   baseUrl,
   email: "kontakt@b2b.mileszko.pl",
   ownerId: owner["@id"],
+  profiles: [
+    "https://www.linkedin.com/company/mileszko-pl",
+    "https://clutch.co/profile/amadeusz-mileszko",
+    "https://aleo.com/pl/firma/amadeusz-mileszko-poznan",
+  ],
 });
 
 const website = buildWebsiteSchema({
@@ -88,9 +93,20 @@ describe(
             "image": "https://mileszko.pl/og-default.png",
             "logo": "https://mileszko.pl/web-app-manifest-192x192.png",
             "priceRange": "1200 PLN - 160000 PLN",
+            "sameAs": [
+              "https://www.linkedin.com/company/mileszko-pl",
+              "https://clutch.co/profile/amadeusz-mileszko",
+              "https://aleo.com/pl/firma/amadeusz-mileszko-poznan",
+            ],
             "taxID": "2810095737",
             "vatID": "PL2810095737",
           });
+        expect(buildBusinessSchema({
+          baseUrl,
+          email: "kontakt@b2b.mileszko.pl",
+          ownerId: owner["@id"],
+        }).sameAs)
+          .toBeUndefined();
         expect(business.address)
           .toEqual({
             "@type": "PostalAddress",

@@ -130,6 +130,11 @@ const useStructuredData = () => {
     baseUrl,
     email: t("paths:email"),
     ownerId: owner["@id"],
+    profiles: [
+      t("paths:linkedinCompany"),
+      t("paths:clutch"),
+      t("paths:aleo"),
+    ],
   });
 
   const website = buildWebsiteSchema({

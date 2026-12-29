@@ -30,6 +30,7 @@ const palette = {
   borderStrong: "#B8B7AC",
   brand: "#0F766E",
   brandBright: "#2DD4BF",
+  brandSpine: "#0D9488",
   canvas: "#F5F5F1",
   canvasAlt: "#ECECE5",
   cockpit: "#0A1314",
@@ -180,16 +181,19 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     font-size: 13px;
   }
   .brand {
-    border-left: 3px solid ${palette.brand};
+    display: inline-flex;
+    align-items: center;
+    border-left: 3px solid ${palette.brandSpine};
+    border-radius: 4px;
     background: ${palette.cockpit};
-    padding: 6px 9px;
-    color: ${palette.cockpitInk};
+    padding: 5px 10px;
+    color: ${palette.canvas};
     font-size: 15px;
     font-weight: 600;
-    letter-spacing: 0;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
     text-transform: none;
   }
-  .brand span { color: ${palette.brandBright}; }
   .url { margin-left: auto; color: ${palette.brand}; }
   .content {
     display: grid;
@@ -306,29 +310,29 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
 </style></head><body>
   <div class="frame">
     <div class="top mono">
-      <span class="brand">am<span>_</span></span>
+      <span class="brand">am_</span>
       <span>Niezależny architekt oprogramowania</span>
       <span class="url">mileszko.pl</span>
     </div>
     <div class="content">
       <div>
-        <div class="eyebrow mono">OD KONCEPCJI DO WDROŻENIA</div>
+        <div class="eyebrow mono">WSPÓŁPRACA 1:1 BEZ POŚREDNIKÓW</div>
         <h1>Amadeusz<br>Mileszko</h1>
-        <p class="headline">Aplikacje webowe, bezpieczne AI i niższe koszty utrzymania.</p>
+        <p class="headline">Aplikacje webowe, automatyzacje, bezpieczne AI i audyty IT.</p>
         <div class="trust">
           <span class="dot"></span>
           <span class="mono">Poznań · cała Polska (zdalnie)</span>
         </div>
       </div>
       <div class="card">
-        <div class="card-tab mono">EFEKTY W LICZBACH</div>
+        <div class="card-tab mono">PRAKTYKA I EFEKTY</div>
         <div class="card-body">
           <div class="portrait">
             <img class="avatar" src="data:image/webp;base64,${avatar}" alt="">
           </div>
           <div class="metrics">
-            <div class="metric"><b>15+</b><span>WDROŻEŃ MVP</span></div>
-            <div class="metric"><b>6 tyg.</b><span>DO PRODUKCJI</span></div>
+            <div class="metric"><b>9+ lat</b><span>DOŚWIADCZENIA</span></div>
+            <div class="metric"><b>15+</b><span>WDROŻEŃ</span></div>
             <div class="metric"><b>↓ do 80%</b><span>KOSZTÓW CHMURY</span></div>
           </div>
         </div>
@@ -336,7 +340,7 @@ const ogHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     </div>
     <div class="footer mono">
       <span>Współpraca B2B · NDA i RODO/DPA · 30 dni gwarancji</span>
-      <span><strong>Umów rozmowę</strong> →</span>
+      <span><strong>Wycena online</strong> →</span>
     </div>
   </div>
 </body></html>`;
@@ -408,117 +412,120 @@ const buildIco = (pngs) => {
   ]);
 };
 
+const ogOnly = process.argv.includes("--og-only");
 const browser = await chromium.launch();
 
-const renderIcon = async ({
-  omitBackground,
-  padding,
-  rounded,
-  size,
-  spine,
-}, targetPath) => {
-  const page = await browser.newPage({
-    deviceScaleFactor: 1,
-    viewport: {
-      height: size,
-      width: size,
-    },
-  });
-
-  await page.setContent(
-    iconHtml({
-      padding,
-      rounded,
-      size,
-      spine,
-    }),
-    { waitUntil: "load" },
-  );
-  await page.evaluate(() => globalThis.document.fonts.ready);
-  await page.screenshot({
+if (!ogOnly) {
+  const renderIcon = async ({
     omitBackground,
-    path: targetPath,
-  });
-  await page.close();
-};
-
-const writeIcon = (name, size, options) => renderIcon(
-  {
-    omitBackground: true,
-    ...options,
+    padding,
+    rounded,
     size,
-  },
-  path.join(publicDir, name),
-);
+    spine,
+  }, targetPath) => {
+    const page = await browser.newPage({
+      deviceScaleFactor: 1,
+      viewport: {
+        height: size,
+        width: size,
+      },
+    });
 
-await writeIcon(
-  "favicon.png",
-  96,
-  {
-    padding: 0.12,
-    rounded: true,
-    spine: true,
-  },
-);
+    await page.setContent(
+      iconHtml({
+        padding,
+        rounded,
+        size,
+        spine,
+      }),
+      { waitUntil: "load" },
+    );
+    await page.evaluate(() => globalThis.document.fonts.ready);
+    await page.screenshot({
+      omitBackground,
+      path: targetPath,
+    });
+    await page.close();
+  };
 
-const icoSizes = [16, 32, 48];
-const icoPngs = [];
-
-for (const size of icoSizes) {
-  const icoPath = path.join(
-    publicDir,
-    `favicon-${size}.png`,
+  const writeIcon = (name, size, options) => renderIcon(
+    {
+      omitBackground: true,
+      ...options,
+      size,
+    },
+    path.join(publicDir, name),
   );
 
   await writeIcon(
-    `favicon-${size}.png`,
-    size,
+    "favicon.png",
+    96,
     {
-      padding: 0.1,
+      padding: 0.12,
       rounded: true,
       spine: true,
     },
   );
-  icoPngs.push({
-    buffer: fs.readFileSync(icoPath),
-    size,
-  });
-  fs.rmSync(icoPath);
-}
 
-fs.writeFileSync(
-  path.join(
-    publicDir,
-    "favicon.ico",
-  ),
-  buildIco(icoPngs),
-);
+  const icoSizes = [16, 32, 48];
+  const icoPngs = [];
 
-for (const name of [
-  "apple-touch-icon.png",
-  "apple-touch-icon-precomposed.png",
-]) {
-  await writeIcon(
-    name,
-    180,
-    {
-      padding: 0.18,
-      rounded: false,
-      spine: false,
-    },
+  for (const size of icoSizes) {
+    const icoPath = path.join(
+      publicDir,
+      `favicon-${size}.png`,
+    );
+
+    await writeIcon(
+      `favicon-${size}.png`,
+      size,
+      {
+        padding: 0.1,
+        rounded: true,
+        spine: true,
+      },
+    );
+    icoPngs.push({
+      buffer: fs.readFileSync(icoPath),
+      size,
+    });
+    fs.rmSync(icoPath);
+  }
+
+  fs.writeFileSync(
+    path.join(
+      publicDir,
+      "favicon.ico",
+    ),
+    buildIco(icoPngs),
   );
-}
 
-for (const size of [192, 512]) {
-  await writeIcon(
-    `web-app-manifest-${size}x${size}.png`,
-    size,
-    {
-      padding: 0.2,
-      rounded: false,
-      spine: false,
-    },
-  );
+  for (const name of [
+    "apple-touch-icon.png",
+    "apple-touch-icon-precomposed.png",
+  ]) {
+    await writeIcon(
+      name,
+      180,
+      {
+        padding: 0.18,
+        rounded: false,
+        spine: false,
+      },
+    );
+  }
+
+  for (const size of [192, 512]) {
+    await writeIcon(
+      `web-app-manifest-${size}x${size}.png`,
+      size,
+      {
+        padding: 0.2,
+        rounded: false,
+        spine: false,
+      },
+    );
+  }
 }
 
 const ogPage = await browser.newPage({
