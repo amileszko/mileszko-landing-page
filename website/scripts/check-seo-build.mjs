@@ -564,6 +564,50 @@ const validatePage = (
     }
   }
 
+  for (const tag of getTags(
+    head,
+    "meta",
+  )) {
+    const property = getAttribute(
+      tag,
+      "property",
+    );
+    const name = getAttribute(
+      tag,
+      "name",
+    );
+
+    if (property === "og:image" || name === "twitter:image") {
+      const imageUrl = decodeHtml(getAttribute(
+        tag,
+        "content",
+      ) ?? "");
+
+      if (!imageUrl.startsWith(`${origin}/`)) {
+        fail(`${label}: ${property ?? name} does not match origin (${imageUrl})`);
+        continue;
+      }
+
+      const imagePath = imageUrl.slice(origin.length);
+
+      if (!resolvesInternally(imagePath)) {
+        fail(`${label}: dead social image ${imagePath}`);
+      }
+    }
+
+    if (property === "og:image:alt" || name === "twitter:image:alt") {
+      const alt = decodeHtml(getAttribute(
+        tag,
+        "content",
+      ) ?? "")
+        .trim();
+
+      if (alt.length === 0) {
+        fail(`${label}: empty ${property ?? name}`);
+      }
+    }
+  }
+
   for (const [tagName, attributeName] of [
     ["img", "src"],
     ["link", "href"],

@@ -60,6 +60,8 @@ const adminMessageMetadataSchema = z.object({
     .optional(),
   nda: z.string()
     .optional(),
+  referralSource: z.string()
+    .optional(),
 });
 
 const adminMessageSchema = z.object({
@@ -77,6 +79,8 @@ const adminMessageSchema = z.object({
   Quarantined: z.boolean()
     .optional(),
   ReceivedAt: z.string(),
+  ReferralSource: z.string()
+    .optional(),
   Subject: z.string(),
   Text: z.string(),
   ThreadId: z.string()

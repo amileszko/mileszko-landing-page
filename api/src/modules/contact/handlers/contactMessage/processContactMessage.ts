@@ -179,6 +179,7 @@ const createContactMessageHandler = (deps: ContactMessageHandlerDeps) => {
         description,
         email,
         nda,
+        referralSource,
         topic,
       } = parseOrThrow(
         ContactMessageRequestSchema,
@@ -189,6 +190,7 @@ const createContactMessageHandler = (deps: ContactMessageHandlerDeps) => {
           description: fields.description,
           email: fields.email,
           nda: fields.nda,
+          referralSource: fields.referralSource || undefined,
           topic: fields.topic,
         },
       );
@@ -251,6 +253,7 @@ const createContactMessageHandler = (deps: ContactMessageHandlerDeps) => {
         Description: resolvedDescription,
         Email: email,
         Nda: nda,
+        ...(referralSource && { ReferralSource: referralSource }),
         Topic: resolvedTopic,
         UpdatedAt: nowIso,
       };
@@ -282,6 +285,7 @@ const createContactMessageHandler = (deps: ContactMessageHandlerDeps) => {
             }),
             cooperation,
             nda,
+            ...(referralSource && { referralSource }),
           },
           ReceivedAt: nowIso,
           ReplyTo: email,
@@ -301,6 +305,7 @@ const createContactMessageHandler = (deps: ContactMessageHandlerDeps) => {
         email,
         messageId,
         nda,
+        ...(referralSource && { referralSource }),
         topic: resolvedTopic,
       };
 

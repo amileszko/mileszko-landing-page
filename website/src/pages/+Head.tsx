@@ -22,12 +22,13 @@ interface GuideArticleOgData {
 }
 
 const Head = () => {
+  const pageContext = usePageContext();
   const {
     config,
     locale,
     urlLogical,
     urlOriginal,
-  } = usePageContext();
+  } = pageContext;
   const { t } = useTranslation(
     undefined,
     { lng: locale },
@@ -38,10 +39,19 @@ const Head = () => {
   const hostName = publicEnv.hostName;
   const canonicalPath = urlOriginal.split(/[?#]/)[0] || "/";
   const canonicalUrl = buildSiteUrl(hostName, canonicalPath);
-  const imagePath = config.ogImage ?? businessProfile.defaultOgImagePath;
+  const resolvedOgImage = typeof config.ogImage === "function" ?
+    config.ogImage(pageContext) :
+    config.ogImage;
+  const imagePath = resolvedOgImage ?? businessProfile.defaultOgImagePath;
   const imageUrl = imagePath.startsWith("http") ?
     imagePath :
     buildSiteUrl(hostName, imagePath);
+  const pageTitle = typeof config.title === "string" ?
+    config.title :
+    config.title?.(pageContext) ?? "";
+  const imageAlt = resolvedOgImage && pageTitle ?
+    pageTitle :
+    businessProfile.defaultOgImageAlt;
   const isArticle = articlePaths.has(canonicalPath);
   const isErrorPage = !getRouteByLogicalPath(urlLogical ?? urlOriginal);
   const isNoindex = isErrorPage || noindexPaths.includes(canonicalPath);
@@ -65,9 +75,9 @@ const Head = () => {
       <meta content={imageUrl} property="og:image" />
       <meta content="1200" property="og:image:width" />
       <meta content="630" property="og:image:height" />
-      <meta content={businessProfile.defaultOgImageAlt} property="og:image:alt" />
+      <meta content={imageAlt} property="og:image:alt" />
       <meta content={imageUrl} name="twitter:image" />
-      <meta content={businessProfile.defaultOgImageAlt} name="twitter:image:alt" />
+      <meta content={imageAlt} name="twitter:image:alt" />
       <meta content="summary_large_image" name="twitter:card" />
       {!isNoindex && <meta content={canonicalUrl} property="og:url" />}
       <meta content={isArticle ? "article" : "website"} property="og:type" />

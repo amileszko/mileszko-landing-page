@@ -66,6 +66,19 @@
           "validation": {
             "maxLength": "Dane do NDA mogą mieć maksymalnie {{max}} znaków."
           }
+        },
+        "referralSource": {
+          "label": "Skąd o mnie wiesz? (opcjonalnie)",
+          "placeholder": "Wybierz źródło",
+          "options": {
+            "AI_ASSISTANT": "Asystent AI (ChatGPT / Perplexity / Claude)",
+            "COMMUNITY": "Grupa lub społeczność (Facebook / Discord / Reddit)",
+            "DIRECTORY": "Katalog firm (Clutch / ALEO / Mapy Google)",
+            "LINKEDIN": "LinkedIn",
+            "OTHER": "Inne",
+            "REFERRAL": "Polecenie",
+            "SEARCH": "Wyszukiwarka (Google / Bing)"
+          }
         }
       },
       "status": {

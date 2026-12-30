@@ -18,6 +18,7 @@ interface LlmsContent {
   fullUrl: string
   guides: LlmsGuide[]
   pages: LlmsLink[]
+  profiles: LlmsProfile[]
   services: LlmsService[]
 }
 
@@ -35,6 +36,11 @@ interface LlmsLink {
   url: string
 }
 
+interface LlmsProfile {
+  label: string
+  url: string
+}
+
 interface LlmsService extends LlmsLink {
   entry: string
   highlights: string[]
@@ -44,6 +50,10 @@ interface LlmsService extends LlmsLink {
 
 const buildLinkList = (links: LlmsLink[]): string => links
   .map(link => `- [${link.title}](${link.url}): ${link.description}`)
+  .join("\n");
+
+const buildProfileList = (profiles: LlmsProfile[]): string => profiles
+  .map(profile => `- [${profile.label}](${profile.url})`)
   .join("\n");
 
 const buildTextList = (items: string[]): string => items
@@ -64,7 +74,7 @@ const buildLlmsTxt = (content: LlmsContent): string => [
   `## ${LLMS_SECTION_HEADINGS.services}`,
   "",
   content.services
-    .map(service => `- [${service.title}](${service.url}): ${service.price} – ${service.description}`)
+    .map(service => `- [${service.title}](${service.url}): ${service.price} – ${service.description} Bezpieczny start: ${service.entry}.`)
     .join("\n"),
   "",
   `## ${LLMS_SECTION_HEADINGS.guarantees}`,
@@ -86,6 +96,10 @@ const buildLlmsTxt = (content: LlmsContent): string => [
   `## ${LLMS_SECTION_HEADINGS.contact}`,
   "",
   buildTextList(LLMS_CONTACT),
+  "",
+  `## ${LLMS_SECTION_HEADINGS.profiles}`,
+  "",
+  buildProfileList(content.profiles),
   "",
   `## ${LLMS_SECTION_HEADINGS.verification}`,
   "",
@@ -189,6 +203,10 @@ const buildLlmsFullTxt = (content: LlmsContent): string => {
     "",
     buildTextList(LLMS_CONTACT),
     "",
+    `## ${LLMS_SECTION_HEADINGS.profiles}`,
+    "",
+    buildProfileList(content.profiles),
+    "",
     `## ${LLMS_SECTION_HEADINGS.verification}`,
     "",
     buildTextList(LLMS_VERIFICATION),
@@ -203,5 +221,6 @@ export {
   type LlmsContent,
   type LlmsGuide,
   type LlmsLink,
+  type LlmsProfile,
   type LlmsService,
 };

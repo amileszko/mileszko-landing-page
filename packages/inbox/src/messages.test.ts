@@ -145,6 +145,39 @@ describe(
     );
 
     it(
+      "preserves referralSource in metadata and legacy fields",
+      () => {
+        const withMetadata = adminMessageDetailResponseSchema.parse({
+          attachments: [],
+          message: {
+            ...mockedDetail.message,
+            Metadata: {
+              cooperation: "MVP_APP",
+              referralSource: "AI_ASSISTANT",
+            },
+          },
+        });
+
+        expect(withMetadata.message.Metadata)
+          .toEqual({
+            cooperation: "MVP_APP",
+            referralSource: "AI_ASSISTANT",
+          });
+
+        const withLegacy = adminMessageDetailResponseSchema.parse({
+          attachments: [],
+          message: {
+            ...mockedDetail.message,
+            ReferralSource: "LINKEDIN",
+          },
+        });
+
+        expect(withLegacy.message.ReferralSource)
+          .toBe("LINKEDIN");
+      },
+    );
+
+    it(
       "drops a malformed configuration instead of rejecting the message",
       () => {
         const detail = adminMessageDetailResponseSchema.parse({

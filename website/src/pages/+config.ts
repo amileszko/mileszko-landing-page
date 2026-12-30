@@ -7,9 +7,15 @@ export default {
     vikeReact,
     vikeReactQuery,
   ],
+  meta: {
+    ogImage: {
+      env: {
+        server: true,
+      },
+    },
+  },
   passToClient: [
     "locale",
-    "ogImage",
     "urlLogical",
   ],
   prerender: true,

@@ -122,7 +122,11 @@ const SERVER_ONLY_MODULES = new Set([
 
 const isServerOnlyModule = normalized =>
   SERVER_ONLY_MODULES.has(normalized) ||
-  normalized.startsWith("website/src/seo/");
+  normalized.startsWith("website/src/seo/") ||
+  (
+    normalized.startsWith("website/src/pages/") &&
+    normalized.endsWith("+ogImage.ts")
+  );
 
 const isExcludedSource = normalized =>
   isDataOrDeclarationFile(normalized) ||

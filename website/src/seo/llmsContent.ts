@@ -7,6 +7,7 @@ import {
   type LlmsContent,
   type LlmsGuide,
   type LlmsLink,
+  type LlmsProfile,
   type LlmsService,
 } from "./llms";
 import { LLMS_ENTITY_SUMMARY } from "./llmsCopy";
@@ -59,9 +60,14 @@ interface LlmsSourceData {
   offer: { description: string }
   paths: {
     aboutMe: string
+    aleo: string
+    clutch: string
     contact: string
+    github: string
     guideArticles: Record<string, string>
     guides: string
+    linkedin: string
+    linkedinCompany: string
     offer: string
     pricingConfigurator: string
     projects: string
@@ -218,6 +224,29 @@ const buildLlmsContent = (
     },
   ];
 
+  const profiles: LlmsProfile[] = [
+    {
+      label: "GitHub",
+      url: source.paths.github,
+    },
+    {
+      label: "LinkedIn",
+      url: source.paths.linkedin,
+    },
+    {
+      label: "LinkedIn (strona firmowa)",
+      url: source.paths.linkedinCompany,
+    },
+    {
+      label: "Clutch",
+      url: source.paths.clutch,
+    },
+    {
+      label: "ALEO",
+      url: source.paths.aleo,
+    },
+  ];
+
   return {
     caseStudies,
     entitySummary: LLMS_ENTITY_SUMMARY,
@@ -225,6 +254,7 @@ const buildLlmsContent = (
     fullUrl: buildSiteUrl(hostName, "/llms-full.txt"),
     guides,
     pages,
+    profiles,
     services,
   };
 };

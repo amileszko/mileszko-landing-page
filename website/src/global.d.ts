@@ -10,11 +10,11 @@ declare global {
 
   namespace Vike {
     interface Config {
-      ogImage?: string
+      ogImage?: ((pageContext: PageContext) => string) | string
     }
 
     interface ConfigResolved {
-      ogImage?: string
+      ogImage?: ((pageContext: PageContext) => string) | string
     }
 
     interface PageContext {

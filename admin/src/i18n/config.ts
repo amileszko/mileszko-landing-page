@@ -9,6 +9,7 @@ const ADMIN_NAMESPACES = [
   "message",
   "configuration",
   "cooperation",
+  "referralSource",
   "errors",
 ];
 

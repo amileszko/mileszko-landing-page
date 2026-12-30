@@ -149,7 +149,21 @@ describe(
         expect(llmsTxt)
           .toContain("## Kontakt i rezerwacja");
         expect(llmsTxt)
+          .toContain("## Profile zewnętrzne");
+        expect(llmsTxt)
           .toContain("## Weryfikacja i kwalifikacje");
+        expect(llmsTxt)
+          .toContain(paths.github);
+        expect(llmsTxt)
+          .toContain(paths.linkedin);
+        expect(llmsTxt)
+          .toContain(paths.linkedinCompany);
+        expect(llmsTxt)
+          .toContain(paths.clutch);
+        expect(llmsTxt)
+          .toContain(paths.aleo);
+        expect(llmsTxt)
+          .toContain("Bezpieczny start: Blueprint: architektura i makiety");
         expect(llmsTxt)
           .toContain("Pełna wersja: [llms-full.txt]");
         expect(llmsTxt)
@@ -167,7 +181,7 @@ describe(
         expect(llmsTxt)
           .not.toContain("undefined");
         expect(llmsTxt)
-          .not.toContain("/profil");
+          .not.toContain(`${hostName}/profil`);
         expect(llmsTxt)
           .not.toContain("**TL;DR:**");
         expect(llmsTxt)
@@ -196,6 +210,10 @@ describe(
           .toContain("**Co zrobiłem:**");
         expect(llmsFullTxt)
           .toContain("**TL;DR:**");
+        expect(llmsFullTxt)
+          .toContain("## Profile zewnętrzne");
+        expect(llmsFullTxt)
+          .toContain(paths.clutch);
         expect(llmsFullTxt)
           .toContain("**FAQ:**");
         expect(llmsFullTxt)

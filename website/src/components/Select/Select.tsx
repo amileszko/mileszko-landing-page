@@ -1,26 +1,41 @@
-import { Root, type SelectProps } from "@radix-ui/react-select";
-import { animate } from "motion/react";
-import { type JSX } from "react";
-import { useCallback, useEffect, useState } from "react";
+import {
+  type SelectProps as RadixSelectProps,
+  Root,
+} from "@radix-ui/react-select";
+import { type JSX, useCallback, useEffect, useState } from "react";
+
+import { type SelectSurface, SelectSurfaceContext } from "./SelectContext";
+
+interface SelectProps extends RadixSelectProps {
+  surface?: SelectSurface
+}
 
 const Select = ({
   children,
+  onOpenChange,
+  open: controlledOpen,
+  surface = "default",
   ...props
 }: SelectProps): JSX.Element => {
   const [
-    isOpen,
-    setIsOpen,
+    uncontrolledOpen,
+    setUncontrolledOpen,
   ] = useState(false);
+  const isOpen = controlledOpen ?? uncontrolledOpen;
 
   useEffect(
     () => {
-      const appRoot = document.querySelector("#root");
-
-      if (!appRoot) {
+      if (!isOpen) {
         return;
       }
 
-      appRoot.toggleAttribute("inert", isOpen);
+      const appRoot = document.querySelector("#root");
+
+      if (!appRoot || appRoot.hasAttribute("inert")) {
+        return;
+      }
+
+      appRoot.toggleAttribute("inert", true);
 
       return () => {
         appRoot.toggleAttribute("inert", false);
@@ -30,41 +45,24 @@ const Select = ({
   );
 
   const handleOpenChange = useCallback(
-    async (open: boolean) => {
-      if (!open) {
-        document.querySelector("#root")
-          ?.toggleAttribute("inert", false);
-
-        const selectContentElement = document.querySelector("#select-content");
-
-        if (selectContentElement) {
-          await animate(
-            selectContentElement,
-            {
-              opacity: 0,
-              scale: 0.95,
-            },
-            {
-              duration: 0.2,
-              ease: "easeIn",
-            },
-          );
-        }
-      }
-      setIsOpen(open);
+    (nextOpen: boolean) => {
+      setUncontrolledOpen(nextOpen);
+      onOpenChange?.(nextOpen);
     },
-    [],
+    [onOpenChange],
   );
 
   return (
-    <Root
-      onOpenChange={handleOpenChange}
-      open={isOpen}
-      {...props}
-    >
-      {children}
-    </Root>
+    <SelectSurfaceContext value={surface}>
+      <Root
+        onOpenChange={handleOpenChange}
+        open={isOpen}
+        {...props}
+      >
+        {children}
+      </Root>
+    </SelectSurfaceContext>
   );
 };
 
-export { Select };
+export { Select, type SelectProps };

@@ -26,6 +26,7 @@
   "quarantineLabel": "Kwarantanna",
   "quarantineWarning": "Wiadomość oznaczona jako podejrzana przez weryfikację SPF/DKIM/DMARC lub filtr spamu. Zachowaj ostrożność.",
   "quarantinedAttachmentsBlocked": "Pobieranie załączników zablokowane dla wiadomości w kwarantannie.",
+  "referralSourceLabel": "Źródło kontaktu",
   "replyEmpty": "Wpisz treść odpowiedzi.",
   "replyLabel": "Odpowiedź",
   "replyPlaceholder": "Wpisz odpowiedź do klienta…",

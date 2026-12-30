@@ -32,6 +32,7 @@ const buildMessageMetadataFields = (
   const metadata = message.Metadata ?? {
     cooperation: message.Cooperation,
     nda: message.Nda,
+    referralSource: message.ReferralSource,
   };
   const fields: MetadataField[] = [
     {
@@ -58,6 +59,16 @@ const buildMessageMetadataFields = (
       value: translate(
         `cooperation:${metadata.cooperation}`,
         { defaultValue: metadata.cooperation },
+      ),
+    });
+  }
+
+  if (metadata.referralSource) {
+    fields.push({
+      label: translate("message:referralSourceLabel"),
+      value: translate(
+        `referralSource:${metadata.referralSource}`,
+        { defaultValue: metadata.referralSource },
       ),
     });
   }

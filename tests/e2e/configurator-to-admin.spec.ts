@@ -133,6 +133,21 @@ test(
 
     await form.getByLabel("Twój e-mail")
       .fill("config@example.com");
+
+    const referralSource = form.getByRole(
+      "combobox",
+      { name: "Skąd o mnie wiesz? (opcjonalnie)" },
+    );
+
+    await referralSource.click();
+    await page.getByRole(
+      "option",
+      { name: "LinkedIn" },
+    )
+      .click();
+    await expect(referralSource)
+      .toContainText("LinkedIn");
+
     await form.getByRole(
       "button",
       { name: "Wyślij konfigurację" },
@@ -141,6 +156,8 @@ test(
 
     await expect(form.getByText(/Konfiguracja została wysłana/))
       .toBeVisible();
+    await expect(referralSource)
+      .toContainText("Wybierz źródło");
 
     await expect.poll(
       async () => (await readOutbox(apiRequest)).length,
@@ -167,6 +184,10 @@ test(
 
     const dossier = adminInbox.configurationDossier;
 
+    await expect(adminInbox.metadata)
+      .toContainText("Źródło kontaktu");
+    await expect(adminInbox.metadata)
+      .toContainText("LinkedIn");
     await expect(dossier)
       .toBeVisible();
     await expect(dossier)

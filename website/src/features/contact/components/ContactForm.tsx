@@ -16,6 +16,7 @@ import {
   MAX_EMAIL_LENGTH,
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
+  ReferralSource,
 } from "@mileszko-landing-page/contact";
 import { z } from "@mileszko-landing-page/contact/zod";
 import {
@@ -61,6 +62,7 @@ import {
   serializeContactMessageFormData,
   useSendContactMessageMutation,
 } from "../api";
+import { REFERRAL_SOURCE_ORDER } from "../referralSource";
 
 const CONTACT_DRAFT_KEY = "mileszko:contact-form-draft:v1";
 
@@ -71,6 +73,7 @@ const CONTACT_FIELD_ORDER = [
   "cooperation",
   "attachments",
   "nda",
+  "referralSource",
 ] as const;
 
 const contactDraftSchema = z.object({
@@ -85,6 +88,8 @@ const contactDraftSchema = z.object({
   nda: z.string()
     .max(MAX_NDA_LENGTH)
     .default(""),
+  referralSource: z.enum(ReferralSource)
+    .optional(),
   topic: z.string()
     .max(MAX_TOPIC_LENGTH)
     .default(""),
@@ -142,6 +147,14 @@ const ContactForm = () => {
     [t],
   );
 
+  const referralSourceOptions = useMemo(
+    () => REFERRAL_SOURCE_ORDER.map(source => ({
+      label: t(`contact:sections.brief.fields.referralSource.options.${source}`),
+      value: source,
+    })),
+    [t],
+  );
+
   const formSchema = useMemo(
     () =>
       z.object({
@@ -180,6 +193,8 @@ const ContactForm = () => {
               { max: MAX_NDA_LENGTH },
             ),
           )
+          .optional(),
+        referralSource: z.enum(ReferralSource)
           .optional(),
         topic: z
           .string()
@@ -251,6 +266,9 @@ const ContactForm = () => {
             description: draft.description,
             email: draft.email,
             nda: draft.nda,
+            ...(draft.referralSource && {
+              referralSource: draft.referralSource,
+            }),
             topic: draft.topic,
           },
           { keepDefaultValues: true },
@@ -264,12 +282,18 @@ const ContactForm = () => {
           const cooperation = parsedCooperation.success ?
             parsedCooperation.data :
             undefined;
+          const parsedReferralSource = z.enum(ReferralSource)
+            .safeParse(values.referralSource);
+          const referralSource = parsedReferralSource.success ?
+            parsedReferralSource.data :
+            undefined;
           const email = values.email;
           const topic = values.topic;
           const description = values.description;
           const nda = values.nda ?? "";
           const isEmpty =
             !cooperation &&
+            !referralSource &&
             email.trim() === "" &&
             topic.trim() === "" &&
             description.trim() === "" &&
@@ -282,6 +306,7 @@ const ContactForm = () => {
               description,
               email,
               nda,
+              referralSource,
               topic,
             },
             isEmpty,
@@ -313,6 +338,9 @@ const ContactForm = () => {
               description: data.description,
               email: data.email,
               nda: data.nda,
+              ...(data.referralSource && {
+                referralSource: data.referralSource,
+              }),
               topic: data.topic,
             },
             bodySerializer: serializeContactMessageFormData,
@@ -590,6 +618,46 @@ const ContactForm = () => {
                 <FormControl>
                   <TextArea {...field} placeholder={t("contact:sections.brief.fields.nda.placeholder")} />
                 </FormControl>
+                <FormMessage />
+              </FormItem>
+            )
+          }
+        />
+        <FormField
+          control={control}
+          name="referralSource"
+          render={
+            ({ field }) => (
+              <FormItem
+                className="scroll-mt-28"
+                data-field="referralSource"
+              >
+                <FormLabel>
+                  {t("contact:sections.brief.fields.referralSource.label")}
+                </FormLabel>
+                <Select
+                  onValueChange={field.onChange}
+                  value={field.value ?? ""}
+                >
+                  <FormControl>
+                    <SelectTrigger
+                      aria-label={t("contact:sections.brief.fields.referralSource.placeholder")}
+                      name={field.name}
+                      ref={field.ref}
+                    >
+                      <SelectValue placeholder={t("contact:sections.brief.fields.referralSource.placeholder")} />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent aria-label={t("contact:sections.brief.fields.referralSource.label")}>
+                    {
+                      referralSourceOptions.map(option => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))
+                    }
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )

@@ -11,6 +11,7 @@ import {
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
 } from "./limits";
+import { ReferralSource } from "./referralSource";
 import {
   ContactMessageRequestSchema,
   ContactMessageResponseSchema,
@@ -270,6 +271,32 @@ describe(
     );
 
     it(
+      "accepts an optional referral source and rejects an unknown one",
+      () => {
+        const valid = ContactMessageRequestSchema.safeParse({
+          ...validRequest,
+          referralSource: ReferralSource.AI_ASSISTANT,
+        });
+
+        expect(valid.success)
+          .toBe(true);
+
+        if (valid.success) {
+          expect(valid.data.referralSource)
+            .toBe(ReferralSource.AI_ASSISTANT);
+        }
+
+        const invalid = ContactMessageRequestSchema.safeParse({
+          ...validRequest,
+          referralSource: "UNKNOWN_SOURCE",
+        });
+
+        expect(invalid.success)
+          .toBe(false);
+      },
+    );
+
+    it(
       "defines a known public error code for every field",
       () => {
         const fields = [
@@ -279,6 +306,7 @@ describe(
           ContactMessageRequestSchema.shape.description,
           ContactMessageRequestSchema.shape.email,
           ContactMessageRequestSchema.shape.nda,
+          ContactMessageRequestSchema.shape.referralSource,
           ContactMessageRequestSchema.shape.topic,
         ];
 
@@ -478,6 +506,11 @@ describe(
           .toEqual({
             details: { maxLength: MAX_NDA_LENGTH },
             errorCode: "INVALID_NDA",
+          });
+        expect(shape.referralSource.meta())
+          .toEqual({
+            details: { allowedValues: Object.values(ReferralSource) },
+            errorCode: "INVALID_REFERRAL_SOURCE",
           });
         expect(shape.topic.meta())
           .toEqual({

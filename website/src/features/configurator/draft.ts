@@ -1,6 +1,7 @@
 import {
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
+  ReferralSource,
 } from "@mileszko-landing-page/contact";
 import { z } from "@mileszko-landing-page/contact/zod";
 
@@ -19,12 +20,17 @@ const configuratorSubmitDraftSchema = z.object({
   note: z.string()
     .max(MAX_DESCRIPTION_LENGTH)
     .default(""),
+  referralSource: z.enum(ReferralSource)
+    .optional(),
 });
 
-const EMPTY_CONFIGURATOR_SUBMIT_DRAFT = {
+type ConfiguratorSubmitDraft = z.infer<typeof configuratorSubmitDraftSchema>;
+
+const EMPTY_CONFIGURATOR_SUBMIT_DRAFT: ConfiguratorSubmitDraft = {
   email: "",
   nda: false,
   note: "",
+  referralSource: undefined,
 };
 
 const configuratorStateDraftSchema =
@@ -46,7 +52,8 @@ const configuratorSubmitDraftStore = createFormDraftStore(
   draft =>
     draft.email.trim() === "" &&
     draft.note.trim() === "" &&
-    !draft.nda,
+    !draft.nda &&
+    !draft.referralSource,
 );
 
 export {

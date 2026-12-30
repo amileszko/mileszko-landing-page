@@ -27,6 +27,7 @@ const LLMS_SECTION_HEADINGS = {
   guarantees: "Bezpieczny start i gwarancje",
   guides: "Przewodniki decyzyjne",
   pages: "Profil, oferta i realizacje",
+  profiles: "Profile zewnętrzne",
   services: "Zakres usług",
   verification: "Weryfikacja i kwalifikacje",
 };

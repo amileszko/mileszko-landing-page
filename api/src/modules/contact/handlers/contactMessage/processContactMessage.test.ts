@@ -234,6 +234,69 @@ describe(
     );
 
     it(
+      "persists an optional referral source and publishes it to SNS",
+      async () => {
+        const environment = createEnvironment();
+        const handler = createContactMessageHandler(createDeps(environment));
+        const event = await buildEvent({
+          ...validFields,
+          referralSource: "AI_ASSISTANT",
+        });
+
+        await expect(handler(event))
+          .resolves
+          .toEqual({ messageDelivered: true });
+
+        expect(contactItems(environment)[0].ReferralSource)
+          .toBe("AI_ASSISTANT");
+        expect(
+          (inboundItems(environment)[0].Metadata as Record<string, unknown>)
+            .referralSource,
+        )
+          .toBe("AI_ASSISTANT");
+
+        const published = JSON.parse(
+          environment.sns.published[0].Message,
+        ) as ContactMessagePayload;
+
+        expect(published.referralSource)
+          .toBe("AI_ASSISTANT");
+      },
+    );
+
+    it(
+      "ignores an empty referral source and rejects an unknown one",
+      async () => {
+        const environment = createEnvironment();
+        const handler = createContactMessageHandler(createDeps(environment));
+        const blankEvent = await buildEvent({
+          ...validFields,
+          referralSource: "",
+        });
+
+        await expect(handler(blankEvent))
+          .resolves
+          .toEqual({ messageDelivered: true });
+        expect(contactItems(environment)[0].ReferralSource)
+          .toBeUndefined();
+        expect(
+          (inboundItems(environment)[0].Metadata as Record<string, unknown>)
+            .referralSource,
+        )
+          .toBeUndefined();
+
+        const invalidEvent = await buildEvent({
+          ...validFields,
+          referralSource: "UNKNOWN_SOURCE",
+        });
+
+        await expect(handler(invalidEvent))
+          .rejects
+          .toMatchObject({ code: "INVALID_REFERRAL_SOURCE" });
+      },
+    );
+
+    it(
       "recomputes the configurator summary server-side and uses fallback copy",
       async () => {
         const environment = createEnvironment();

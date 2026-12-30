@@ -68,12 +68,13 @@ describe(
     );
 
     it(
-      "uses a legacy cooperation and nda when metadata is absent",
+      "uses a legacy cooperation, referral source and nda when metadata is absent",
       () => {
         const fields = buildMessageMetadataFields(
           message({
             Cooperation: "MVP",
             Nda: "NDA-1",
+            ReferralSource: "LINKEDIN",
           }),
           translate,
         );
@@ -85,13 +86,49 @@ describe(
             "Do",
             "Temat",
             "Model współpracy",
+            "Źródło kontaktu",
             "Dane do NDA",
             "Data",
           ]);
         expect(fields[4]?.value)
           .toBe("MVP Sprint");
         expect(fields[5]?.value)
+          .toBe("LinkedIn");
+        expect(fields[6]?.value)
           .toBe("NDA-1");
+      },
+    );
+
+    it(
+      "prefers metadata referral source and falls back to raw unknown values",
+      () => {
+        const translated = buildMessageMetadataFields(
+          message({
+            Metadata: { referralSource: "AI_ASSISTANT" },
+            ReferralSource: "LINKEDIN",
+          }),
+          translate,
+        );
+
+        expect(translated.find(
+          field => field.label === "Źródło kontaktu",
+        )?.value)
+          .toBe("Asystent AI (ChatGPT / Perplexity / Claude)");
+
+        const unknown = buildMessageMetadataFields(
+          message({
+            Metadata: { referralSource: "CUSTOM_CHANNEL" },
+          }),
+          (
+            key,
+            options,
+          ) => options?.defaultValue ?? key,
+        );
+
+        expect(unknown.find(
+          field => field.label === "message:referralSourceLabel",
+        )?.value)
+          .toBe("CUSTOM_CHANNEL");
       },
     );
 

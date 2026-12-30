@@ -1,4 +1,7 @@
-import { CooperationType } from "@mileszko-landing-page/contact";
+import {
+  CooperationType,
+  ReferralSource,
+} from "@mileszko-landing-page/contact";
 import {
   afterEach,
   beforeEach,
@@ -77,6 +80,7 @@ describe(
           ...validBody,
           configuration: JSON.stringify({ t: "mvp" }),
           nda: "Tak",
+          referralSource: ReferralSource.AI_ASSISTANT,
         });
 
         expect(formData.get("configuration"))
@@ -89,6 +93,8 @@ describe(
           .toBe("buyer@example.com");
         expect(formData.get("nda"))
           .toBe("Tak");
+        expect(formData.get("referralSource"))
+          .toBe(ReferralSource.AI_ASSISTANT);
         expect(formData.get("topic"))
           .toBe("Nowy projekt");
         expect(formData.has("attachments"))
@@ -105,6 +111,8 @@ describe(
         expect(withoutNda.has("description"))
           .toBe(false);
         expect(withoutNda.has("configuration"))
+          .toBe(false);
+        expect(withoutNda.has("referralSource"))
           .toBe(false);
       },
     );

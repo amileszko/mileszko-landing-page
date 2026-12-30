@@ -2,18 +2,28 @@ import { cn } from "@mileszko-landing-page/ui/classNames";
 import { ScrollDownButton } from "@radix-ui/react-select";
 import { ChevronDown } from "lucide-react";
 
+import { type SelectSurface, useSelectSurface } from "./SelectContext";
+
+interface SelectScrollDownButtonProps
+  extends React.ComponentProps<typeof ScrollDownButton> {
+  surface?: SelectSurface
+}
+
 const SelectScrollDownButton = ({
   className,
+  surface,
   ...props
-}: React.ComponentProps<typeof ScrollDownButton>) => {
+}: SelectScrollDownButtonProps) => {
+  const resolvedSurface = useSelectSurface(surface);
+
   return (
     <ScrollDownButton
       className={
         cn(
-          `
-            flex cursor-default items-center justify-center py-1
-            text-ink-muted
-          `,
+          "flex cursor-default items-center justify-center py-1",
+          resolvedSurface === "cockpit" ?
+            "text-cockpit-muted" :
+            "text-ink-muted",
           className,
         )
       }
@@ -28,4 +38,4 @@ const SelectScrollDownButton = ({
   );
 };
 
-export { SelectScrollDownButton };
+export { SelectScrollDownButton, type SelectScrollDownButtonProps };

@@ -1,0 +1,11 @@
+enum ReferralSource {
+  AI_ASSISTANT = "AI_ASSISTANT",
+  COMMUNITY = "COMMUNITY",
+  DIRECTORY = "DIRECTORY",
+  LINKEDIN = "LINKEDIN",
+  OTHER = "OTHER",
+  REFERRAL = "REFERRAL",
+  SEARCH = "SEARCH",
+}
+
+export { ReferralSource };

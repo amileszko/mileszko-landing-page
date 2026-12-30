@@ -11,6 +11,7 @@ import {
   MAX_NDA_LENGTH,
   MAX_TOPIC_LENGTH,
 } from "./limits";
+import { ReferralSource } from "./referralSource";
 import { MAX_ATTACHMENTS } from "./storage";
 import { z } from "./zod";
 
@@ -125,6 +126,13 @@ const ContactMessageRequestSchema = z.object({
       details: { maxLength: MAX_NDA_LENGTH },
       errorCode: "INVALID_NDA",
     }),
+  referralSource: z
+    .enum(ReferralSource)
+    .optional()
+    .meta({
+      details: { allowedValues: Object.values(ReferralSource) },
+      errorCode: "INVALID_REFERRAL_SOURCE",
+    }),
   topic: z
     .string()
     .max(
@@ -174,6 +182,7 @@ interface ContactMessagePayload {
   email: string
   messageId: string
   nda?: string
+  referralSource?: ReferralSource
   topic: string
 }
 
@@ -186,6 +195,7 @@ interface ContactMessageSubmitInput {
   description?: string
   email: string
   nda?: string
+  referralSource?: ReferralSource
   topic?: string
 }
 

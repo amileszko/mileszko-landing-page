@@ -9,10 +9,18 @@ import {
 } from "@components";
 import { FileUpload } from "@components/FileUpload";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@components/Select";
+import {
   MAX_ATTACHMENT_SIZE_MB,
   MAX_ATTACHMENTS,
   MAX_DESCRIPTION_LENGTH,
   MAX_EMAIL_LENGTH,
+  ReferralSource,
 } from "@mileszko-landing-page/contact";
 import { z } from "@mileszko-landing-page/contact/zod";
 import { cn } from "@mileszko-landing-page/ui/classNames";
@@ -27,6 +35,7 @@ import {
   resolveSubmissionErrorKey,
 } from "../../../utils/httpError";
 import {
+  REFERRAL_SOURCE_ORDER,
   serializeContactMessageFormData,
   useSendContactMessageMutation,
 } from "../../contact";
@@ -83,6 +92,7 @@ const ConfiguratorSubmitForm = ({
   const attachmentsId = useId();
   const emailInputId = useId();
   const emailErrorId = useId();
+  const referralSourceId = useId();
   const cooperation = TRACK_COOPERATION[state.t];
 
   const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
@@ -133,6 +143,9 @@ const ConfiguratorSubmitForm = ({
           description: draft.note.trim() || undefined,
           email: trimmedEmail,
           nda: draft.nda ? "Tak" : undefined,
+          ...(draft.referralSource && {
+            referralSource: draft.referralSource,
+          }),
         },
         bodySerializer: serializeContactMessageFormData,
       });
@@ -271,6 +284,48 @@ const ConfiguratorSubmitForm = ({
           value={draft.note}
         />
       </label>
+
+      <div className="flex flex-col gap-1.5">
+        <label
+          className="text-xs font-medium text-cockpit-muted"
+          htmlFor={referralSourceId}
+        >
+          {t("contact:sections.brief.fields.referralSource.label")}
+        </label>
+        <Select
+          disabled={isPending}
+          name="referralSource"
+          onValueChange={
+            (value) => {
+              const parsed = z.enum(ReferralSource)
+                .safeParse(value);
+              const nextReferralSource = parsed.success ?
+                parsed.data :
+                undefined;
+
+              configuratorSubmitDraftStore.setDraft(current => ({
+                ...current,
+                referralSource: nextReferralSource,
+              }));
+            }
+          }
+          surface="cockpit"
+          value={draft.referralSource ?? ""}
+        >
+          <SelectTrigger id={referralSourceId}>
+            <SelectValue placeholder={t("contact:sections.brief.fields.referralSource.placeholder")} />
+          </SelectTrigger>
+          <SelectContent aria-label={t("contact:sections.brief.fields.referralSource.label")}>
+            {
+              REFERRAL_SOURCE_ORDER.map(source => (
+                <SelectItem key={source} value={source}>
+                  {t(`contact:sections.brief.fields.referralSource.options.${source}`)}
+                </SelectItem>
+              ))
+            }
+          </SelectContent>
+        </Select>
+      </div>
 
       <button
         aria-controls={attachmentsId}

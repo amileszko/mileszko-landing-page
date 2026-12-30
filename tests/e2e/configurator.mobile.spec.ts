@@ -102,3 +102,50 @@ test(
       .toEqual([]);
   },
 );
+
+test(
+  "opens referral source dropdown above the mobile drawer, handles Escape, and selects an option",
+  async ({ page }) => {
+    await page.goto(configuratorUrl);
+    await dismissConsent(page);
+
+    const drawer = await openReceiptDrawer(page);
+    const referralSource = drawer.getByRole(
+      "combobox",
+      { name: "Skąd o mnie wiesz? (opcjonalnie)" },
+    );
+
+    await referralSource.scrollIntoViewIfNeeded();
+    await referralSource.click();
+
+    const listbox = page.getByRole("listbox");
+
+    await expect(listbox)
+      .toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(wcagTags)
+      .analyze();
+
+    expect(results.violations)
+      .toEqual([]);
+
+    await page.keyboard.press("Escape");
+    await expect(listbox)
+      .toBeHidden();
+    await expect(drawer)
+      .toBeVisible();
+
+    await referralSource.click();
+    await page.getByRole(
+      "option",
+      { name: "Grupa lub społeczność (Facebook / Discord / Reddit)" },
+    )
+      .click();
+
+    await expect(referralSource)
+      .toContainText("Grupa lub społeczność");
+    await expect(drawer)
+      .toBeVisible();
+  },
+);

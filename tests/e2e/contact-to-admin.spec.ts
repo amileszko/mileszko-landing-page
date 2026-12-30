@@ -111,6 +111,20 @@ test(
     await expect(cooperation)
       .toContainText("Doradztwo technologiczne");
 
+    const referralSource = page.getByRole(
+      "combobox",
+      { name: "Wybierz źródło" },
+    );
+
+    await referralSource.click();
+    await page.getByRole(
+      "option",
+      { name: "Asystent AI (ChatGPT / Perplexity / Claude)" },
+    )
+      .click();
+    await expect(referralSource)
+      .toContainText("Asystent AI");
+
     await page.getByRole(
       "button",
       { name: /Wyślij/ },
@@ -123,6 +137,8 @@ test(
       .toBeHidden();
     await expect(cooperation)
       .toContainText("Wybierz model współpracy");
+    await expect(referralSource)
+      .toContainText("Wybierz źródło");
 
     await expect.poll(
       async () => (await readOutbox(apiRequest)).length,
@@ -153,6 +169,10 @@ test(
       .toHaveText(DESCRIPTION);
     await expect(adminInbox.metadata)
       .toContainText("Doradztwo technologiczne i stała opieka architekta");
+    await expect(adminInbox.metadata)
+      .toContainText("Źródło kontaktu");
+    await expect(adminInbox.metadata)
+      .toContainText("Asystent AI (ChatGPT / Perplexity / Claude)");
     await expect(adminInbox.replyForm.getByRole(
       "button",
       { name: "Usuń wiadomość" },
@@ -451,6 +471,18 @@ test(
     )
       .click();
 
+    const referralSource = page.getByRole(
+      "combobox",
+      { name: "Wybierz źródło" },
+    );
+
+    await referralSource.click();
+    await page.getByRole(
+      "option",
+      { name: "LinkedIn" },
+    )
+      .click();
+
     await page.goto(
       "/polityki/polityka-prywatnosci",
       { waitUntil: "load" },
@@ -467,6 +499,8 @@ test(
       .toHaveValue("Acme sp. z o.o., NIP 1234567890");
     await expect(cooperation)
       .toContainText("Automatyzacja procesów");
+    await expect(referralSource)
+      .toContainText("LinkedIn");
 
     await page.getByRole(
       "button",
@@ -483,5 +517,7 @@ test(
       .toHaveValue("");
     await expect(cooperation)
       .toContainText("Wybierz model współpracy");
+    await expect(referralSource)
+      .toContainText("Wybierz źródło");
   },
 );
